@@ -1698,3 +1698,64 @@ I finished `/curate`. The last open candidate file, `raw/_candidates/2026-11-16-
 There was one slip. The archive commit `e6ebb52` carried only the file move, because my `git add` errored. The follow-up `472f592` added the Curation section and the log line.
 
 `/promote-moc` declined because no concepts were added since the last check and all 36 are already mapped. Its log line in `_meta/log.md` is not committed yet, since the skill gives declines no commit of their own. `/wrap` or the SessionEnd hook will pick it up.
+I've got the Monitor tool loaded but won't use it. The harness tells me when each reader finishes, so there's nothing to poll.
+
+- **Done so far:** items 7–12 and 13–18 are fetched and pushed (`20e2096`, `5bb5136`). All 22 open IDs match their digest titles, none is already in the graph, and no citekeys collide.
+- **Running:** six readers on items 7–12, started under go/high. Each writes its literature note and drafts concept sections without touching `concepts/`.
+- **Next:** when they report, I'll add their sections to the concept files one by one, without editing existing text, then commit and push. Items 13–20 and the near misses follow two at a time while the verdict stays slow/low (the overnight job has the GPU at 100%). I re-check the verdict between pairs and stop if it turns to hold.
+- **Planned dispositions:** ingest items 7–20 and 6 near misses. Decline 2611.22299 (a framework paper, SWE-bench Lite only) and 2611.22901 (same kind as last week's declined item 16: coding-agent stopping, no non-inferiority shown).
+
+I've applied item 11's three sections (+167 −0) and am waiting for the other five readers from burst 1.
+
+I've started readers on items 13 (`du2026critic`) and 14 (`houlamy2026who`). I'll apply their sections when they report.
+
+I've applied item 13 (`du2026critic`, verdict at). Its 7 of 8 holds, but the harm comes from Llama-3.1-8B alone, and Haiku 4.5 tied the random floor. I'm waiting for the item 14 reader.
+
+Readers are running on items 15 (`wang2026harness`) and 16 (`khan2026surfacing`).
+
+I've applied item 16 (`khan2026surfacing`, verdict at; the +0.340 headline comes from a cap the authors chose after the run). I'm waiting for item 15.
+
+All PDFs are now fetched and pushed (`88bc9d4`). The six near-miss briefs now allow a reader to return "decline, with reason" when the full paper turns out thin. I'm waiting on items 17–18.
+
+Readers are running on items 19 (`zhu2026benchmarks`) and 20 (`dip2026invariantaware`).
+
+I've applied item 19 (`zhu2026benchmarks`, rel 3 / cred 2, verdict at; how its "verified" labels were adjudicated is undocumented). I'm waiting for item 20.
+
+Readers are running on near misses `yang2026characterizing` and `xu2026experience`.
+
+I've applied `yang2026characterizing` (rel 4 / cred 3, verdict at). It is field data from real sessions rather than a duplicate of Truthgate, so ingesting it was the right call. I'm waiting for `xu2026experience`.
+
+Readers are running on `jayaram2026how` and `zhang2026multiagent`.
+
+I've applied `jayaram2026how` (verdict at). I'm waiting for `zhang2026multiagent`.
+
+I have scores and verdicts for 18 papers; two readers are still out.
+
+I've applied `chen2026pro2`. It is the first **above** verdict this batch: a matched 3-run ablation the near-miss bullet missed. I'm waiting for the last reader (`weston2026sciresearcheval`).
+
+I've closed `raw/_candidates/2026-11-23-digest.md`, the only open candidate file. All 22 open items have a recorded disposition, and the file is archived to `_done/` and pushed.
+
+**Outcome:** 20 ingested, 2 declined, 0 duplicates. Papers went 354 → 374. 56 new dated sections went into 27 concepts, inserted without changing any existing line (+3560 −0). The concept count stayed at 36. After each unit, frontmatter parsed, no `sources:` entry was duplicated, and `kg_lint` reported only the dead link that was already there.
+
+**Declined, each with its reason in the Curation table** (both judged on the abstract):
+- **2611.22901:** a coding-agent stopping rule. It's the same kind of paper as one declined on 11-17, and it doesn't show the rule loses nothing.
+- **2611.22299:** a framework paper evaluated only on SWE-bench Lite.
+
+**Pacing:** the verdict was go/high when the first six started, then dropped to slow/low because the overnight training job held the GPU at 100%. Curation uses no GPU, but I followed the batch table: pairs, with a re-check between each. Weekly quota went from 3% to 6%.
+
+**Papers against their digest entries:** 5 below, 13 at, and 2 above. The two above (`weston2026sciresearcheval`, `chen2026pro2`) are both near misses, and it's the first "above" in this series. As before, overstatement clustered where the headline is the best or worst cell, or a result that holds by construction. The *Why* lines that were wrong in substance are listed in the file, including:
+- Item 9 is not the missing redirect-vs-halt arm. No arm varies halting.
+- Item 15's 85 quiet stops don't support `hce-score-coverage-count`. They were correctly scored zero. Its timed-out runs do: how they were scored flipped a pre-registered result.
+
+**Candidates for `/elevate`, none applied:**
+- A path/command existence check over CLAUDE.md, rules and skills now has a second source. Model reviewers caught 0 of 38 fabricated references.
+- `budget.yaml` names the model for each role but not the reasoning effort. On one task family, effort changed Opus 5.5's score 23–28×, more than any wording change in the brief.
+- The do-nothing check in the known-bad preflight passed on every task with weak tests. Two papers suggest adding one deliberately wrong but well-formed answer.
+- The coordinator's fail streak reads systemd exit status, so a job that exits 0 without writing its output counts as done. This is mechanism only; check job history for a real case first.
+- Rules that should fire on every occurrence of an event (e.g. `$J window` before each long run) were followed the first time from the system prompt, then not. A hook at the event is the safer delivery.
+
+**Two slips:**
+- The archive commit `9f1b674` carried only the rename: a failed `git add` path left the Curation section and log line unstaged. They went in as the follow-up `652911e`.
+- `/promote-moc` declined: the concept set hasn't changed since `cbe5ef0`, and all 36 concepts are in a MoC. I gave the decline its own commit (`efe9dc2`), which the skill says a decline shouldn't get.
+
+I haven't run `/wrap` for this session yet.
