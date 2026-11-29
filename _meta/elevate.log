@@ -554,3 +554,31 @@ This week's `/elevate` run produced **one proposal**, `hce-score-coverage-count`
 **Paired control:** `token-metering-cumulative-double-count` passed again, so the gates haven't drifted stricter. Next in the rotation is `instruction-ablation-program`.
 
 The commit is pushed. The push also sent three earlier commits that were stuck locally after the 11-20 auto-push failed on a DNS error.
+Warning: this sign-in ends between 2026-12-05 and 2026-12-08 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+I'm waiting on the literature triage subagent, and I'll continue the cycle when it reports back. So far:
+
+- **Control:** `instruction-ablation-program` passes. It is the next one in the oldest-first rotation.
+- **Single-run-margin caution:** this one looks covered already. `/iterate`'s noise-band rule (accepted 09-27) handles the single-seed case with `band=none` and a strict-positive delta. I'll check whether any new paper says that's unsafe.
+- **Still to judge:** the start-state-hash HCE rule (against `evaluation.md` §4, where 11-22's `hce-score-coverage-count` is already pending) and the verbatim-offsets wording in the `/elevate` text budget.
+
+This week's /elevate run produced one proposal from six candidates, and the paired control passed. The commit (8e8ff33) is pushed, and nothing in `~/claude-system` was touched.
+
+**Proposed: `elevate-offsets-quoted-deletions`.** It is a two-word change to the text budget in `/elevate`'s own skill. "Name what could be cut or shortened" becomes "quote what could be cut", for a net change of −2 words.
+- **Why:** in `guo2026how` (cred 3, code released), deleting text a model would write anyway cost nothing, but having a model reword text loses concrete details (paths, thresholds, qualifiers) about twice as often as other content.
+- **Already the practice:** the 11-22 proposal quoted its offsets, so this puts the existing habit in writing.
+- **Main weaknesses:** the deletion test behind it is two GPT models with one run each, and the edit may change nothing in practice.
+
+**Held:**
+- **Single-run margins in `/iterate`:** currently any positive delta counts as an improvement when there's only one run. The evidence is the strongest it has been: three groups, all with released code (`zeng2026resolution`, `passos2026one`, `wang2026between`). I held it on the simplicity gate. Every fix adds compute or a new threshold setting, and only one chain has ever run on the box (mle-bench, three cycles, in April). It should be reopened when a chain runs.
+- **Start-state hash per replicate (`wong2026evaluating`):** this rests on one source with two caught incidents. The failure it catches needs an experiment that starts from a workspace another run modified. `/implement` creates a fresh folder for each experiment, and no experiment here has ever run more than one seed.
+- **Naming the forbidden shortcut in a subagent brief (`ghosh2026truthgate`):** tested on Sonnet only, with one rollout per task. I routed it to the `intent-briefing` project.
+- **Validation-suite floor (`srivastava2026appscibench`):** the result is descriptive and the remedy is untested.
+- **Effort level beats hints (`weston2026sciresearcheval`):** nothing on the box sets the effort level, so there's no file to change.
+
+**Paired control:** `instruction-ablation-program` still passes both gates as they read today. The next one in the rotation is `hce-retrieval-boundary`.
+
+Two proposals are now waiting for your decision: 11-22 `hce-score-coverage-count` and this one.
+
+`_meta/elevate.log` has an uncommitted cron warning that I left alone. It says the CLI sign-in expires between 12-05 and 12-08. Cron jobs will start failing then unless you run `claude setup-token` and put the token in `~/.claude/.env` (`CLAUDE_CODE_OAUTH_TOKEN`).
+
+That notification is only the four-minute sleep I started while the subagent ran. Nothing changed: the cycle is finished and pushed (8e8ff33).
