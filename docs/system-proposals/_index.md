@@ -33,6 +33,66 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-11-01 | [precompact-chat-only-constraints](2026-11-01-precompact-chat-only-constraints.md) | `hooks/pre-compact.sh` | adopt | **accepted** (applied 2026-11-14, claude-system@83ce0d5; wording verbatim) |
 | 2026-11-14 | [system-review-intent-briefing](2026-11-14-system-review-intent-briefing.md) | hooks, skills, rules, CLAUDE.md, template, coordinator, docs | adopt | **accepted** (user-directed review, applied 2026-11-14, claude-system@1c23fbd..0d4b305; 23 project repos migrated to `paths:` rule scoping; then a trim pass, claude-system@7656ad6..fade13d, 18.6k → 9.8k words, six skills behaviour-tested on Sonnet; smoke tests 32/32) |
 | 2026-11-22 | [hce-score-coverage-count](2026-11-22-hce-score-coverage-count.md) | `rules/evaluation.md` | adopt | proposed |
+| 2026-11-29 | [elevate-offsets-quoted-deletions](2026-11-29-elevate-offsets-quoted-deletions.md) | `skills/elevate/SKILL.md` | adopt | proposed |
+
+## Considered and held (2026-11-29 run)
+
+This run covers the 11-23 digest and the 11-24 curate: 26 new notes (348 →
+374), with concepts holding at 36. `~/claude-system` has not changed since
+11-22, so no pending target moved. **One proposal of six considered:**
+`elevate-offsets-quoted-deletions` (above). Held:
+
+- **Single-run margins in `/iterate`** (`band=none`: any positive delta
+  resets the counter). This is the strongest evidence yet:
+  - `zeng2026resolution` (cred 3, code, 1,030 runs, 6 models): 64% of
+    configuration pairs differ by less than one single-run SD.
+  - `passos2026one` (cred 3, code): a same-config rerun flips 19% of
+    tasks.
+  - `wang2026between` (cred 3, code): the strict keep promoted 0.3-point
+    moves against a 1.66 per-seed SD. That is the `band=none` case
+    exactly.
+
+  Gate 1 passes: three groups, all code-released. **Held on Gate 2.** The
+  09-27 proposal left the single-run case open on purpose ("only
+  `--seeds ≥ 2` closes it"). Every fix adds compute or a rule: triplicate
+  the baseline (`hu2026analyzing`), or a fixed threshold, which would be a
+  knob. The box has run one chain ever (mle-bench, 3 cycles, April), and
+  none since the band landed. Re-open it when a chain runs. Note also
+  `zeng2026resolution`'s caveat that a fixed artifact needs only
+  re-evaluation, and its σ is rollout noise, not training-seed noise.
+- **Start-state hash per replicate** (`wong2026evaluating`, cred 3, code).
+  **Held.** One source, with two caught incidents from one author. The
+  failure is arms that inherit a mutable workspace from the previous
+  campaign. `/implement` scaffolds a fresh experiment folder for each
+  proposal, and no experiment on the box has ever run with
+  `seeds_run` > 1. Two papers come near it but are not independent hits:
+  `passos2026one` (byte-identical control requests) and `zhu2026benchmarks`
+  (files not reset, no hash). Not related to the 11-14 "true start state"
+  decision, which was about §4's evaluator probe.
+- **Name the forbidden shortcut in a subagent brief** (`ghosh2026truthgate`,
+  cred 3, code: cheats 22 → 1). **Held on Gate 1 fit.** The test was
+  Sonnet only, one rollout per task, and the baselines were not run at
+  the same time. `CLAUDE.md`'s "state what the reader won't do by
+  default" already covers it. Route it to `intent-briefing`.
+- **Do-nothing floor for self-written validation suites**
+  (`srivastava2026appscibench`, cred 3). **Held.** The result is
+  descriptive, and the remedy is untested. §4 already scores a do-nothing
+  submission against the search evaluator.
+- **Effort level beats hints; token caps censor high-effort runs**
+  (`weston2026sciresearcheval`, cred 4, pre-registered). **Held: no
+  target.** No box skill sets the effort level, and `budget.yaml` ceilings
+  are per-chain, not per-episode.
+
+**Paired control: `instruction-ablation-program` (07-31). Pass.**
+- Gate 1: `khan2026token` is code-released (cred 3). The four cited
+  sources balance to 3.0 (3, 2, 3, 4). Its primary evidence was box
+  telemetry.
+- Gate 2: removal and consolidation, net strongly negative (about −10k
+  words).
+- The text budget is exempt (accepted before 11-14), and it states its
+  net word change anyway.
+
+Next control: `hce-retrieval-boundary` (08-02).
 
 ## Considered and held (2026-11-22 run)
 
