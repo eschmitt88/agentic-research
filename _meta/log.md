@@ -925,3 +925,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-11-24 05:02 promote-moc declined (graph unchanged since cbe5ef0, 36/36 concepts mapped)
 2026-11-29 elevate proposals=1 considered=6 control=instruction-ablation-program:pass (proposed elevate-offsets-quoted-deletions from guo2026how: text-budget offsets are quoted cuts, not shortenings, net -2 words; held /iterate band=none single-run margins on Gate 2 (zeng2026resolution + passos2026one + wang2026between pass Gate 1, but one chain ever on the box), wong2026evaluating start-state hash (one source, fresh-folder /implement), ghosh2026truthgate shortcut naming (Sonnet only) → intent-briefing, srivastava2026appscibench validation floor (untested), weston2026sciresearcheval effort (no target). Next control: hce-retrieval-boundary)
 2026-11-30 digest n=20 window_since=2026-11-23T07:16:58Z
+2026-11-30 fetch-paper 2611.33943 → raw/papers/zhang2026what.pdf
+2026-11-30 fetch-paper 2611.31027 → raw/papers/pakhomov2026computewise.pdf
+2026-11-30 fetch-paper 2611.32194 → raw/papers/fei2026llm.pdf
+2026-11-30 fetch-paper 2611.32195 → raw/papers/fei2026when.pdf
+2026-11-30 fetch-paper 2611.30185 → raw/papers/vaid2026causal.pdf
+2026-11-30 fetch-paper 2611.36802 → raw/papers/yi2026selfregressiontest.pdf
