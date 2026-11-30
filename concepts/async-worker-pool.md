@@ -7,6 +7,7 @@ source_papers:
   - hambardzumyan2026aira
   - li2025fm
   - hu2026flashevolve
+  - pakhomov2026computewise
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -17,6 +18,7 @@ sources:
   - "[[literature/papers/li2026autorecsys]]"
   - "[[literature/papers/lange2026agentic]]"
   - "[[literature/papers/shi2026weight]]"
+  - "[[literature/papers/pakhomov2026computewise]]"
 used_by: []
 related_concepts:
   - "[[concepts/evolutionary-expansion]]"
@@ -245,6 +247,50 @@ Here the shared channel carried proposals without scores. In lange2026agentic
 it carried distilled results. Neither raised the final best. Caveats: one
 run per cell, contrasts labelled exploratory, a 7B backbone, and
 call-matched rather than token-matched budgets.
+
+## Agents pack what they launch to 1.05× the best schedule; the loss is which jobs run and when the long one starts (2026-11-30)
+
+This page's first implementation rule is "pull from a queue, not
+round-robin". Its open questions leave item-level priority unsolved.
+[[literature/papers/pakhomov2026computewise]] measures both on four (and
+eight) simulated H100s.
+
+- **Round-robin is the unaided default, and a queue fixes it on easy
+  lists.** Given 14 jobs of 6–27 minutes, Sonnet 5.5 dealt them out in list
+  order in all 8 runs. Three GPUs went idle while jobs waited behind the
+  fourth, at 1.45× the best schedule. A hint sentence brought this to 1.02,
+  and an in-machine scheduler to 1.08 (2 runs each).
+- **On research tasks, packing is not where time goes.** Over 87
+  decision-task runs, agents' time to their last job was a median 1.05× the
+  best schedule *of the jobs they launched*. The median against a schedule
+  that follows the task's rule was 1.46. The loss was the *set* of jobs:
+  68% of capacity on many-candidates adoption went to candidates already
+  ruled out. It was also *order*: a long evaluation listed 36th of 40 was
+  started a median 3.4 h in, leaving the other GPUs idle at the end. The
+  scheduler made that later (4.0 → 5.4 h), because it starts jobs in
+  submission order.
+- **A priority rule that worked.** The harness gives each free GPU the job
+  heading the longest chain of remaining work. A cheap *check* counts as
+  heading every job it gates, and a job long enough to set the finish goes
+  first. Needed jobs wait behind their checks, and a rejected check drops
+  them. With Claude models this removed about 90% of summed excess.
+- **The priority rule is only as good as the length estimate.** Every plan
+  on the 8-GPU table understated the 8.1 h job by 1.4–12×. The program
+  started it after its first wave in 45 of 47 runs. Even given the true
+  length, its own length prior (pooled over every method on that workload)
+  would start it at once in only 21 of 47. That is the downward bias of the
+  10-13 wang2026clock section of [[concepts/spend-forecast-calibration]],
+  now on a dispatcher's input.
+
+This sharpens the 10-20 lange2026agentic rule (workers buy wall-clock):
+the wall-clock a pool buys is lost if the queue holds runs the decision no
+longer needs. Caveats:
+- The tasks were selected for persistent waste.
+- The simulator charges two jobs sharing a GPU 50% speed, where real pairs
+  kept 82–89%.
+- The harness was tuned on all nine tasks.
+- On this box's single GPU, longest-job-first matters little. Check
+  gating and dropping settled runs carry over unchanged (our inference).
 
 ## Open questions
 

@@ -8,6 +8,7 @@ source_papers:
   - hambardzumyan2026aira
   - kamelhar2026gsar
   - khan2026token
+  - pakhomov2026computewise
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -87,6 +88,7 @@ sources:
   - "[[literature/papers/qin2026autoresearch]]"
   - "[[literature/papers/wang2026between]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
+  - "[[literature/papers/pakhomov2026computewise]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2521,6 +2523,47 @@ Limits:
 - The cap is cumulative input. Whether `max_tokens` here measures the
   same thing is unchecked, and Claude Code's compaction changes how input
   grows.
+
+## GPU time held, not tokens, is the bill, and a busy GPU counts runs the rule no longer needs as well spent (2026-11-30)
+
+The 10-13 wang2026clock section above ends: "a utilization metric needs a
+useful-time companion before it is read as effort."
+[[literature/papers/pakhomov2026computewise]] (ComputeWise, Salesforce)
+builds that companion for GPU work. It measures time to a correct,
+supported answer as a ratio to a schedule that follows the task's rule. It
+splits held GPU time into needed, unneeded and idle. Nine research tasks
+replay recorded runs on four simulated H100s.
+
+- **The token ceiling caps the small line.** In one Opus 5.5 run the
+  tokens cost about $2. The four GPUs it held for 19.0 h cost about $520,
+  where the rule needed 4.0 h. That is roughly 260× (our arithmetic). A
+  harness run costs $0.17–15 in Claude tokens and frees 1.2–57 GPU-hours.
+  `budget.yaml` has no line for GPU-hours held.
+- **Utilisation rewards the wrong runs.** Of 24 no-help runs at least 90%
+  busy, 16 took ≥ 1.25× the reference. On many-candidates adoption, 68% of
+  capacity went to candidates the rule had already ruled out. GPT-6
+  Astra's fastest run there kept the GPUs 98% busy and took 18.1 h.
+- **"Finish fast" in the prompt did not work.** Its median reading was
+  1.43 (8 readings, Haiku and Sonnet). This agrees with the 10-13 section
+  above, where a wall-clock budget stated only in the prompt was ignored.
+- **The fix is the 10-13 pre-execution screen, moved inside the run.**
+  wang2026language spends compute only on candidates a cheap prediction
+  ranks high. Here the plan names each candidate's cheapest *check* (a
+  short workload, or a log line 3–30 minutes into a run). Its *needed*
+  runs wait until the check passes. A reject stops and drops the rest.
+
+Caveats:
+- The tasks were kept *because* waste persisted under a hint and a
+  scheduler. So 52% needed / 22% unneeded / 26% idle is not a prevalence.
+- Answers are fixed by replay, so nothing here says whether stopping early
+  costs research quality.
+- On one GPU, the "idle behind a late long job" share needs several GPUs
+  and mostly vanishes. The unneeded-run share does not (our inference).
+
+Rule for this box (our inference): a ceiling on GPU time should be read
+against what the decision needed, not against occupancy. Before a
+multi-run comparison, write down the result that would settle each
+candidate early, and stop its other runs when that result arrives.
 
 ## Open questions
 

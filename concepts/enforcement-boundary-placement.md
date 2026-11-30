@@ -59,6 +59,7 @@ sources:
   - "[[literature/papers/lee2026dont]]"
   - "[[literature/papers/dip2026invariantaware]]"
   - "[[literature/papers/xu2026experience]]"
+  - "[[literature/papers/pakhomov2026computewise]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -796,6 +797,60 @@ Limits:
 - The prompt may still contain Stage 2's "follow the conventions of the
   existing code" line. The paper does not say.
 - No code or data release, and no harness versions.
+
+## Plan in the prompt, dispatch and stop in code: a hint and a scheduler failed on tasks picked for that, and the one plan-without-code arm tied on an easy task and lost on a 40-job one (2026-11-30)
+
+The 10-12 sections above set the stopping rule in the prompt against the
+harness (zhang2026judged), and separate objection, verdict and enforcement
+(waks2026what). [[literature/papers/pakhomov2026computewise]] places one
+intent ("don't spend GPU time the answer doesn't need") at four points on
+GPU research tasks:
+
+- **A prompt sentence**, "keep every GPU busy until all the runs are
+  finished". It cut idle-beside-a-ready-job time from 5.9% to 0.5%.
+  Unneeded work rose from 21.3% to 26.3%, because the sentence literally
+  asks for every run.
+- **An environment tool**, a SLURM-like scheduler the brief says to use.
+  Idle-beside-ready fell to 2.6%, and unneeded work rose to 24.6%.
+- **A written procedure.** The agent writes a plan of job roles and
+  carries it out by hand.
+- **The harness.** The agent writes the same kind of plan. A 3,634-line
+  program dispatches (longest remaining chain first), gates needed jobs
+  behind checks, and wakes a helper agent with the number beside its
+  comparator. The helper says pass or reject, and the program stops and
+  drops the gated jobs. The program never applies the rule.
+
+So the split is the one waks2026what describes. The verdict is the
+model's. Enforcement (stopping the runs a verdict made unneeded) is code.
+The harness removed about 90% of the Claude models' summed excess.
+
+What the comparison can and cannot show:
+- **The prompt and tool rows fail by construction.** A task was kept only
+  if a Claude model kept half its excess under both. On the authors' first
+  suite, which had no such filter, either fix brought each wasteful pair to
+  1.01–1.16.
+- **There is no clean ablation of either half.** A code-only arm cannot
+  exist, because the program needs the plan's roles and log lines. The
+  written procedure (3 tasks, Haiku and Sonnet, 3 runs a pair) matched the
+  harness on one early rejection (1.02 vs 1.01–1.02). It lost on a 40-job
+  table (1.13–1.27 vs 1.00). That is weak support for the zhang2026judged
+  point: code carries the repetitive act, and words suffice when the act
+  is one stop.
+- **The residual failures are in the plan, which no placement fixes.**
+  Haiku wrote interim looks in 0 of 16 precision-stopping plans, against
+  15 of 16 for Opus. Every 8-GPU plan understated the one long job by
+  1.4–12×, and the dispatcher's length prior made it worse. "The program
+  is the cheap part. The plan is not."
+- The harness was tuned on all nine tasks, with no held-out task. The
+  Codex version removed only 63% (GPT-6 Astra) and 48% (GPT-6.1 Sol) of
+  excess. Codex plans also read "each setup's mean" in the brief as a
+  request for runs the rule did not need.
+
+The paper cites a converging result it does not reproduce. On
+single-GPU MLE-bench, reminders triggered by low CPU or GPU utilisation
+*lowered* scores (Brilliantov et al. 2026, arXiv 2609.40303), and a
+parallel-job tool worsened ResearchGym results. A busy-hardware nudge in
+the prompt is not neutral.
 
 ## Open questions
 
