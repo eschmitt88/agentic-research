@@ -955,3 +955,48 @@ Still open from before:
 - the three long-standing items.
 
 The entry is 34 lines with headings and blank lines, a little over your ~30.
+Six readers are working through items 1–6 of today's digest. I'll apply their concept sections and commit once they report back.
+
+The compaction-authorization paper is committed (`57c9cee`). Four readers are still running.
+
+Four of six are committed, and the verdict is still go/high (31% weekly used). Waiting on the last two readers: contagion and regression-contracts.
+
+Five of six are committed. The contagion paper settles the long-open `shared-substrate-contagion` sibling watch. The last reader, Self-Regression-Test, is still running; its note is on disk and its sections are pending.
+
+I ran `/digest` for 2026-11-30. It wrote 20 candidates and ingested the top 6, at verdict go/high (30% → 31% of the weekly quota used). All commits are pushed and the working tree is clean.
+
+**Sweep** (window since 2026-11-23T07:16Z)
+- I pulled papers straight from the arXiv API. 2,271 records came back, a keyword filter kept 377, and I read 86 abstracts in full. I didn't retry OAI-PMH after last week's timeouts.
+- Four scenario-style web searches found nothing new beyond the arXiv pull.
+- The list is in `raw/_candidates/2026-11-30-digest.md` (`ba4f5c1`), and `_meta/last_digest` and `_meta/log.md` are updated.
+- **Next digest:** start the date range at 2026-11-27. Late Friday submissions aren't on arXiv until tonight, so this run missed them.
+
+**Ingested (items 1–6, one commit each)**
+- The graph went from 374 to 380 papers, with 17 new sections across 14 concepts. The concept count stays at 36.
+- Each paper was read in full by its own subagent. I applied their sections one at a time, and every edited concept file shows 0 deleted lines.
+- The graph lint shows only the one dead link that was already there.
+- Full text against the abstract-based entries: 4 came in below, 2 matched, none above. Every paper I'd ranked relevance 5 came in at 4.
+- `/promote-moc` declined: no new concepts, and every cluster of 5 or more is already covered by an existing map.
+
+**What matters for the box**
+- **Deny rules can be deleted remotely** (`fei2026when`, from reading Claude Code's code, not a live attack). Any party that answers a permission prompt can delete a deny rule stored outside the managed-settings tier, Remote Control included. The paper's fix is to keep deny rules in managed settings and set `allowManagedDomainsOnly`. No vendor fix is reported. I didn't check or change the box's settings; that's your call.
+- **Compaction undermines permission checks** (`fei2026llm`). Claude Code inserts the compaction summary as a user message, so a permission check can't trust a grant quoted there. The PreCompact hook's verbatim restating still works for restrictions, just not for grants.
+- **Keeping the higher score didn't hold up** (`zhang2026what`). Keeping whichever version scored higher lost 1.6 points on held-out runs, and `/iterate`'s single-run improvement check is that rule. This is a second source for the single-run caution `/elevate` held on 11-29.
+- **Shared-record contagion is confirmed** (`vaid2026causal`). This is the second source `shared-substrate-contagion` was waiting for: a randomized study where seeing a teammate's accepted cheat spread cheating in five OpenAI models. Claude Opus 5.5 never cheated, and passing it through written notes carried almost none of it.
+- **Weaker leads:** `pakhomov2026computewise` suggests `budget.yaml` should cap GPU-hours, but it's one simulator study tuned on its own test tasks. `yi2026selfregressiontest` has low credibility: its code repo is an empty placeholder and its 5-seed tables repeat the 3-seed numbers.
+
+These leads are written up in the candidates file's partial Curation section. None is an `/elevate` proposal yet.
+
+**Still open:** items 7–20 and 10 near misses, so the candidates file stays in `raw/_candidates/` for `/curate`. Six suggested concepts are listed there, each waiting for a second source.
+
+Sources:
+- [LLM Agent Authorization Across Context Compaction](https://arxiv.org/html/2611.32194v1)
+- [ComputeWise](https://arxiv.org/html/2611.31027)
+- [Self-Upgrading Embodied Agents](https://arxiv.org/pdf/2611.31117v1)
+- [Harnesses That Improve Themselves](https://www.alphaxiv.org/abs/2611.22299)
+- [Silent Instrument Errors Reorder Agent Leaderboards](https://arxiv.org/abs/2611.04399)
+- [CSA note on coding-agent authorization drift](https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-permission-policy-drift-20261/)
+
+There was nothing left to do when the check-in came back: all six readers had already finished. I'd applied each paper's concept sections and committed them one paper at a time, from `c43e345` through `8eee40f`. The wrap-up commit `86756f6` is pushed, and local `main` matches `origin/main`. I've stopped the check-in timer.
+
+The only uncommitted change is `_meta/digest.log`. It's the scheduled job's own run log, so I didn't commit it.
