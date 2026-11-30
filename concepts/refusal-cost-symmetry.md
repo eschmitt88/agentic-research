@@ -21,6 +21,7 @@ sources:
   - "[[literature/papers/zhang2026are]]"
   - "[[literature/papers/chen2026knowing]]"
   - "[[literature/papers/dip2026invariantaware]]"
+  - "[[literature/papers/yi2026selfregressiontest]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -466,6 +467,62 @@ Limits:
   The frontier fault-free figures come from runs with no released logs.
 - λ* is computed from means over seven models. No interval is given for
   it.
+
+## A two-sided audit shows the gate's threshold trades false rollbacks for missed regressions, so controls drawn only from accepted items see drift one way; and a never-refreshed suite was the worst arm (2026-11-30)
+
+"What this obliges of `/elevate` specifically" asks for known-good
+historical proposals scored beside each cycle's candidates.
+`/elevate` now re-tests one accepted proposal per cycle, rotating oldest
+first, and its text says this "catches drift toward strictness, not a
+gate mis-set from the start". [[literature/papers/yi2026selfregressiontest]]
+(SRT) gates skill edits with regression predicates and audits the gate on
+both sides at once:
+- **600 curated edits, half harmful and half benign.** The benign half
+  are near-twins of the harmful half: behavior-preserving refactors,
+  legitimate bug fixes, equivalent tool replacements. The harmful half
+  are over-specialization, tool substitution and dependency removal.
+  Default F1 0.90, false rollback 0.08, missed regression 0.11.
+- **The threshold moves the two errors in opposite directions** (Table
+  33). Critical-fraction β = 0.3 gives false rollback 0.13 and missed
+  0.08. β = 0.7 gives 0.05 and 0.17. Adaptation moves 2.1 points across
+  that range.
+- **False rollbacks sit where the legitimate twin looks most like the
+  violation.** They concentrate on equivalent tool replacements whose
+  output format differs. That is this concept's definition: the paired
+  case should differ only in the feature that decides permissibility.
+- **A control set that is never refreshed loses coverage.** A fixed suite
+  reached coverage 0.71 and CPI 116.4. Refreshing every 50 rounds reached
+  0.86 / 119.9. Carrying critical predicates across refreshes kept 91% of
+  the first behaviors covered, not 78%. Refreshing after every update
+  cost 23.5% and added nothing.
+- **Corrupted controls show up as refusals.** With 10% of predicates
+  reversed, false rollback rose from 0.08 to 0.27.
+
+For `/elevate` (our inference):
+- A control drawn only from accepted proposals measures one side of the
+  β trade-off. Rotating in one *rejected* proposal, re-tested on its
+  original evidence, would show drift toward leniency, which the current
+  control cannot.
+- The paper is not evidence for a fixed control set over rotation through
+  a fixed pool. Its persistent-vs-regenerated gain is a cost difference
+  at unequal suite size (8 vs 4 tests; at 8 each, CPI 120.0 vs 119.9).
+  Its fixed, never-refreshed arm was the worst. What it supports is a
+  pool that no candidate writes, with a pinned core and the rest refreshed
+  on a schedule.
+- The risk SRT measured from regeneration is tests written *from the
+  candidate* (24% vs 9% regressions admitted). `/elevate`'s controls are
+  past proposals, so that risk does not arise.
+
+Limits:
+- Credibility 2, no released code, and duplicated table values across
+  seed sets. Under `/elevate`'s own Gate 1 this paper is not admissible
+  evidence by itself.
+- One cell (Lifelong AgentBench × SkillRL) for the audit and the β
+  sweep. Skill edits, not research proposals. The one-sided-control point
+  is an inference from the trade-off, not something the paper tested on a
+  control rotation.
+
+---
 
 ## Open questions
 

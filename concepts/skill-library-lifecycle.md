@@ -7,6 +7,7 @@ source_papers:
   - ouyang2026skillos
   - cho2026skillret
   - zhang2026what
+  - yi2026selfregressiontest
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -74,6 +75,7 @@ sources:
   - "[[literature/papers/guo2026how]]"
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/zhang2026what]]"
+  - "[[literature/papers/yi2026selfregressiontest]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -1213,6 +1215,76 @@ Limits:
   and no witness gate.
 - The held-out score is one trial pair per cell. The settings were chosen
   with all trials visible.
+
+---
+
+## A per-skill regression gate cut erosion from 18.7 to 7.3 points, but a one-shot judge at the same budget took two-thirds of its gain, and its "persistence" edge was 8 reused tests against 4 fresh ones (2026-11-30)
+
+The admission sections above score a candidate by its gain on a split
+(mitra2026agent, 11-16) or by noninferiority (gao2026trustworthy, 11-16).
+The 11-17 section found that validation can cost more than serving the
+stream. [[literature/papers/yi2026selfregressiontest]] (SRT) gates *edits*
+to existing skills instead, against what each skill already does. Each
+skill carries 8 typed predicates (outcome, trace, negative), synthesized
+from up to 64 past trajectories. Every proposed edit is replayed against
+them. All pass: commit. Too many critical failures: reject. Otherwise up
+to three repair rounds against the same frozen suite. The suite is
+re-synthesized every 50 rounds from the accepted version's trajectories.
+
+What it measured, over 4 operators × 3 benchmarks:
+- **Retained accuracy +8.3 to +11.4 points, adaptation −0.8 to −1.5**, at
+  11–16% wall-clock overhead. On Lifelong AgentBench × SkillRL, erosion
+  fell from 18.7 to 7.3.
+- **Most of that is "verify at all".** At a matched verifier budget, a
+  one-shot judge (SelfVerify-Once) reaches 103.3 micro-average CPI against
+  vanilla 97.4 and SRT 106.3. That is 5.9 of 8.9 points, about
+  two-thirds. Rejecting on a rerun of raw past failures takes 4.7 (our
+  arithmetic, Table 3).
+- **Repair is what keeps adaptation.** Rejection alone with the same
+  tests gives adaptation 57.7. Repair lifts it to 60.9 and CPI from 116.4
+  to 119.9.
+- **Persistence is a cost result.** The budget-matched regenerated arm
+  makes 4 tests per update, against SRT's 8 cached ones. With 8
+  regenerated tests per update the arms tie, **CPI 120.0 vs 119.9**, at
+  23.1% vs 14.0% overhead.
+- **A never-refreshed suite was the worst arm** (coverage 0.71, CPI
+  116.4). Refreshing every 50 rounds reached 0.86 / 119.9. Refreshing
+  after every update reached 0.89 / 119.7 at 23.5% cost. Carrying critical
+  predicates across refreshes kept 91% of round-0 behaviors covered, not
+  78%.
+
+Three points for this concept:
+- **This is the cheap answer to the 11-17 cost problem.** EvoSkill spent
+  78% of its tokens validating candidates. SRT pays synthesis once per
+  refresh and caches the tests (82% cache hits). Lazy refresh of changed
+  skills only keeps overhead at 15.6% at 400 skills, against 27.6% for an
+  eager full refresh. Cost tracks edits, not library size.
+- **Admission against a skill's own history is a different gate from
+  admission by gain.** It asks "did this edit break something this skill
+  did", not "does it help". It needs a held-out *retention* set, which SRT
+  keeps apart from its tuning split. It doesn't replace a gain test for
+  new skills, which SRT admits with no test at all (18% of proposals).
+- **Trace and negative predicates carry real weight.** Removing
+  negatives raised erosion by 4.1 points. Exact-match outcomes cut
+  erosion but pushed eventual rejection to 33%, which is filtering, not
+  discrimination.
+
+Rule (our inference): if a library gates edits on regression tests, cache
+the tests and refresh them on a schedule, pinning the critical ones. Do
+not credit "persistence" with a gain until it is compared with
+regeneration at equal suite size.
+
+Limits:
+- Credibility 2. The repository is empty. Five-seed means in Tables 9 and
+  10 reproduce the three-seed Table 1 values in all 72 numbers, though
+  the paper says most of those runs are separate. Treat the magnitudes as
+  unconfirmed.
+- QA and tool-use benchmarks with replayable, single-skill edits.
+  Five-skill joint edits leave 48% of inter-skill regressions uncaught
+  even with a joint fixture.
+- A "random control tests" compute placebo is described (App. C) and
+  never reported. There is no label-shuffle arm of the kind
+  [[literature/papers/zhang2026what]] ran on SkillsBench.
 
 ---
 

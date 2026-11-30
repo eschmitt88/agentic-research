@@ -60,6 +60,7 @@ sources:
   - "[[literature/papers/wang2026harness]]"
   - "[[literature/papers/yang2026characterizing]]"
   - "[[literature/papers/xu2026experience]]"
+  - "[[literature/papers/yi2026selfregressiontest]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2123,6 +2124,55 @@ Limits:
 - The verify instruction sat in the system prompt (complete docs) or the
   task message (incomplete docs). It was not moved within a setting.
 - "Reports done" is a keyword classifier, unvalidated against humans.
+
+## Tests conditioned on the candidate let 24% of repair-admitted versions regress, against 9% for a suite frozen before the candidate existed (2026-11-30)
+
+"The worker that also judges its own gate relaxes it" (10-06) rests on
+judge text from woo2026youra, with no counted rate.
+[[literature/papers/yi2026selfregressiontest]] (SRT) counts it inside a
+repair loop. A skill edit fails some of its regression predicates and
+gets up to three repair rounds. The variable is where the tests used in
+those rounds come from (Table 13, Lifelong AgentBench × SkillRL):
+
+| Tests during repair | Regressing among repair-admitted | Among all admitted |
+|---|---|---|
+| Frozen suite, made before the edit | **9%** | 6.0% |
+| Regenerated from history at each attempt | 13% | 6.8% |
+| Regenerated conditioned on the candidate | **24%** | 8.9% |
+
+"Regress" is scored on held-out old tasks the tests never saw. The
+paper's account: re-drawn tests let a failing edit "meet an easier suite
+or shape its own". This is the gate-relaxation of 10-06 with the agent
+removed. No one decides to relax anything. Letting the candidate into
+the test-writer's input is enough.
+
+Two further results bear on what the gate returns and who writes it:
+- **The refusal carries the requirement, and withholding the answer cost
+  little.** Each repair round returns the failing input, the expected
+  behavior and the observed violation. That is the "report the unmet
+  requirement, not the detector's reasoning" rule from 09-28
+  (huang2026reward), in a cooperative setting. A predicate-only variant
+  that withholds the expected answer kept hidden-input pass at 88.6% vs
+  90.3%. Repair added about 3 adaptation points either way.
+- **A test writer from the policy's model family was the weakest
+  pairing in all 5 rows** of a 5 × 5 policy × synthesizer grid (CPI
+  114.1–115.8, against up to 119.9 cross-family). That extends
+  [[concepts/programmable-evaluator-oracle]]'s "checkers are oracles too"
+  (11-17): two checkers from one plan shared a blind spot, and here a
+  checker from the policy's own family does.
+
+Rule (our inference): within one accept/repair cycle, the tests that
+score a candidate are fixed before the candidate exists. Regenerate them
+only at a boundary that no candidate is waiting on. Write them with a
+different model family from the one being gated.
+
+Limits:
+- Table 13 has no seed count or intervals. The 13% vs 9% gap is 0.8
+  points among all admitted versions.
+- One benchmark × operator cell. Credibility 2: no code, and several
+  tables duplicate values across stated seed sets.
+
+---
 
 ## Open questions
 
