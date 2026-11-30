@@ -50,6 +50,7 @@ sources:
   - "[[literature/papers/dhuri2026markdown]]"
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/dip2026invariantaware]]"
+  - "[[literature/papers/fei2026when]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1073,6 +1074,49 @@ Limits:
   the model into deterministic code, but scripted pipelines do it for
   reliability and cost, while typed enforcement does it for guarantee.
   They will often be the same refactor.
+
+## A policy update has to be typed by its effect on every reader, not by its syntax, and the exact effect check is coNP-hard for path rules (2026-11-30)
+
+"The upper bound" (ray2026what) found that decidability splits on rule
+shape. [[literature/papers/fei2026when]] gives the same split for
+checking an update to a permission policy, and shows a deployed runtime
+typing the update by the wrong property.
+
+- **Syntactic labels miss.** Claude Code's validator labels a
+  replacement of the deny list "restrictive", though it deletes every
+  deny rule outside the new list. It labels a deny deletion "widening"
+  and applies it anyway. Sent one at a time (build 2.1.312), only
+  `removeRules deny` and `replaceRules deny` shrank the permission
+  check's denied set. Adding Edit or WebFetch **allow** rules also shrank
+  the sandbox's, because that reader treats allow rules as a list of what
+  it permits.
+- **The effect check's cost depends on the pattern language.** Deciding
+  whether the remaining deny rules still cover a deleted one is
+  polynomial with one wildcard kind and coNP-hard with two (Prop. 1).
+  Command rules (`Bash(curl *)`, one `*`) are one match per rule. Path
+  rules use `?`, `*` and `**`, so an exact check needs a sound
+  approximation (a single-rule coverage test, Appendix C).
+- **Authorship labels avoid the semantic check.** A filter that admits an
+  update only if every rule it deletes carries the sender's label is
+  safe and decides in 4.8 µs, against 1,205.4 µs for the filter that
+  compares rules (about 250×, our arithmetic). It admits fewer updates
+  (70.9% vs 79.3%).
+
+This is the hard-predicate pattern this note keeps finding. The exact
+property is semantic and expensive, and a cheap label carried by the
+artifact (as in louck2026securing's origin label) does the enforcing.
+For this note, the type of a policy update is its effect on each
+reader's denied set under that reader's own combining rule. A checker
+that types updates by verb and behavior will mislabel some of them.
+
+Limits:
+- The 20,000-run filter comparison is on the authors' model of the
+  runtime. Two safe filters lost restrictions (238 and 51 runs) when
+  coverage was checked across all tiers at once rather than per loaded
+  policy.
+- Labels protect only readers under which each author's denials survive.
+  For a permit-list reader such as the network sandbox, no label makes
+  an addition safe.
 
 ## Open questions
 

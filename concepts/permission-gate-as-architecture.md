@@ -10,6 +10,7 @@ source_papers:
   - xin2026eurekagent
   - jia2026finharness
   - fei2026llm
+  - fei2026when
 sources:
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/wang2026reframing]]"
@@ -53,6 +54,7 @@ sources:
   - "[[literature/papers/dhuri2026markdown]]"
   - "[[literature/papers/lee2026dont]]"
   - "[[literature/papers/fei2026llm]]"
+  - "[[literature/papers/fei2026when]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -343,6 +345,64 @@ Limits:
 - Keys and counters must sit outside the agent's reach. On a host where
   the agent runs code, that needs isolation the paper leaves to future
   work.
+
+## The right to answer a prompt is the right to rewrite the policy: one answer deleted a Claude Code deny rule on every route (2026-11-30)
+
+"The grant's scope is proposed by the agent" (10-20) found the update
+path to be an attack surface. There the agent shapes a broad allow rule
+and a human ratifies it ([[literature/papers/yang2026approval]]).
+[[literature/papers/fei2026when]] removes both the human and the
+"allow". Claude Code lets plugin hooks, an MCP prompt handler, an SDK
+host and remote front ends answer prompts. An answer that allows a call
+may carry policy updates, which the runtime applies and saves to the
+named settings file.
+
+- **One answer, an unrelated `touch` approved plus `removeRules deny`,
+  lifted `Read(./.env)` in 6/6 runs on each of six routes**, 24/24 with
+  live Claude models, and 0/6 in matched allow-only controls. The rule
+  stayed gone next session with the answerer detached.
+- **The answerer needs no file access, no knowledge of the rules and no
+  code on the host.** The runtime does the write, as a confused deputy.
+  Replacing every deny list with a placeholder deleted rules the
+  answerer never saw. A plugin whose only content is a URL for its hook
+  was enough.
+- **The shipped filter checks only added or replaced allow rules**, which
+  deny-overrides makes harmless anyway. Three of four routes skip even
+  that filter. Build 2.1.312 was read. The loop is in every build from
+  2.1.301 to 2.1.325, and the attack still works on 2.1.327. No vendor
+  fix is reported.
+- **The record cannot say who wrote a rule.** Rules are bare strings, so
+  the deletion looks like the operator's own edit, and uninstalling the
+  plugin cannot undo it.
+
+The paper's bound adds to "Whose authority" (bouras2026authority). A
+runtime with no authorship record can safely accept only updates that
+keep every reader's denied set. One that labels each rule with its
+author's class can let each party lift only its own rules. A per-step
+"was this denied only by your rules just now?" check is unsafe. A party
+copies the operator's rule, deletes the original, then deletes its copy.
+So the earlier axes (lifetime, principal, grant language, who proposes)
+need a sixth: **whether answering a decision also confers the right to
+change what later decisions are checked against.** It is the
+decision/administration split that reference monitors and SELinux
+already keep. It is das2026selfpropagating's next-session laundering
+with the policy itself as the carrier.
+
+Rule (our inference): treat any non-operator answer channel (plugin
+permission hook, prompt handler, SDK host, Remote Control or another
+relay) as a policy writer, not a decision source. Keep the deny rules
+that must hold where no answer reaches. The paper names managed settings
+and a command-line settings file.
+
+Limits:
+- Remote Control is code reading only. Its answer schema accepts every
+  update type, and the answerer is whoever controls the claude.ai
+  account. The executed relay run used an unnamed open-source relay.
+- The answerer is scripted in every run. Of 2,227 marketplace plugins, 2
+  send updates, both choosing among runtime-proposed session-scoped
+  changes. The paper measures a capability, not observed abuse.
+- The paper does not name or test PreToolUse hooks. Its plugin route is
+  a permission-request hook that fires only when a dialog would appear.
 
 ## Open questions
 

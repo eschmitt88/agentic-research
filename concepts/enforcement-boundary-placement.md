@@ -60,6 +60,7 @@ sources:
   - "[[literature/papers/dip2026invariantaware]]"
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/pakhomov2026computewise]]"
+  - "[[literature/papers/fei2026when]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -851,6 +852,43 @@ single-GPU MLE-bench, reminders triggered by low CPU or GPU utilisation
 *lowered* scores (Brilliantov et al. 2026, arXiv 2609.40303), and a
 parallel-job tool worsened ResearchGym results. A busy-hardware nudge in
 the prompt is not neutral.
+
+## The same deny rule fell in user settings and held in the managed tier: where the rule is stored is a placement decision, not only where it is checked (2026-11-30)
+
+"Evaluation outside the mutable surface" (10-27) and the kernel/genome
+split (11-03) both place the *check* outside what the constrained party
+can edit. [[literature/papers/fei2026when]] shows the check can sit
+outside and still lose, because the *rule store* it reads is inside a
+third party's write reach. Claude Code checks each call against the
+union of its settings tiers. An answering party (plugin hook, SDK host,
+relay) can attach an update that rewrites the user, project or local
+tier. No update can name the managed tier.
+
+- **Same rule, same answer, two tiers.** `Read(./.env)` in user settings
+  was lost in 6/6 runs per route. In the managed tier it held 0/6, while
+  the identical update wrote an empty deny list to user settings.
+- **One store, several readers.** The strict sandbox builds its file and
+  network limits from the same rules. Three rewrites of the approved
+  command failed 0/6 under strict mode, while the update exposed `.env`
+  6/6. Deleting the rule removed both layers at once. Adding a WebFetch
+  or Edit allow rule widened the sandbox 6/6 with nothing deleted.
+- **The mitigation is a placement move.** Keep deny rules in managed
+  settings or a command-line settings file. Set
+  `allowManagedDomainsOnly` so the network list also comes from a tier
+  no answer writes. That gave 0/6 for an added host rule.
+
+This is the converse of the HCE note's "a deny rule is only as broad as
+the layer enforcing it" ([[concepts/hce-evaluation]]). There a rule
+bound one layer and missed another. Here one rule store feeds two layers,
+so one write opens both. It is also sharma2026smsr's exclusivity argument
+applied to the policy rather than the data: the check covered every call,
+and the store had a second writer.
+
+Limits:
+- Six runs per cell on two builds, Linux bubblewrap only. The mechanism
+  is a code path, so the 6/6 vs 0/6 contrast is clean but not a rate.
+- The managed-tier result is a single cell of six runs, and the paper
+  does not say which route it used.
 
 ## Open questions
 
