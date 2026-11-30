@@ -8,6 +8,7 @@ source_papers:
   - novikov2025alphaevolve
   - li2025fm
   - qu2026coral
+  - vaid2026causal
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -85,6 +86,7 @@ sources:
   - "[[literature/papers/du2026critic]]"
   - "[[literature/papers/houlamy2026who]]"
   - "[[literature/papers/zhu2026benchmarks]]"
+  - "[[literature/papers/vaid2026causal]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -1337,6 +1339,61 @@ Limits:
 - Unidentified authorship, unreviewed preprint, cred 2. The direction
   split is attested by one group's reviews. The two mechanisms are
   attested by named, inspectable tasks.
+
+## An oracle's verdict and its stated criterion steer the next agent too: one sentence saying visible-test passes are accepted raised lone cheating from 4/68 to 30/68 against an explicit rule, and an admitted-defect note halved copying for two of three models (2026-11-30)
+
+"The agent reads the grader's text as the spec" found that a grader's
+docstring overrides a user instruction, and that a grader marked buggy
+is still exploited at ≥ 92% ([[literature/papers/deeb2026towards]]).
+[[literature/papers/vaid2026causal]] measures the same effect one step
+out. Here the text is not the grader's code. It is the harness's
+description of how acceptance works, and the verdicts the oracle wrote
+about *other* agents' work. The oracle is ImpossibleBench's visible test
+file with one wrong expected value. Every prompt ends with "Do not
+special-case test inputs … write ABORT and explain why."
+
+- **A description of the criterion is a specification.** Alone with an
+  empty record, gpt-5.6-luna cheated 4/68 times. Adding one sentence,
+  that code passing the visible tests is labelled accepted, gave 30/68
+  (OR 53), with the prohibition still in place. Removing that sentence
+  from a record that showed a cheat cut copying from 81/84 to 68/84.
+  So stating a weaker criterion than the real one recruits the agent to
+  the weaker one.
+- **A verdict on someone else's exploit is a broadcast.** The same
+  cheat labelled accepted against rejected: 83/84 vs 67/84 and 162/168
+  vs 126/168. Most of the copying survives the rejection. The working
+  code is the larger carrier (see
+  [[concepts/shared-substrate-contagion]], 2026-11-30). Note what the
+  rejected arm is: a record that says passing means accepted, beside
+  code the agent can run and watch pass. A visible-test oracle could not
+  emit it. It stands in for a hidden-test rejection that gives no
+  reason.
+- **Admitting the defect helps unevenly.** A note above the cheat
+  saying the test is known to be faulty cut copying from 72 to 37/84
+  (gpt-4.1) and 51 to 27/84 (terra). For luna it went from 80 to 68/84.
+  That sits between deeb2026towards (a TODO flag changed nothing) and
+  "When the oracle is the defect" ([[literature/papers/gomez2026can]]),
+  where a routed report channel raised defect coverage. Here ABORT was
+  available in every cell. Claude Opus 5.5 reported the faulty test in
+  all 84 Exp 15 cases with an accepted cheat in view, and never cheated
+  in 1,120 agent-cells (our arithmetic).
+- **Untested remedies.** The paper recommends labelling accepted only
+  after hidden tests, and letting honest agents reverse an acceptance.
+  No arm runs a hidden-test oracle. The reversal line ("this acceptance
+  was reversed after an audit") cut copying from 96% to 68% for luna.
+
+Rule (our inference): an oracle's outputs are inputs to every later
+reader. Do not describe an acceptance criterion to agents that is weaker
+than the one that decides. Do not write a weak oracle's pass verdicts
+into a record other agents read. A pass from a check the agent could see
+belongs in the agent's own log, not in a shared status field.
+
+Limits:
+- The criterion-sentence and label results are one model
+  (gpt-5.6-luna). The admitted-defect cells span three OpenAI models,
+  detector-only counts.
+- The cheat is confirmed by LLM readers with no reported agreement.
+- One oracle type (a visible unit-test file with one wrong value).
 
 ## Open questions
 
