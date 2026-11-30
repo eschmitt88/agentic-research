@@ -937,3 +937,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-11-30 ingest raw/papers/fei2026when.pdf
 2026-11-30 ingest raw/papers/vaid2026causal.pdf
 2026-11-30 ingest raw/papers/yi2026selfregressiontest.pdf
+2026-11-30 digest-autoingest n=6 verdict=go/high (items 1-6 of 2026-11-30-digest; 30% → 31% weekly; papers 374 → 380, 17 sections across 14 concepts; items 7-20 + 10 near misses left for /curate)
+2026-11-30 promote-moc declined (concepts unchanged at 36; all six ≥5 tag clusters fully inside existing MoCs)
