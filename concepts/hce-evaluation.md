@@ -8,6 +8,7 @@ source_papers:
   - chan2024mle
   - kamelhar2026gsar
   - starace2025paperbench
+  - zhang2026what
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -150,6 +151,7 @@ sources:
   - "[[literature/papers/houlamy2026who]]"
   - "[[literature/papers/wang2026harness]]"
   - "[[literature/papers/passos2026one]]"
+  - "[[literature/papers/zhang2026what]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4385,6 +4387,69 @@ Limits:
   Docker scorer, so "valid" means valid there.
 - The replication backend also differs in repository mix (all `requests`
   tasks on Modal).
+
+## A gate replayed on the trials it gated books their luck as gain: on SkillsBench a skip rule's +2.9 pp replay fell below its shuffled-label +4.5 and became +0.1 held out, and "keep the higher score" lost 1.6 (2026-11-30)
+
+The 10-26 section ([[literature/papers/yao2026explicit]]) runs a
+permuted-label arm through a model-search loop. The 11-02 section
+([[literature/papers/zhou2026does]]) simulates unchanged candidates
+through a skill optimizer's acceptance rule.
+[[literature/papers/zhang2026what]] applies the same null to a
+**keep/skip gate**, on 1,421 public SkillsBench cells with at most three
+trials per condition. It adds a held-out score for each gate. It runs no
+new agents.
+- **The leak is the fallback score.** The gate loads skills unless the
+  no-skill score r0 is high. That same r0 is the gate's input, half its
+  training target Δ = r1 − r0, and the score booked when it skips. A cell
+  whose no-skill trials pass by luck is skipped and credited 1.0. With a
+  true rate of 0.7 in both arms, 3 of 3 passes happen 34% of the time,
+  worth about +10 pp on that cell from noise. The coupling is inside the
+  cell, so cross-validation across cells does not remove it.
+- **Shuffled labels gave more than the real replay.** Gain over
+  always-load, in pp:
+
+  | Gate | Replay | Labels shuffled | Held-out trial pair |
+  |---|---|---|---|
+  | r0 < 0.8 cutoff | +2.92 | +4.5 | +0.12 [−0.67, +0.93] |
+  | Forest, max gain | +2.95 | +6.5 | −0.01 [−0.85, +0.87] |
+  | Forest, risk averse | +2.12 | +5.7 | −0.33 [−1.26, +0.65] |
+  | Best of two | +5.24 | +9.7 | **−1.61 [−3.01, −0.16]** |
+
+  The shuffled gain should exceed the real one. Shuffling removes the
+  effect, so a skip forgoes nothing. So the shuffle measures how much
+  gain the scoring makes up. It is not a competitor arm. The held-out
+  column is the real gain.
+- **"Keep whichever scored higher" lost out of sample.** Best of two
+  picks the higher decision-trial condition per cell. It lost because
+  decision-trial ties went to the no-skill side on cells where skills
+  helped on the held-out pair. That is a strict-improvement rule whose
+  ties fall to the incumbent.
+- **A held-out score needs the selection repeated inside the split.**
+  r0, the labels and the forests are recomputed from the decision trials
+  only. Replay on those decision trials still shows +2.6 to +5.8. The
+  drop to held-out is 3.6–7.4 pp (our arithmetic).
+
+Rule (our inference), extending the 11-16 five-arm list's arm 1 and
+arm 4:
+- A gate's replay gain is reported beside its label-shuffled replay
+  gain, run through the same scoring. A replay gain inside that range is
+  unmeasured, not small.
+- When a gate's fallback is "keep the incumbent's measured score", the
+  incumbent is re-scored on trials the gate did not see before the gain
+  is credited.
+- A keep rule that turns ties into rejections is checked on held-out
+  trials for forgone gains, not only for false accepts.
+
+Limits:
+- One trial per condition held out per cell, with splits reusing the same
+  trials. The intervals cover task sampling under a fixed policy, with no
+  equivalence margin.
+- Thresholds and forest settings were fixed after all trials were seen,
+  which favours the gate.
+- Binary outcomes at three trials, one benchmark. Shuffling assumes trials
+  within a cell are exchangeable.
+
+---
 
 ## Open questions
 

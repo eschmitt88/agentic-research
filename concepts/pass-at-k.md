@@ -7,6 +7,7 @@ source_papers:
   - hambardzumyan2026aira
   - chan2024mle
   - starace2025paperbench
+  - zhang2026what
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -48,6 +49,7 @@ sources:
   - "[[literature/papers/wang2026harness]]"
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/chen2026pro2]]"
+  - "[[literature/papers/zhang2026what]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1014,6 +1016,54 @@ Limits:
   computed over fewer valid tasks would fail it without being a mean.
 - The per-run SD comes from 22 Lite tasks near ceiling, not from 75
   full tasks.
+
+## A loss count at three trials is set by the baseline: 58% of SkillsBench cells could not lose, a zero-effect null overstates losses once the mean effect is positive, and 8 of 13 negative tasks flipped sign between batches (2026-11-30)
+
+The 11-17 section ([[literature/papers/wang2026beneath]]) asks that
+gains and losses be split by the seed's success count, beside a
+seed-vs-seed placebo. [[literature/papers/zhang2026what]] does the split
+on 1,421 public SkillsBench (configuration, task) cells, with at most
+three trials per condition. It adds a held-out measure of how much of an
+apparent loss is real.
+- **The floor and ceiling decide which cells can move.** 823 cells have
+  every no-skill trial failing, so they cannot lose. That is 57.9% (our
+  arithmetic). 259 pass every no-skill trial, so they cannot gain, and one
+  with-skill failure reads as −33 pp. All 169 loss cells come from the 598
+  with r0 > 0.
+- **The zero-effect null is the wrong placebo when the mean effect is
+  large.** Exact enumeration under no effect predicts 327.7 loss cells
+  (95% range 302–353). 169 were observed. With a +18.7 pp mean lift, fewer
+  losses than that is expected whether or not some skills harm. The
+  authors say so.
+- **Held out, about a fifth of an apparent loss remained.** Cells
+  selected for Δ < 0 on the decision trials go from −56.2 to −9.9 pp
+  [−16.8, −2.7] on one held-out trial pair. High-baseline cells go from
+  −16.1 to −0.5.
+- **Selected cells inflate every covariate.** The with-skill timeout
+  ratio is 1.26 [1.03, 1.56] overall and 2.3 in the Δ < 0 cells.
+- **Batches disagree.** 8 of the 13 negative tasks present in both exports
+  flip sign. One task goes from +38.1 to −28.2 pp with identical skill
+  files.
+- **The power arithmetic.** With moderate pass rates, three trials per
+  condition and 18 configurations, the task-lift SE is about 10 pp. A
+  loss must exceed about 24 pp to be found at 80% power (one-sided 5%).
+  Ten trials bring that to about 13 pp.
+
+Rule (our inference), extending the 11-17 rule:
+- Report a loss count only among cells where a loss was possible (r0 > 0),
+  with the ceiling cells counted apart.
+- Use a placebo from same-arm reruns (or a held-out trial pair), not a
+  zero-effect permutation, when the average effect is clearly non-zero.
+- Before reading a covariate of "loss cells", compute it on all cells.
+- At k = 3, treat a per-task loss under about 24 pp as undetected, not
+  absent.
+
+Limits:
+- Binary outcomes, mostly. Two exports with different upstream filters.
+- One held-out trial pair per cell. The paper's power figure assumes
+  independent trials.
+
+---
 
 ## Open questions
 

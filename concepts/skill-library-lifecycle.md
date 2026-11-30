@@ -6,6 +6,7 @@ added: "2026-05-11"
 source_papers:
   - ouyang2026skillos
   - cho2026skillret
+  - zhang2026what
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -72,6 +73,7 @@ sources:
   - "[[literature/papers/zeng2026resolution]]"
   - "[[literature/papers/guo2026how]]"
   - "[[literature/papers/yang2026ai]]"
+  - "[[literature/papers/zhang2026what]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -1152,6 +1154,67 @@ Limits:
 - The margin-aware gate checks clause removal, not wording; it let a
   rewrite weaken VERIFY in all three natural loops it gated.
 - 6 loops per arm; the cross-model harm is large only for weak models.
+
+## A level rule read from the trials it is scored on regresses to the mean: high-baseline cells went from −16.1 to −0.5 pp held out, and package features predicted loss at AUC 0.52 on unseen tasks (2026-11-30)
+
+The 10-27 section ([[literature/papers/wang2026beyond]]) moves retirement
+from the gain to the unaided level: retire when U ≥ 0.8, read from a
+separate probe and gated by a witness model.
+[[literature/papers/zhang2026what]] tests the cheap version that the
+probe was meant to avoid. It reads r0 from the same ≤ 3 SkillsBench trials
+per condition that then score the decision. It also tests whether a
+skill's apparent losses, or its package's defects, are grounds for
+removal.
+- **The level read from the scoring trials was mostly luck.** Hold one
+  trial per condition out, 2,000 splits, 1,202 cells. Cells with r0 ≥ 0.8
+  on the decision trials show Δ = −16.1 pp there and −0.5 pp
+  [−4.0, +3.1] on the held-out pair. A skip-at-r0 ≥ 0.8 gate gains +0.12
+  [−0.67, +0.93] pp held out against +2.92 on replay.
+- **Apparent losses are partly real.** Cells selected for Δ < 0 go from
+  −56.2 to −9.9 pp [−16.8, −2.7] held out. That is about 18% of the
+  apparent loss (our arithmetic). No single task's loss survives FDR
+  correction, but at three trials only a loss above about 24 pp is
+  detectable at 80% power.
+- **Package features did not find harmful skills on new tasks.** A
+  17-feature loss forest scores AUC 0.878 overall. "r0 > 0" alone gives
+  0.829, because a loss is impossible at r0 = 0. Within r0 > 0 it gives
+  0.646 with folds over cells and 0.524 with folds over tasks. The
+  package descriptors served as a task ID.
+- **Defects did not predict loss either.** Nine tasks have placeholder
+  directories ("TODO: Implement actual functionality"), license folders,
+  or a skill that points to a different algorithm from the reference.
+  Against the rest, in cells that can lose: 32.6% vs 27.5% loss, MH odds
+  ratio 1.32, difference CI [−6.1, +18.5]. 13 of 17 negative tasks have
+  none of them.
+
+This supports the 10-27 design rather than contradicting it. U has to
+come from trials other than those the decision is scored on. The paper
+says it does not rule out a gate fitted on an independent probe set.
+It also adds to the 11-02 removal section
+([[literature/papers/so2026masked]]), which warns that success-only removal
+strips redundant safeguards. The opposite error is just as cheap: a loss
+read at three trials is a candidate for a recheck, and about a fifth of
+its size survives one.
+
+Rule (our inference):
+- Read a retirement level from probe runs separate from the runs that
+  will judge the retired library. With three or fewer runs, re-run before
+  acting.
+- A skill whose cells show a loss at k ≤ 3 is re-measured on fresh
+  trials before removal. The fresh estimate is the size of the harm, not
+  the selection one.
+- Judge a skill-harm predictor with folds over tasks, inside the cells
+  where a loss is possible.
+
+Limits:
+- Reanalysis of public logs. No new runs with or without the flagged
+  skills.
+- The cutoff is a rough stand-in for the level rule, with no probe set
+  and no witness gate.
+- The held-out score is one trial pair per cell. The settings were chosen
+  with all trials visible.
+
+---
 
 ## Open questions
 
