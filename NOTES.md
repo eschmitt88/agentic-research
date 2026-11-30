@@ -937,3 +937,37 @@ Weekly rollup for 11-17 → 11-23, all autonomous (sourced from journal/ + _meta
 - Document the /digest harvest (OAI-PMH new host, select by ID prefix); SKILL.md still doesn't.
 - Still open: downstream worktree `git log --all` check; `shared-substrate-contagion` sibling watch;
   /propose's first autonomous agency-branch write.
+
+## 2026-11-30
+
+Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta/log.md).
+
+### Did
+- 11-24 /curate closed the 11-23 digest: 20 ingested (items 7–20 + 6 near misses), 2 declined → `_done/`.
+  Verdict fell go/high → slow/low mid-run (GPU job), so the rest went in pairs with a re-check between each.
+  56 sections across 27 concepts, insert-only. Papers 354 → 374. /promote-moc declined (36/36 mapped).
+- 11-29 /elevate: **1 proposal of 6**, `elevate-offsets-quoted-deletions` (text-budget offsets are quoted
+  cuts, not rewordings; from `guo2026how`). Control `instruction-ablation-program` passed. Held: single-run
+  margins (one chain on the box), start-state hash (one source), `srivastava2026appscibench` validation floor,
+  `weston2026sciresearcheval` effort (no target); `ghosh2026truthgate` → intent-briefing.
+- 11-30 digest (window 11-23 →, arXiv API only, 2,271 records): 20 candidates, top 6 ingested (go/high,
+  30% → 31% weekly), 17 sections / 14 concepts. Papers 374 → 380; concepts held at 36. /promote-moc declined.
+
+### Findings
+- Abstracts still overstate: 11-24 batch 5 below / 13 at / **2 above** (first "above", both near misses);
+  11-30 batch 4 below / 2 at. Every digest rel-5 came in at 4.
+- `zhang2026what` is the second source for the single-run-margin caution: "keep the higher score" lost
+  out of sample. `fei2026when`: non-managed Claude Code deny rules can be removed via a permission prompt.
+  `fei2026llm`: a verbatim quote in a compaction summary can't be trusted for *grants*.
+- Sibling watch closed: `vaid2026causal` is the randomized sibling to `paglieri2026case` for
+  `shared-substrate-contagion` (doesn't cover the persistent-library case).
+- 15 more reader-suggested concepts wait for a second source (9 from 11-24, 6 from 11-30); none created.
+- No concept-count slips in this week's ingest commits, but /ingest SKILL.md is unchanged.
+
+### Next
+- Decide proposals 11-22 `hce-score-coverage-count` (add `wang2026harness` budget-hit counts) and 11-29.
+- Curate items 7–20 + 10 near misses in `raw/_candidates/2026-11-30-digest.md`.
+- Route to /elevate: single-run re-score rule (2 sources now), deny-rule location check, PreCompact grants.
+- Give cron a long-lived token (`~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`).
+- Document the /digest harvest (arXiv API `submittedDate` query; OAI-PMH fallback); SKILL.md still says "Search".
+- Still open: downstream worktree `git log --all` check; /propose's first autonomous agency-branch write.
