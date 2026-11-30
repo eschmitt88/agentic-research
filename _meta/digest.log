@@ -1000,3 +1000,29 @@ Sources:
 There was nothing left to do when the check-in came back: all six readers had already finished. I'd applied each paper's concept sections and committed them one paper at a time, from `c43e345` through `8eee40f`. The wrap-up commit `86756f6` is pushed, and local `main` matches `origin/main`. I've stopped the check-in timer.
 
 The only uncommitted change is `_meta/digest.log`. It's the scheduled job's own run log, so I didn't commit it.
+I added the 2026-11-30 weekly rollup to the end of `NOTES.md`, committed it as `ff644e8` and pushed it to `origin/main`. It covers 11-24 to 11-30 and runs 33 lines with the heading and blank lines, about 29 of content.
+
+**Did**
+- **11-24 curate:** closed the 11-23 digest. It ingested 20 papers and declined 2, and the paper count went from 354 to 374.
+- **11-29 elevate:** raised 1 proposal out of 6 candidates, `elevate-offsets-quoted-deletions`, and its control check passed.
+- **11-30 digest:** auto-ingested the top 6 of 20 candidates, taking papers from 374 to 380. Concepts stayed at 36.
+- **promote-moc:** declined each time it ran.
+
+**Findings**
+- Abstracts still tend to overstate their papers. The 11-24 batch had the first two papers that were stronger in full text than in their digest entries.
+- `zhang2026what` is a second source for the caution about single-run score margins.
+- Two leads on permissions came in: one says deny rules outside the managed tier can be removed through a permission prompt, the other that a quote in a compaction summary can't be trusted for grants.
+- The `shared-substrate-contagion` sibling watch is closed, with `vaid2026causal` as the sibling.
+- 15 more suggested concepts are waiting for a second source.
+
+**Next** (only items still open)
+- Decide the two pending proposals, from 11-22 and 11-29.
+- Curate the rest of the 11-30 digest: items 7–20 and the 10 near misses.
+- Route the three new leads to `/elevate`.
+- Give cron a long-lived token. `~/.claude/.env` still doesn't have one.
+- Document how `/digest` harvests papers. This week it used only the arXiv API.
+- Two older items carry over unchanged.
+
+I dropped three Next items from last week because they're done: curating the 11-23 digest, the sibling watch, and routing the 11-23 `/elevate` candidates. The 11-30 digest is still partly curated, so its curation stays in Next.
+
+The concept-count mistake didn't recur in this week's ingest commits, but `/ingest`'s SKILL.md hasn't been changed. I listed that under Findings rather than Next.
