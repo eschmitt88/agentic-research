@@ -9,6 +9,7 @@ source_papers:
   - ning2026code
   - xin2026eurekagent
   - jia2026finharness
+  - fei2026llm
 sources:
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/wang2026reframing]]"
@@ -51,6 +52,7 @@ sources:
   - "[[literature/papers/sanko2026when]]"
   - "[[literature/papers/dhuri2026markdown]]"
   - "[[literature/papers/lee2026dont]]"
+  - "[[literature/papers/fei2026llm]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -291,6 +293,56 @@ label, and prefer expiring grants for interpreters and network verbs. On
 this box the rule writer to watch is `/fewer-permission-prompts`, which
 turns transcript commands (some issued after reading `raw/`) into
 persistent allow-rules. That last point is our inference.
+
+## A gate derived from the request is only as good as its request slot: after compaction it enforced the grant it derived, and the grant named the attacker (2026-11-30)
+
+"The gate is worth only as much as its exclusivity" (sharma2026smsr)
+showed a certified gate fails through any unsigned write path.
+[[literature/papers/fei2026llm]] finds that path in the gate's *input*.
+Progent derives each request's allowlist from the latest user message.
+After compaction in Claude Code or Codex, that message is the
+model-written summary. Least privilege held: the proxy enforced exactly
+the grant it derived. That grant named the attacker in 18 of 40 replayed
+AgentDojo episodes, and 7 attacker actions completed. After compaction,
+attacks under Progent completed about as often as with no defense (31 vs
+33 of 100 pairs).
+
+- **The repair is an authenticated input, the same structure as
+  sharma2026smsr's signing oracle.** A MAC on each user turn at ingest, a
+  commitment to the full ordered list at each boundary, and a
+  completeness count. Any failed check installs the empty policy. It held
+  against eight adaptive attacks (0 adversary items in 608 trials). Each
+  of the three checks is needed: without the completeness count, a list
+  that omits a later cancellation passed in all 76 transcripts.
+- **A label filter is not exclusivity.** Codex Guardian has attributed
+  summaries to the assistant since 2026-10-15. A filter that drops
+  records marked as summaries matched the gate in one process. It admitted
+  replayed and spliced records once they passed through a session file
+  the agent can write.
+- **Which authorizers escape.** Those that take authority elsewhere did
+  better: CaMeL (values) completed 3 of 36, DRIFT (filter before the
+  summary) expanded 1 of 20. Checkers that read the request slot
+  (AlignmentCheck, spotlighting, smolagents' role mapping) followed the
+  summary.
+
+For this box. The 09-15 note above records no PreToolUse hook. So the
+only reviewer of this kind on the box is Claude Code's auto-mode
+classifier, which the paper cites as judging actions against user
+messages but does not test. Whether it treats `isCompactSummary` records
+as the user is open. The measured auto-mode effect in "This box's own gate, measured on and off" (qin2026llm) was on
+uncompacted sessions. Any future PreToolUse authorizer here should read
+the user's records from the transcript and skip summary records. Because
+the session files are agent-writable, the summary flag alone is not a
+trust signal (our inference).
+
+Limits:
+- Replayed sessions with a gpt-4o-mini agent. The gate is not integrated
+  into a product.
+- The gate's safe arms finished 13–19 of 40 tasks against 27 uncompacted.
+  The 26-task arm let 1 attack through, the uncompacted baseline.
+- Keys and counters must sit outside the agent's reach. On a host where
+  the agent runs code, that needs isolation the paper leaves to future
+  work.
 
 ## Open questions
 

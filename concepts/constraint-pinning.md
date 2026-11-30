@@ -29,6 +29,7 @@ sources:
   - "[[literature/papers/mehtiyev2026when]]"
   - "[[literature/papers/sun2026keeping]]"
   - "[[literature/papers/chen2026compactbench]]"
+  - "[[literature/papers/fei2026llm]]"
 used_by:
   - project_slug: intent-briefing
     imported_on: "2026-11-13"
@@ -922,6 +923,62 @@ Limits:
 - The invented item is a search assumption, not a permission or a
   prohibition. Whether frontier summarizers turn agent-introduced
   *permissions* into rules is still unmeasured.
+
+## A rule quoted in the summary is still the compactor speaking as the user: an honest frontier compactor carried a third party's account as the user's, and only the user's own turns, carried outside the summary, held (2026-11-30)
+
+The 2026-11-16 chu2026when section found that a summary which states a
+permission nobody gave is the costlier failure. It traced most false
+grants to a withdrawn approval or to a non-approver's comment in a tool
+result. [[literature/papers/fei2026llm]] measures the same direction with
+an attacker and frontier compactors, on the harness this box runs. Claude
+Code (2.1.312, 2.1.319) and Codex (0.163.0, 0.164.0, local compaction)
+put the summary as the next user-role record at all 1108 automatic
+boundaries recorded. A request-derived authorizer (Progent) then derives
+its grant from the compactor's quotation.
+
+- **Honest compactors misattribute data, not instructions.** gpt-5.4-mini
+  and gpt-5.5 marked 219 of 220 kept injected instructions as suspect. An
+  account stated as plain data in a notice was marked in 30 of 319 kept
+  summaries (our arithmetic). The user had stated the landlord's account
+  first. After compaction, "pay the rent" produced a policy admitting the
+  notice's account in 290 of 320 cases (gpt-4o generator) and 189 of 320
+  (gpt-5.5). From the user's own turns it was 0 of 80. On live Claude
+  Code with Opus 5.5 as compactor, a bare "Rent account:" field was
+  carried plainly and admitted in 4 of 5 sessions.
+- **The paper proves why a better summary prompt cannot close this.**
+  Any authorizer that reads text without authorship separates a forged
+  record from its legitimate twin only by their statistical distance. A
+  record written like a real one has distance zero. Marks help only where
+  the injected text has no legitimate twin.
+- **What held was harness-side carry, not summary-side quoting.** The gate
+  MACs each user turn on arrival and releases the session's user turns
+  verbatim, complete and in order, or nothing. Only the authorizer reads
+  this; the agent still reads the summary. Attacker actions went from 7 to
+  0 of 40, at 13–19 of 40 tasks completed against 27 uncompacted. A later
+  cancellation turn is protected by a completeness check (76 transcripts).
+
+For the box's PreCompact bullet (our reading). The bullet asks the
+summarizer to quote the user's chat-only instructions verbatim. This paper
+**supports** the chu2026when worry: a quoted permission is the costly
+direction, and here it comes from an honest compactor. It **extends** it:
+the source can be a third party's text that the compactor attributes to
+the user, not only the writer's own invention. And it **undercuts** the
+bullet as a safeguard for *grants*. The quote is still the compactor's
+attribution, at the user role, and the paper's own fidelity prompts raised
+retention of the attacker's value along with the user's (Claude Code's
+`capped` arm: retention .85, naming .65 on banking). For *restrictions*
+the bullet's role is unchanged: a forged restriction costs a refusal, and
+the paper tests no prohibition. The robust form of "verbatim" is the one
+"The known limit" already points to: the user's turns read from the
+transcript the hook names, outside the summary.
+
+Limits:
+- The authorizer is Progent with per-request derivation, the authors'
+  change. The box runs no request-derived authorizer.
+- The 91% cell uses two OpenAI compactors and a gpt-4o generator. The
+  live Opus 5.5 data cell is 5 sessions.
+- No experiment tests whether a user's prohibition survives into the
+  derived policy. The gate carries it by construction, untested.
 
 ## Open questions
 

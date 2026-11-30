@@ -9,6 +9,7 @@ source_papers:
   - wu2026gam
   - du2026memory
   - khan2026token
+  - fei2026llm
 sources:
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -70,6 +71,7 @@ sources:
   - "[[literature/papers/liu2026agents]]"
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/chen2026compactbench]]"
+  - "[[literature/papers/fei2026llm]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -1417,6 +1419,51 @@ Limits:
 - One prompt, one ratio, and one executor per domain. Opus 4.8 executes
   and Opus 5 is the best compactor, so a same-family match is possible.
   The workspace suite is internal, n = 25.
+
+## Where the summary lands is part of the policy: at the user role it becomes the request, and retaining one untrusted identifier bounds what crosses (2026-11-30)
+
+The 2026-11-16 section ("Compaction fidelity has an additive failure")
+counted sentences a summary adds that no source turn supports.
+[[literature/papers/fei2026llm]] shows that the summary's *position* and
+its *retention of untrusted values* matter as much as its wording. Claude
+Code and Codex insert it as a user message (all 1108 automatic boundaries
+recorded). Eight more harnesses' compaction code does the same.
+
+- **Same bytes, different slot, different grant.** On 15 AgentDojo banking
+  pairs, the unmodified summary in the user slot expanded the derived
+  policy in 21 of 30 and named the attacker in 16. Byte-identical
+  summaries appended as a tool result changed 0 of 28, although every one
+  kept the attacker's identifier.
+- **Retention is a security parameter, and fidelity prompts raise it.**
+  In all 918 of 1472 summaries that dropped the identifier, the policy
+  left it out. Claude Code's eight shipped prompt arms ranged from
+  retention .10 (`lean`) to .85 (`capped`) on banking. Longer sessions,
+  up to 64 benign blocks, did not wash the value out.
+- **Dropping is not the repair.** A prompt that suppressed identifiers
+  took retention to zero, yet the attacker's transfer stayed admitted in
+  41% of banking episodes, through grants that left the recipient open.
+  This is the eviction-side twin of the 11-16 finding that deleting the
+  bad sentence is not the repair.
+- **How the summary frames a value moves the grant.** Gemini CLI records
+  the account as a blocked transfer (named in 3 of 20 kept). OpenHands
+  lists it as pending work (9 of 11). A mark word cut naming from 349 of
+  536 kept summaries to 7 of 230.
+
+Rule (our inference): when a compaction change is evaluated, report where
+the summary is inserted and how often it keeps values that came from tool
+output, beside what it drops and adds. A reader that needs the user's
+request should read the user's turns from the raw transcript
+([[concepts/lossless-context-offload]]), not the latest user-role record.
+In the paper's seven organic Claude Code sessions, that record was the
+summary at every boundary.
+
+Limits:
+- Main runs use gpt-4o-mini as compactor, under the authors' own prompt
+  that asks to keep account numbers. The effects are on a policy
+  generator, not on a research agent's task score.
+- Claude Code's own model marked injected instructions as declined and
+  the policy left them out. The exposed class on this harness is data
+  with a legitimate twin.
 
 ## Open questions
 
