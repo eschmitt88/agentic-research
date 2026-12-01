@@ -92,6 +92,7 @@ sources:
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/aggarwal2026spectest]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
+  - "[[literature/papers/shen2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2203,3 +2204,60 @@ Limits:
   gold-solution access, so tools and gold change together.
 - One optimizer run per cell. The intervals are five test evaluations
   of one prompt. The PUPA Opus run is a single side experiment.
+
+
+## Scored against strengthened tests, a review gate's ≥45% false-success floor rests mostly on tests the issue may not require (6 of 55 required, 32 not), and the reviewer that remembered the reference fix accepted more wrong patches, .71 against .46 (2026-12-01)
+
+The 12-01 section above ([[literature/papers/aggarwal2026spectest]])
+found that SWE-bench Verified tests often demand requirements the
+prompt never states. [[literature/papers/shen2026how]] meets the same
+defect from the other side. It scores a model reviewer against SWE-ABS
+strengthened tests, which add checks derived from the official fix. A
+patch is "wrong" if it passes Verified and fails SWE-ABS. On 55 such
+Django patches, Claude 5.5 reviewers accepted 45–78% across nine
+model × effort settings, with 6–20% false alarms on 35 correct ones.
+
+- **The reference sets the floor.** Before scoring, LLM agents applied
+  seven written rules, and the first author ruled on each change. This
+  moved 8 "wrong" patches to correct, because their failing test checked
+  a helper name, message text or a broken assertion, and 3 the other
+  way. A post hoc coder then judged that the issue requires the failing
+  test's behaviour for 6 of the remaining 55, does not for 32, and is
+  unclear for 14. Opus at high accepted 1 of the 6 and 17 of the 32.
+  Without the 32, neither preregistered hypothesis holds for any model.
+  "No setting is a strong gate" is therefore partly a statement about
+  the labels.
+- **Memory of the reference is not a better reviewer.** With no
+  internet, Opus reproduced 67% of the official fixes' novel lines from
+  the issue alone. Reviews flagged as drawing on memory of the fix
+  accepted 34/48 wrong patches (.71), against 54/117 (.46) for unflagged
+  reviews. On fully recalled issues, false success was .57 at high,
+  against .31 on partially recalled ones. The paper's reading is that
+  the reviewer judges resemblance to the fix it remembers rather than
+  the requirement. This is correlational, and harder patches could
+  explain it.
+- **The two errors were lopsided, and the paper asks for a weighted
+  measure.** Balanced agreement weights a missed wrong patch and a
+  rejected correct one equally. The authors propose preregistering a
+  cost-weighted score with the weight and the wrong-patch share stated
+  in advance. That is "A judge is only admissible against a stated
+  operating point" (ray2026what) applied to a gate.
+
+Rule (our inference):
+- When a judge or gate is validated against a derived reference
+  (strengthened tests, a reference fix), run the open-requirement
+  question from the aggarwal2026spectest section on the reference first.
+  Report the judge's operating point split by required versus
+  not-required items.
+- On public benchmarks, measure what the judge remembers of the
+  reference before reading its accuracy. A judge that knows the answer
+  key can grade by resemblance.
+
+Limits:
+- The requirement split and the memory flags are one post hoc coder
+  each, Claude Opus 5.5, the model under test, with no human check.
+  Recall groups moved for 9 of 67 issues between two probe runs.
+- The labels were corrected after verdicts were known. They moved both
+  ways under rules fixed beforehand, and the original labels give the
+  same decisions.
+- Django only; pre-2024 issues. Recall was measured for Opus only.

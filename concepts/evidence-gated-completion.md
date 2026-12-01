@@ -65,6 +65,7 @@ sources:
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/xu2026recurscibench]]"
+  - "[[literature/papers/shen2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -1002,6 +1003,56 @@ Limits:
   state separates three-vs-three by chance.
 - One system, one backbone (GLM-5.3-Flash).
 - No arm with the skill removed.
+
+## A reviewer's pass was the unchecked default: every zero-thinking review passed, Opus ran no test in 23 of 90 low-effort reviews, and 60% of accepted wrong patches at least partly described their defect (2026-12-01)
+
+This page asks the harness to reach "done" from evidence, not from a
+claim. [[literature/papers/shen2026how]] shows the same asymmetry inside
+a model reviewer that gates other agents' patches. A pass carries no
+evidence requirement, and a fail in practice does. Claude Code reviews 90
+SWE-bench Verified Django patches (55 wrong by strengthened tests, 35
+correct) with tools to run code. It returns a strictly decoded pass/fail
+at three effort levels in three Claude 5.5 models.
+
+- **Passes without checking.** Every review that used zero thinking
+  tokens returned pass. Opus at low skipped thinking in 18 of 90 reviews
+  and accepted 12 correct and 6 wrong patches that way. Opus ran no shell
+  test in 23 low-effort reviews, against 3 at medium and 1 at high.
+  Sonnet ran none in 34, 28 and 7. Rejections, by contrast, carried
+  evidence: 216 of 232 showed a reproduction (a concrete input and
+  output, or a command and its result). Low effort's low false-alarm
+  rate is therefore partly unearned, as the paper itself notes.
+- **Noticing without acting, in a gate.** Of 290 accepted reviews of
+  wrong patches, 111 named the tested defect and 64 more named it in
+  part. That is 60% at least partly describing the defect and passing
+  anyway (our arithmetic); only 106 raised no concern. For Opus at high,
+  14 of 25 acceptances named the defect. This is the reviewer-side form
+  of [[literature/papers/zhang2026are]] and
+  [[literature/papers/fei2026how]]: the record holds the evidence and
+  the verdict ignores it. Effort moved patches from "accepted" to
+  "rejected and named" in every model. Effort may act partly on the
+  decision rather than on finding the defect; the paper says its coding
+  cannot separate the two.
+
+Rule (our inference), for any model gate on this box:
+- Make the pass carry evidence too. Require a check that ran (a test, a
+  reproduction) or an explicit "not checked" field, and route an
+  unchecked pass instead of accepting it.
+- A finding that names a functional defect must either fail the item or
+  state why the defect is outside the requirement. A pass whose own
+  feedback names a defect is an undischarged disclosure, the
+  "review with no revise step" case above.
+
+Limits:
+- The defect-naming codes are post hoc, by Claude 5.5 coders and an Opus
+  adjudicator, with no human validation. The coders knew every item was
+  a wrong patch.
+- Some passes that named the defect may be defensible. For 32 of the 55
+  wrong patches, a post hoc coder judged that the issue may not require
+  the tested behaviour. The paper does not code which explanation
+  applies to each pass.
+- One generic prompt ("fail only for a defect that matters"); no arm
+  varied the pass criterion.
 
 ## Connections
 

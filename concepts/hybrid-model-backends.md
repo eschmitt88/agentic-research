@@ -33,6 +33,7 @@ sources:
   - "[[literature/papers/weston2026sciresearcheval]]"
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhou2026ree]]"
+  - "[[literature/papers/shen2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
@@ -590,3 +591,62 @@ Limits:
 - Opus and GPT differ in harness as well as model, so the token gap
   mixes both.
 - One run per cell.
+
+
+## On a Claude Code review gate the sufficient effort is model-specific: low was worst for all three Claude 5.5 models, Opus levelled at medium (1 more catch in 55 at high), Sonnet and Haiku needed high, and Haiku at high cost 8% of Opus at medium (2026-12-01)
+
+The 2026-11-24 section above measured effort on a deliberation task, with
+Bedrock defaults, and its gain sat between high and xhigh.
+[[literature/papers/shen2026how]] measures effort in a reviewer role on
+the harness this box runs. Claude Code 2.1.311 reviews 90 agent-written
+Django patches that all pass SWE-bench Verified, at `--effort` low,
+medium and high. The reviewer has no internet, has tools to run code,
+and returns a strictly decoded pass/fail. By SWE-ABS strengthened tests,
+55 patches are wrong and 35 correct. The Opus study is preregistered;
+Sonnet and Haiku are exploratory.
+
+| Model | Effort | Wrong accepted (of 55) | Correct rejected (of 35) | $/review |
+|---|---|---|---|---|
+| Opus 5.5 | low / medium / high | 37 / 26 / 25 | 2 / 2 / 2 | 0.044 / 0.095 / 0.120 |
+| Sonnet 5.5 | low / medium / high | 36 / 33 / 27 | 2 / 3 / 3 | 0.023 / 0.027 / 0.047 |
+| Haiku 5.5 | low / medium / high | 43 / 35 / 28 | 2 / 7 / 4 | 0.002 / 0.004 / 0.008 |
+
+- **Where the gain stops depends on the model.** For Opus, low→medium
+  caught 11 more wrong patches at $0.41 per extra catch.
+  Medium→high caught 1 more at $2.30. Medium was non-inferior to high
+  (difference .018, 95% CI [−.065, .108], preregistered). Sonnet and
+  Haiku gained 6 and 7 catches from medium to high. Medium was not shown
+  non-inferior for either, and Haiku at medium breached the false-alarm
+  limits.
+- **The gain does not track model strength.** From low to high, Haiku
+  gained 15 catches and Opus 12. Haiku at high ($0.0078) beat Opus at
+  low ($0.0441) on both cost and agreement. It came within an unresolved
+  distance of Opus at medium (Youden's J −.094 [−.285, .094]), at 8% of
+  its cost.
+- **This partly answers the 11-24 limit "Claude Code may set different
+  defaults".** The paper cites vendor docs: medium for Opus and Haiku
+  5.5, high for Sonnet 5.5. An unstated Opus reviewer therefore already
+  sits at the level found sufficient here. An unstated Haiku reviewer
+  sits one level below it.
+
+For this page (our inference): the 11-24 rule "record the effort each
+role runs at" now has a second source and a reviewer-role instance. A
+gate role should state its effort and never run at low. Moving a gate to
+a smaller model is a model–effort change, not a model change: re-pick
+the effort. On this evidence, raising an Opus gate above medium is not
+justified within low–high. Read with
+[[literature/papers/weston2026sciresearcheval]]: effort matters in both
+papers, but the size of the effect depends on the task. A deliberation
+task gained 23×, mostly above high. A pass/fail gate gained 11 catches in
+55, all below medium.
+
+Limits:
+- Three of five levels. xhigh and max were never run, and that is where
+  Weston's Opus gain lived.
+- The CLI does not report the effort applied. Delivery rests on one
+  pre-run capture and token differences.
+- One repo (Django), one prompt, issues the model largely remembers.
+  Sonnet and Haiku ran three days after Opus on a newer harness branch,
+  so cross-model differences are confounded with time.
+- The brief was held fixed, so effort-versus-content cannot be compared
+  here.
