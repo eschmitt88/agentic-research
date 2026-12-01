@@ -971,3 +971,32 @@ Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta
 - Give cron a long-lived token (`~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`).
 - Document the /digest harvest (arXiv API `submittedDate` query; OAI-PMH fallback); SKILL.md still says "Search".
 - Still open: downstream worktree `git log --all` check; /propose's first autonomous agency-branch write.
+
+## 2026-12-01
+
+### Did
+- /curate closed `raw/_candidates/2026-11-30-digest.md` → `_done/` (`00641af`): 20 ingested (items 7–20
+  + 6 near misses), 4 near misses declined with reasons. Verdict went slow/low (mech-interp GPU job) → go/high
+  after item 14, so the batches went 4 pairs, then two batches of 6. 64 sections across 24 concepts,
+  insert-only (+3474 −0). Papers 380 → 400; concepts held at 36. /promote-moc declined (unchanged since 86756f6).
+- All 24 open IDs checked against the arXiv API before fetching; all matched.
+
+### Findings
+- Abstracts still overstate: 9 below / 10 at / 1 above (`shen2026how`: Opus 5.5 medium effort = high on a
+  preregistered review gate). Both digest rel-5 items came in at 4 again.
+- **`dumitrescu2026simplicity` is not a single-run-margin source** (its "runs" are re-evaluations of one prompt).
+- **The box has no deny rules**: `~/.claude/settings.json` has none and no PreToolUse hook; no managed
+  settings. The `fei2026when` / `lian2026from` risks apply only once one is added.
+- Second source for a GPU-hours-held line in `budget.yaml` (`wang2026humansteered` with `pakhomov2026computewise`).
+- `ma2026detour` points at a real gap: nothing says what to do when the agency-verdict call itself fails.
+- `beece9e`'s message overstates the paper count (390 → 391; actual 388 → 389), corrected in `79a523d`.
+- 19 more reader-suggested concepts wait for a second source; none created.
+
+### Next
+- Route to /elevate: fail-closed verdict (no verdict = hold); GPU-hours-held budget line (2 sources);
+  evaluation.md matched-budget arm for fan-out gains, split grain, pristine-evaluator ownership,
+  reference-free known-good preflight; gate effort floor (never low; no evidence for Opus above medium).
+- Decide proposals 11-22 `hce-score-coverage-count` and 11-29 `elevate-offsets-quoted-deletions`.
+- Next digest: start `submittedDate` at 202611270000 (the 11-30 method note).
+- Still open: cron long-lived token; /digest SKILL.md harvest docs; downstream worktree `git log --all`
+  check; /propose's first autonomous agency-branch write.

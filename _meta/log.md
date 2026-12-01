@@ -980,3 +980,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-01 ingest raw/papers/ma2026detour.pdf
 2026-12-01 ingest raw/papers/he2026recursive.pdf
 2026-12-01 curate raw/_candidates/2026-11-30-digest.md ingested=20 declined=4 dup=0 (items 7-20 + 6 of 10 near misses; items 1-6 ingested 2026-11-30; verdict slow/low → go/high, GPU job ended)
+2026-12-01 promote-moc declined (graph unchanged since 86756f6, 36/36 concepts mapped)
+2026-12-01 wrap curate closed 11-30 digest (20 ingested, 4 declined; papers 380 → 400)
