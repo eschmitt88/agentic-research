@@ -74,6 +74,7 @@ sources:
   - "[[literature/papers/fei2026llm]]"
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/devoto2026letting]]"
+  - "[[literature/papers/wang2026cost]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -720,6 +721,63 @@ Limits:
   a harness backstop) was run, and in the model-driven arm a
   non-compacting model ran on oldest-event truncation.
 - Opus without the timing instruction is reported only at ≥128K.
+
+## A retained failure turn cost 2–4 points more than token-matched filler in one matched ALFWorld test, the excess did not grow with the number of failures, and deleting two recent failures gained 14–20 points with no length control (2026-12-01)
+
+This page's policies rank content by recency, type, dependency or future
+value. None has asked whether *failed* actions should go first.
+[[literature/papers/wang2026cost]] runs the first matched test. It
+branches from the same unfinished ALFWorld prefix, with the same
+environment state and the same remaining budget (20-turn episodes,
+apparently Qwen3-8B), and edits only the history.
+
+- **Insertion, with a length control.** k state-preserving
+  invalid-action/error turns lowered continuation success by 4.3–4.7 pp
+  (k = 1) up to 8.2–8.8 pp (k = 3). The same number of token-matched
+  neutral turns lowered it by 0.9–2.3 up to 5.6–5.9. The failure-specific
+  excess per cell is 3.8 / 1.9 / 2.6 pp at ρ = 0.25 and 2.0 / 3.0 / 2.9
+  at ρ = 0.5 for k = 1 / 2 / 3 (our arithmetic). It stays flat at about
+  2–4 pp. At k ≥ 2 the generic, length-or-turn part is half to two-thirds
+  of the total cost.
+- **Deletion, without one.** Removing the most recent failure turn gave
+  +2.0 to +2.5 pp. Removing the two most recent gave +13.6 and +20.0. The
+  paper notes that deletion removes tokens as well as content, and that
+  D1 and D2 run on different eligible prefixes. There is no arm that
+  deletes two non-failure turns.
+- **The observational gradient is mostly presence.** Natural rollouts
+  succeed 40.1% at zero error-token density and 16.7% in the lowest
+  nonzero bucket, falling to 6.7% at ≥ 40%. The first error carries 23
+  of the 33 points (our arithmetic). Task difficulty confounds this, and
+  the paper says so.
+
+So the digest's question, "evict failures first?", gets a narrow yes.
+**A failure turn is worse to keep than filler of the same length.** The
+paper does not compare it with what an eviction policy actually chooses
+between: an old successful action, an observation, a summary. It also
+does not report whether deleting a failure made the agent retry it. A
+failure turn carries one fact ("X is not admissible here"). This page's
+dependency-keyed sources ([[literature/papers/hao2026selfgc]],
+[[literature/papers/semenov2026beyond]]) would keep that fact and drop
+the error text around it. Our inference: when a span is evicted anyway,
+collapse each failed attempt to a one-line stub ("tried X: failed, Y")
+before touching successful turns. Neither the stub nor the
+failure-vs-useful-turn comparison was tested. The flat excess also
+argues against treating failure eviction as a big lever. On this
+evidence it is a tie-breaker inside a policy, not a policy.
+
+This is a different trigger from
+[[literature/papers/jain2026monitor]]'s flush after three invalid tool
+responses (0/20 vs 1/20). That flush dropped the whole chat. This
+deletion removes only the failure turns.
+
+Limits:
+- One environment, one ~8B model, greedy decoding, 20-turn episodes.
+  Nothing causal here covers a frontier model.
+- Per-cell n, baseline success and the content of the neutral and
+  inserted turns are not reported. Seed CIs (± 0.3–0.9 pp, three seeds,
+  ρ = 0.25 only) hold tasks fixed and say nothing about task sampling.
+- Inserted failures are synthetic. Whether they repeat an action the
+  agent then imitates (Figure 3 shows such a loop) is not stated.
 
 ## Connections
 

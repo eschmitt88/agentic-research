@@ -20,6 +20,7 @@ sources:
   - "[[literature/papers/chen2026repo]]"
   - "[[literature/papers/li2026autorecsys]]"
   - "[[literature/papers/hu2026analyzing]]"
+  - "[[literature/papers/wang2026cost]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -162,6 +163,48 @@ Two refinements follow:
   return the result of the operation. The two harnesses differ in more
   than the tool surface, so this is not a matched ablation. On matched
   Sonnet 4.6, CC cost $0.520 per task against $0.554.
+
+## The failed intermediate call is part of what a script keeps out of context, and in one matched test each failure turn left in the history cost 2–4 points beyond its token count (2026-12-01)
+
+This concept's case has been tokens and dollars. Intermediate results
+that never re-enter the conversation don't have to be paid for again
+([[literature/papers/fan2026empirical]]). Failed calls are the
+intermediates a step-by-step agent emits most often in a long chain: a
+malformed argument, an exception, a rejected action. In that agent each
+one becomes a permanent turn.
+[[literature/papers/wang2026cost]] gives the first matched evidence that
+such turns cost more than their length. In ALFWorld, from the same prefix,
+state and remaining budget, inserting k invalid-action/error turns lowered
+continuation success 2–4 pp more than inserting token-matched neutral
+turns (our arithmetic from Table 1). Deleting the two most recent failure
+turns raised it 14–20 pp, though that arm has no length control.
+
+Our inference for this concept: a retry or probe loop written as a script
+keeps both its tokens and its failure turns out of the model's history.
+Only the final result or a short error summary comes back. That is a
+second reason, beyond cost, for implementation guidance item 4 ("return
+structured results, not transcripts"). A script that dumps its stderr
+back into the conversation puts the failure text back in. For this hub
+the cases are retry-prone steps such as fetching papers, polling jobs and
+probing APIs. Run the retry in the script, and return what succeeded plus
+one line per distinct failure.
+
+The paper also bears on fan2026empirical's capability precondition. For a
+model that cannot express intent in shell, the out-of-interface emissions
+that ended 66% of bash-only runs are failure turns piling up in context.
+Figure 3 of wang2026cost shows the same loop in ALFWorld: one invalid
+action, repeated.
+
+Limits:
+- Nothing in the paper tests scripting. The link is our inference from a
+  history-editing experiment.
+- The evidence is one environment and an ~8B model. The excess is small
+  (about 2–4 pp), does not grow with the number of failures, and is
+  measured against filler, not against keeping useful intermediate
+  results.
+- A script that hides failures also hides them from the model's own
+  diagnosis. This concept's open "debugging surface" question applies to
+  failures most of all.
 
 ## Connections
 
