@@ -155,6 +155,7 @@ sources:
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/wang2026same]]"
+  - "[[literature/papers/aggarwal2026spectest]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4611,3 +4612,56 @@ Limits:
   not public.
 - This hub's metrics.json loops are mostly programmatic. The rule bites
   only where a judge produces the compared number.
+
+
+## Hide the items, not the requirements: hidden tests enforced details the task never states on 23% of a human-screened benchmark, and those tasks make up most of the tail no top agent solves (2026-12-01)
+
+HCE hides the test split and keeps the final scorer out of the loop's
+reach. That hides *which items* are scored. It is not meant to hide *what
+counts as correct*. [[literature/papers/aggarwal2026spectest]] measures
+what happens when a hidden grader also carries requirements the agent was
+never told. SWE-bench's FAIL_TO_PASS tests come from the original fix's
+pull request, and the agent never sees them. A two-judge LLM panel reads
+the issue and the test patch and flags tasks where a reasonable correct
+fix would fail.
+
+- **Common after human screening.** 117 of 500 Verified tasks (23%)
+  were flagged. Verified's 500 were kept from 1,699 by three annotators
+  who rated, among other things, whether the tests may reject valid
+  solutions.
+- **They are the hard tail.** 85% of the 39 tasks no top-30 submission
+  solves are flagged, and 63% of the 82 that 1–50% solve. Together that
+  is roughly 85 of 121 tasks (our arithmetic from rounded Fig. 1
+  percentages). Within each difficulty band, flagged tasks resolve more
+  than 50 points less often. So when a held-out score nears its
+  ceiling, what remains unsolved is increasingly instrument, not
+  capability.
+- **The ranking near the top is set there.** Counting flips on flagged
+  tasks as resolved (an upper bound) reorders 28 of the top 30 Verified
+  submissions, by up to 10 places. At that point the top-end differences
+  measure, in part, who guessed the reference's unstated choices. The
+  paper adds that a pass on such a task means the agent guessed the
+  detail, inferred it from the repository, or recalled it from training.
+  A hidden split does not protect against that recall.
+
+Rule (our inference), for a downstream chain:
+- Every requirement `final_metrics.json` enforces must be stated in, or
+  derivable from, what the loop sees: the brief and the validation
+  evaluator. Only the items are hidden. At chain start, run the
+  spec-and-checks audit (see [[concepts/programmable-evaluator-oracle]],
+  2026-12-01) on the final scorer against the brief, and log the open
+  requirements it lists.
+- If the validation and final scorers differ in what they *check*, not
+  just in which items they score, the validation-to-test gap is partly a
+  spec gap. Report it as such.
+- When a sealed score saturates, read the unsolved items for unstated
+  requirements before reporting the remainder as a capability limit.
+
+Limits:
+- Flags come from LLM judges validated on clear cases (89% recall, 4%
+  false flags). Agreement is lower on the full benchmark (κ 0.61).
+- The link to resolve rates is partly built in. The known-fine
+  validation tasks were chosen as ones ≥ 90% of agents solve, and the
+  prompt was tuned on some of them.
+- Coding unit tests, not ML-research metric scorers. The contamination
+  route is the paper's hypothesis, not a measurement.

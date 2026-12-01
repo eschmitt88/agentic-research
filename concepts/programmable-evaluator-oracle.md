@@ -90,6 +90,7 @@ sources:
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/wang2026same]]"
+  - "[[literature/papers/aggarwal2026spectest]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2089,3 +2090,70 @@ Limits:
   "unchanged ranking" is unlikely to be resolved.
 - The wording control and missing-verdict checks are in a supplement
   that is not public.
+
+
+## Reading only the brief and the checks, with no reference, a judge found tests that reject valid fixes at 89% recall and 4% false flags; relaxing what it flagged would add up to 12 pp and reorder 28 of 30 submissions (2026-12-01)
+
+"Eight benchmark audits" (2026-11-24) found that graders reject valid work
+more often than they pass shortcuts, and asked for a correct-but-different
+submission in the preflight. Its blind-solve form was proposed but never
+run, and no score effect was measured.
+[[literature/papers/aggarwal2026spectest]] measures both for one defect
+class, zhu2026benchmarks's C2 ("a requirement the prompt never states"),
+on SWE-bench Verified and Pro unit tests.
+
+- **The probe needs neither a reference nor execution.** The judge gets
+  what the agent was told plus the graded test patch. It lists every
+  requirement the tests impose, marks each as stated, settled by
+  convention, or open, and names a reasonable correct fix that violates
+  each open one. On a held-out split it flagged 100/112 known-
+  overspecified tasks and 4/94 known-fine ones, against targets fixed
+  before the split was scored. It cost about $0.07 per task for two
+  judges (our arithmetic, Table 14).
+- **The panel's operating point is its strictest judge.** A task is
+  flagged only if both judges score ≥ 3. Claude Opus 5.5 alone gave the
+  panel's exact numbers on the test split. GPT-6.1 Sol alone flagged 18%
+  of the fine tasks at 94% recall. Min-aggregation over a cross-vendor
+  pair did not lower the false-flag rate below the better judge. It
+  only labelled disagreements "uncertain". This fits "A judge is only
+  admissible against a stated operating point": state each judge's
+  operating point; a vendor pair is not a calibration in itself.
+- **The defect is common after human screening, and it moves scores.**
+  23% of Verified and 35% of public Pro are flagged. On 108 flagged
+  Verified tasks, 61% of 2,186 failed top-30 patches pass after an LLM
+  loosens only the flagged requirement. A forced loosening of unflagged
+  tasks flips 29%, and 96 of those 120 flips come from five tasks.
+  Counting every flip adds 33–60 tasks per submission (6.6–12 pp), and
+  28 of 30 change rank. The paper calls this an upper bound.
+- **The repair has the same blind spot this page warns about.** A relaxed
+  test is accepted if the unfixed code still fails, the reference
+  passes, and every patch that passed before still passes. That is
+  null-fails plus known-good. No constructed wrong answer is run. In
+  four of the five control tasks that drove most control flips, the
+  inspected patches missed a related case the removed requirement
+  covered. The relaxed pylint test would also pass a wrong path like
+  `/tmp/pylint`. Loosening a check is an evaluator change, and it needs
+  the permissive-direction probe as much as a new evaluator does.
+
+Rule (our inference), for a downstream evaluator that gates a loop:
+- Before freezing it, give a model the agent's brief and the evaluator's
+  checks, not a reference solution, and ask the STCG question. Every
+  requirement marked open is either written into the brief or loosened.
+  This is the cheap, reference-free stand-in for the known-good half of
+  the preflight that ML-research tasks lacked.
+- When loosening a check, re-run the do-nothing and constructed-wrong
+  probes as well as the reference.
+
+Limits:
+- Validated on clear cases: expert-flagged positives, and negatives that
+  ≥ 90% of agents solve. Judge agreement drops from κ 0.82 there to
+  0.61–0.62 on the full benchmarks, and the Pro false-flag rate is
+  unmeasured.
+- The relaxer is the same model as the judge that decides the panel, and
+  it reads the findings. A no-findings run still separates the groups
+  (49% vs 0% flips), but that does not rule out the same model agreeing
+  with itself.
+- Coding unit tests only. A metric script for an ML task has fewer
+  asserted literals. The open-requirement question still applies to its
+  file formats, column names and thresholds (our inference).
+- Two-author preprint, code released; credibility 3.
