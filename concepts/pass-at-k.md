@@ -50,6 +50,7 @@ sources:
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/chen2026pro2]]"
   - "[[literature/papers/zhang2026what]]"
+  - "[[literature/papers/bounite2026attributing]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1091,3 +1092,70 @@ Limits:
   that enforces pass@k reporting yet. It is a recommendation backed
   by literature, not an enforced rule. Graduate to `active` when a
   downstream project successfully runs the protocol end-to-end.
+
+
+## A run identical at its pinned seed changed up to 17% of its verdicts at the next seed, a sort order fixed once in code moved the score 18.8 points, and a 4.8-point effect separated only under the same keys in both arms (2026-12-01)
+
+The A/A rules above (11-17, 11-24, 11-30) measure state that a rerun
+redraws. [[literature/papers/bounite2026attributing]] measures state that a
+rerun cannot redraw. The setting is Agent Security Bench (400 cases), seven
+open-weight agents (8B–70B) and deterministic vLLM serving.
+- **A deterministic rerun is an A/A of zero.** On one serving instance, a
+  same-seed rerun changed 0 of 400 verdicts for every agent. Two Python
+  hash seeds changed 2.3–14.2% on average and up to 17.0%, while the ASR
+  moved at most 5.0 points because the flips cancelled (Table 5). One agent
+  changed 7.0% of its verdicts at an identical ASR. The seed's only path is
+  the order in which a `list(set(...))` shows the tools. Comparisons where
+  the order happened to match never differed (0 of 5,439). Pinning the seed
+  makes the run reproducible at one value of a variable it still depends on.
+- **A choice fixed once in code is never sampled.** Sorting the tool list
+  instead of reverse-sorting it raised the ASR of three of seven agents by
+  6.5–18.8 points (Table 7). For one agent, 84 of 93 changes went the same
+  way, because attacker tools are CamelCase and sort first. That flipped a
+  0.4-point gap between two agents to 12.6. Rerunning k times at k seeds
+  repeats the same sort, and averaging cannot remove a one-directional
+  bias.
+- **The serving instance is a variable too.** Two vLLM instances with
+  identical flags differed on 116 of 397 verdicts at the same seed. For one
+  agent, the instance moved more verdicts (13–16%, our arithmetic) than the
+  seed did (9.5%).
+- **Matched keys are the remedy for small effects.** The paper orders each
+  case's items by an HMAC of a recorded per-case key and runs both arms
+  under the same eight keys. A defense effect of −4.5 or −1.8 points
+  depending on the seed came out −4.8 under eight advance-fixed keys,
+  lower under all 8 (Holm p = 0.016). Disjoint keys per arm added a chance
+  key-set difference of 1.6 points: −3.21 = −4.83 + 1.62. A global seed
+  also correlates cases: null-pair ASR variance was 1.7× the
+  independent-case prediction, and 0.9× under per-case keys. A
+  case-independent test is overconfident under a global seed.
+- **A worst-case margin.** An effect is credited only if it beats the
+  summed influence of both arms at both measured states. That refused
+  every planted effect up to 10 points for the noisiest agent, and a
+  confirmed real one. Influence also grew 1.5–2.3× with more seeds, so a
+  two-seed margin is a lower bound.
+
+This extends wang2026harness's "compare arms inside one interleaved
+collection" (11-24) from collections to keys.
+
+Rule (our inference):
+- Before an arm comparison, list the state no claim mentions: seeds,
+  file, glob and data order, the order candidates are shown to an LLM
+  ranker or judge, the serving instance or GPU, and the crash rule.
+- Derive each model-facing order from a recorded per-item key, not from a
+  set, a glob or a name sort.
+- Run both arms under the same keys, on one instance or after an exact
+  same-state repeat on each.
+- Record a harness hash per run and check that compared runs share it.
+  The paper found 4 of 229 runs that did not.
+  [[literature/papers/wong2026evaluating]]'s start-state hash is the same
+  check.
+
+Limits:
+- Agent-security verdicts on small open models. Llama-3.1-8B supplies the
+  largest numbers, and the 8–9B Qwen agents moved only 1.5–3%.
+- The seed mechanism is ASB's set merge. AgentDojo exposes 35 of 726
+  cases, InjecAgent none.
+- Through production APIs, rerun noise (8–14%) hides the seed entirely.
+- Seeded training noise in ML loops is not measured here.
+- One confirmatory test (one agent, one defense). Keys were not publicly
+  committed before the runs.

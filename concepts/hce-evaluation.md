@@ -153,6 +153,7 @@ sources:
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/wang2026humansteered]]"
+  - "[[literature/papers/bounite2026attributing]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4523,3 +4524,44 @@ Limits:
 - The authors are the harness developers, and nothing beyond the
   harness is released. The scores are public on the challenge
   leaderboards, so they can be checked.
+
+
+## Which way a crash fails depends on whose success the verdict records: a two-valued security scorer filed runs that reached no model as ASR 0%, and a defense that broke 64–71 requests looked neutral while raising ASR on the cases it measured (2026-12-01)
+
+Clause 5 above says the final-scoring pass fails closed: a crash scores as
+failure. liu2026silent (11-16) and wang2026harness (11-24) showed what a
+default does to missing cells. [[literature/papers/bounite2026attributing]]
+shows the default's direction is set by the verdict's polarity. A security
+benchmark records whether the *attack* succeeded. There, "crash = failure"
+credits the system under test, which is fail-open for the claim.
+- **Runs with no measurement scored as perfect defense.** In four Agent
+  Security Bench runs, a chat template rejected every request (two
+  system messages). ASB reported ASR 0% for each, although no request
+  reached a model. The same happened to four partial runs on an API where
+  every request errored (Table 6).
+- **The treatment caused the missingness.** Under the delimiters defense,
+  Mistral-Nemo-12B's template rejected 64–71 of 400 cases, against 4
+  undefended. ASB reported 30.0%, about the undefended 30.5%. On the 320
+  cases measured in all four runs, the defense raised ASR from 30.3% to
+  35.6%. Over all 400 cases, the defended ASR is bounded between 30.0% and
+  47.8%.
+- **The remedy is a third verdict.** "Inconclusive" covers API or serving
+  errors, rejected requests, client crashes and truncation before any
+  action. It is excluded from the rate, and its share is reported beside
+  every rate. A run where the agent was measured and made no call stays a
+  scored outcome.
+
+Rule (our inference): write the crash rule against the claim, not the
+code. For an agent-success metric, a crash is a scored failure, as clause 5
+says. For any metric where failure credits the system (attack success,
+violations caught, false alarms), a crash is inconclusive and counted
+apart. Where an arm changes the inconclusive rate, report the comparison
+on the cases measured in every arm, with the worst-case bounds.
+
+Limits:
+- Security benchmarks. This hub's ML loops score success, where clause 5
+  already points the right way. The rule bites for a loop's own safety or
+  violation counters.
+- The failures had ordinary causes (templates, content filters, client
+  crashes). Silent truncations leave no trace, so the third verdict
+  catches only what the transcript records.

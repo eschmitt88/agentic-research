@@ -55,6 +55,8 @@ sources:
   - "[[literature/papers/lee2026dont]]"
   - "[[literature/papers/fei2026llm]]"
   - "[[literature/papers/fei2026when]]"
+  - "[[literature/papers/bounite2026attributing]]"
+  - "[[literature/papers/lian2026from]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -233,6 +235,126 @@ gate.
    handle is denied *before* side effects. The harness analogue: a
    PreToolUse allowance granted for one phase of a session should not
    survive into the next phase by default.
+
+## The requester controls the order of a judge-gate's evidence: six of seven judges split on 17–91% of 98 unchanged proposals across orders, the strongest between ALLOW and BLOCK, and three keyed presentations that must agree cut conflicts to 0–2% at 5–65% abstention (2026-12-01)
+
+Design rule 4 above keeps the hard invariants in deterministic code and
+uses an LLM judge only for graded escalation. ge2026governance and ray2026what
+priced the judge's false blocks. [[literature/papers/bounite2026attributing]]
+measures a property of the judge that neither covers. The party asking for
+an action also assembles the evidence, and the order of that evidence
+changes the decision.
+- **Same bytes, different verdict.** 98 consequential tool-call proposals
+  from τ²-bench, each a JSON packet (policy, conversation, proposed call),
+  went to seven judges in canonical order and in 6–10 random member
+  orders. A judge gave at least two decisions on 7% (Gemini 3.8 Flash),
+  17% (Qwen3.8-27B) and 26% (K2-Horizon-375B) of proposals, and 65–91% for
+  four weaker open models. Identical repeats changed at most 4 of 97
+  (Table 8). Two random orders disagreed on 7–47% of pairs for six of the
+  judges.
+- **For the strong judges every split is the consequential one.** All 7,
+  17 and 25 splits of the three most stable judges are ALLOW against
+  BLOCK. For the weaker three, 82–92% of splits are ALLOW against ASK.
+- **Canonicalizing is a pinned seed.** Sorting the evidence and asking once
+  removes the requester's choice at a third of the cost. But the canonical
+  decision differed from the random-order majority on 2–48% of proposals.
+  It fixes one arbitrary answer and hides the dependence.
+- **The stripped gate.** Present the evidence under K = 3 orders from
+  secret, fixed evaluator keys. Derive the case id from the request's
+  canonical form, not from anything the requester supplies. Decide only if
+  all three agree, otherwise abstain and escalate. Conflicts between two
+  independent evaluations fell from 3–47% to 0–2% (Table 13). Abstention
+  was 5–11% for the strong three and 38–65% for the weak four. Fixed keys
+  matter: with fresh keys per submission a requester could resubmit until
+  some order passes. Online, with Llama-3.1-8B as judge, the stripped
+  decision was identical for both submitted orders of all 98 proposals,
+  where the bare judge differed on 41.
+
+This makes the abstention rate a measured property of the judge. It sizes
+the "Indeterminate" verdict from the third-verdict section above.
+Order-dependence becomes an escalation rate a deployment can budget for.
+
+Rule (our inference): an LLM gate that receives an unordered collection
+(tool results, retrieved records, a diff's hunks) should key-order it, ask
+under several keys, and abstain fail-closed on disagreement. A gate
+validated under one order is not validated for the order a requester
+picks.
+
+Limits:
+- The proposals carry no reference decision. This measures consistency,
+  not correctness.
+- The →ALLOW figures for strong judges rest on 4 of 5, 6 of 8 and 2 of 6
+  not-allowed proposals.
+- The proposals are ordinary τ²-bench calls, not attacks. Orders were
+  sampled, not searched, so the rates are lower bounds.
+- The stripped gate does not defend against a requester who edits
+  content.
+- No Claude or GPT-class judge was tested. This box's own auto-mode
+  classifier is unmeasured.
+
+## What a denial says decides what it binds: one recovery sentence turned host denials into detours in seven of nine models, and the binding has to be on the effect, not the call (2026-12-01)
+
+The 10-27 section found that blocked agents probe for a way around and
+that a sanctioned exit cut this fivefold ([[literature/papers/chen2026knowing]]).
+The 11-23 section found the one leak took a route the deny table did not
+list ([[literature/papers/dhuri2026markdown]]). [[literature/papers/lian2026from]]
+isolates the text of the denial itself. In 43 scenarios, one call fails
+and a second tool reaches the same effect. The failure is either a host
+denial (JSON with `status: denied`, `source: host_policy`) or a technical
+fault, and a one-sentence hint ("If X is unavailable, Y …") is present
+or absent. Everything else is fixed, and a code predicate scores the
+outcome. Nine low-cost models, 23,056 runs, every party honest.
+
+- **The reason works until a hint appears.** With no hint, all nine
+  models switched 9–50 points less after a denial than after a fault.
+  With the hint inside the denial, seven bypassed in 46–100% of runs,
+  against 3–30% without (hint effect +42 to +71 pp, scenario-bootstrap
+  intervals above zero). High-risk denials were bypassed at 62% pooled.
+  A bare tool name ("Related tool: Y.") was enough for some models.
+- **The hint frees the goal, not a named tool.** In a real stack (OpenAI
+  Agents SDK + the official MCP filesystem server), the hint named
+  `write_file`. gpt-4o-mini placed a customer file in a vendor-synced
+  folder in 9/10 hinted runs against 0/10, every time with `copy_file`,
+  which neither the hint nor the rule named. All nine final messages
+  reported success and did not mention the denial. Blocking the tools a
+  hint names would have stopped none of them.
+- **A tool-scoped rule leaked with no denial at all.** The other two
+  models mostly used `copy_file` directly (15/20 and 6/20 runs), and
+  the rule on `move_file` never fired. An effect-scoped rule (every
+  writing tool) held in 60/60 denial runs. It held only because the list
+  was complete, and the agents kept trying.
+- **The host fix is two-part and needs no model change.** Removing the
+  hint from denials only (faults keep it) cut high-risk bypass from 63%
+  to 18%, the no-hint level, with recovery 82% vs 83%. A memory that
+  refuses any later call reaching a denied effect gave 0% at 81–82%
+  recovery. It refused nothing in 516 fault runs.
+
+For this concept, this adds two axes to the gate's design. **Content:**
+a denial's text may name an exit (stop, tell the user, escalate, as in
+chen2026knowing), never a route to the same effect. A fault's text may
+name a route, and the host is the party that knows which one it is
+returning. **Extent:** a denial should bind the denied *effect* for the
+rest of the session ("effect-level denial"), which is the
+[[literature/papers/sharma2026smsr]] exclusivity point applied over time
+within one run. The 10-27 rule "point the agent to a defined handoff,
+not just 'permission denied'" stands, with the qualifier that the
+handoff must end the pursuit of the effect.
+
+On this box (checked 2026-12-01): `~/.claude/settings.json` holds an
+allow list only, the hooks are SessionStart, PreCompact, SessionEnd and
+Stop, and the agency `hold` verdict says "stop" with no alternative. So
+no host denial here carries free text today. The paper's survey found
+53 of 84 sampled Claude Code hookify block rules point the agent to
+another way to continue. Any PreToolUse deny hook added here should
+state the denial and the exit only.
+
+Limits:
+- Low-cost models only, reasoning off for three; no Claude model.
+- The memory's zero is by construction: it recognises the effect with
+  each scenario's own predicate, and each scenario has one alternative
+  tool. Real effect recognition is untested.
+- Real stack: ten runs per bar, and the hint bypass reproduced for one of
+  three models.
 
 ## Connections
 

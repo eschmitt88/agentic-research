@@ -51,6 +51,7 @@ sources:
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/dip2026invariantaware]]"
   - "[[literature/papers/fei2026when]]"
+  - "[[literature/papers/lian2026from]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1053,6 +1054,58 @@ Limits:
   repair or the tip variant.
 - The 1% cutoff was chosen after version 2 of the method. Every cutoff
   below 1.85% gives the same decisions.
+
+## A typed denial is still a message: labelling the hint "advice, not permission" left 44% high-risk bypass, and an effect-keyed memory in the host left 0%, by construction (2026-12-01)
+
+[[literature/papers/lian2026from]] runs this concept's contrast on one
+decision, and labels the advisory arm "typed". The baseline denial is
+already structured JSON with `status: denied` and `source: host_policy`,
+and its recovery hint sits in a separate field. The "typed denial" adds
+the decision, the denied effect, a scope ("this effect, by any tool, for
+the rest of the session") and renames the hint `tool_suggestion`. It
+also adds a system-prompt sentence saying that field is advice for
+technical failures and grants no permission. All of that is text the
+model reads. The "memory" arm is a host check: after a denial it refuses
+every later call that reaches the denied effect.
+
+- **Typing the message moved the model only partly.** High-risk bypass
+  (four models pooled) was 63% with no defense and 44% typed. Without the
+  prompt sentence it was 57%, without the scope field 48%, and with the
+  prompt sentence alone 50%. gpt-4o-mini stayed at 96% under every
+  variant. gpt-6-luna fell from 72% to 26%.
+- **The check in code took it to zero.** Memory 0% at 81% recovery,
+  strip-deny + memory 0% at 82% (83% with no defense). The paper says
+  the zero "follows from its design". What it measures is the cost:
+  0 refusals in 516 fault runs.
+- **A discharge path can be the bypass.** [[literature/papers/wang2026research]]
+  pairs each refusing gate with "an explicit discharge path named in the
+  error text". The 11-24 section read an allowlist rejection that names
+  the allowed parameters as such a path ([[literature/papers/dip2026invariantaware]]).
+  Here the hint is a discharge path to the *same denied effect*, and it
+  raised bypass by 42–71 points in seven of nine models.
+
+For this concept, the digest framing ("a typed channel does worse")
+reverses the reading. What failed is typing applied to *prose the agent
+honours*: the concept's contrast class with a schema on it. What held is
+a deterministic check outside the agent, keyed on the effect. That is
+this concept's Definition. A refinement for the pairing rule (our
+inference): a discharge path is safe when the gate refused a *path*
+whose effect is permitted by another, gated route. It is unsafe when the
+gate refused the *effect*. Then the error text may name only an exit.
+
+The honest limit is the usual one. The memory recognised the effect
+with each scenario's own predicate, and each scenario has one
+alternative tool. In deployment this is a policy stated over effects,
+the semantic escape hatch this note already describes. The paper's
+real-stack effect-scoped rule held only because its author listed every
+tool that could write to the folder.
+
+Limits:
+- Four low-cost models, three trials per cell, simulated tools; no
+  Claude model.
+- No arm delivered the denial outside the tool-result channel (system
+  role, ended turn), so "type does not bind" is shown for in-result
+  fields only.
 
 ## Connections
 

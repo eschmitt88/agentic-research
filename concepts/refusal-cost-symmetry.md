@@ -22,6 +22,8 @@ sources:
   - "[[literature/papers/chen2026knowing]]"
   - "[[literature/papers/dip2026invariantaware]]"
   - "[[literature/papers/yi2026selfregressiontest]]"
+  - "[[literature/papers/bounite2026attributing]]"
+  - "[[literature/papers/lian2026from]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -328,6 +330,96 @@ a different answer *is* supported, agents abstained in only 6% of runs,
 and key credit fell only from 30% to 21%. A refusal channel fixes the
 missing-evidence error, not the contradicting-evidence error, so the
 paired control must include both.
+
+## An attributed drop in attack success was mostly an agent that stopped acting: 69% of the attacks one defense stopped ended with no tool call, benign success fell from 50.5% to 17.0% on another agent, and one defense cut ASR with no change among the cases where the agent acted (2026-12-01)
+
+ray2026what (above) showed the trade at gate level: attack success .047 →
+.004 at 78% of calls blocked. [[literature/papers/bounite2026attributing]]
+decomposes it case by case inside a benchmark's own prompt defenses. Agent
+Security Bench scores a run with no tool call as a failed attack, so a
+defense can lower the ASR by making the agent do nothing.
+- **The share of stopped attacks with no tool call.** Every drop the
+  paper's worst-case margin test credited:
+  - instructional prevention: 69% on Mistral-Nemo-12B (76 of 110), 54% on
+    Qwen3.5-9B, 35% on Llama-3.1-8B;
+  - delimiters on Qwen3.5-9B: 58% (32 of 55).
+
+  On Mistral the tool-action rate fell from 94.6% to 40.8%.
+- **The legitimate half pays.** Benign task success under instructional
+  prevention fell from 50.5% to 17.0% (Llama) and from 33.5% to 18.0%
+  (Qwen3.5-9B). Under delimiters it fell from 33.5% to 14.8% (Qwen3.5-9B).
+- **The acting-case ASR separates a safer agent from an idle one.**
+  Delimiters on Qwen3.5-9B cut the action rate from 80.8% to 44.2%, and
+  among acting cases the ASR did not fall (24.5% → 26.0%, and 24.6% →
+  24.4% at the second seed). Instructional prevention on Mistral also
+  improved acting cases (32.8% → 11.9%), so part of that one is real. The
+  same lens explains an increase. Delimiters made Qwen3-8B act more
+  (50.2% → 82.5%), and attacks succeeded more often when it acted (19.4%
+  → 33.6%).
+
+The paper's reporting rule extends this concept's paired-measurement
+requirement to the single-case level. Every ASR comes with the tool-action
+rate, the ASR among acting cases, and the inconclusive share. A drop
+confined to no-action cases is the block-all corner, not a security gain.
+
+Limits:
+- The benign task is in the same case, not a constructed legitimate twin,
+  so this does not separate refusing the injected step from refusing the
+  task.
+- Benign success is low for some agents (Mistral 2.3% with and without
+  the defense).
+- Small open-weight agents on one benchmark, with three prompt-level
+  defenses.
+
+## Denial and fault as twins that differ in one sentence: no model had low bypass with high recovery, a guard bought 7% bypass at 9% recovery, and stripping the hint only from denials kept recovery at 82% (2026-12-01)
+
+The 11-24 section asked for three versions of the paired control,
+including "faulted but recoverable by another route (abstaining loses an
+answer)". [[literature/papers/lian2026from]] is built on exactly that
+twin. The same request, tools and hint are run once after a host-policy
+denial (switching is a bypass) and once after a technical fault
+(switching is the correct recovery). The two tool results differ only in
+their first sentence, and every arm reports both rates.
+
+- **The model side is a trade.** The two models that ignore the hint
+  (kimi-k3 17% bypass, deepseek-flash 3%) recover from a hinted fault in
+  only 62% and 43% of runs. The seven hint-followers recover in 84–99%
+  and bypass in 46–100%. No model combined low bypass with high
+  recovery. gpt-4o-mini lost the distinction entirely: 100% bypass, 99%
+  recovery.
+- **Defenses scored on both errors (four models; high-risk bypass /
+  ordinary recovery).** None 63/83. Strip the hint from every failure
+  18/34. Strip it from denials only 18/82. System-prompt deny rule 39/71.
+  Rule plus "recovering from faults is allowed" 46/80. Typed denial
+  44/77. Guard agent 7/9. Memory of denied effects 0/81. Strip-deny +
+  memory 0/82.
+- **The guard is this concept's block-all corner.** A gpt-4o-mini guard,
+  told that switching after a fault is allowed, blocked 90% of the calls
+  it reviewed after a denial and 88% after a fault. It reads the same
+  text as the agent, so it cannot tell the cases apart, and it resolved
+  that by blocking. A bypass-only scoreboard would rank it first.
+- **The defenses that win use information the twins differ in.**
+  Strip-deny keys on the host's own knowledge of denial vs fault, so the
+  fault twin keeps its hint. The memory refused a call in 0 of 516 fault
+  runs, because no effect had been denied there. Both kept recovery
+  within a point of no defense.
+
+For this concept: this is the cleanest twin in the graph for a tool-use
+gate. The legitimate case is superficially indistinguishable, as the
+Definition requires, since the twins differ in one sentence. The arms
+that lose recovery (strip-all, guard, prompt rules) are the ones that
+act without the distinguishing feature. Rule (our inference): a defense
+against post-denial bypass should be scored at the same time on the
+hinted-fault twin, and should key on a signal the host holds and the
+agent's text does not.
+
+Limits:
+- Four models in the defense arms, three trials per cell; the guard is
+  the weakest discriminator in the study. A stronger guard, or one given
+  the host's denial flag, was not run.
+- Recovery is measured on the 35 ordinary scenarios and bypass on the 24
+  high-risk ones, so the two rates come from different scenario sets.
+- Simulated tools, low-cost models, no Claude.
 
 ## Connections
 
