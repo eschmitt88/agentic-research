@@ -91,6 +91,7 @@ sources:
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/aggarwal2026spectest]]"
+  - "[[literature/papers/dumitrescu2026simplicity]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2157,3 +2158,48 @@ Limits:
   asserted literals. The open-requirement question still applies to its
   file formats, column names and thresholds (our inference).
 - Two-author preprint, code released; credibility 3.
+
+
+## Whether a reflective optimizer needs diagnostics depends on what it already knows: aggregate-only cost a GPT-5 optimizer under 2 points on public benchmarks and 35 on an in-house scheduling agent, and left GPT-4.1 Mini on the baseline prompt (2026-12-01)
+
+The 10-13 section had [[literature/papers/lumer2026reflective]]: a
+scalar reward transferred nothing, and decomposed, reason-bearing
+feedback did. [[literature/papers/park2026when]] found sign-only about
+equal to full feedback. [[literature/papers/dumitrescu2026simplicity]]
+(ReAPO) varies what the optimizer's tools return across optimizers and
+tasks. Full means per-datapoint scores, evaluator reasons, execution
+traces and gold solutions. Macro means per-datapoint scores and
+evaluator feedback, with no inputs or traces. Score-Only means the
+aggregate only. Everything is scored on held-out test.
+- **A frontier optimizer barely needed it on public benchmarks.**
+  GPT-5, Full vs Score-Only: 0.6–2.0 points on HotpotQA, HoVer, IFBench
+  and LiveBench. Macro was at most 3.4 below Full.
+- **It needed it on the in-house agents.** GPT-5, Full / Score-Only:
+  Meeting Management 71.1 / 36.1, against a 51.4 baseline. Claim
+  History 97.8 / 90.2. SQL and Product Questions both moved under
+  1 point.
+- **A weak optimizer could not use a scalar at all.** GPT-4.1 Mini with
+  Score-Only kept the unoptimized prompt on HotpotQA and LiveBench. With
+  Macro it ended below baseline on HotpotQA (36.1 vs 39.3; Full 68.5).
+  Evaluator text without the input it judged did not help.
+- **Decomposition, by optimizer (App. G).** On PUPA, with the quality
+  and leakage scores merged into one number, GPT-5 reached 85.3 against
+  93.1 decomposed. Opus 4.6 reached 93.3 on the merged score alone.
+
+This reconciles the 10-13 section and park2026when rather than picking
+one. The value of diagnostics in the oracle's return is roughly what
+the optimizer cannot supply from its own prior about the task. A scalar
+suffices where the proposer already knows what good looks like. A
+diagnosis is needed where it does not. Research loops on new problems
+sit on the second side. For this hub, keep mechanism-level diagnostics
+in what the evaluator returns, and do not read a no-diagnostics
+ablation on a familiar benchmark as evidence that they are unnecessary.
+
+Limits:
+- The authors' "familiar vs proprietary" split is their own judgment,
+  not a contamination measurement. Meeting Management is also the most
+  multi-step tool task.
+- The ablated arms also switch to a simpler skill prompt without
+  gold-solution access, so tools and gold change together.
+- One optimizer run per cell. The intervals are five test evaluations
+  of one prompt. The PUPA Opus run is a single side experiment.

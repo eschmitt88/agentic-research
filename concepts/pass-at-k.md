@@ -51,6 +51,7 @@ sources:
   - "[[literature/papers/chen2026pro2]]"
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/bounite2026attributing]]"
+  - "[[literature/papers/dumitrescu2026simplicity]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1159,3 +1160,47 @@ Limits:
 - Seeded training noise in ML loops is not measured here.
 - One confirmatory test (one agent, one defense). Keys were not publicly
   committed before the runs.
+
+
+## In optimizer comparisons k must count optimizer runs: a paper whose headline warns that single runs mislead reports five test evaluations of one optimized prompt per cell, and shows no reversal (2026-12-01)
+
+The 11-24 build section said that when an agent builds an artifact, k
+counts builds. The 11-23 section of [[concepts/hce-evaluation]]
+([[literature/papers/zeng2026resolution]]) priced the two terms: σ is
+one artifact re-evaluated, τ is artifacts from independent optimizer
+runs, and τ reached 12.3 pp.
+[[literature/papers/dumitrescu2026simplicity]] (ReAPO vs GEPA, NeurIPS
+2026) is a worked example of reporting only σ. Its abstract says that
+"single-run evaluations on small benchmarks can give a misleading
+picture of relative performance". It reports "95% CIs over five runs"
+throughout. The released repo says what a run is: each number evaluates
+one prompt version on the test split five times at temperature 1.0.
+Appendix M lists one prompt per cell.
+- **Every method in every cell is one optimizer run.** The GPT-4.1 Mini
+  GEPA and MIPROv2 cells are the prompts GEPA's authors released. The
+  intervals therefore bound how much one artifact's score moves. They
+  do not bound how much the method's output moves.
+- **The ranking-reversal claim has no exhibit.** No table compares
+  single runs with means or shows a flip. The support is that many
+  intervals overlap.
+- **Where the unmeasured term shows.** The paper notes in passing that
+  Claim History's misdiagnosis appeared "in several independent
+  optimization runs". So repeat runs existed for at least one cell, and
+  their spread is not reported. GEPA's single GPT-5 AIME run scored below
+  the unoptimized prompt (44.7 vs 46.7). That is a τ draw, read as a
+  method result.
+
+Rule (our inference): for an optimizer, a builder or any loop that
+produces an artifact, "n runs" must say whether it counts re-evaluations
+or re-optimizations. Only the second supports a method ranking. When a
+note cites such a comparison, record both counts. If only σ is
+reported, treat non-overlapping intervals as an upper bound on
+confidence. At zeng2026resolution's τ, the 2–19 point gaps here need
+several optimizer runs per method.
+
+Limits:
+- This is a reading of the paper and its REPRODUCING.md, not a
+  re-analysis. Per-round workspaces may hold repeat runs not shown in
+  the tables.
+- Test evaluation at five repeats does tighten σ, which most papers in
+  zeng2026resolution's survey did not report at all.

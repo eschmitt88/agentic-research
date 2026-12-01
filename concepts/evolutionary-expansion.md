@@ -51,6 +51,7 @@ sources:
   - "[[literature/papers/zeng2026resolution]]"
   - "[[literature/papers/wang2026between]]"
   - "[[literature/papers/du2026critic]]"
+  - "[[literature/papers/dumitrescu2026simplicity]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -981,3 +982,52 @@ Limits:
 - Whether MCTS over experiment trees meaningfully outperforms flat
   evolutionary sampling at realistic compute budgets is an open
   empirical question — candidate for a downstream experiment.
+
+
+## One ReAct lineage tied GEPA's Pareto pool on held-out prompt benchmarks at 2.5–7.8× fewer configured rollouts and won 3 of 4 budget-matched agent tasks; the pool won where an early edit had to be undone (2026-12-01)
+
+The 11-03 and 11-24 sections found one-incumbent loops competitive with
+population harnesses, at one run per cell, scored on the selection
+signal. [[literature/papers/dumitrescu2026simplicity]] (ReAPO) brings the
+comparison to prompt optimization, with held-out test splits and five
+test evaluations per cell. ReAPO keeps one prompt lineage. A ReAct agent
+reads traces, edits and keeps or reverts for R = 5 rounds, and code
+returns the best round on train. GEPA keeps a Pareto pool selected on
+validation.
+- **Ties, then wins with a stronger proposer.** With GPT-4.1 Mini as
+  optimizer, all six public-benchmark intervals overlap with GEPA's.
+  With GPT-5, ReAPO wins HoVer (59.1 vs 54.6), AIME (54.0 vs 44.7) and
+  PUPA (93.1 vs 91.1) and ties three. Over all 29 head-to-heads in
+  Tables 1–5: 11 ReAPO wins, 2 GEPA wins, 16 overlaps (our arithmetic).
+- **The saving is a budget ratio.** GEPA's published budget (train plus
+  validation) against ReAPO's 6×train: 23,619 vs 4,512 rollouts,
+  $64.5 vs $17.4, 20.5 h vs 5.3 h. No run lowers GEPA's budget. On five
+  enterprise tool agents the budgets are about matched (5× vs 6×train).
+  There ReAPO won Meeting Management (+15.9), Product Questions (+19.3)
+  and SQL (+4.1), and lost Claim History (−10.1). Neither method could
+  improve the fifth task.
+- **Where the pool paid (App. I).** Claim History: a round-1 "return
+  JSON" edit kept episodes from ending through the required submit tool.
+  Every later round inherited it, and GEPA's pool routed around it. A
+  harness change that forces the final tool call took the same ReAPO
+  prompt from 80.2 to 94.4, past GEPA's 89.6. PUPA: rounds solved
+  partly disjoint examples, and one lineage could not keep both. These
+  are the two failure modes a population exists for: lock-in after an
+  early error, and losing complementary candidates.
+
+For this concept: a population is not the default. A strong proposer that
+reads traces and keeps one incumbent matched it here at about a quarter
+of the cost. The population earned its cost when an early accepted edit
+was wrong in a way the proposer could not see. Here that was an
+interface contract missing from its feedback. Our inference: the cheaper
+fix is to put that contract in the harness or the feedback, not to keep
+a pool.
+
+Limits:
+- One optimizer run per cell for both methods. The intervals cover
+  evaluation noise only (5 test evaluations of one prompt). The GPT-4.1
+  Mini GEPA cell is the prompt GEPA's authors released.
+- Information channels differ by design: GEPA has hand-written
+  feedback functions, ReAPO has traces and gold solutions.
+- Prompt optimization of fixed pipelines, not research loops. Industry
+  authors, partly on their own tasks. Code and prompts are released.
