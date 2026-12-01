@@ -48,6 +48,7 @@ sources:
   - "[[literature/papers/jayaram2026how]]"
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/xu2026recurscibench]]"
+  - "[[literature/papers/chakraborty2026stunbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -289,6 +290,78 @@ Limits:
   retrieved is not described.
 - One backbone. No arm with the lesson deleted.
 - The rule's text is paraphrased in the paper, not quoted.
+
+## Usage records in the description index crowded out what had none: held-out routing fell from 0.534 to 0.278 while labelled queries stayed level, and a second index with reserved slots recovered most of it (2026-12-01)
+
+This concept's retrieval evidence has been about which stored records
+to serve and how many. [[literature/papers/chakraborty2026stunbench]]
+measures a different failure. When one similarity index holds two kinds
+of record, the kind that resembles the query wins slots whether or not
+it is about the right item. A tool router indexes tool descriptions.
+Experience sharing adds past user requests about each tool to the same
+index. On a split where 172 tools have no experience at all, those
+requests push the unused tools out of the five candidates. The authors
+call this crowding.
+
+- **Size.** Under Jina-v2 with a Llama-3.1-8B reranker, held-out
+  routing accuracy was 0.534 from descriptions and 0.278 ± .006 with
+  pooled experience added (tool-clustered CI on the loss
+  [−30.8, −20.6]). Labelled queries were level, 0.524 vs 0.528.
+  Held-out recall@5 fell with dose: 0.689 with no experience, 0.493
+  with one client's, 0.333 with five clients'.
+- **It is a retrieval loss, not a reading loss.** Crossing candidate
+  source with what the reranker reads: the index moved held-out
+  accuracy by about 24 points and the rendering by 0.7. At a depth of
+  200 distinct tools, the shared index still reached the held-out gold
+  tool for only 0.558 of queries, against 0.961 for descriptions.
+- **Why.** The nearest experience entry, which is about another tool,
+  outscored the gold description for 59–78% of held-out queries under
+  general-purpose retrievers. A stored request reads more like a new
+  request than a description does. The router also scored each tool by
+  its best entry, so a tool with many entries got many chances.
+  Scoring by the mean of a tool's entries cut the loss from 25.4 to
+  10.7 points but erased the labelled gain.
+- **It depends on the retriever.** Jina-v2, BGE-base, BM25 and
+  Qwen3-Embedding-8B lost 26–35 recall points on the split. Retrievers
+  trained on query–description pairs lost 1.7–7.1, and a clean one lost
+  2.3 points of accuracy end to end, with an interval including zero.
+- **Mitigations measured.**
+  - A two-index router (three description slots, two experience slots,
+    fixed in advance) recovered most of it under Jina-v2: 0.520 vs
+    0.534 held out, and best over all 729 queries.
+  - In a later sweep, each added experience slot cost held-out accuracy
+    (−1.3, −1.5, −4.4, −10.6 for one to four). The labelled gain
+    stayed at +3.5 to +4.4, so one slot did about as well as two.
+  - Reciprocal-rank fusion over 200 entries took held-out recall to
+    0.000. Weighted score fusion tuned on held-out development tools
+    chose experience weight 0 every time.
+  - With the clean tool-trained retriever, the router gained 3.6
+    held-out points and lost 2.9 labelled ones.
+
+What it adds to the concept: a mixed index is a retrieval policy, and
+its cost lands on the records with the least history. "Retrieve the
+most similar" favours records that are shaped like queries, and the
+loss is invisible on items that have history. Only a stratum of
+no-history items shows it. Fusion that looks neutral can be the worst
+option, and the fix that worked kept each record type in its own index
+with a reserved quota.
+
+Repo read (our inference): any store here that puts episodic records
+(session notes, experiment logs, retrieved past answers) beside
+capability descriptions (skill or concept summaries) and ranks them
+together by similarity runs this risk for new entries that have no
+history yet. The measured test is to report a no-history stratum
+separately and to keep a description-only quota in the candidate set.
+
+Limits:
+- Tool routing with five candidates and an 8B reranker. Agent memory
+  stores were not tested.
+- Experience is simulated: LLM-written queries partitioned across five
+  clients. The authors say the size under real logs is untested.
+- One catalogue, 309 held-out queries, three seeds. The slot budget was
+  swept under Jina-v2 only, and on the independent pool the router
+  lowered the clean retriever's held-out recall (0.219 → 0.174).
+- Preprint, credibility 3.
 
 ## Connections
 

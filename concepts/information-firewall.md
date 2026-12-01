@@ -33,6 +33,7 @@ sources:
   - "[[literature/papers/yao2026openfrontiers]]"
   - "[[literature/papers/gui2026coding]]"
   - "[[literature/papers/houlamy2026who]]"
+  - "[[literature/papers/chakraborty2026stunbench]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -695,6 +696,90 @@ Limits:
   or training-time budget is a speed target, so many ML-research tasks
   fall outside (our inference). The domain gap in Connections stands.
 - No code released yet.
+
+## Removing every duplicated test query left all 172 "unseen" gold tools labelled: a word-overlap classifier then beat every LLM arm, and only a tool-level hold-out showed the loss (2026-12-01)
+
+The fifth boundary (10-06, [[literature/papers/chen2026false]]) found
+that a holdout cut at the item leaks whenever items share an upstream
+root: a question-level fold split barely moved false agreement, and a
+source-ID split took it near zero.
+[[literature/papers/chakraborty2026stunbench]] (STUN-Bench) measures
+the same failure in a public agent benchmark, at the label rather than
+the source. The withheld object there is a tool, not a method or an
+answer.
+
+- **What the pool held.** StableToolBench calls its G1-tool and
+  G1-category test groups tests on "unseen" tools. The ToolBench
+  instruction pool, which retrievers and experience-sharing methods
+  learn from, contains all 729 test queries verbatim. ToolBench's own
+  retriever exclusion (one query-id list) leaves 314/765. The authors'
+  leak filter removes exact and cosine ≥ 0.95 duplicates (1,916 items).
+  After it, the pool still holds other queries for every gold tool of
+  both "unseen" groups (95/95, 77/77). Those queries were written from
+  the same tool descriptions.
+- **The leak detector was a word-overlap classifier.** A TF-IDF +
+  linear SVM fit on the clients' 25,000 pool items scored 0.817 over
+  all 729 queries. The best LLM routing arm scored 0.587, and the
+  classifier led on the "unseen" groups too. At a 0.90 filter it still
+  scored 0.774. Under the tool-level hold-out its held-out accuracy is
+  zero by construction, and every run asserts that.
+- **The label is what leaks.** The split removes pool items that label
+  a held-out tool (20,289) and items that name one (83,114). The label
+  rule carries the effect: held-out recall@5 is 0.321 with it alone
+  and 0.775 with the mention rule alone.
+- **Training ancestry inflates "unseen", and only inside the pool.**
+  Matched BGE retrievers, with and without the held-out tools' items in
+  training, differ by 5.6 recall@5 points on those tools ([+3.2, +8.2]
+  tool-clustered, equal updates). On a pool with no ToolBench ancestry
+  they differ by half a point. ToolBench's released retriever reaches
+  0.974 of held-out gold tools on the split and 0.005 on that pool
+  (chance 0.001). Retraining its recipe without the held-out tools'
+  items cut G1-tool recall@5 from 0.696 to 0.330.
+- **The leak reaches derived corpora.** ToolRet-train, a separate
+  retrieval training set, holds 532/729 of the test queries verbatim.
+  Of sixteen published methods that learn from ToolBench data, two
+  state that they excluded test queries and two that they excluded the
+  held-out tools.
+- **The conclusion moved, but two leaks are stacked.** With every test
+  tool labelled (0.95 filter), shared experience beat tool descriptions
+  over all 729 queries, 0.587 vs 0.528. On the label-held-out split it
+  fell to 0.422. That leaky gain was already gone at the 0.90 filter,
+  with the tools still labelled: 0.480 for the typed merge (one seed)
+  and 0.532 for plain concatenation (three seeds). So part of the
+  "reversal" is a paraphrase leak between cosine 0.90 and 0.95, and
+  part is the tool hold-out.
+
+What it adds to the concept:
+1. **The firewall has to be drawn around the unit the system learns,
+   and item-level dedup does not reach it.** This is chen2026false's
+   grain rule with a second, independent measurement. Here the leaked
+   unit is a label (which tool serves a request), not a source
+   document.
+2. **A lexical classifier fit on the training side is a cheap leak
+   preflight.** If word overlap alone beats the system under test on
+   the "held-out" items, the holdout is not held out. It parallels
+   evaluation.md clause 4's do-nothing check, which tests the evaluator
+   rather than the split (our inference).
+3. **Cross-pool retrieval tells exposure from capability.** A trained
+   component that scores near the ceiling in-pool and near chance on an
+   unrelated pool has learned the pool. 0.974 against 0.005 is the
+   starkest form.
+
+Rule (our inference), for a downstream project that builds a memory,
+experience pool or retriever from data that overlaps its evaluation:
+name the unit the system learns (label, entity, tool, source). Exclude
+it before any draw, not just the test items. Assert the exclusion in
+code each run, as STUN-Bench does with its zero-accuracy classifier
+check.
+
+Limits:
+- Tool routing over web APIs with LLM-written queries, not ML-research
+  tasks. The domain gap in Connections stands.
+- The authors revise no published ranking. Their rerun of ToolBench's
+  retriever does not reproduce the released checkpoint (0.953 vs 0.696
+  on G1-tool), so the 0.696 → 0.330 drop is relative to their rerun.
+- Labels and mentions move together in the exposure comparison even at
+  matched updates. One catalogue, three seeds, preprint (credibility 3).
 
 ## Connections
 
