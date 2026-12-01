@@ -52,6 +52,7 @@ sources:
   - "[[literature/papers/wang2026between]]"
   - "[[literature/papers/du2026critic]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
+  - "[[literature/papers/deng2026autoalphabench]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1031,3 +1032,46 @@ Limits:
   feedback functions, ReAPO has traces and gold solutions.
 - Prompt optimization of fixed pipelines, not research loops. Industry
   authors, partly on their own tasks. Code and prompts are released.
+
+
+## Showing prior proposals raised diversity and lowered mean held-out quality in all eight paired models, and the composite rose in only four: avoiding repeats is not allocation (2026-12-01)
+
+This concept's move is "grow many in parallel and let fitness winnow". It
+leaves open whether proposers should see each other's earlier attempts.
+[[literature/papers/deng2026autoalphabench]] compares two conditions on
+nine models: Directed (independent picks under per-direction quotas) and
+Sequential (tasks in order, earlier proposals visible). Each task is
+one factor hypothesis, ≤ 5 development backtests and one sealed held-out
+score.
+- **History visible: near-zero repetition, lower quality.** Distinct idea
+  names went to 98–100 per 100. The diversity statistic D rose for all 8
+  paired models (Opus 21.88 → 58.90). Mean held-out Q fell for all 8
+  (Opus 29.95 → 21.70; Astra 32.27 → 16.25). S = Q·√(D/100) rose for only
+  4.
+- **Repeating can be the productive move.** The best free selector,
+  Step 5 Preview, "repeated [a] realized-skewness family with high average
+  Q" (Undirected Q 34.37, 6 zeros). The paper ends on this: "the most
+  useful next question is not whether agents repeat ideas, but whether
+  they allocate research opportunities to hypotheses with high expected
+  incremental value."
+- **Opus 5.5 did best here.** Sequential is where Opus ranks #1 on S
+  (16.66). Its Q (21.70) is the highest of the eight, though below its own
+  Directed Q.
+
+For this concept: history shown to a proposer acts as a novelty pressure,
+not a value signal. It pushes sibling proposals apart whether or not the
+earlier family was paying. A population that is to "let fitness winnow"
+needs the fitness of earlier siblings in view, not only their names. This
+paper never shows whether the Sequential history carried scores. It says
+"previous idea information". That fits [[literature/papers/he2026beneath]]:
+lexical or name-level diversity is not mechanism diversity. Here the
+diversity rose and the value fell.
+
+Limits:
+- Sequential also changes task order and organization. The paper calls the
+  result "an association rather than an isolated effect of historical
+  information".
+- What the history contained is not specified. No history-consultation
+  statistics are reported, although the introduction promises them.
+- One batch per cell. D is an evaluator output the authors could not
+  recompute. Finance, one undated test window.

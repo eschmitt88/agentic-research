@@ -40,6 +40,7 @@ sources:
   - "[[literature/papers/shi2026weight]]"
   - "[[literature/papers/lehmann2026can]]"
   - "[[literature/papers/ren2026coral]]"
+  - "[[literature/papers/deng2026autoalphabench]]"
 used_by: []
 related_concepts:
   - "[[concepts/evolutionary-expansion]]"
@@ -657,3 +658,60 @@ Limits:
   statistic. Its inputs include the agent's declared direction.
 - The two-grain split is not ablated against a single grain.
 - Program-search tasks with deterministic graders.
+
+
+## Stratifying independent hypothesis picks across ten assigned directions raised the campaign score for 9 of 9 models and cut zero-quality outputs from 244 to 88 of 900; free picks put 75 of Opus 5.5's 100 on one family (2026-12-01)
+
+The 10-27 section found that changing the choice set moves an agent's
+allocation, and telling it more does not
+([[literature/papers/karim2026explore]], one agent, a simulated assay).
+[[literature/papers/deng2026autoalphabench]] (AutoAlphaBench) is a second
+instance at research-campaign scale, from an independent group. Its domain
+is factor discovery on Chinese A-shares. Each task is one hypothesis, ≤ 5
+development backtests and one committed factor, scored on a sealed later
+period. Nine models each run one batch of about 100 tasks per condition.
+- **Undirected.** Each task picks a hypothesis independently. The draws do
+  not see each other, so a campaign's "allocation" is the model's sampling
+  distribution.
+- **Directed.** Ten tasks per direction, across ten directions. The same
+  picks, stratified.
+
+What it found:
+- **Free picks pile up.** Opus 5.5 put 75 of 100 on liquidity, under 25
+  distinct idea names. 63 of its 100 audited submissions scored zero
+  (mean Q 6.21). GPT-6.1 Sol (69% liquidity) and GPT-6 Astra (53%)
+  concentrated the same way. Literal-name HHI against Undirected Q gives
+  ρ ≈ −0.75 over 9 models, and −0.74 without Opus (our arithmetic). This
+  is [[literature/papers/gurkan2026mutation]]'s operator attractor, and
+  [[literature/papers/kanke2026rtaste]]'s "first-written ≈ obvious", seen
+  at the level of whole research hypotheses.
+- **Assigning directions helped every model.** S rose for 9 of 9 and mean
+  held-out Q for 7. Opus went from 6.21 to 29.95 (rank 9 → 4).
+  Zero-quality tasks fell from 244 to 88 of 900 (our arithmetic). The two
+  that lost Q were the two best free selectors: DeepSeek 33.86 → 30.06 and
+  Step 34.37 → 32.53. The quota rescues bad samplers and slightly taxes
+  good ones.
+- **An execution score does not rank this.** Easy (hypothesis supplied)
+  against Undirected gives ρ = −0.22. Opus is #1 on Easy and #9 on
+  Undirected. Easy against Directed gives ρ = 0.03 (our arithmetic).
+  Benchmarks that hand the agent the problem, PaperBench-style, do not
+  measure this axis.
+
+For this concept: when a loop spawns independent proposers, a quota over
+coarse directions is cheap, needs no proposer change, and had no loser
+large enough to matter here. That is Coral's binding choice-set rule (≤2
+agents per direction, 11-03 section) on independent draws, with a
+measured effect.
+
+Limits:
+- Directed changes the prompt and the task allocation together. It is a
+  condition comparison, not a single-variable intervention (the paper's
+  words).
+- One batch per cell. No intervals. Every cross-model test is labelled
+  exploratory.
+- One undated test window. Opus's zeros come with the largest dev-to-test
+  Sharpe gap (2.28), so a liquidity regime shift in that window is not
+  ruled out.
+- q and D are evaluator outputs that the authors could neither define nor
+  recompute. Finance, with the authors' own model (Step) among the
+  winners.

@@ -159,6 +159,7 @@ sources:
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhou2026ree]]"
   - "[[literature/papers/xu2026recurscibench]]"
+  - "[[literature/papers/deng2026autoalphabench]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4896,3 +4897,59 @@ Limits:
 - HyperAgents' A* may be the initial agent itself; the paper does not
   say which state was chosen.
 - Technical report, not peer reviewed.
+
+
+## A sealed later-period holdout read once per factor: the dev-to-test Sharpe gap ran 0.90–2.28 across nine models, Opus 5.5's 63 audited zeros sat on the largest, and one undated window cannot say whether "survives the future" failed the hypothesis or the regime (2026-12-01)
+
+[[literature/papers/deng2026autoalphabench]] (AutoAlphaBench) builds the
+task-level HCE split into a factor-discovery benchmark.
+- The agent gets ≤ 5 development backtests and commits one executable
+  factor.
+- A sealed held-out period scores it once. The agent never sees the score.
+
+Unlike FrontierCS 2 (10-27 section), it does report the
+development-to-test gap, per campaign (Tables 5–6):
+- **Free selection (Undirected).** Mean development Sharpe was 2.24 and
+  mean test Sharpe 0.81 (our arithmetic). Per-model gaps ran 0.90–2.28.
+- **Opus 5.5.** Development 2.22, test −0.06. All 100 submissions passed
+  delivery and audit, and 63 scored zero.
+- **Model level.** Development Sharpe still ranks test Sharpe (ρ = 0.87,
+  our arithmetic). The gap is what varies.
+- **Directed.** Under quotas the gap shrank: 2.39 against 1.52 (our
+  arithmetic).
+- **Separate selection analysis (App. F, up to 10 versions per task).**
+  Held-out score rose steadily with the number of versions chosen on
+  development (Opus 18.78 → 26.16 from k = 1 to 10). The best
+  development score overstated it by 13.1 at k = 1 and 21.0 at k = 10
+  (our arithmetic). Selection on development kept paying held-out while
+  its inflation grew. That is the [[literature/papers/hu2026winners]]
+  pattern, and it is why the paired held-out audit is needed.
+
+Is "alpha that survives the future" a temporal holdout in this concept's
+sense ("hold the holdout out in time")? Partly:
+- **Yes in design.** D_test is a held-out assessment period, separate
+  from development and sealed.
+- **Not as reported.** The development and test dates are not given;
+  "Financial dates … must be verified … before a camera-ready description
+  is finalized." Only the portfolio curves are dated (January 2023 to
+  September 2026).
+- **Historical, not post-submission.** The window predates submission and
+  the models' cutoffs. "Suspected training-data exposure" is listed as
+  unverified. So it is not post-submission data in
+  [[literature/papers/qu2026propose]]'s anytime-valid sense.
+- **One window.** The three largest gaps belong to the three most
+  liquidity-concentrated campaigns: Opus 75%, GPT-6.1 Sol 69%, Astra 53%.
+  With a single test period, a weak hypothesis and a regime shift against
+  one factor family give the same zeros. The paper concedes that
+  "observed research value depends on the evaluation period".
+
+For this concept: a time-split holdout supports a claim about the system
+only with its dates declared and more than one window. Otherwise a
+temporal holdout certifies the window, and a ranking built on it carries
+whatever that window did to each family.
+
+Limits:
+- The quality function q is never defined. Sharpe fields come from an
+  "HTML release" the authors did not recompute.
+- App. E–F is a "separately supplied" analysis, not the main benchmark.
+- One batch per cell. Finance.
