@@ -941,3 +941,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-11-30 promote-moc declined (concepts unchanged at 36; all six ≥5 tag clusters fully inside existing MoCs)
 2026-12-01 fetch-paper 2611.33893 → raw/papers/lyu2026when.pdf
 2026-12-01 fetch-paper 2611.34147 → raw/papers/devoto2026letting.pdf
+2026-12-01 ingest raw/papers/lyu2026when.pdf
+2026-12-01 ingest raw/papers/devoto2026letting.pdf

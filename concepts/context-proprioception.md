@@ -10,6 +10,7 @@ sources:
   - "[[literature/papers/zhang2026judged]]"
   - "[[literature/papers/wang2026clock]]"
   - "[[literature/papers/srinivasan2026continue]]"
+  - "[[literature/papers/devoto2026letting]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -78,6 +79,46 @@ is acting under partial observability of the one state it most needs.
   proprioception in miniature, and it produced almost no recovery behaviour:
   "36 (56.3%) never call recall_event". Consistent with the boundary that
   access to state is not the same as acting well on it.
+
+## A usage indicator plus a near-limit warning made Opus 5.5 stop rather than compact, and the threshold instruction, not the indicator, set when the others compacted (2026-12-01)
+
+[[literature/papers/devoto2026letting]] gives four models a live
+context-usage indicator, a context API, an instruction to consider
+compacting only at 85% usage, and a warning when usage nears the hard
+budget. It is not a clean test of this concept: no arm shows the indicator
+without the API and instruction. It does show two things the earlier
+sections did not.
+
+- **A pressure signal can trigger the stop decision instead of the
+  keep/archive one.** At a 64K budget, from the first warning, Opus 5.5
+  mostly returned a final answer (88% of episodes, read from Fig. 7). GPT
+  read the API docs and then compacted (69%), DeepSeek inspected its
+  history first (46%), Kimi compacted at once (49%). On OfficeQA Pro v2
+  Opus trailed the harness baseline at small budgets. Whether its early
+  answers were correct is not reported.
+  [[literature/papers/zhang2026judged]] found legible state did not
+  produce a stop. Here it did, for one model, possibly too early.
+- **Timing followed the instruction, not the gauge.** With the 85%
+  instruction most models waited until near 85%. Without it, the same
+  indicator led Kimi to first compact at 29% of the budget (from ~84%) at
+  128K, DeepSeek at 40% (from 83%) at 256K, and Opus at 16%. Kimi and
+  DeepSeek then scored about 8 points below the harness at ≥128K. The
+  authors call this "context anxiety". It matches
+  [[literature/papers/wang2026clock]]: legible state turned into a
+  deadline the agent acted on, not a resource it budgeted.
+
+For this concept (our inference): showing remaining budget is not neutral.
+The same gauge drove premature compaction or premature stopping depending
+on model and wording. mason2026missing's runway point applies: an
+85%-then-warn design leaves little room, and Opus used it to finish.
+Pair the gauge with an explicit statement of what the model should do at
+each level, and test the wording per model.
+
+Limits:
+- Indicator, API, instruction and warning are bundled; visibility is never
+  varied alone.
+- The Fig. 7 episode counts are not given; no significance tests.
+- Four models, unknown training; one harness.
 
 ## Connections
 

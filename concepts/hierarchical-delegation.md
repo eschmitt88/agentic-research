@@ -37,6 +37,7 @@ sources:
   - "[[literature/papers/xie2026do]]"
   - "[[literature/papers/srivastava2026appscibench]]"
   - "[[literature/papers/zhang2026multiagent]]"
+  - "[[literature/papers/lyu2026when]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -633,3 +634,65 @@ and "validation gates relaxed post hoc instead of escalated". Two caveats:
 
 It is the first evidence here that *control* is worth delegating out of the
 worker, not only work into children.
+
+
+## Native subagents on hours-long builds: 1.2–4.7 points at 2.6–3.8× cost and no lead at equal cost; GPT-5.6 Sol's subagents only probed, Opus 5.5 delegated mainly on hard tasks, and the losses were integration edits by the main agent (2026-12-01)
+
+The isolation section above rests on
+[[literature/papers/piriyakulkij2026subagents]]: no accuracy gain for
+frontier models, at 1.3–1.7× tokens. [[literature/papers/lyu2026when]]
+runs the same question with a product's own subagents, on long tasks.
+The tasks are hours-long repository builds with hidden tests. It
+compares Single with a main agent that is *permitted* to delegate
+(Multi), on Codex (GPT-5.6/6/6.1 Sol) and on Claude Code (Opus 5.5).
+Every 5-minute snapshot is scored, so the comparison runs over time and
+over cost, not only at the end.
+
+- **Random tasks: small gain, several times the cost, nothing at equal
+  cost.** ProgramBench Multi minus Single was +1.2, +1.5 and +4.7 points
+  across three model generations, at 2.6–3.2× cost. GPT-6.1's +4.7 has a
+  median of +1.5, and one task supplies 2.5 points of it. NL2Repo gave
+  +2.9 (95% CI −3.3 to +8.4) at 3.83×. Two runs of one setup differ by
+  about 7 points per task. At $3, Single scored 67.6 and Multi 0.0.
+- **What the subagents did depended on the model.** GPT-5.6 Sol's main
+  agent started 4–20 subagents per run. Of 331, 7 wrote any file and 2
+  wrote product code. Of 151 on hard tasks, none contributed a line of
+  final code, yet they were 67–89% of the cost. So "Multi" was a
+  coordinator plus parallel testers. GPT-6.1 Sol's and Opus 5.5's
+  subagents wrote code. Opus 5.5 started 0–2 subagents on six of ten
+  random tasks (within 2 points of Single there) and 4–13 on four hard
+  ones (+12.6 to +18.6 on three, at 2.6–5.2×). Grok 4.6 and MiniMax-M3
+  never delegated under the same sentence.
+- **Wall-clock is what Multi buys.** In six Opus 5.5 pairs, Multi given
+  2 h led at 2 h every time. Single given 4 h ended level on average.
+  That is [[literature/papers/lange2026agentic]]'s "workers buy
+  wall-clock, not a better best", on a coding task.
+- **The failure mode is integration, and mostly the parent's.** In
+  extended runs only multi-agent runs ended unbuildable (2 of 30, against
+  0 of 38). With GPT-5.6 Sol they lost about 10× as many tests for good
+  per hour. Of 30 intervals of sustained loss, 24 had only the main agent
+  writing code. Only 6 of 15 coupling breaks involved subagent code. On
+  lua, an interface that both the core and the libraries needed was
+  owned by no agent, and the library that needed it was never written.
+
+For this concept, the guidance ordering holds. Delegate selectively, and
+the unit that pays is a separable piece with a checkable interface. Two
+additions (our inference):
+- When the parent's own check is weak, delegating *checking* captured
+  most of the gain. A one-sentence probe instruction recovered it for
+  GPT-5.6 Sol (+6.7 vs +8.8 mean) at +50% cost instead of +275%.
+- Every shared interface needs a named owner in the contract. That
+  extends ye2026agent's contract-as-specification to the seams between
+  children.
+
+The box's model delegated sparingly on its own. Where it did not
+delegate, the arms tied.
+
+Limits:
+- One to three runs per cell. The Opus replication is one run per cell.
+- List-price cost, with later GPT generations priced at GPT-5.6 rates.
+- Coding, not research tasks. Most mechanism evidence is GPT-5.6 Sol on
+  Codex.
+- The extended-run Multi arm was also told to modularize. An
+  instruction-only control exists on delta only, where it explains at
+  most 3.5 of 13.8 points.

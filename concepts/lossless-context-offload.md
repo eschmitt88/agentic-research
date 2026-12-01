@@ -25,6 +25,7 @@ sources:
   - "[[literature/papers/sheshanarayana2026do]]"
   - "[[literature/papers/liu2026agents]]"
   - "[[literature/papers/chen2026compactbench]]"
+  - "[[literature/papers/devoto2026letting]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -163,6 +164,35 @@ evicted content, and 37.1% fewer effective input tokens in a controlled
 paired run with the task still completing correctly. Lossless offload is not
 a research aspiration at this point; a deliberately minimal FIFO policy
 achieves it.
+
+## An archive behind a summary tag was reopened after 3.5–19% of compactions, most by the model that compacted hardest and gained most (2026-12-01)
+
+The sections from 2026-10-27 to 2026-11-17 record addresses offered and
+rarely used. [[literature/papers/devoto2026letting]] gives the model a
+`collapse` call whose originals are archived and retrievable by their
+original tag, on document research (OfficeQA Pro v2) and MLE-bench Lite.
+
+- **Reopen rate per compaction call (lower bound):** GPT-6.1 Sol 18.6%,
+  Opus 5.5 14.1% (few calls, noisy), Kimi K3 6.9%, DeepSeek V4 Pro 3.5%.
+- **It tracks compression.** Median shrink per call was 3.7× for GPT,
+  2.1× Kimi, 1.8× DeepSeek, 1.5× Opus. GPT, which compacted hardest and
+  reopened most, is also the model with the large accuracy gain (21% →
+  56% at 32K on OfficeQA).
+- **The task is one where re-observation is costly.** OfficeQA tool calls
+  return long documents that stay in context (the surviving suffix is
+  ~60% of the prompt), unlike the workspace-backed coding tasks in
+  busch2026ctxagent and fan2026empirical.
+
+For this page (our inference): an address gets used when the summary is
+aggressive enough to drop things the model later needs. That fits the
+counting-bound section: the archive matters in proportion to what the
+summary cannot hold. It also suggests the "unused address" results above
+partly reflect gentle compaction.
+
+Limits:
+- Correlational across four models; the archive was never ablated, so its
+  share of GPT's gain is unknown.
+- Retrieval counts are a lower bound; no per-task or per-budget split.
 
 ## Connections
 

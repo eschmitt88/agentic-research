@@ -61,6 +61,7 @@ sources:
   - "[[literature/papers/yang2026characterizing]]"
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/yi2026selfregressiontest]]"
+  - "[[literature/papers/lyu2026when]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -800,6 +801,59 @@ part off the host.
    produces wrong gates." The claim is about where the burden of proof
    sits, not about verifier perfection — so a gate needs its own failure
    reporting.
+
+## Single agents stopped right after a passing self-check in 17 of 17 read runs; a probe instruction recovered the subagent gain for one model on one harness, failed on another, and its no-oracle twin lowered all four tasks (2026-12-01)
+
+[[literature/papers/lyu2026when]] measures the agent's own "done" on
+hidden-test repository builds. The agent can run the reference program,
+but it cannot see the grading tests.
+
+- **How the stop happens.** The authors read the last 5–14 tool calls
+  of all 17 GPT-5.6 Sol single-agent runs on seven hard tasks. Every run
+  ends the same way: a check of its own program passes, then a commit or
+  build, then the completion signal. None stops after a failing check.
+  The checks were confirmatory and narrow. On skeema they never reached a
+  database. On gittype they merged stdout and stderr, and 56–75 of the
+  failed hidden tests turn on that difference. Opus 5.5 on Claude Code
+  did the same on atlas. It stopped at 61 min at 81.7, and a plain
+  continuation to 4 h reached 91.1.
+- **A naming instruction worked narrowly.** One sentence: probe the
+  reference across its whole interface, record outputs and exit codes,
+  then check every recorded behaviour before finishing. On 16 hard tasks
+  with GPT-5.6 Sol under Codex it gave +6.7 points (median +1.3), against
+  +8.8 for subagents, at +50% cost against +275%. It gave +0.8 and −1.5
+  on GPT-6 and GPT-6.1 Sol, whose single agents already ran longer. Under
+  a different harness (dsh), the same model gained nothing on four
+  tasks.
+- **Without an oracle the instruction hurt.** On NL2Repo there is no
+  reference program. "Before you stop, extract every example in the
+  specification and check … each one" ended below plain Single on all
+  four hard tasks, by 13 to 47 points (our arithmetic). One run left two
+  copies of the package and scored 0.
+- **Visible tests closed the gap.** With 93 of 461 tests in the
+  workspace, Single matched Multi on the 368 held-out ones (86.7 vs
+  86.1/87.0). Without them it was 71.5 vs 82.0.
+
+This sharpens the 10-26 vats2026good rule. There, a generic verify nudge
+was pure cost on an agent whose finish requests were 87% right. Here
+finish requests were wrong in every hard-task run read. A nudge that
+named a concrete external check helped, but only where that check
+existed, and only for the model and harness it was tuned on. Asking the
+agent to self-verify against prose did harm. Consistent with the page's
+hold: what moved the outcome was a better evidence *source* (a reference
+executable, visible tests, more time), not a request to check.
+
+Rule (our inference): before adding a "verify before you stop" line to
+a skill, name the oracle it runs against. With no executable check, add
+none, and prefer a continuation or budget statement. Opus 5.5's first
+self-stop tracked the stated budget (about 235 min of 4 h, about 470 of
+8 h).
+
+Limits:
+- One to three runs per cell. The 17-run reading is GPT-5.6 Sol only.
+- The probe gain is concentrated on five tasks, and the wording may have
+  been developed on four of them.
+- The NL2Repo and dsh arms are four tasks and one or two runs each.
 
 ## Connections
 

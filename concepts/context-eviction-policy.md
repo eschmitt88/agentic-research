@@ -72,6 +72,8 @@ sources:
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/chen2026compactbench]]"
   - "[[literature/papers/fei2026llm]]"
+  - "[[literature/papers/lyu2026when]]"
+  - "[[literature/papers/devoto2026letting]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -610,6 +612,114 @@ Limits:
 - The restriction replay effect was null on the pre-specified held-out
   test (p = 0.58). Most repair comparisons are exploratory, four runs per
   arm.
+
+## The same-model reset arm: a chain of fresh sessions led a resumed, auto-compacted session in the first hour in 6 of 6 panels, by 0.3–0.7 points for one model, and ended clearly higher once; the stalled session had kept its pointer and lost its breadth (2026-12-01)
+
+The flush sections above lean toward "flush to restart", on weak
+evidence. [[literature/papers/li2026humanize]] paired its flush with a
+model switch. [[literature/papers/farahbakhsh2026agentdiscover]] let
+the agent choose when to reset. [[literature/papers/jain2026monitor]]
+flushed on a failure trigger and gained nothing.
+[[literature/papers/lyu2026when]] runs the arm those sections asked
+for: same model and harness, the workspace kept, and the chat either
+kept or dropped.
+
+- **Design.** Seed: a single agent's repository after 8–12 h of a
+  hidden-test build, where its score had flattened. Arm A resumes the
+  same Codex session, relying on its automatic compaction. Arm B is a
+  chain of four fresh 3 h sessions. Each starts with an empty context,
+  the code, the agent's notes and the manual. Three tasks × GPT-5.6 and
+  GPT-6.1 Sol, one or two runs per arm.
+- **Faster start, mostly the same end.** The fresh chain led over the
+  first hour in all six panels. For GPT-5.6 Sol the lead was 0.3–0.7
+  points. Final scores were close in five panels. In one (GPT-6.1,
+  delta) the resumed session gained almost nothing for 12 h. At $153 the
+  two chains stood at 91.7 and 89.3, and the resumed session at 82.5
+  (seed 81.8).
+- **A multi-agent restart bought speed, not score.** A new multi-agent
+  session from the same code gained sooner. It cost 1.3–5× the chain,
+  and at the chain's cost it ended within rerun variation or about 1.5
+  points lower.
+- **The stall was not lost context.** The GPT-5.6 Sol session that
+  stalled on delta had compacted 15 times, each summary with an exact
+  pointer to its current case. In its last 6 h, 79% of edit–test cycles
+  fixed inputs from a generator it had written itself, at 0.006 hidden
+  tests per cycle. With GPT-6.1 Sol, 52 of 55 post-restart comparisons
+  replayed the one open item in its notes, which bore on 1 of 173
+  failing tests. The fresh sessions compared 37 and 22 features in their
+  first hour, against 6. The narrowing was visible before the restart
+  (34 of 83 comparisons).
+
+This is the cleanest support yet for the 10-12 cai2026forkandflush
+reading. Compaction preserves the run's commitment, and that is the
+problem when the commitment is a self-chosen narrow target. It also
+separates this from the 11-23 liu2026agents result. There, a fresh
+reader lost what only the record held. In a coding workspace the code
+and notes carry the task state (compare chen2026compactbench in
+[[concepts/lossless-context-offload]]), so dropping the chat costs
+little.
+
+Rule (our inference): treat a flat score with steady activity as a flush
+trigger, and keep the workspace. Do not expect a better summary to fix
+it. Expect a faster first hour, not a higher end.
+
+Limits:
+- Three chosen tasks, one or two runs per arm, against a 3–8 point
+  rerun band.
+- The resumed arm is Codex's compaction only. No arm keeps the chat
+  without compaction.
+- Not run on Claude Code. The paper's Opus 5.5 replication skipped this
+  arm.
+
+## Across a budget sweep, model-driven compaction beat a threshold harness for one model of four, mostly at 8K–32K, and an "only at 85%" instruction left Opus 5.5 compacting in 4% of tasks (2026-12-01)
+
+The 2026-11-02 section showed a prompt-only agent locus working for
+Opus-class models at a 1M window ([[literature/papers/busch2026ctxagent]]).
+[[literature/papers/devoto2026letting]] (NVIDIA, NOOA harness) sweeps the
+budget instead, 8K to 512K. Harness-driven summarizes at 80% and keeps the
+last 10 events. Model-driven gets a `collapse` API with archived originals,
+a usage indicator, an instruction to consider compacting only at 85%, and a
+pressure warning. Four models; OfficeQA Pro v2 (90 questions) and
+MLE-bench Lite (22 tasks).
+
+- **The gain is per model.** GPT-6.1 Sol rose from 21% to 56% at 32K on
+  OfficeQA, about 19 → 50 questions (our arithmetic). Kimi K3 gained less,
+  DeepSeek V4 Pro little. Opus 5.5 trailed the harness at small budgets
+  until the two converged. Gains shrank with budget for every model,
+  which is [[literature/papers/fan2026empirical]]'s "management is
+  overflow prevention" shape again.
+- **On the ML task it is close to null.** On MLE-bench Lite the effect was
+  "much smaller and limited to the tightest budgets".
+- **The instruction decides whether Opus uses the locus at all.** With the
+  85% instruction Opus compacted in 4% of tasks (others 42–53%). Without
+  it, Opus compacted "regularly and early" (median 16% of budget at 128K).
+  busch2026ctxagent's Opus, with a different paragraph, compacted every ~10
+  turns. So "Opus does not self-manage" is a property of the wording, not
+  the model.
+- **Dropping the timing instruction cost two models accuracy.** Kimi and
+  DeepSeek compacted from 29–40% of the budget and scored about 8 points
+  under the harness at ≥128K.
+- **Tokens and accuracy split by model.** Kimi saved 41% of input tokens at
+  32K for +2 points (43 vs 41%). GPT, which gained the accuracy, showed no
+  comparable saving.
+- **Edit cost.** Reusing the KV cache of the unchanged suffix cut prefill
+  per request by 4–15% (Qwen3.6-27B, SGLang), and by 1–12.6% for
+  harness-driven summaries too. This recovers part of the cache
+  invalidation in "Batch structural mutations" above, but only on a
+  self-hosted engine.
+
+Rule (our inference): an agent locus is a per-model, per-wording choice.
+Validate it on the backbone and prompt that will run it, at the budget it
+will run at. Keep a harness backstop, because a model that declines the
+API falls through to whatever truncation sits underneath.
+
+Limits:
+- No tables, replicate counts or significance tests; most cells are read
+  from figures.
+- Budgets of 8K–32K simulate long tasks; no hybrid arm (model-driven with
+  a harness backstop) was run, and in the model-driven arm a
+  non-compacting model ran on oldest-event truncation.
+- Opus without the timing instruction is reported only at ≥128K.
 
 ## Connections
 

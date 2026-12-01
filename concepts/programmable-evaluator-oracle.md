@@ -87,6 +87,7 @@ sources:
   - "[[literature/papers/houlamy2026who]]"
   - "[[literature/papers/zhu2026benchmarks]]"
   - "[[literature/papers/vaid2026causal]]"
+  - "[[literature/papers/lyu2026when]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -1928,3 +1929,52 @@ Limits:
 - n = 3 grades per grader per copy, with no intervals.
 - The TA scores have no reported reliability, and the TAs graded without
   an execution report under a modified rubric.
+
+
+## A reference executable is an oracle only for the inputs run on it: intervals that lost 54% of the tests followed a broad re-check that reported no difference, and fresh sessions that wrote new inputs found the breaks within minutes (2026-12-01)
+
+The 11-17 "checkers are oracles too" section tests checkers with
+planted violations. [[literature/papers/lyu2026when]] shows the same gap
+in an agent's own differential testing. ProgramBench gives the agent
+the reference executable, a pseudo-oracle it may run on any input.
+Hidden tests score the result.
+
+- **Stored inputs missed what new code broke.** Across 12 multi-agent
+  runs, 85% of the main agent's 1,678 edits to shared code were re-checked
+  against the reference, and 43% broadly (a loop over saved cases, a
+  fuzz corpus, a comparison script). Yet 11 of 30 intervals of sustained loss came after
+  a broad re-check that reported no difference while hidden tests were
+  failing, and those intervals hold 54% of the lost tests. In 14 of 15
+  coupling breaks the agent ran its own tests after the edit. None used
+  an input that the edit now rejected. After the last shared-code edit
+  in an interval, a broad, targeted or absent re-check was followed by
+  loss in 4%, 11% and 20% of cases. At a one-test threshold the
+  rates are 36%, 40% and 42%, so breadth over stored inputs barely
+  predicts safety.
+- **New inputs found the break.** On solar, the main agent added a
+  newline check and a symbol check. It re-ran 31 stored one-line cases
+  and 20 stored fuzz inputs, which reach neither check. Four fresh
+  sessions given the same code wrote multi-line, multi-file inputs. They
+  tripped the newline check within 4–38 minutes and fixed both checks.
+  58–77% of their gain was tests those checks had broken.
+- **Coverage, not count, was the loss.** Single's lost tests on delta lay
+  almost all in features it had compared at some point (144 of 165). Its
+  pass rate fell with how late it first compared a feature: 83% in the
+  first hour, 33% for features it never compared. Multi-Extended
+  compared 74 of 85 features in the first hour, Single 31.
+
+Rule (our inference): a pseudo-oracle check after an edit needs inputs
+that reach the edited code. A replay of the saved corpus certifies the
+old paths. This is the coverage face of the 11-30 yi2026selfregressiontest
+rule in [[concepts/evidence-gated-completion]]. That rule says tests
+should be frozen before the candidate exists, so the candidate cannot
+shape them. This one says a frozen corpus also cannot see the
+candidate's new branches. Keep the frozen suite as the gate, and add
+inputs generated against the diff, written by a session that did not
+make the edit.
+
+Limits:
+- Descriptive. Twelve runs and no intervention on re-check inputs.
+- "Reached the edited code" is inferred from command text. The
+  trajectories do not show which paths a comparison exercised.
+- Most of the breadth gradient comes from one task (lightningcss).
