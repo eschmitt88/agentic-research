@@ -39,6 +39,7 @@ sources:
   - "[[literature/papers/zhang2026multiagent]]"
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
+  - "[[literature/papers/he2026recursive]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -751,3 +752,63 @@ Limits:
   under v4 only.
 - One pipeline run per document. Software design documents, not
   research artifacts. Single author, unreviewed; credibility 3.
+
+
+## On an equal-budget ladder, re-implemented teams with shared information never beat the compute-matched vote; teams cleared pass@n only when facts were split or the reading was divided by assignment, and self-organized groups spent two thirds of their tokens coordinating (2026-12-01)
+
+The 12-01 section above, from [[literature/papers/lyu2026when]],
+compares a main agent with subagents against *one* agent at equal spend.
+[[literature/papers/he2026recursive]] adds two references at the team's
+own token budget n_B: the majority vote and the pass@n of n_B
+independent runs of the same model. No selector over independent runs
+can beat pass@n. That splits a team gain three ways: extra compute
+(beats one agent), selection (beats the vote but not pass@n), and
+information created by exchange (beats pass@n).
+
+- **Shared information.** Every agent sees the whole task. Debate, a
+  blackboard method and an orchestrator (AOrchestra) with Qwen3.5-9B on
+  six benchmarks never beat the vote significantly. The orchestrator
+  scored −0.360 below it on SWE-bench Verified (Table 12). Repository
+  builds are this regime: every agent has the whole specification.
+  Lyu's equal-cost null fits it. Applying the ladder to Lyu's numbers
+  (our inference): two Single runs differ by 7.1 points per task. Their
+  better one sits about 3.5 points above their mean at 2× cost, as large
+  as Multi's +1.2 to +4.7 at 2.6–3.8×. So random-task Multi would sit at
+  level 1 at most.
+- **Divided reading.** On DocSweep, the answer is spread over a corpus
+  that no 12-action member can read in full. Self-organized readers
+  opened overlapping documents and stayed below pass@n (0.200). A
+  designed aggregator that assigned shares (0.930), or a prompt the model
+  wrote from the rules (0.861), cleared it by about 0.7 (Table 1). Lyu's
+  large Opus 5.5 gains came on three hard tasks, the closest analogue
+  (our inference).
+- **Split facts.** Members forwarding their private facts reached level
+  3 at 9B, 27B and 35B-A3B. They matched one agent given every fact at
+  equal budget (0.959 vs 0.942, Table 2), so the team recovered what
+  centralization gives.
+- **Self-organization is expensive and model-specific.** Identical 27B
+  agents that could hand over their reading budget formed a hub in 34.5%
+  of records (+18 pp over no transfers). They still stayed below pass@n
+  at n_B 21.3, against 11.3 for a designed hub. 67% of their tokens went
+  to waiting and negotiation (Tables 3, 9b). Five other models from
+  three families formed almost no hubs. Lyu's GPT-5.6 Sol subagents show
+  the same overhead shape: 67–89% of cost on four hard tasks, and no
+  product code.
+
+For this concept (our inference): partition the information or the
+reading and assign the shares in the brief. Do not leave members to
+negotiate structure. A model-written prompt from the rules was enough to
+assign roles. When a fan-out's value is claimed, grade it against
+independent runs at its own token budget, at least against the vote and
+best-of-n.
+
+Limits:
+- Hidden-profile and DocSweep tasks were admitted only when lone members
+  mostly fail, so pass@n there is low by design. DocSweep was selected
+  on the 27B model.
+- Qwen models, plus GLM-4.5-Air and gpt-oss-120b for hub formation only.
+  The host checks forwarded facts and gates analyses, which is a strong
+  scaffold for pooling.
+- Prior methods were re-implemented with adaptations. The self-written
+  prompt's level 3 is a cross-batch, descriptive reading. Unreviewed;
+  credibility 4.

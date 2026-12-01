@@ -160,6 +160,7 @@ sources:
   - "[[literature/papers/zhou2026ree]]"
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/deng2026autoalphabench]]"
+  - "[[literature/papers/he2026recursive]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4953,3 +4954,55 @@ Limits:
   "HTML release" the authors did not recompute.
 - App. E–F is a "separately supplied" analysis, not the main benchmark.
 - One batch per cell. Finance.
+
+
+## A release gate on fresh confirmation tasks each round sustained 4–6 releases, but a one-SE bar admitted steps smaller than the incumbent's own swing between deal sets, and the headline climb was read on the selection set (2026-12-01)
+
+The 11-16 section priced re-reading a validation pool, and 10-27 and
+12-01 test self-improved agents on disjoint frozen pools.
+[[literature/papers/he2026recursive]] uses the other design: a fresh
+confirmation slice for every release decision. Four Qwen3.5-9B agents
+play fresh training tasks. An automatic check accepts outputs without
+answer labels (a plan simulator on PlanBench, the game score on Hanabi,
+and on HiddenBench agreement with the base model's full-information
+consensus). Candidates train from the current weights, are ranked on a
+selection set, and meet the incumbent on tasks no earlier round has
+used, paired by task. Health gates anchored at the base model reject
+candidates whose budget, format or control-task accuracy degrades.
+
+- **The bar differed by benchmark, and the late steps sit on it.**
+  PlanBench released at d ≥ 1.645 SE. Its G3 and G4 steps were +0.024
+  (0.012) and +0.021 (0.010), about 2 SE. HiddenBench T3k used a fixed
+  d > 0.026, and two of its five release SEs are unrecorded. Hanabi
+  released at d − SE > 0, which a null candidate passes about 16% of the
+  time per round (our arithmetic). Its G5 and G6 steps were +0.087 ±
+  0.074 and +0.125 ± 0.075. G5 itself scored 4.523 on round 9's deals and
+  4.357 on round 10's, a 0.166 swing (our arithmetic, Table 7).
+- **In-loop numbers are selection-set numbers.** PlanBench 0.613 → 0.950
+  and HiddenBench 0.509 → 0.886 are on the sets used to rank candidates.
+  So is the ladder climb from −0.15 to +0.23 over pass@n (Fig. 12). The
+  authors flag the last as optimistic. Only the confirmation d's are
+  clean.
+- **The cost channel is named.** Hanabi candidates first lost fewer
+  lives by playing fewer cards. PlanBench generations truncate fewer
+  calls (0.598 → 0.265). The paper asks for tokens beside accuracy for
+  every generation, which this concept's arms have not required.
+- **A design that held.** On SplitBench (196 held-out tasks frozen before
+  training), the 9B second generation beat a control trained by the same
+  recipe on base-model turns by +0.192. Over four further training seeds
+  the gap was +0.115 ± 0.008, positive in all eight pairs. A same-recipe
+  control on a frozen held-out set is the cleanest evidence in the paper.
+
+Rule (our inference): fix the release bar in standard errors before the
+run, no looser than one-sided 5%. Report the incumbent's score on each
+new slice beside its previous one as a free placebo for slice-to-slice
+noise. Quote the climb from confirmation slices, not from the selection
+set. "Label-free" should name the oracle: here one of them is the same
+model given information the group lacks.
+
+Limits:
+- One base model (Qwen3.5-9B) for the gated runs. Designs chosen after
+  earlier runs were read (disclosed, App. L).
+- "Four to six generations" counts the three runs with at least four
+  releases. T3, the run with the single-agent control, released three.
+- Unreviewed; credibility 4.

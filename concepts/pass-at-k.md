@@ -52,6 +52,7 @@ sources:
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
+  - "[[literature/papers/he2026recursive]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1204,3 +1205,57 @@ Limits:
   the tables.
 - Test evaluation at five repeats does tighten σ, which most papers in
   zeng2026resolution's survey did not report at all.
+
+
+## pass@n at the team's own token budget bounds every selector, so only a team above it made new answers: three re-implemented multi-agent methods never beat the compute-matched vote with shared information, and fact-pooling teams cleared pass@n by up to 0.33 (2026-12-01)
+
+The "latent complementarity" and selector-capture sections treat pass@k
+as an oracle and ask how much of it a real selector harvests.
+[[literature/papers/he2026recursive]] (Stanford, Berkeley, NVIDIA)
+turns the same bound into a test for multi-agent teams. A team's
+completion tokens are divided by the mean cost of one independent agent
+of the same model. The result is n_B, the number of independent agents
+the team could have paid for. The team is then graded against three
+references drawn from one pool of independent runs: one agent (level 1),
+the majority vote of n_B agents (level 2) and their pass@n_B (level 3).
+Proposition 1(ii) is a one-line proof. Any rule that commits to one of n
+independent answers, whether vote, confidence, verifier or judge, is
+right at most pass@n of the time. So a team between the vote and pass@n
+could in principle be replaced by a better selector over independent
+runs. Only a team above pass@n produced answers that no selection could.
+
+- **Shared information: at or below the vote.** Debate, DeLM
+  (blackboard) and AOrchestra (coordinator), re-implemented with
+  Qwen3.5-9B on six benchmarks, had no cell significantly above the
+  compute-matched vote. Several fell far below it: −0.360 and −0.506 on
+  SWE-bench Verified (Table 12). With 27B on GPQA-D, the blackboard and
+  debate sat below one agent. The only arm above the vote on all four
+  benchmarks where it ran was a stronger 27B model *selecting* among 9B
+  answers (+0.037 to +0.131). That is a better selector, which this
+  concept already predicts.
+- **Split information: above pass@n.** On HiddenBench, where each of four
+  27B members holds part of the decisive facts, forwarding verbatim facts
+  reached 0.959 at n_B 6.2, +0.310 over pass@n. Shared context with
+  forwarding reached +0.328 (Table 2).
+- **Margins split into accuracy and cost.** Comparing protocol X with
+  reference R on the same pool, [Y_X − T(n_X)] − [Y_R − T(n_R)] =
+  (Y_X − Y_R) + [T(n_R) − T(n_X)] (Eq. 1). Proposition 1(iii) caps the
+  cost term at (n_R − n_X)·V(1). A cheaper protocol can only gain much
+  this way while extra agents would still help.
+
+What this adds here: the pass@k specification so far asks for k, the
+selector, and the capture ratio. For a team claim, add the budget
+conversion. A team's pass@n reference is pass@n_B of independent runs at
+the team's own token spend, taken from the same batch and stratified by
+the information each member holds. Report which of the three levels a
+paired test confirms, not "beats a single agent".
+
+Limits:
+- Proposition 1 assumes independent draws. The references are drawn
+  without replacement from finite pools (32 to ≥64 per question), and a
+  cell whose budget exceeds the pool cannot be graded at level 3.
+- On split-fact tasks pass@n is low by construction, because tasks were
+  admitted only when lone members mostly fail. There, level 3 mainly
+  certifies that facts moved.
+- Prior methods were re-implemented and adapted to an async tool
+  harness. Qwen models only. Unreviewed preprint; credibility 4.

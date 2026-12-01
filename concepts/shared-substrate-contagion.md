@@ -41,6 +41,7 @@ sources:
   - "[[literature/papers/abrahamsson2026unprompted]]"
   - "[[literature/papers/zhang2026multiagent]]"
   - "[[literature/papers/vaid2026causal]]"
+  - "[[literature/papers/he2026recursive]]"
 related_concepts:
   - "[[concepts/shared-skill-namespace]]"
   - "[[concepts/skill-library-lifecycle]]"
@@ -1171,6 +1172,53 @@ Limits:
   three known false passes, no released code; credibility 2.
 - One task type (planted numerical conflicts in legal documents). Whether
   a reporting contract restores detection is untested.
+
+## Forwarding verbatim facts cleared pass@n by 0.31, exchanging conclusions stayed at level 2, and comments attached to the facts misled a member that held them all: what the channel carried decided pooling (2026-12-01)
+
+The 11-24 section ([[literature/papers/zhang2026multiagent]]) ended on a
+rule it could not test: sharing at integration recovers detection only
+if the channel carries the evidence, not each worker's selection.
+[[literature/papers/he2026recursive]] varies exactly that, with the
+team, task and budget accounting held fixed. Four Qwen3.8-27B members on
+HiddenBench each hold part of the decisive facts, and the shared facts
+point to a decoy. The protocols differ in what a message may carry
+(Table 2, margin over pass@n of independent agents at the same token
+budget):
+
+- **Conclusions.** Blackboard 0.369 (−0.331) and two-round debate 0.688
+  (−0.015), both level 2. Members posted conclusions drawn from partial
+  facts, and readers adopted them in place of the facts they lacked.
+- **Facts with free comments (shared context).** 0.881 (+0.190). The
+  comments carried arguments that misled even a member holding every
+  fact (Fig. 6b: "all three agents independently arrived at Lunar Base",
+  0 of 4 right).
+- **Verbatim facts only.** A forward tool copies facts word for word,
+  and the host rejects any line that is not a task fact. 0.959 (+0.310),
+  and 0.972 combined with shared context. Fact forwarding stayed above
+  pass@n even at the hinted debate's budget (+0.256 ± 0.049, Table 9a).
+
+Two smaller observations fit the concept's adoption pattern. With
+shared information, confident members outvoted the one correct member
+(Fig. 6a), and the 27B blackboard on GPQA-D sat below one agent. On the
+audit task, blackboard members "build on each other and converge on what
+was published first" (App. K.1).
+
+For the sibling watch: not a contagion sighting. The agents are benign,
+and what spreads is an honest wrong conclusion. It is the positive
+control for the symmetric half and for the 10-20 review section
+([[literature/papers/zhang2026review]]). An open channel helped only
+when its content was restricted to checked evidence. Rule (our
+inference): in a shared record that other sessions read, keep evidence
+(values with addresses, verbatim) in a field separate from
+interpretation, and check the evidence field mechanically on write.
+
+Limits:
+- Hidden-profile decisions with a planted decoy, built so that pooled
+  facts settle the answer. Research claims are rarely that separable
+  from their interpretation.
+- One model for the protocol table (9B and 35B-A3B for fact forwarding
+  only). The host's fact check is what made "facts only" enforceable.
+- Unreviewed; credibility 4.
 
 ## Connections
 
