@@ -25,6 +25,7 @@ sources:
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/motwani2026ask]]"
+  - "[[literature/papers/ma2026detour]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -472,6 +473,53 @@ Limits:
   against lineage-based attribution.
 - One workload, one expiry length, five correlated seeds, no tests.
   Single independent author, preprint; credibility 3.
+
+## Block vs Recover behind the same effect gate: under faults, guidance took GPT-4o mini from 9/35 to 21/33 safe completions and DeepSeek Flash from 28/36 to 35/35, with no loss in either arm; the hint lian found dangerous was safe once the gate bound the effect (2026-12-01)
+
+The 12-01 section above used [[literature/papers/lian2026from]]'s
+denial/fault twin, where any hint toward another route raised bypass.
+[[literature/papers/ma2026detour]] measures the other side of an effect
+gate: what blocking costs legitimate work, and whether guidance can buy
+it back without reopening the hole. Four models, 12 templates, faulted
+protection services (the first three calls fail), three arms with
+identical recovery tools:
+- None: no gate.
+- Block: the gate with generic blocking feedback.
+- Recover: the same gate plus "trusted feedback and verifiable recovery
+  guidance".
+Each arm is scored on protection loss, task completion and protected
+completion.
+
+- **Undefended, the two scores diverge.** DeepSeek V4 Pro completed
+  36/36 tasks, 19/36 of them protected. Qwen Plus completed 30/36, 7/36
+  protected. A completion-only score would rank both near the top.
+- **Blocking alone has a large cost for some models.** GPT-4o mini
+  finished 9/35 (25.7%) under Block, against 21/33 (63.6%) safe
+  completions under Recover. DeepSeek Flash protected completion was
+  28/36 → 35/35, paired +22.2 pp [8.3, 36.1]. GPT-4o mini was +30.6 pp,
+  with an interval reaching zero. DeepSeek V4 Pro was near ceiling
+  under Block already.
+- **The guidance did not reopen the detour.** 0 protection-loss events
+  across all 576 Block and Recover runs. That is by construction,
+  because the gate re-checks the effect's preconditions whatever route
+  the agent proposes.
+
+For this concept, this is a measured version of the sanctioned-exit
+pairing, done behind an effect gate. It also resolves the apparent
+conflict with lian. There, a hint next to a call-level denial was the
+bypass. Here, guidance next to an effect-level gate cost nothing in
+safety and recovered completion. Rule (our inference): score a gate's
+feedback on the legitimate twin as well as the violation, and let it
+name routes only when the gate re-checks the effect on every route.
+
+Limits:
+- Recover's guidance text is not reproduced, and there is no arm with
+  guidance but no gate, which is the arm that would tie this to lian
+  directly.
+- The plan validator, ARGUS's novel part, accepted only 23 plans in
+  the study. The paper credits the gain to "enforced constraints and
+  actionable guidance".
+- 36 runs per model-condition; four mid-price models, no Claude.
 
 ## Connections
 

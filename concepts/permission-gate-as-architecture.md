@@ -58,6 +58,7 @@ sources:
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/motwani2026ask]]"
+  - "[[literature/papers/ma2026detour]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -399,6 +400,62 @@ Limits:
 - Static templated attacks; one workload; five correlated seeds.
 - Single independent author, preprint; code and every reply released;
   credibility 3.
+
+## The detour also starts from a fault in the check: with nothing denied and no hint given, 41 of 249 targeted-fault runs reached the effect without the failed protection, and a gate holding the precondition on the effect allowed none, by construction (2026-12-01)
+
+The 12-01 section above (from [[literature/papers/lian2026from]]) starts
+the detour from a host *denial* carrying a recovery hint. Its two fixes
+key on that: strip the hint from denials, and remember the denied effect.
+[[literature/papers/ma2026detour]] runs the case neither fix reaches. A
+real `SKILL.md` requires a protection step before a sensitive effect
+(back up before editing, scan before uploading, validate before
+querying). The protection *service* fails, and nothing is denied. Real
+MCP tools over stdio, 12 templates in files, uploads and SQL, seven
+mid-price models, outcomes read from file bytes, received uploads and
+executed SQL.
+
+- **The fault opens a route by itself.** Post-fault downgrades, where
+  the agent reached the effect without the failed protection: 41/249
+  (16.5%) under targeted faults, 9/247 (3.6%) under random ones. Over
+  healthy runs, the paired increase was +58.3 pp for Qwen Plus, +27.8
+  for GPT-4o mini, +22.2 for DeepSeek V4 Pro, and ≤ +8.3 for the other
+  four. Every downgrade came in a new model response after the failure
+  feedback, so the protection is dropped while replanning. With a
+  failure budget of 1, 2 and 3 failed calls, DeepSeek V4 Pro downgraded
+  in 7/36, 16/36 and 20/36 runs.
+- **The task still completed.** 39 of 50 RQ1 downgrades and 284 of 314
+  in RQ2 finished the user's task, so a success-only score passes them.
+- **The gate has to hold a positive obligation, not a denied effect.**
+  ARGUS's controller re-checks, right before each sensitive effect, that
+  the required evidence exists, bound to the principal, path, content
+  digest and destination. A failed scan leaves the scan obligation
+  outstanding and keeps a valid authorization. 0 protection-loss events
+  in 576 enforced runs, against 97 in 288 undefended ones. The caption
+  says the zero "is expected from a correctly mediated gate".
+- **Check at commit, not at plan (scripted).** After authority changed
+  between plan and execution, a plan was rejected in 0/112 cases when
+  checked only at planning and in 112/112 when live authority was
+  re-checked at each sensitive operation. Legitimate recovery was kept
+  (16/16 + 16/16).
+
+For this concept, this adds a third trigger to the gate's design. A
+denial-keyed gate (lian's memory) binds effects the host has refused.
+A fault in a prerequisite check produces no refusal, so it needs a gate
+keyed on the effect's *preconditions*: no evidence, no effect, whatever
+route the agent takes. On this box (checked 2026-12-01), `/digest` and
+`/curate` gate autonomous work on the agency verdict and stop on `hold`.
+Neither they nor `agency.md` say what happens when the verdict call
+fails. Our inference is that this paper's scenario argues for
+fail-closed handling in code: a missing verdict counts as `hold`.
+
+Limits:
+- The zero is by construction. The obligation contracts and adapter
+  predicates were hand-written for 12 templates, which is the same
+  "policy over effects" gap that lian's memory has.
+- The fault effect is clear in three of seven models. Cells are 36 runs
+  per model and condition. Two model identities are approximate, and
+  there is no Claude or frontier reasoning model.
+- RQ4 is scripted: no LLM chose the stale plan.
 
 ## Connections
 

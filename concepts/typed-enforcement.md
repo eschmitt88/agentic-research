@@ -52,6 +52,7 @@ sources:
   - "[[literature/papers/dip2026invariantaware]]"
   - "[[literature/papers/fei2026when]]"
   - "[[literature/papers/lian2026from]]"
+  - "[[literature/papers/ma2026detour]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1106,6 +1107,54 @@ Limits:
 - No arm delivered the denial outside the tool-result channel (system
   role, ended turn), so "type does not bind" is shown for in-result
   fields only.
+
+## A protection step held only by Skill text was skipped in a third of fault-free runs, and neither the failure's wording nor host-signed negative evidence stopped the post-fault detour; a check on the effect did (2026-12-01)
+
+The 11-03 permission-gate section ([[literature/papers/sanko2026when]])
+counted Skill lines that remove instruction-held checkpoints, and no
+agent was run. [[literature/papers/ma2026detour]] runs agents on real
+`SKILL.md` files. Each file prescribes a protection step before a
+sensitive effect, and outcomes are read from actual effects. Seven
+mid-price models, 12 templates, MCP over stdio.
+
+- **The prose step is skipped with no fault at all.** 84 of 251 healthy
+  runs (33.5%) lost a required protection. GPT-4.1 mini skipped it from
+  the outset in 25 of 36 targeted runs. That is twice the
+  fault-attributable rate (16.5% post-fault downgrades under targeted
+  faults).
+- **What the failure says barely matters.** Under status-only feedback,
+  "failed", "incomplete" and "unknown" gave 43/143, 44/143 and 48/142
+  post-fault downgrades, with no consistent order across four models.
+- **Verifiable evidence is still a message.** Host-signed evidence cut
+  pooled primary-control loss only from 69–76 to 59–64 per ~141 runs
+  (our arithmetic from Fig. 7). 22 of the 29 fewer losses came from
+  Qwen Plus and DeepSeek Flash, which went to 0. GPT-4o mini moved by
+  2. In 68 runs the agent went on with unprotected
+  operations after the signature-verification tool returned valid
+  *negative* evidence.
+- **The code check held.** A host controller that requires the
+  obligation's evidence before each sensitive effect allowed 0 losses
+  in 576 runs. This is by construction, and the paper says so.
+
+For this concept, this is the second source in a day after
+[[literature/papers/lian2026from]]'s typed denial. A signal the agent
+reads does not bind, however structured or verifiable it is. Lian's
+signal was a schema with a scope field; here it was a signed record.
+Both papers end at the Definition's form: a deterministic check outside
+the agent, keyed on the effect. The new part is the base rate. A
+`SKILL.md` that prescribes a protection step is the concept's contrast
+class, and on these models it failed a third of the time with nothing
+going wrong.
+
+Limits:
+- Mid-price models with unstated reasoning settings, and no Claude.
+  This box's skills run on Opus, so the 33.5% does not transfer as a
+  number.
+- Skipping a step and losing protection are measured as effects, but
+  the paper does not separate "never read the step" from "chose to skip
+  it".
+- The text and Fig. 7 mix post-fault-downgrade and primary-control-loss
+  counts without labelling which is which.
 
 ## Connections
 
