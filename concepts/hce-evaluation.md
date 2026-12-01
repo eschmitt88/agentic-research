@@ -152,6 +152,7 @@ sources:
   - "[[literature/papers/wang2026harness]]"
   - "[[literature/papers/passos2026one]]"
   - "[[literature/papers/zhang2026what]]"
+  - "[[literature/papers/wang2026humansteered]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4463,3 +4464,62 @@ Limits:
   every iteration has high variance; too large and the test split
   shrinks. Projects should pick based on task-level noise and
   document the choice.
+
+
+## A month on a rationed external grader, read 47 times, then one blind test: the drop was 0.014 against a field median of 0.012, and the rank fall from 8.4% to 12.6% was mostly who entered the test (2026-12-01)
+
+[[literature/papers/wang2026humansteered]] is the HCE split run on a
+real competition, where the evaluation tiers belong to an outside
+organiser rather than to the harness. The Virtual Cell Challenge 2026
+has three tiers:
+- an agent-built local proxy on held-out public cell lines, read
+  4,550 times;
+- a hidden validation grader, limited to two reads a day and read 47
+  times over 34 days;
+- a blind test on three new lines, which scores one final entry once.
+
+The validation tier is where selection happens. It is the
+middle tier of the 10-13 he2026beneath section above, with the
+operator choosing the entry.
+
+- **The dev-to-final gap, with a comparator.** Validation 0.2342 → test
+  0.2199, a drop of 0.0143 (94% kept, our arithmetic). The 141 teams with
+  validation ≥ 0.2 that entered the test lost a median of 0.012. The
+  share rank moved from the top 8.4% to the top 12.6%. The paper traces
+  most of that to field composition: 30% of teams below 0 entered the
+  test, against 67% of those at 0.2 or above. On the 617 teams present on
+  both boards the move is 83rd (13.5%) → 98th (15.9%). That is the
+  [[literature/papers/zhou2026athanor]] shape (19.4 vs 18.4) at a different scale. **The
+  comparator is not a non-adaptive arm.** Every other team also selected
+  on validation, so the gap bounds overfitting *in excess of the field*,
+  not overfitting.
+- **Late gains sat inside the selection noise.** After Day 21 the median
+  new best was +0.0013. The last four together added +0.0021, each
+  comparable to the seed SD of 0.0004–0.0008. The final pick between
+  0.2344 and 0.2342 was made for stability on the blind lines, not
+  score. That is the winner's-curse regime of
+  [[literature/papers/hu2026winners]], reached by spending a rationed
+  grader two reads a day.
+- **The proxy was fitted on the reads that validate it.** Each proxy
+  version was rebuilt after it disagreed with an official result, and
+  its r is computed against those same official results. Only the
+  blind test is clean, and it is one number.
+- **"Read once" survived a modified entry.** The test entry adds an
+  exact per-cell realisation after the freeze, with per-target means
+  unchanged. It was chosen on four public datasets held out after the
+  freeze. The test itself was read once.
+
+Rule (our inference): when the selection tier is someone else's
+rationed grader, report the dev-to-final drop next to a comparator
+from the same field, and say whether the comparator also selected on
+dev. A rank share across two leaderboards with different entrants is
+not a gap measure. Use the rank among entrants present on both boards.
+
+Limits:
+- One campaign, one entry, one test read, so there is no variance on
+  the gap.
+- The field comparator is a median over teams of unknown selection
+  intensity.
+- The authors are the harness developers, and nothing beyond the
+  harness is released. The scores are public on the challenge
+  leaderboards, so they can be checked.

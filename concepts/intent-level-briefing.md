@@ -15,6 +15,7 @@ sources:
   - "[[literature/papers/gunsilius2026inference]]"
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
+  - "[[literature/papers/wang2026humansteered]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -602,6 +603,64 @@ Limits:
   is untested. Fable 5.2 was not hinted.
 - These are Bedrock defaults (Opus and Haiku medium, Sonnet high). Claude
   Code may set different ones.
+
+## A month of human steering through a general agent: six checkable rules held after one statement, allocation judgments were restated up to 14 times even after a tool was built, and steering per unit of gain rose (2026-12-01)
+
+[[literature/papers/wang2026humansteered]] is a field record of
+goal-level briefing over a month. One researcher steered a 34-day
+autoresearch campaign by talking to a general harness (Claude Opus 5).
+The harness turned short messages into work on a PRAXIST search that
+kept running. There were 302 typed messages, 178 of which steered (median
+10 words, 2,997 words in all). They were hand-coded into classes and
+themes (Tables 14–15).
+
+- **What held after one statement: rules that can be written and
+  checked.** Six operational rules were each given on one day and never
+  restated: submit nothing unrequested, stop a run when an allowance
+  ends, keep run state on network storage, never resubmit an entry to
+  restore a rank, and two others. That fits this concept's split.
+  Invariants go where they can be checked, and they then stop costing
+  prose.
+- **What did not hold: judgments about where to spend.** "Use the idle
+  GPUs" came 14 times on 7 days, 4 of them after a GPU job queue had
+  been built for it. "Keep exploring after a local win" came about 13
+  times on about 11 days. "Read the literature while runs wait" came 8
+  times. Even "mse is always 0", a fact, took four messages over three
+  days before an entry moved the metric. Steering per +0.01 of score went
+  11.5 → 13.5 → 19.1 over the three periods. The paper names these
+  recurring judgments as what an automated meta-harness would have to
+  learn.
+- **The highest-value messages pointed at evidence the search could not
+  see.** One noted that a metric had stayed at zero, and the search
+  could not register that as a problem. Another asked the system to read
+  widely, and it then read the grader's source code. Generic plateau
+  pressure ("be bold") preceded small gains through changed data.
+  A specific method suggestion (Arc's PIE) passed four local lines and
+  lost officially. Read for this concept: the useful brief named a gap
+  in what the reader could observe, not a method. That matches the
+  11-24 "naming the missing action" section.
+- **An approval gate left in the brief cost a week.** The early
+  prompts required the researcher's approval for each submission, so the
+  agents held candidates back. Days 10–15 produced one official result.
+  The fix was a standing rule on Day 21 to use both daily slots, and to
+  launch each run without waiting.
+
+Repo read (our inference): this is the box's "a rule that must hold goes
+in code" seen from the other side. Rules that could be checked stopped
+needing prose. Allocation judgments did not become rules, and a tool
+built for them was not enough either, because the agent did not invoke
+it unprompted. A recurring judgment probably needs a trigger in the
+harness (idle-GPU detection that acts), not another sentence.
+
+Limits:
+- One researcher, one campaign, and one hand-coding pass with no
+  agreement statistic.
+- The ten main interventions are chosen and credited post hoc. Table 2
+  credits CP3's +0.0448 to the "mse is 0" message and gives the
+  generative-model suggestion "–", though that suggestion's components
+  are in the same step.
+- The human team also included the harness developers, who shipped
+  code mid-campaign, so messages are not the whole human input.
 
 ## Connections
 

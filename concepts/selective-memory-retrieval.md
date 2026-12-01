@@ -46,6 +46,7 @@ sources:
   - "[[literature/papers/liang2026memory]]"
   - "[[literature/papers/khan2026surfacing]]"
   - "[[literature/papers/jayaram2026how]]"
+  - "[[literature/papers/zhao2026reading]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -178,6 +179,66 @@ emits a trigger when it judges the current context is insufficient
    models, the gating policy can be amplified via RL with
    task-success reward — the trigger becomes part of the trained
    action space rather than relying on instruction-following alone.
+
+## Retrieved past runs cut a forecaster's error by 39% only once the store held a close neighbour: random runs gave nothing, a similarity threshold did not remove the 11–16% of queries made twice as bad, and a numeric model given the same neighbours matched the LLM (2026-12-01)
+
+The 11-24 section above found that retrieval similarity did not predict
+which tasks a retrieved guideline helped
+([[literature/papers/jayaram2026how]]). [[literature/papers/zhao2026reading]]
+gives a dose-and-similarity sweep for a different store: past training
+runs with their configuration, code and lineage. For 125 pretraining and
+fine-tuning forecasting questions, the configuration text is embedded.
+The k nearest runs outside the question's sweep family are retrieved,
+and their complete curves are added to GPT-5.6 Sol's prompt. Smaller
+stores are subsamples of one 1,726-run pool. The figures are error
+ratios against no retrieval.
+
+- **Store size worked through neighbour distance.** The ratios were
+  0.90 [0.78, 1.04] at 17 runs, 0.71 at 431 and 0.61 [0.47, 0.76] at
+  1,726. Over that range the nearest neighbour's mean cosine rose from
+  0.870 to 0.944. In the bottom similarity quartile the error did not
+  move (ΔMAE +0.003). Opus 5 at 1,726 runs gave 0.58.
+- **The retriever mattered less than having one.** BM25 gave 0.58 and
+  prefix-shape kNN 0.62. k = 1 gave 0.75 and k = 5 gave 0.63. Random runs
+  gave Sol 0.97, but gave GPT-5.6 Luna 0.77. So part of one model's gain
+  is a generic cue from any real curve.
+- **The harmful tail was not filterable.** 11–16% of questions became
+  more than twice as bad.
+  - A similarity threshold chosen on half the questions had no effect
+    on the other half.
+  - Listing each neighbour's config differences from the question did
+    not help (−0.023 [−0.067, +0.005]).
+- **The value was in the records, not the reader's effort.**
+  - FT-PFN, a numeric learning-curve model, given the same three
+    neighbours and an encoded config, reached S 0.82 against 0.80 for
+    Sol with retrieval.
+  - In a pilot, an agent with file access and Python that held the same
+    related curves changed the single call's error by +0.002. Without
+    them, the agent plus literature search was no better than a plain
+    call.
+- **Scope cut both ways in training.** A trained 2B reader that
+  retrieved three related runs gained on held-out sweeps (0.80
+  [0.68, 0.90]) and lost on held-out sources (1.29 [1.15, 1.47]).
+
+For this concept (our inference):
+- Fits [[literature/papers/wang2026language]], where records from the
+  same environment raised Opus 5's ranking of unseen interventions from
+  Spearman 0.506 to 0.774.
+- What a store buys depends on what it holds near the query. Similarity
+  sorts the useless bottom quartile from the rest, but it does not
+  separate help from harm above that.
+- A retrieval policy should be gated on store coverage. With a small
+  store or a far nearest record, serve nothing. Its evaluation needs a
+  random-records arm, since one of two readers gained 23% from random
+  runs.
+
+Limits:
+- Retrieval is fixed-k and always on, so the concept's agent-decided
+  trigger is not tested.
+- One forecasting task on LM loss curves, 123 valid questions per arm,
+  one model for most arms, unadjusted intervals.
+- The database is a subsample of one public pool, and 93% of nearest
+  neighbours at full size came from the question's own project.
 
 ## Connections
 

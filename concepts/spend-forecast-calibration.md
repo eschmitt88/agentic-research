@@ -16,6 +16,7 @@ sources:
   - "[[literature/papers/kanke2026rtaste]]"
   - "[[literature/papers/liu2026silent]]"
   - "[[literature/papers/shi2026hard]]"
+  - "[[literature/papers/zhao2026reading]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -280,6 +281,71 @@ Limits:
   A richer pre-run model could do better; the paper's CI allows +2.85 pp.
 - One benchmark and one scaffold. The pilot uses older Llama models, and
   the variance-decomposition method is not given.
+
+## On ML research-agent progress curves, one run's future was no more forecastable than its last value and the task's was: read as a fleet, tasks ordered by remaining gain at ρ ≈ 0.7, and the LLMs forecast gains on 81–85% of stretches that never moved (2026-12-01)
+
+The 11-02 section above found coding-agent outcomes forecastable per
+task and not per attempt ([[literature/papers/srinivasan2026continue]]).
+Its limits asked whether ML research cycles show the same split.
+[[literature/papers/zhao2026reading]] (App. M) tests it on running-best
+curves from 13 public sources of research-agent runs. Nine enter the
+totals, among them the OpenRSI Index, Autoresearch Bench, EdgeBench,
+AlgoTune, EvoTrace and Gome traces on MLE-bench. A forecaster sees 5–20%
+of the budget and predicts the running best later. The task is the
+independent unit, with a 30% test split.
+
+- **One run: no forecaster beat persistence.** Over 47 test tasks with
+  the curve alone, S was −0.11 [−0.45, 0.17] for GPT-5.6 Sol, −0.05 for
+  Claude Opus 5 and −0.08 for LC-PFN.
+  - The full context (task statement, agent model, scaffold, budget)
+    raised Sol's error by 27% [18, 41].
+  - A configuration from a run on another task served as well as the
+    true one.
+- **One task: the fleet carried the signal.** All runs of a task under
+  one setting were shown together at 20%.
+  - The median final score was forecast at S 0.33 (Sol) and 0.34
+    (Opus 5), level with an order-statistics baseline (0.33). For the
+    best of the fleet, no forecaster beat the current best.
+  - Tasks were ordered by remaining median gain at Spearman 0.72 and
+    0.69, against 0.54 for ExtraTrees. The ordering rose from 0.42 with
+    two runs shown to 0.63 with eight.
+  - From the task text alone, the error was 4.4–4.9× larger and ρ was
+    −0.15. Another task's statement in place of the true one changed
+    nothing. The ordering comes from the curves.
+- **The bias ran optimistic for both vendors.** On 104–109 views per
+  condition where the running best never moved after the cut, the final
+  forecast claimed a gain of more than 1% in 81% (Sol), 85% (Opus 5) and
+  68% (Haiku 4.5) of answers, against 25% for LC-PFN.
+  [[literature/papers/kanke2026rtaste]] found Opus 5.5 below its event
+  rates on its own registered experiments. Direction depends on the
+  object as well as the model.
+- **A calibrated forecast still chose badly.** In the training-run replay
+  ([[concepts/budget-as-ceiling]] 12-01 section), Sol's 80% intervals
+  covered 0.80 of final values and its best-run probability matched the
+  realized rate (0.42 vs 0.45). Selecting by that probability found the
+  best run in 15 of 33 groups, against 23 for persistence. Calibration
+  is a property of the marginal. The decision needs the order at the
+  selection boundary.
+
+For this concept: the admission/allocation split now holds for ML
+research loops too, with a refinement.
+- **Allocation across tasks.** A fleet's early curves are a usable
+  forecast of where the next agent runs have headroom. This is the
+  research-loop version of srinivasan's task-level forecast.
+- **A single run's continuation.** Read the meter (the running best so
+  far), not a prediction. A model reading a flat stretch will usually
+  promise a gain. For
+  a stop-on-no-improvement counter, that is a reason to keep the counter
+  mechanical rather than ask the model whether the run will recover.
+
+Limits:
+- Three models. The task ordering is not paired-tested against the
+  baselines, and at a 10% cutoff ExtraTrees ties Opus 5 (0.65 vs 0.66).
+- 85 of the 100 fleet tasks come from EdgeBench and AlgoTune. Single-run
+  test tasks run 2–16 per source.
+- Views with a flat future are excluded from S. One positive source
+  (Gome) has an axis known only after the run, and without it the
+  single-run totals fall to −0.22 / −0.15.
 
 ## Connections
 

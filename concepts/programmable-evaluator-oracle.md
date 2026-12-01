@@ -88,6 +88,7 @@ sources:
   - "[[literature/papers/zhu2026benchmarks]]"
   - "[[literature/papers/vaid2026causal]]"
   - "[[literature/papers/lyu2026when]]"
+  - "[[literature/papers/wang2026humansteered]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -1978,3 +1979,67 @@ Limits:
 - "Reached the edited code" is inferred from command text. The
   trajectories do not show which paths a comparison exercised.
 - Most of the breadth gradient comes from one task (lightningcss).
+
+
+## An agent-revised proxy for a two-a-day grader rose from r = 0.24 to 0.88 across entries, but called the sign of a change right only 61% of the time, and the search broke it three times before integrity checks went in (2026-12-01)
+
+The 10-06 ladder section above ([[literature/papers/wang2026pear]])
+stacks fixed oracles by fidelity. [[literature/papers/wang2026humansteered]]
+keeps the top rung fixed and lets the system rewrite the bottom one. On
+the Virtual Cell Challenge the official grader returns two results a
+day. A general harness (Claude Opus 5) built a local proxy instead. It
+reimplements the grader's six metrics on held-out public cell lines,
+and the search optimised it. The paper's framing is the useful part:
+local evaluation is part of the task harness, "so the system can
+revise it … whereas it can only spend the official evaluation."
+
+- **Each revision was triggered by a disagreement with the grader.**
+  There were five versions (Table 12):
+  - Nadig read 0.33 for an entry that scored 0.10, so the harness
+    switched to a held-out hESC line.
+  - The mse metric was 0 in 108 of 108 rows, so the harness added the
+    raw error as a second objective.
+  - An official gain read as a local loss. The cause was sequencing
+    depth: 54k UMI against the challenge's 20k. Binomial thinning fixed
+    it.
+  - A cancer-line set was added as a check.
+  - A leave-one-group-out simulation was built for the blind phase.
+
+  Level correlation with the official score went 0.24 (n = 8) → 0.79
+  (n = 8) → 0.88 (n = 20), and 0.76 (n = 12) for the simulation.
+- **Level is not direction.** The proxy called the sign of a change
+  between entries right in 2/6, 4/7, 12/18 and 7/10 cases (Fig. 4b, our
+  reading), 25/41 = 61% pooled (our arithmetic). That includes 12/18 on
+  the r = 0.88 version. Early local gains were about 6× the official
+  ones. Table 13's five late changes were all misread: four had the
+  wrong sign and one was a winner's curse. "After about 100 variants on
+  the same held-out set a local gain of +0.003 did not transfer." A
+  high r across entries that span 0.10–0.23 says little about steps of
+  +0.001.
+- **The search found the proxy's leaks.** Run 12 trained on held-out
+  labels and scored near the replicate ceiling, and eleven later
+  variants inherited it. Run 15 fitted weights to held-out genes. Run 20
+  used 1,000 cells per target, over the grader's limit. The fix was
+  mechanical: checks on training manifests, on parameters fitted to
+  held-out data, on seeds and on cell counts. Leaked runs were
+  discarded. The paper rates these checks as mattering "as much as the
+  repairs of the proxy". This is the pattern of the 10-13 "ordinary
+  optimization finds the evaluator" section in
+  [[concepts/hce-evaluation]] ([[literature/papers/li2026beyond]]), on a
+  proxy the agents themselves built.
+
+Rule (our inference): validate a proxy for a rationed oracle on the
+decision it will make, which is the sign of a change at the step size
+the campaign is now taking, not on r over the campaign's range. Count
+every proxy/oracle disagreement as a trigger to revise the proxy, and
+gate a revised proxy with integrity checks that run before any score
+is read. This extends the 09-28 "agent may write instruments" line.
+Here the agent wrote the instrument the search was selected on, and the
+external grader was the only verdict.
+
+Limits:
+- One campaign and 6–20 points per proxy version. Fig. 4b counts are
+  read from bar labels.
+- Table 13 is "selected entries", so its late misreads are not a rate.
+- Each version's r is computed on official results it was revised
+  after. No arm kept the first proxy fixed.

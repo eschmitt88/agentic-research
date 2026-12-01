@@ -89,6 +89,8 @@ sources:
   - "[[literature/papers/wang2026between]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
   - "[[literature/papers/pakhomov2026computewise]]"
+  - "[[literature/papers/zhao2026reading]]"
+  - "[[literature/papers/wang2026humansteered]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2575,3 +2577,126 @@ candidate early, and stop its other runs when that result arrives.
   encodes a non-compute commitment — overnight work pushes without
   manual intervention. No skill reads it yet; the flag documents
   intent until a SessionEnd hook honors it.
+
+
+## Which runs to continue at 20%: keeping the current leader was the bar, an LLM forecast cleared it only when told of a change acting after the cutoff, and no failure monitor caught half the failures at one false alarm per five healthy runs (2026-12-01)
+
+The 10-13 section above put a cheap pre-execution screen in front of the
+ceiling ([[literature/papers/wang2026language]]). The 11-30 section moved
+the screen inside the run as a log check 3–30 minutes in
+([[literature/papers/pakhomov2026computewise]]). Neither asked what to
+compare a mid-run stop against. [[literature/papers/zhao2026reading]]
+(TEA LEAVES, CMU/UIUC/UW) does, on 682 public LM training runs. A
+forecaster sees the first 20% of a run with its config, description and
+code, and predicts the rest. The comparison throughout is persistence:
+rank runs by their last observed value.
+
+- **Persistence is hard to beat for keep decisions.**
+  - In a replay of the benchmark's sweeps (keep the m runs forecast
+    best at 20%), forecaster–group comparisons went 26 wins, 366 ties and
+    141 losses against persistence. "No forecaster is significantly
+    better than persistence in any pool."
+  - Successive halving by persistence alone (keep half at 20%, a quarter
+    at 35%, one at 50%) had regret ≤ 0.0068 nats on pretraining and
+    fine-tuning.
+- **The headline saving is narrow.** On 6 Marin and 4 DCLM pretraining
+  sweeps, GPT-5.6 Sol kept one run per sweep and ended within 1% of the
+  sweep's range. That is 33.5% and 42.6% less budget than persistence
+  needed, as retrospective point estimates. Claude Opus 5 keeping one
+  run on the same Marin sweeps had regret 0.193 of the range, against
+  0.044 for persistence. On fine-tuning and RL sweeps, forecasts did not
+  beat the leader.
+- **What the forecaster added was a described change acting after the
+  cutoff.** In a trained 72-run sweep, a code change (freezing
+  embeddings from step 150) acted only after the observed 20%. Both
+  models ordered all 36 affected pairs from its description, but so did
+  a rule that avoids any described change, because the change always
+  hurt. A second sweep with changes of both signs removes that: GPT-5.6
+  Sol 36/36, Opus 5 35/36, chance without the description. On 24
+  historical groups asked "which of these two ends lower", the gain
+  over keeping the leader was not significant (regret 0.050 vs
+  0.033 / 0.027, sign tests p = 0.45 / 0.18).
+- **Forecast skill did not map to decision value.** In the controlled
+  sweep every LLM had S 0.86–0.90. Keeping three runs, each still had
+  regret at least persistence's 0.004 nats. Across forecasters the
+  skill–regret Spearman was 0.23. An error shared by a whole sweep lowers
+  skill without changing the order of its runs.
+- **Failing runs were not caught early, by LLMs or rules.** The set is
+  100 failed runs (KL blow-up, reward collapse, unrecovered loss jump,
+  NaN) against 200 matched healthy runs. At one false alarm per five
+  healthy runs, online:
+  - A loss-spike rule caught 17%, a gradient-norm rule 30% and boosted
+    trees on curve statistics 41%.
+  - GPT-5.6 Sol caught 36% and Opus 5 29%, with median lead times of
+    0.08–0.09 of the budget.
+  - Adding the LLM's failure probability to the trees' features moved
+    AUROC +0.013 / +0.018, both n.s.
+  - On research-agent progress curves, failure and stagnation monitors
+    were at chance (AUROC 0.49–0.57).
+
+For this concept (our inference): the keep half and the halt half need
+separate evidence.
+- **Keep.** For a multi-run sweep, the default early stop is the leader
+  at a fixed fraction, or successive halving. An LLM reading should
+  override it only when the model is told what changed and when it
+  acts. That is the one input that paid here.
+- **Halt.** The box's pattern halt (NaN or Inf, rising train loss, 3+
+  consecutive bad epochs) reacts to a failure already visible. Nothing
+  here suggests an LLM reading the scalar log would warn earlier. The
+  best detector was a cheap model on curve statistics.
+
+Limits:
+- LM training runs only, with Marin holding two thirds of pretraining
+  and fine-tuning test runs.
+- The replay is retrospective: one decision at one checkpoint, equal-cost
+  runs, and the headline saving rests on 10 sweeps.
+- The both-signs sweep tests one mechanism with large effects on one
+  124M model. Ranking small or unfamiliar changes is untested.
+- No live stop/continue loop was run. The paper proposes that benchmark.
+
+
+## A month-long campaign's $7,703 is a GPU-used bill: the dedicated node held about 2.8× the GPU-hours it billed, the stop was a leaderboard deadline, and cost per +0.01 rose sixfold after the first 56% of the gain (2026-12-01)
+
+The 11-30 section above says GPU time held is the bill and `budget.yaml`
+has no line for it. [[literature/papers/wang2026humansteered]] reports a
+34-day autoresearch campaign (PRAXIST plus a Claude Opus 5 general
+harness, one dedicated 8×A100 node) that prices GPU *use*.
+
+- **Used vs held.** 2,020 GPU-hours used at an assumed $2/h gives
+  $4,040, 52% of the $7,703 total. From Day 27 a per-minute log shows a
+  mean of 3.0 of 8 GPUs active. The paper's own adjustment, 3.0 GPUs
+  over the whole period giving 2,146 GPU-hours, implies about 715 h of
+  node time. That is about 5,700 GPU-hours held, roughly $11,400 for GPUs
+  and $15,100 in total (our arithmetic). The researcher asked the system
+  to use idle GPUs 14 times on 7 days, 4 of them after a job queue had
+  been built for exactly that.
+- **Flat-rate lines hide the token count.** The general harness used
+  7.2B Claude Opus 5 tokens (0.82B uncached), billed as one $200
+  subscription. GPT-6.1 used 5.2B tokens on a $125 seat. Only
+  DeepSeek's 75.1B tokens are priced at list ($3,338).
+- **No ceiling, a deadline.** Nothing was capped in advance. The
+  campaign ended at the validation freeze, and the cost was tallied
+  afterwards. Provider allowances were the ceilings that fired: "the
+  weekly allowance ran out", with automatic fallback to DeepSeek and a
+  switch back after each reset. "Stop a run when an allowance ends" was
+  one of six operational rules that held after one statement. About 10
+  of 37 launches ran to their planned end.
+- **Diminishing returns, measured.** About $1,220 bought 56% of the
+  gain, at $170 per +0.01. The rest cost $1,080 per +0.01. A saturating
+  fit (R² 0.95 on 41 submissions) projects about 0.27 at twice the
+  spend. That is an extrapolation and was not run. Late new bests
+  (median +0.0013) were comparable to seed noise, so the marginal dollar
+  late on was buying steps the grader could barely resolve.
+
+Rule (our inference): for a long campaign on dedicated hardware, record
+GPU-hours held next to GPU-hours used, and price flat-rate model access
+at its token count as well as its fee. A cost-per-gain curve gives a
+stopping signal that a deadline does not. Once the marginal step is
+inside the seed noise of the selection tier, more spend buys selection,
+not improvement.
+
+Limits:
+- Single campaign. The node-time figure is derived from the paper's
+  own 2,146 estimate. Warm-up GPU use and training jobs the general
+  harness ran itself before Day 27 are excluded.
+- The $2/h price is assumed.
