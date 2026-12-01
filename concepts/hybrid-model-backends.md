@@ -31,6 +31,7 @@ sources:
   - "[[literature/papers/khezresmaeilzadeh2026claim]]"
   - "[[literature/papers/zhang2026rethinking]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
+  - "[[literature/papers/thareja2026evaluating]]"
 used_by: []
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
@@ -491,3 +492,61 @@ Limits:
     only to decisions backed by a check. Let code, not the model, consume
     any check whose result is decisive. Do not use a small model to audit
     agent-written narrative.
+
+
+## Skills written with Claude ran on an open-weight backend 0.06 below Claude on a judge's build score, mechanical success was level, and the default picked for availability cost 0.18 (2026-12-01)
+
+Every section above asks which model should fill a role. None asks
+whether the instructions written around one model carry to another.
+[[literature/papers/gao2026agentic]] found a prompt tuned on one backend
+is not neutral after a swap. [[literature/papers/thareja2026evaluating]]
+holds a skill plugin fixed (8 skills, 3 agents, 13 example generators, 6
+templates, all written and refined with Claude) and swaps the model behind
+a science gateway's OpenCode engine. It runs 21 open-weight models from
+four free research-CI providers on 17 workflow tasks, with Claude Opus
+5.5 as reference.
+
+- **The gap on the headline score is 0.06.** Pooled over 3–4 trials per
+  build task (GPT-5.6 judge): Claude 0.820, deepseek-v4-flash 0.761
+  (p = 0.01, CI [+0.023, +0.097] over 12 tasks), Kimi-K2.6 0.670,
+  qwen-3.8-27b 0.578. 0.761 is the best of the three open-weight models
+  repeated, not of all 21; deepseek-v4-flash was fourth at baseline.
+- **On mechanical outcomes there is no gap.** The workflow generator ran
+  in 25 of the top group's 60 build trials and in 5 of Claude's 12, 42%
+  each (our arithmetic). The planner accepted 14 of 30 and 4 of 6.
+- **Speed separates what quality does not.** The top five baseline build
+  scores sit within 0.038, and their median trial times run 169 s to
+  2,106 s (12.5×, our arithmetic). Between the two fastest, the slower
+  one (702 s vs 159 s across repeats) scored 0.091 higher pooled.
+- **Availability decided the default, at a measured cost.** The gateway
+  chose qwen-3.8-27b because all three testbeds serve a Qwen model. Its
+  pooled build score is 0.183 below deepseek-v4-flash (p < 0.01), and it
+  stopped without writing a file in 13 of 36 build trials. Two of the 21
+  models vanished from their endpoints during the study, and a third
+  stopped responding.
+- **A skill fix does not carry evenly.** The five skill changes the
+  feedback loop produced all fixed under-specified instructions (an
+  absolute path the file tool reads as relative, an undefined
+  placeholder, deliverables not declared). One change helped one model
+  substantially, a second partly, a third not at all.
+
+For this page (our inference): a backend swap under fixed skills is a
+third axis beside role and effort. On a judge's score, a free open-weight
+model came within 0.06 of the model the skills were written for; on
+whether the generator ran, it matched. The cost showed up in tail
+behaviour instead: trials that stop without output, provider churn, and
+10× spreads in latency. A cheaper implementer for this box's skills
+would need its no-output rate and wall time measured, not just its
+score.
+
+Limits:
+- No arm runs without the skills, so the 0.06 says nothing about whether
+  the skills help the open-weight models.
+- Claude wrote the skills and is the reference; a home advantage is
+  plausible and untested.
+- The headline is an unvalidated GPT-5.6 judge; 18 of 21 models ran one
+  trial per task; repeats used a changed question detector.
+- Scores predate a replay that turned 27 of 33 failed container builds
+  into successes.
+- Workflow construction for a science gateway, not ML research; the
+  OpenCode engine, not Claude Code. Preprint; credibility 3.

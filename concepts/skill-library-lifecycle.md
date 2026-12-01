@@ -76,6 +76,7 @@ sources:
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/yi2026selfregressiontest]]"
+  - "[[literature/papers/thareja2026evaluating]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -523,6 +524,48 @@ Limits:
   vendor, one harness; easy single-bug tasks.
 - The maintainer's cost of finding the correct line, which is where
   deletion is cheaper, is not measured.
+
+## Removing every example and template from a skill plugin did not move four open-weight models' mechanical score (+0.009, detectable ≈ 0.05), though every skill told them to read one first (2026-12-01)
+
+[[literature/papers/razmara2026one]] (10-27) found a merged skill's one
+worked example shaped merge quality. [[literature/papers/thareja2026evaluating]]
+removes a plugin's 13 example workflow generators and 6 templates
+outright, keeping its eight skills, and measures four top-group
+open-weight models on four workflow-building tasks (48 paired trials,
+mechanical score L0). The companion study found the examples help a
+frontier agent.
+
+- **Under an enforced block, a null.** With the files root-owned and
+  unreadable, verified per trial, agents tried to read them in all 48
+  trials. Mean paired L0 moved +0.009 (p = 0.77, CI [−0.046, +0.063]),
+  against +0.001 between two runs of the unchanged gateway.
+- **The first, leaky block had looked like a 0.095 loss** (p = 0.026).
+  It came from eight early-ending trials, not from the missing files,
+  and agents reached the files anyway in 13 of 48 trials (see
+  enforcement-boundary-placement, same date).
+- **What the skills needed was precision, not examples.** The five
+  changes the harness drove each fixed an instruction that allowed more
+  than one reading, or a step a model could skip: an absolute
+  destination path where the file tool expects a relative one, an
+  undefined `<name>`, deliverables not declared in the skill's
+  metadata. After the path fix, one model placed its project correctly
+  in 3 of 4 trials instead of 0 of 4.
+
+For this concept (our inference): examples are bulk that a retire-side
+gate can test like any other clause. Here, for these models and tasks,
+removing all of them cost nothing measurable, while single ambiguous
+instructions cost whole trials. That matches the hub's lean toward short,
+unambiguous skills. It is not evidence that examples are useless to the
+model the skills were written for, which was not in the ablation.
+
+Limits:
+- Four tasks, four open-weight models, three repeats, L0 only; an effect
+  under about 0.05 would not show.
+- L0 understates every model on tasks graded through container build,
+  because the host lacked user namespaces.
+- The skill changes were measured only on single models during
+  screening; one has a number, on 4 trials.
+- Preprint; credibility 3.
 
 ## Connections
 

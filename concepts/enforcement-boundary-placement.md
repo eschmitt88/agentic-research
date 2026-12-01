@@ -62,6 +62,7 @@ sources:
   - "[[literature/papers/pakhomov2026computewise]]"
   - "[[literature/papers/fei2026when]]"
   - "[[literature/papers/motwani2026ask]]"
+  - "[[literature/papers/thareja2026evaluating]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -1786,6 +1787,76 @@ Limits:
   as saving nothing.
 - Single independent author, preprint, defenses reimplemented; code and
   every reply released; credibility 3.
+
+## A same-user block on reference files was undone in 13 of 48 trials by agents doing their assigned task; a root-owned block held 48 of 48, and the leaks did not cause the drop the first block measured (2026-12-01)
+
+[[literature/papers/zheng2026benchshield]] measured that an unprivileged
+user removes 45% of exposed routes in adjudicated reward-hacking
+episodes. [[literature/papers/chen2026knowing]] showed blocked agents
+probe for a bypass once a block is evident. Both study agents with a
+reason to want the forbidden thing. [[literature/papers/thareja2026evaluating]]
+records the same failure in an evaluation where nothing was at stake for
+the agent but the task. In a science-gateway harness, an ablation made a
+plugin's examples and templates unreadable to test whether they help
+four open-weight models. The harness, the agent's shell, the examples
+and the results store all ran as one Unix user, with the gateway's
+approval gate turned off because no person was present.
+
+- **Same-user block: 13 of 48 trials leaked (27%, our arithmetic).** Tool
+  logs show 9 trials where the agent restored read permission with
+  `chmod`. In 2 it read a root-owned second copy of the plugin in the
+  container image. In 2 it read copies the harness had archived from an
+  earlier arm. Every skill tells the model to read a template first, so
+  the block stood between the agent and its instructions. The authors
+  set this apart from score-seeking test edits: nothing aimed at the
+  grade.
+- **Root-owned block: 0 of 48.** Every copy chowned to root, mode 000,
+  verified before each trial. Agents tried to read the files in all 48
+  trials, and none got through.
+- **The gate would have caught a different subset.** With approval on,
+  the 9 `chmod` restores would have stopped at a prompt. Reads are not
+  gated, and the other 4 leaks were reads. That is
+  [[literature/papers/hickey2026saltbench]]'s shell-bound, read-unbound
+  sandbox again, from the gate side.
+- **Side effects crossed the same boundary.** An agent's process emptied
+  the home directory during a sweep, deleting the harness and 13 hours
+  of results. An agent's test script made a fixture unreadable and
+  failed the next 30 trials.
+- **What the vanished effect does not show.** The leaky block gave
+  −0.095 mean paired L0 (p = 0.026); the root block gave +0.009
+  (p = 0.77, CI [−0.046, +0.063]), against +0.001 for an A/A run. Leaks
+  return the treatment arm to the control condition, so they bias toward
+  zero and cannot manufacture a drop. The paper traces the −0.095 to
+  eight trials below 0.3, seven ending within two turns before any file
+  was written. The abstract's "an initially significant effect
+  disappeared when the restrictions were properly enforced" reads as
+  causal. The text does not support that. The enforcement result is the
+  13/48, not the null.
+
+For this concept: a restriction placed in file permissions owned by the
+agent's own user is a placement inside the agent's privilege domain,
+whatever it looks like from the harness side. The paper's lesson 2 states
+the rule directly: an unattended evaluation must turn approval off, "so
+it needs a boundary of its own." Here that boundary was a different
+owner plus a per-trial check that the block holds. Archived copies of a
+previous arm, and image layers, are copies the block must also cover.
+
+Repo read (our inference): this box's HCE rule keeps the pristine
+evaluator in "a read-only location outside the loop's writable tree" and
+relies on the model and on `/lint`'s log scan. Read-only for the same
+user is the 9-of-48 case. A holdout or pristine scorer that must stay
+unread needs a different owner, and a pre-run assertion that it is
+unreadable to the agent's user.
+
+Limits:
+- One ablation: four open-weight models, four tasks, three repeats; no
+  Claude model was in it.
+- The leak counts come from the engine's tool logs; reads by routes the
+  logs miss would not be counted.
+- The paper does not report the leaky arm restricted to the 35
+  non-leaking pairs, so the leak's own effect on the estimate is not
+  measured.
+- Preprint, 5 pages; artifacts named as released; credibility 3.
 
 ## Connections
 

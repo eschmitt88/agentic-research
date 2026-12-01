@@ -156,6 +156,7 @@ sources:
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/aggarwal2026spectest]]"
+  - "[[literature/papers/thareja2026evaluating]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4665,3 +4666,68 @@ Limits:
   prompt was tuned on some of them.
 - Coding unit tests, not ML-research metric scorers. The contamination
   route is the paper's hypothesis, not a measurement.
+
+
+## In-product evaluation, censused: 41 of 82 infrastructure defects first looked like model failures, a host capability zeroed one stage for every model, and an A/A run set the noise floor at +0.001 against a 0.05 detectable effect (2026-12-01)
+
+[[literature/papers/liu2026silent]] (11-16) found ungraded episodes stored
+as zero, and [[literature/papers/wang2026harness]] (11-24) found exit
+status crediting missing artifacts. Both read published artifacts after
+the fact. [[literature/papers/thareja2026evaluating]] is the operator's
+own count, kept during a 21-model study of a science gateway driven
+through its real chat API by a harness with a simulated user.
+
+- **A census, with how each defect first presented.** 82 infrastructure
+  defects that could change a score were logged. Two LLM coders with a
+  fixed codebook (κ ≥ 0.76) placed 55 in the harness or grader, and
+  judged that 41 first presented as model failures (50%, our
+  arithmetic). Lesson 1 names the shape: a truncated trial, a timed-out
+  turn and a request that never reached the model all record a number
+  near the floor.
+- **The simulated user is part of the instrument.** The question
+  detector failed to recognise an agent's question three times and
+  ended the trial. One was the reference model's Snakemake conversion,
+  whose L0 went 0.179 → 0.971 when re-run with the detector fixed. An
+  audit found 6 of 252 baseline build trials ending on an unanswered
+  request. The repeats used an extended detector, so pooled and
+  baseline scores come from different instruments.
+- **A missing host capability failed one stage for every model.** The
+  evaluation host lacked the user namespace Apptainer needs. All 33
+  baseline trials that reached a container build failed, and the harness
+  did not request a plan after a failed build. A replay of the stored
+  projects with namespaces enabled, with no model calls, built 27 of 33.
+  The planning counts were taken from the replay. The L0 and L1 scores
+  were not, so L0 "understates every model on the seven tasks graded
+  through build or plan."
+- **An A/A run gave the ablation its floor.** Two runs of the unchanged
+  gateway differed by +0.001 mean paired L0. With 48 paired trials, an
+  effect needs about 0.05 to be measurable. The ablation's first,
+  significant −0.095 came from eight sub-0.3 trials, seven ending within
+  two turns before any file was written, and did not survive a re-run.
+- **One trial per task did not rank the field.** The top five build
+  scores sat within 0.038, and one of them moved +0.083 between its
+  single trial and its 3–4-trial pool.
+
+For this concept: the defect census is what clause 5's fail-closed rule
+looks like at scale in one study. Half the infrastructure defects were
+indistinguishable from capability failures until someone looked. The
+model-free replay is a cheap remedy where the agent's artifacts are
+stored: re-run the downstream stages on them after fixing the host, and
+report which scores predate it. The A/A run is the check a paired
+ablation on this box should carry before its effect is read.
+
+Rule (our inference), for a downstream harness comparison:
+- Run the unchanged system twice under the full harness before any
+  treatment, and report the A/A difference beside every effect.
+- Tag every trial that ends without the agent's final artifact by its
+  end cause (agent stop, turn limit, unanswered question, stage not
+  requested), and report scores with those trials split out.
+- Store the agent's artifacts so downstream stages can be replayed
+  without the model after a host fix.
+
+Limits:
+- Defects were coded by two LLMs, with no human check.
+- Workflow construction in one gateway; no execution was scored.
+- The census counts defects, not trials affected, except for the
+  detector audit and the 33 container builds.
+- Preprint; credibility 3.
