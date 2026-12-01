@@ -158,6 +158,7 @@ sources:
   - "[[literature/papers/aggarwal2026spectest]]"
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhou2026ree]]"
+  - "[[literature/papers/xu2026recurscibench]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4837,3 +4838,61 @@ Limits:
 - One run per agent per task.
 - The development scores come from the agent's own logs; trajectories
   are not stated as released.
+
+
+## A frozen-state, disjoint-pool test of 24 self-improved research agents: no overall change reached 1.96 run-noise SEs, and "all six improve" and "all six decline" each sat on one shared baseline (2026-12-01)
+
+[[literature/papers/xu2026recurscibench]] applies this concept's split to
+recursive self-improvement on generated scientific modeling tasks:
+- Four systems (EvoScientist, SIA harness-only, HyperAgents,
+  InternAgent-1.5, all on GLM-5.3-Flash) evolve on a 38-family pool.
+- The evolved state is chosen only on evolution information, then
+  frozen.
+- Fresh copies of the initial and frozen states run on 20 disjoint test
+  tasks, with at most three runs each.
+- Test targets and scores never reach the improver.
+
+That is cleaner than the single-run sealed split in the 10-27 section
+([[literature/papers/wang2026rsihub]]). The 10-27 rule is still unmet.
+
+- **None of the 24 overall Δ clears noise.** The paper reports Δ* from
+  −3.34% to +2.62% with no test. From its Table S1 SEs, the largest
+  overall |z| is 1.80 (our arithmetic). The text concedes this once
+  ("stays within test variation").
+- **System verdicts follow one baseline draw.** Each system's six
+  evolved states are scored against one initial measurement.
+  - SIA-H's initial (0.5178 ± 0.0046) is the highest of the four. Its
+    six evolved states average 0.5089, 1.9 initial-SEs below it.
+  - EvoScientist's six evolved states average 0.5102 against 0.5053 ±
+    0.0058, 0.84 SE above it (our arithmetic).
+  - The paper reads "declines in all six" as poor generalization by
+    SIA-H. It is six correlated readings of one draw, the
+    sign-follows-draw pattern from 10-27, now with SEs that size it.
+- **The win/loss counts are the null's.** On continuous scores with no
+  effect, about 10 of 20 tasks lose (SD ≈ 2.2). The observed range is
+  7/13 to 12/8. "Positive overall gains coexist with regressions on a
+  majority of tasks" needs no effect to explain it.
+- **The clearest domain cell is a harm.** 8 of 96 domain cells pass
+  |z| 1.96, against about 4.8 expected by chance. Seven are declines. The
+  strongest is HyperAgents, evolved on physics and scored on life
+  sciences, at z −5.2, and it has a traced cause. The abstract's
+  "benefits other domains even without gains in the source domain" is
+  one cell at z 2.16.
+- **A one-off contrast worth a controlled arm.** EvoScientist is the
+  only system with no held-out-score channel during evolution, and the
+  only one never negative. SIA-H reads a held-out score after each
+  generation and is negative in all six.
+
+Rule (our inference), extending 10-27: when k evolved states share one
+baseline, report Δ against a repeated-baseline mean. Do not report a
+count of same-sign states. The baseline's run-1-vs-runs-2–3 split is a
+free placebo for the win/loss count.
+
+Limits:
+- The SEs cover run noise only. They are not task-sampling intervals.
+- Single-valid-run tasks get an imputed variance.
+- The z values treat domain cells as independent, and they are not.
+- One backbone family built, reviewed and solved the tasks.
+- HyperAgents' A* may be the initial agent itself; the paper does not
+  say which state was chosen.
+- Technical report, not peer reviewed.

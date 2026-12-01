@@ -64,6 +64,7 @@ sources:
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
+  - "[[literature/papers/xu2026recurscibench]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -955,6 +956,52 @@ Limits:
   in place of the conversation is untested.
 - Model judges with constructed controls, no human labels. Opus also
   prepared the materials. Single author, unreviewed; credibility 3.
+
+## A self-learned "recompute before submit" skill spread from 2 to 38 of 60 runs; it caught an implementation bug and passed three runs whose model was wrong, and the mean did not move beyond noise (2026-12-01)
+
+The 09-28 row "Inherited input defect" (from
+[[literature/papers/kim2026divergent]]) says reproduction certifies the
+calculation, not the object. [[literature/papers/xu2026recurscibench]]
+shows the same split in a verification habit an agent learned for
+itself, carried across task types.
+- **Where the habit came from.** EvoScientist evolved on data-analysis
+  tasks graded on contract-defined numerical outputs. It installed a
+  skill requiring an independent verifier to recompute outputs before
+  submission.
+- **Transferred as procedure.** On 20 held-out *modeling* tasks, the
+  evolved agent wrote a verifier in 38 of 60 runs, against 2 of 60
+  before evolution.
+- **It helps where the defect is mechanical.** On a creep-crack task, a
+  verifier exposed a bug that made predictions constant within each
+  specimen. After the fix, the run scored 0.522, above all three
+  initial runs.
+- **It certifies the wrong thing where the weak point is the choice.** On
+  an infrared band-reconstruction task, all three evolved runs verified
+  their predictions and scored 0.414–0.437, below all three initial
+  runs. The paper's wording: "the verifier confirms that the predictions
+  are computed as intended, not that the chosen model is accurate."
+- **Net effect, within noise.** Over the 20 tasks the score went from
+  0.5053 ± 0.0058 to 0.5090 ± 0.0035.
+
+What this adds: the gate's scope problem does not need an external
+gate. An agent that accumulates verification skills accumulates
+same-lineage checks first, because those are what a contract-graded
+source task rewards. A self-written verifier is soft evidence on
+validity, however hard it is on arithmetic.
+
+Rule (our inference): when a skill or gate says "verify", name what is
+being verified, either the computation or the choice. A choice-level
+check needs evidence from outside the candidate's own lineage, such as
+a held-out split shaped like the scored evaluation. The same paper's
+cross-domain case points the same way. A "validation mimics the scored
+evaluation" skill led five of six physics runs to forward-extrapolation
+validation, and gained on two extrapolation tasks.
+
+Limits:
+- Two tasks, three runs each, chosen post hoc. About 1 task in 10 per
+  state separates three-vs-three by chance.
+- One system, one backbone (GLM-5.3-Flash).
+- No arm with the skill removed.
 
 ## Connections
 

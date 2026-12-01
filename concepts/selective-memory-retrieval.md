@@ -47,6 +47,7 @@ sources:
   - "[[literature/papers/khan2026surfacing]]"
   - "[[literature/papers/jayaram2026how]]"
   - "[[literature/papers/zhao2026reading]]"
+  - "[[literature/papers/xu2026recurscibench]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -239,6 +240,55 @@ Limits:
   one model for most arms, unadjusted intervals.
 - The database is a subsample of one public pool, and 93% of nearest
   neighbours at full size came from the question's own project.
+
+## A lesson scoped by a statistical trigger fired where the statistic was weak: "ship the simplest of candidates within one SE" met three-fold CV and submitted a climatology that ignored the task's covariates (2026-12-01)
+
+The 11-17 section ([[literature/papers/liang2026memory]]) shows a memory
+applied beyond the scope it kept. [[literature/papers/xu2026recurscibench]]
+shows a memory applied *inside* its stated scope. The scope condition was
+met for a reason the writer did not foresee.
+- **The lesson.** While evolving on modeling tasks, HyperAgents stored a
+  rule: when several candidates score within one SE of the best CV score,
+  submit the simplest. It was written after CV had overstated selected
+  models' accuracy on the source tasks. As a reaction to that, the rule
+  is sound.
+- **The misfire.** A held-out task asks for half-hourly CO₂ flux in a
+  withheld year, given concurrent weather, with three training years.
+  Leave-one-year-out CV has three folds, so every SE is large. A
+  month × half-hour climatology lands "within one SE". Two of three
+  evolved runs submitted it, and the third averaged it with a weather
+  model. They scored 0.468–0.489, below all three initial runs, which fit
+  boosted trees to the weather. The rule's trigger was a statistic, and
+  on this task the statistic measured the fold count, not the near-tie.
+- **A second instance, scoped by data size.** After evolving on physics,
+  HyperAgents kept "simple smooth models outperform complex ones on
+  small scientific data". On a life-science chlorophyll task, all three
+  runs averaged a ridge regression into their tree ensembles and scored
+  below all three initial runs. Life-science score went from 0.4993 ±
+  0.0030 to 0.4808 ± 0.0019. That is the largest domain change in the
+  paper, z ≈ −5.2 (our arithmetic).
+- **The positive mirror.** A chemistry-learned skill, "validation splits
+  should mimic the scored evaluation", matched two physics extrapolation
+  tasks. It is the only positive domain cell past 1.96 SE, at z 2.16.
+
+The paper's conclusion is that agents "should retain the conditions
+under which [experience] is useful". The tie-rule case is sharper than
+that. The rule did keep a condition. The condition was a noisy estimate
+whose reliability depends on the task (fold count, sample size), and
+the rule carried nothing that let the reader check it.
+
+Rule (our inference): a stored lesson whose trigger is a statistic
+should carry the regime it was learned in: the n, the folds and the
+data scale. The read step should compare the current regime before
+applying it. Retrieval by similarity would not have helped. The
+condition matched literally.
+
+Limits:
+- Case studies picked post hoc, three runs per arm.
+- Whether HyperAgents' repository-file memory is always loaded or
+  retrieved is not described.
+- One backbone. No arm with the lesson deleted.
+- The rule's text is paraphrased in the paper, not quoted.
 
 ## Connections
 
