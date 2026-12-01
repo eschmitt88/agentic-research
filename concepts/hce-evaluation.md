@@ -157,6 +157,7 @@ sources:
   - "[[literature/papers/wang2026same]]"
   - "[[literature/papers/aggarwal2026spectest]]"
   - "[[literature/papers/thareja2026evaluating]]"
+  - "[[literature/papers/zhou2026ree]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4731,3 +4732,108 @@ Limits:
 - The census counts defects, not trials affected, except for the
   detector audit and the 33 container builds.
 - Preprint; credibility 3.
+
+
+## A re-run expert method is a competent comparator, not a human baseline: REE's leaders beat it on 81–86% of 100 tasks, still 82–83% where it was built for the problem, against NatureBench's 17.8% over quoted SOTA (2026-12-01)
+
+The 2026-11-03 section ([[literature/papers/ellington2026automatic]]) set
+a competent comparator apart from a known-good probe.
+[[literature/papers/zhou2026ree]] (REE) runs such a comparator on every
+task of a 100-task, 23-domain iterative-improvement benchmark. It shows
+that how the reference is obtained sets the headline.
+
+- **What "expert" means here.** Each task's expert solution is an
+  established method that the authors re-ran offline on the same
+  held-out instances, within 12 hours and "at least" the agent's 4-CPU
+  compute. The expert side has no human iterating. The agent side gets
+  12 hours of iteration against a dev checker, with LLM inference
+  outside the compute cap (median 21.6M total tokens per Opus 5.5 run).
+  Reference kinds: competition entry 24, published method 36, benchmark
+  reference method 20, released tool 9, "standard method of the field"
+  11. The paper does not say whether reference hyperparameters were
+  re-tuned on REE's dev data.
+- **The headline survives the obvious deflations.** Opus 5.5 (Claude
+  Code) and GPT-6.1 Sol (Codex) win 86% and 81%, at margins of +15.2
+  [12.0, 18.3] and +13.8 [10.3, 17.3]. On the 60 tasks with a reference
+  built for the problem, they win 83% and 82% at +12.2 and +12.3. On the
+  other 40, Opus wins ≈ 36 at ≈ +19.7 (our arithmetic). The reference
+  scores 0 (at or below the starter) on 10 tasks. Opus beats the starter
+  on all 100, so it wins those 10 by construction. On the other 90 it
+  wins 76 = 84% (our arithmetic).
+- **The comparator's provenance moves the rate more than the agents
+  do.** [[literature/papers/wang2026naturebench]]'s best agent beat a
+  *quoted* published SOTA on 17.8% of tasks. REE's re-run reference is
+  the fairer design. It also puts the reference under REE's no-GPU,
+  12-hour cap, which a method built for more compute may not fit, while
+  the agent tailors to the cap. The reference's median is 22.9 of 100.
+  [[literature/papers/mang2026frontiercs]] re-runs the authors' code the
+  same way. RE-Bench (not in the graph) is the only design here with
+  humans working the same hours.
+
+Rule (our inference): when this hub cites "beats the expert" from any
+benchmark, record three things with the number:
+- the reference kind (recorded, quoted, re-run, or live human);
+- what the reference got that the agent did not, and the reverse;
+- how many tasks the reference scores at or below the starter.
+
+The same applies to `/iterate`'s own baselines, where the
+competent-comparator rule above already asks for a margin over a
+replicate band.
+
+Limits:
+- One run per agent per task. The CIs resample tasks only.
+- The paper does not count how many references were cut down to fit
+  the cap.
+- Data and graders are released; trajectories are not stated as
+  released. Not peer reviewed; credibility 3.
+
+
+## Inside a hidden-test run, the agent's own split is the selection step: a check on fitted data read F1 0.996 while held-out fell below the starter, and a set-aside scored once matched held-out (2026-12-01)
+
+The 2026-11-24 AppSci-Bench section found agent-written validation
+too easy to rank candidates. [[literature/papers/zhou2026ree]] (REE)
+shows the other half: when the benchmark's held-out split is
+structurally sealed (separate container, no score during the run), the
+agent's own dev split decides selection, and how it keeps that split
+shows up in the held-out score.
+
+- **Systematic, at checkpoint grain.** The final version scored at least
+  as high as every earlier checkpoint (1, 2, 4, 8 h) in 81% of Opus 5.5
+  runs and 82% of GPT-6.1 Sol runs. An earlier checkpoint was better by
+  > 5 points in 6% and 3% of runs. This compares five points, not every
+  saved version.
+- **Fit and check on the same data (one case).** On multiword-expression
+  identification, GPT built its phrase list from all the dev answers and
+  chose its last refinements on the full dev set. Its check read F1
+  0.996, against the starter's 0.278 on the same data. Held out it
+  scored 0.288, below the starter's 0.319, so a score of 0. Opus trained
+  on the same answers but kept a check on data it did not train on. Its
+  dev check read ≈ 0.81 and it scored 0.512 held out.
+- **One look at a set-aside (one case).** On structural breaks, GPT set
+  instances aside before writing code ("will not be inspected until a
+  candidate is selected"). It froze the method at 10.9 h and scored them
+  once: 0.83 and 0.80, against its dev estimate of 0.81. This was the
+  best run on the task (56.0, reference 31.4). It is the agent-side form
+  of the 2026-09-28 "one pre-committed look" result.
+- **When the dev set saturates, more instances (one case).** On
+  confluence proofs, both leaders certified 8 of 9 dev systems, which
+  stopped separating versions. Opus generated about 800 instances of its
+  own and certified 62/100 held out. GPT certified 38 and timed out on
+  4. Both still lost to the expert prover portfolio. Unlike
+  AppSci-Bench's 7-case suites, a large self-generated set helped here.
+
+For this concept: the 2026-10-27 FrontierCS rule ("report the
+dev-to-final gap per run") applies again. REE holds every agent's dev
+scores and post-hoc held-out scores and reports neither the gap nor how
+often it was large. The three cases are the authors' picks. Rule (our
+inference, untested): in a long `/iterate` chain, the agent's internal
+holdout should be committed before the first fit and read once at
+freeze. Every other dev read is search signal, the same as
+`metrics.json`.
+
+Limits:
+- Only the checkpoint-grain selection rate is systematic. The three
+  mechanisms are single runs chosen to illustrate.
+- One run per agent per task.
+- The development scores come from the agent's own logs; trajectories
+  are not stated as released.

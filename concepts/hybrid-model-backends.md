@@ -32,6 +32,7 @@ sources:
   - "[[literature/papers/zhang2026rethinking]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
   - "[[literature/papers/thareja2026evaluating]]"
+  - "[[literature/papers/zhou2026ree]]"
 used_by: []
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
@@ -550,3 +551,42 @@ Limits:
   into successes.
 - Workflow construction for a science gateway, not ML research; the
   OpenCode engine, not Claude Code. Preprint; credibility 3.
+
+
+## The harness's turn-end rule is part of the backend: Grok 4.7 in Claude Code stopped at a mean 2.6 h of 12, and the two leaders tied on score at a fivefold output-token gap (2026-12-01)
+
+The 2026-11-24 section made the effort setting part of the backend.
+[[literature/papers/zhou2026ree]] (REE) adds the harness. It ran Opus
+5.5, GLM-5.3 and Grok 4.7 in Claude Code and GPT-6.1 Sol in Codex, on
+100 scientific improvement tasks of 12 hours each, all at highest
+effort, one run per task.
+
+- **A foreign backend inherits the host's stop rule.** Non-interactive
+  Claude Code treats a turn with no tool call as the end of the task.
+  Grok often closes a turn with text that announces its next test, so
+  its runs ended at a mean 2.6 h, and 91% ended within 6 h. GLM-5.3 in
+  the same harness did not end runs this way (mean 7.9 h). Grok's mean
+  margin over the expert reference was +0.9 [−3.1, 4.7], against GLM's
+  +4.2. The paper reads Grok's score as Grok-in-Claude-Code, not Grok.
+- **Tokens are not the score, across vendors.** Median output tokens
+  per run were 148k (Opus) and 768k (GPT), and total tokens 21.6M and
+  106.2M. Mean scores were 39.6 and 38.2, with overlapping CIs. Within
+  each agent, score vs output tokens has Spearman 0.20–0.31. Each model
+  is counted by its own tokenizer, so the fivefold ratio is
+  approximate. This extends the 11-24 point ("tokens are not the
+  skill") from one task family to 23 domains.
+
+For this page (our inference): a role that routes a non-Claude model
+through Claude Code, or any `claude -p` job, needs a smoke check that a
+run does not end on a narrative turn. One check: run length against the
+ceiling, with the last turn's tool-call status logged. The hub runs
+Opus in its own harness, so this does not touch the current
+`budget.yaml` roles.
+
+Limits:
+- No arm puts Grok in its own harness, so the harness effect is
+  inferred from transcripts. No count of narrative-turn endings is
+  given.
+- Opus and GPT differ in harness as well as model, so the token gap
+  mixes both.
+- One run per cell.

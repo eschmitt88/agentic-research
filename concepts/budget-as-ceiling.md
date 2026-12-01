@@ -91,6 +91,7 @@ sources:
   - "[[literature/papers/pakhomov2026computewise]]"
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/wang2026humansteered]]"
+  - "[[literature/papers/zhou2026ree]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2700,3 +2701,50 @@ Limits:
   own 2,146 estimate. Warm-up GPU use and training jobs the general
   harness ran itself before Day 27 are excluded.
 - The $2/h price is assumed.
+
+
+## Given the stop, Opus 5.5 ended 74% of 12-hour runs with ≥ 2 h unused and run length did not track score (ρ = 0.05), while runs that kept going past 8 h still rose in 60–76% (2026-12-01)
+
+This concept holds that chains halt on a ceiling, not on a judgment that
+the work looks done. Agent4Sci (2026-10-26 section) ran every run to the
+clock, so the stop decision was hidden. [[literature/papers/zhou2026ree]]
+(REE) leaves the stop to the agent on 100 tasks with a 12-hour ceiling.
+It scores the versions current at 1, 2, 4 and 8 h on held-out data the
+agent never sees.
+
+- **The two leaders stop differently at similar scores.**
+  - Opus 5.5 (Claude Code): median stop 8.3 h, 74% of runs end with
+    ≥ 2 h left, median 7 versions saved.
+  - GPT-6.1 Sol (Codex): median 11.7 h, most runs end in the 12th
+    hour, 39% end with ≥ 2 h left, median 27 versions.
+  - Mean scores are 39.6 and 38.2. Spearman of run length vs score:
+    0.05 (Opus), 0.31 (GPT).
+- **Most of the gain is early.** Both reach 87% of their final mean
+  score by 4 h. Mean margins over the expert reference at 1/2/4 h are
+  −3.0/+5.4/+8.6 (Opus) and −0.5/+3.4/+8.3 (GPT). This matches
+  [[literature/papers/qin2026autoresearch]]'s front-loading at 30-minute
+  scale.
+- **Late work still pays in a minority.** Of runs still going at 8 h
+  (40 Opus, 42 GPT), the score rose afterwards in 60% and 76%, and by
+  > 5 points in 12% and 21%. The largest single gain shown came at
+  4–8 h, from a pattern found in the data at 5.4 h (35.8 → 54.6).
+- **A stop can be the harness's, not the agent's.** Grok 4.7 in
+  non-interactive Claude Code averaged 2.6 h, and 91% of its runs ended
+  within 6 h. A turn with no tool call ends the task, and Grok often
+  ends a turn by announcing its next test without calling the tool.
+
+For this concept (our inference): the hub's ceiling rule is not
+contradicted. Opus's early stops cost little on average (ρ = 0.05), and
+the 12-hour ceiling was rarely what ended its runs. The late-rise rates
+come from runs the agent chose to continue, so they do not show that
+the early stoppers would have gained. A redirect-before-halt arm (run
+an early stopper on to the ceiling) is still missing. The Grok case is
+a reason to log, for each halted chain, whether the agent or the
+harness ended it.
+
+Limits:
+- One run per agent per task.
+- Checkpoint measures cover only runs scored at all five checkpoints,
+  and that n is not given.
+- The early-stop cost is a correlation, not an arm. Grok's cause is the
+  authors' reading of transcripts, with no counts.
