@@ -38,6 +38,7 @@ sources:
   - "[[literature/papers/srivastava2026appscibench]]"
   - "[[literature/papers/zhang2026multiagent]]"
   - "[[literature/papers/lyu2026when]]"
+  - "[[literature/papers/farrag2026elephantgoldfish]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -696,3 +697,57 @@ Limits:
 - The extended-run Multi arm was also told to modularize. An
   instruction-only control exists on delta only, where it explains at
   most 3.5 of 13.8 points.
+
+
+## A five-persona review pipeline with a consolidation step recalled less than one fresh reviewer at 5× the machine time; its own stage reports held detections its final report dropped (2026-12-01)
+
+[[literature/papers/farrag2026elephantgoldfish]] runs Google's
+Elephant-Goldfish Model plugin (v0.1.1) on 47 seeded design documents.
+The plugin has five persona review stages (high-level review,
+comprehension, technical critique, second high-level review,
+implementation readiness), run as native Claude Code subagents on Opus,
+and a consolidation step that merges them into one report. The
+comparison is one fresh Opus reviewer given a request that names the
+defect kinds. Both see only the document: no code, an empty reading
+list, no human resolution step. Tables 3–5:
+- **Lower recall at 5× the time.** 190/423 (44.9%) for the pipeline
+  against 639/1,269 (50.4%) for the single reviewer. Adjusted −7.8
+  [−12.5, −3.3]; −11.2 [−17.7, −5.3] when restricted to the defect types
+  either could see. Geometric mean 9.03 against 1.81 minutes.
+- **Three independent single reviews beat the pipeline at less
+  time.** Their union found 230/423 (54.4%) in 5.79 combined minutes,
+  against 9.42. They also showed a reader about 69 findings before
+  deduplication.
+- **Consolidation lost material.** Pooling the pipeline's stage reports
+  with its final report raised recall to 52.0%, from 44.9%. Sham
+  credits rose from 11/282 to 24/282, so part of that is a longer list
+  giving judges more chances to match.
+- **The pipeline found a different 11.** Defects only EGM found: 11,
+  9 of them omitted decisions. Defects only the three-review pool
+  found: 51.
+- **Same skills, other harness and model.** OpenCode with MiMo
+  recalled 47.3% and took 59.65 minutes per review.
+
+For this concept: it is the review-side counterpart of the 11-03
+(kanke2026rtaste) and 12-01 (lyu2026when) sections. On a frontier
+model, splitting one check into personas added cost and no recall. The
+gain came from independent repeats, not role diversity. The
+consolidation loss matches the 11-24 section on the parent's synthesis
+([[literature/papers/xie2026do]]). A merge step is where findings drop.
+
+Rule for this project (our inference): for review, prefer k independent
+fresh reviewers with their findings unioned verbatim over a
+multi-persona pipeline with a synthesizing merge. If a merge is needed,
+carry each stage's findings through rather than re-summarizing them.
+
+Limits:
+- The deficit is distinguishable from zero only under the revised (v4)
+  judge wording. That wording was developed on the pipeline's first 12
+  documents, where it led by +1.9. On the 35 held out it trailed by
+  −11.1. Under v3 it was −3.9, interval including zero.
+- The pipeline was run without the code and reading list its
+  technical-critic stage is built for. The single reviewer's request
+  named the defect kinds. A later generic request kept most of the gap
+  under v4 only.
+- One pipeline run per document. Software design documents, not
+  research artifacts. Single author, unreviewed; credibility 3.

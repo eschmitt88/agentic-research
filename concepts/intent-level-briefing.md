@@ -16,6 +16,7 @@ sources:
   - "[[literature/papers/yang2026ai]]"
   - "[[literature/papers/weston2026sciresearcheval]]"
   - "[[literature/papers/wang2026humansteered]]"
+  - "[[literature/papers/farrag2026elephantgoldfish]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -661,6 +662,48 @@ Limits:
   are in the same step.
 - The human team also included the harness developers, who shipped
   code mid-campaign, so messages are not the whole human input.
+
+## For a reviewer, the record of what was decided moved omission recall 32 points; listing the defect kinds to look for moved it none (2026-12-01)
+
+The 11-17 section (wang2026beneath) found that context the reader lacks
+beats a generic instruction. [[literature/papers/farrag2026elephantgoldfish]]
+gives a cleaner review-task contrast on one Opus reviewer in a fresh
+session, over 47 seeded design documents with 3 runs each (Table 3).
+Two things vary across conditions: whether the reviewer gets the drafting
+conversation, and whether the request names the defect kinds sought.
+- **Context the reader lacked.** Adding the conversation took omitted
+  decisions from 264/423 (62.4%) to 401/423 (94.8%), with no change on
+  document-visible defects (374 vs 370 of 423).
+- **Method the reader would apply anyway.** Removing the list of defect
+  kinds from the request (a post hoc generic arm) left omissions at
+  266/423 and conflicts at 1/423. Visible defects went from 374 to 357.
+  The list bought about 4 points on what the document showed and
+  nothing on what it lacked.
+
+This is P2 evidence ("state what the reader won't do by default"). An
+instruction to look for omissions does not tell the reader which
+decisions were made. The brief has to carry the decisions. The paper's
+framing generalizes this: choose the reviewer's input by the question.
+A cold read tests whether the artifact can be reconstructed by someone
+who missed the conversation. A conformance check needs the agreement,
+and without it the right answer can be unknowable.
+
+Rule for this project (our inference): a review brief states which
+check it wants. For "does this keep what was agreed", include the
+agreement: the digest entry, the decision record, the user's own words.
+For "does this stand alone", withhold it on purpose and say so. A
+fresh-context reviewer handed only the artifact does the second job
+whatever the brief asks.
+
+Limits:
+- The generic arm ran a week later on a newer Claude Code release and
+  was chosen after the main results. It is not randomized against the
+  directed arm.
+- The conversation was scripted, each decision stated once, and framed
+  as the reviewer's own exchange. A compact decision list in its place
+  is untested.
+- Software design review, one Opus version (unnamed), model judges.
+  Single author, unreviewed; credibility 3.
 
 ## Connections
 

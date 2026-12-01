@@ -63,6 +63,7 @@ sources:
   - "[[literature/papers/yi2026selfregressiontest]]"
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/wang2026same]]"
+  - "[[literature/papers/farrag2026elephantgoldfish]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -902,6 +903,58 @@ Limits:
   cases.
 - Web UI tasks. Research-agent analogues (which seed, which split) are
   our extension.
+
+## Absence faults, replicated with the reference supplied: the same reviewer found 62.4% of omitted decisions from the document and 94.8% with the agreement record, at no measurable cost on document-visible defects (2026-12-01)
+
+The 10-12 section rests on [[literature/papers/waks2026what]]: 18 LLM
+judges reading a package alone flagged absence faults 1–2 times out of
+18. No arm gave them the contract. [[literature/papers/farrag2026elephantgoldfish]]
+supplies that arm, on software design review. Nine defects were seeded
+into each of 47 public design documents, each with a scripted drafting
+conversation. The same Opus reviewer, in a fresh session, reads each
+document with the conversation and without it, 3 runs each. Three
+judges from different model families score detection and are
+calibrated on planted and sham findings (Table 3).
+- **Omitted decisions: 264/423 (62.4%) → 401/423 (94.8%).** Adjusted
+  difference 32.6 points [23.6, 41.4]. 36 documents favoured the record,
+  1 the document. For omissions that two document-only runs had missed,
+  the third run found 11/140 and the reviewer with the record found
+  121/140. Three document-only runs pooled found 98/141 (69.5%, our
+  arithmetic). More readers of the same artifact did not substitute for
+  the reference.
+- **Conflicts with requirements stated only in the conversation: 1/423
+  → 416/423.** This is by construction. Seeds were kept only if
+  document-only probes missed them. It confirms that a fact which is
+  absent cannot be checked, not that the reviewer is good.
+- **Supplying the record cost nothing elsewhere.** On defects visible
+  in the document, 370/423 with the record and 374/423 without.
+  Equivalence held within −2.9 to +4.5 points.
+- **A partial signal exists without the reference.** 98 of 141
+  omissions were found by some document-only run, because some leave
+  clues (a component with no failure case). Detection was intermittent
+  across runs.
+
+For this concept: the absence fault is a property of what the checker
+reads, and the waks split holds with reviewers, not just judges. A gate
+or reviewer that checks conformance must receive the agreed requirement
+list. Giving it the artifact plus "look for omissions" left a third of
+omissions unfound. Supplying the reference did not blunt the
+document-internal check, so the two need not be separate passes.
+
+Rule (our inference): when a review subagent checks an artifact against
+decisions (a concept edit against its source, a curated note against
+its digest entry), pass it the decisions verbatim. A fresh-context
+review without them tests only whether the artifact reads well.
+
+Limits:
+- Each decision appears once, explicitly, in a 2k-word scripted
+  transcript. Real sessions revise decisions. A ~10k-word transcript
+  arm held (124/135), but it added bulk, not reversals.
+- The record was framed as the reviewer's own earlier exchange, so
+  access and authorship framing are confounded. A short decision list
+  in place of the conversation is untested.
+- Model judges with constructed controls, no human labels. Opus also
+  prepared the materials. Single author, unreviewed; credibility 3.
 
 ## Connections
 
