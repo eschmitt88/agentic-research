@@ -1759,3 +1759,65 @@ I've closed `raw/_candidates/2026-11-23-digest.md`, the only open candidate file
 - `/promote-moc` declined: the concept set hasn't changed since `cbe5ef0`, and all 36 concepts are in a MoC. I gave the decline its own commit (`efe9dc2`), which the skill says a decline shouldn't get.
 
 I haven't run `/wrap` for this session yet.
+Readers for items 7–8 are running. I'll apply their sections and commit when they report back.
+
+Item 8's reader is done: below its entry, since only one model gains much. Waiting on item 7's reader.
+
+Readers for items 9–10 are running.
+
+Item 9 matched its entry. Waiting on item 10's reader.
+
+Items 9–10 are committed (`76d47a4`). The verdict is still slow/low; readers for items 11–12 are running.
+
+Item 12 matched its entry. Waiting on item 11's reader.
+
+Items 11–12 are committed (`d37b5ff`). The verdict is still slow/low; readers for items 13–14 are running.
+
+Item 13 matched its entry, marginally below. Waiting on item 14's reader.
+
+Six readers are running on items 15–20. I'll apply and commit each one as it lands.
+
+The earlier fallback wake fired, but items 7–8 were committed long ago. The six readers for items 15–20 are still running, and their completion notifications will resume the loop.
+
+Item 20 is committed (`beece9e`). Its message says papers 390 → 391, which is wrong. The real count is 388 → 389, because the helper counted the other readers' uncommitted notes. I fixed the helper, and the curation section will record the correction. Five readers are still running.
+
+Item 18 is committed (`79a523d`). Four readers are still running.
+
+Item 15 is committed (`a44c1e1`). Three readers are left: items 16, 17 and 19.
+
+Item 16 is committed (`493b3d5`). Waiting on items 17 and 19.
+
+Item 17 is committed (`a566287`). One reader is left (item 19).
+
+All 14 ranked items are committed (`6325aa9` was the last). Six near-miss readers are running.
+
+`shen2026how` is committed (`a5a28cd`). It is the first "above" of this file: its main preregistered result is that medium effort matched high for Opus. Five readers are still running.
+
+The last near-miss reader is still running. Once it reports, I'll write the curation section and close the file.
+
+I closed the 11-30 digest: 20 papers ingested, 4 declined with a reason each, file moved to `raw/_candidates/_done/`. Nothing in `raw/_candidates/` is uncurated now, and everything is committed and pushed (last commit `0f96f01`).
+
+- **Coverage:** items 7–20 and 6 of the 10 near misses were each read in full by their own subagent. That added 64 sections across 24 concepts, with no lines deleted. Papers went 380 → 400 and the concept count stayed at 36.
+- **Pacing:** the GPU was busy at the start (slow/low verdict), so items 7–14 went in pairs. When the GPU job ended after item 14 the verdict rose to go/high, and the rest went in two batches of six.
+- **Declined (on the abstract):**
+  - an embodied agent that edits its own weights;
+  - opinion convergence in small open models;
+  - a narrow method for repairing stale memory;
+  - compiling agent traces into fixed workflows, which only pays off after 31–50 repeats of the same task.
+- **`/promote-moc`:** declined, because no concepts or tags changed. NOTES.md has today's entry.
+
+What came out of it:
+- **The digest entries overstated again:** 9 papers came in below their entry, 10 matched it, and 1 was above. The one above is `shen2026how`: on a preregistered code-review test, medium effort was as good as high for Opus 5.5.
+- **One fact to correct:** `dumitrescu2026simplicity` is not a second source for the caution about trusting single-run margins. Its "independent runs" are five scorings of the same prompt, not separate runs.
+- **This box has no deny rules:** `~/.claude/settings.json` has none and no PreToolUse hook, and there are no managed settings. That answers last week's question about where the deny rules live: there are none. The permission-bypass risks in `fei2026when` and `lian2026from` only apply once someone adds a deny rule.
+- **Rule changes worth sending to `/elevate`** (none applied):
+  - If the agency-verdict check itself fails, treat that as `hold`. Nothing says what to do in that case today.
+  - Add a line to `budget.yaml` for GPU hours held, not just used. Two papers now support it.
+  - Four additions to `evaluation.md`:
+    - compare any multi-agent gain against the best of independent single-agent runs at the same budget;
+    - keep the unit the system learns out of the test split, not just the test items;
+    - make the protected evaluator owned by a different user, and check before each run that the agent can't read it;
+    - before a run, have a model list which of the evaluator's checks the brief never states.
+  - Review gates should state their effort level and never run at low.
+
+One commit message (`beece9e`) says papers 390 → 391 when the real count was 388 → 389. The next commit and the curation section both record the right number.
