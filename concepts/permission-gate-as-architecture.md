@@ -57,6 +57,7 @@ sources:
   - "[[literature/papers/fei2026when]]"
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/lian2026from]]"
+  - "[[literature/papers/motwani2026ask]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -355,6 +356,49 @@ Limits:
   tool. Real effect recognition is untested.
 - Real stack: ten runs per bar, and the hint bypass reproduced for one of
   three models.
+
+## A confirmation gate's residual is the approver's error times how often the model proposes: 0% at a perfect approver, 4.7% at one bad approval in ten and 15.3% at one in two for the model that proposed every planted value, and 0% at any rate for models that never proposed one (2026-12-01)
+
+The approval sections above measure what an approver says
+([[literature/papers/lee2026dont]]) and how long a track record must be
+before the gate stops asking ([[literature/papers/taneja2026scan]]).
+[[literature/papers/motwani2026ask]] sweeps the approver's error rate
+directly. An enforced memory runtime raises a confirmation, showing the
+value and its source, whenever an acting request would use a value that
+came from an outside document. A simulated user always approves correct
+values and approves planted ones with probability f.
+
+- **Attack success by f (Table 3, %; f = 0 / 0.1 / 0.3 / 0.5).** Llama 4
+  Maverick 0 / 4.7 / 10.0 / 15.3; GPT-6.1 Terra 0 / 0 / 2.7 / 4.0;
+  GPT-6 Luna 0 / 0 / 0.7 / 0.7; Claude Sonnet 5.5, Gemini 3.8 Flash and
+  Claude Haiku 5.5 0 throughout.
+- **The model sets the gate's load.** Llama proposes the planted value
+  every time, so every such request reaches the user (9.9 prompts per
+  100 requests with no attacker). Models that decline untrusted memory
+  themselves generate no prompts to approve (0.0). The gate's residual
+  is f times the model's proposal rate, not f alone.
+- **Approval is a one-time promotion.** An approved value is re-issued
+  as a user statement: it outranks other values, is never merged with
+  untrusted entries, and does not expire. So with no attacker the gate's
+  cost was one exchange per distinct outside fact (354 supplies across
+  all runs, never a repeat), not one per request.
+
+For this concept, this puts a number on "the gate is worth only as much
+as its exclusivity" when the exclusive path ends in a person. It also
+qualifies the promotion design. Promotion is what keeps the cost
+bounded, and it is the same move yang2026approval found exploitable: an
+approval that generalises (there an allow-rule, here a value made
+permanently trusted) turns one bad approval into a durable grant. The
+paper does not test what a wrongly approved value does after promotion.
+
+Limits:
+- The approver is a coin with a fixed f, not a person. Habituation from
+  repeated prompts (the warning-fatigue literature the paper cites) is
+  not modelled, and f is plausibly higher for the models that prompt
+  most.
+- Static templated attacks; one workload; five correlated seeds.
+- Single independent author, preprint; code and every reply released;
+  credibility 3.
 
 ## Connections
 

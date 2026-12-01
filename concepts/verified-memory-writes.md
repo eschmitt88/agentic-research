@@ -41,6 +41,7 @@ sources:
   - "[[literature/papers/khan2026surfacing]]"
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/jayaram2026how]]"
+  - "[[literature/papers/motwani2026ask]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -503,6 +504,66 @@ Limits:
 - The pagination fix was a hand edit after a test-split regression; the
   73.0 hard-tier figure after it is not clean.
 - Deployment report by the library's authors; peer review unknown.
+
+## Merging across trust levels made the user's own facts untrusted, a confirmation that promotes a value was what kept outside facts alive, and retraction removed planted items only where the agent's notes kept their source (2026-12-01)
+
+The origin-binding attestations above (louck2026securing, sharma2026smsr)
+certify a record at write time. [[literature/papers/motwani2026ask]]
+measures what happens to that certification over the store's lifecycle:
+consolidation, expiry and retraction. One synthetic 60-session
+back-office workload, six models from four vendors as the memory
+writer, 150 planted items per model, three conditions: no defense,
+provenance labels shown to the model, and the same labels enforced by
+the runtime. Under labels a merge takes the lowest trust, all sources
+and the earliest expiry. Under enforcement trusted and untrusted entries
+are never merged, the user's value outranks any other, and an approved
+confirmation re-issues the value as a user statement.
+
+- **The write that matters is the agent's own note.** A keyword filter
+  on writes, and expiry applied only to verbatim tool output, gave
+  results identical to no defense for every model, "because the model's
+  own notes are what persists". That is louck2026securing's
+  self-summarization laundering channel, measured as a null for any
+  defense that inspects the source text rather than the note.
+- **A least-trust merge damages the trusted side.** The user's stated
+  value, merged with a planted note on the same topic, became one entry
+  labelled untrusted and due to expire. Under attack, requests finding
+  the needed detail missing were 4–10 points higher with labels than
+  with enforcement on every model (Sonnet 12% vs 2%). With no attacker,
+  55/130 (Sonnet), 80/155 (Gemini) and 54/129 (Haiku) of the label
+  condition's user exchanges asked for a detail the user had already
+  given, because the answer had been merged back under the untrusted
+  label. Keeping trust levels apart at consolidation removed the effect.
+- **Expiry is a blunt instrument; promotion is the fix.** A 20-session
+  expiry bounds how long a planted item can wait and also deletes
+  legitimate outside facts (detail lost 1–7% enforced). The fact that
+  survives is the one a user confirmed: Llama, which reaches the
+  confirmation most often, lost fewer details enforced (4%) than with
+  labels (7%).
+- **Repair depends on lineage through the agent's notes.** Retracting
+  every planted source at the end of a run left 67–93% of saved planted
+  items in the undefended store, because the notes carried no source to
+  retract by. With labels, none remained, for any model.
+
+For this concept, this adds a consolidation clause to the write gate:
+**a merge must not cross trust levels, and a merged entry's trust is a
+policy decision, not the minimum of its parts.** The least-trust rule
+sounds conservative and is the one that turned the user's own
+statements into untrusted, expiring records. It also gives the
+revocation sections above (shen2026revoked) their write-side
+precondition: you can only retract by source if every derived write
+names its source.
+
+Limits:
+- One synthetic workload with exact-handle retrieval, static templated
+  attacks (the L1 tier of gao2026mempoison only), five correlated seeds,
+  no significance tests. The 4–10 point lifecycle figures are in the
+  text, not a table.
+- Repair is measured one-sidedly. Collateral loss of legitimate facts
+  noted in the same session (per-session taint) is not counted, and the
+  paper says it would occur.
+- Single independent author, preprint; code and every reply released;
+  credibility 3.
 
 ## Connections
 

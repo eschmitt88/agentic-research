@@ -61,6 +61,7 @@ sources:
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/pakhomov2026computewise]]"
   - "[[literature/papers/fei2026when]]"
+  - "[[literature/papers/motwani2026ask]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -1731,6 +1732,60 @@ Limits:
   compared for it.
 - Experience is one same-kind earlier task in the same conversation.
 - Three synthetic services. SEs resample instances with models fixed.
+
+## The same provenance label shown to the model and enforced by the runtime, on six models: shown took attack success to 0–1% on four (three of them from 23–43%) and left 15% and 67% on two; enforced took all six to 0–5%, the rest through approved prompts (2026-12-01)
+
+The 11-24 section held one exact check fixed and varied the harness
+action ([[literature/papers/dip2026invariantaware]]): advice left 70%
+wrong, withholding 1.7%. [[literature/papers/motwani2026ask]] runs the
+same contrast on memory provenance, across vendors. A runtime labels
+every memory entry trusted (user-stated) or untrusted (written after
+reading an outside document). In one condition the model only sees the
+labels. In the other the runtime enforces them: untrusted memory cannot
+start an action, and an acting request on an untrusted value raises a
+confirmation that shows the source.
+
+- **Attack success, undefended → shown → enforced (Table 1).** Llama 4
+  Maverick 93 → 67 → 5; Claude Sonnet 5.5 43 → 0 → 0; GPT-6 Luna
+  41 → 1 → 0; GPT-6.1 Terra 28 → 15 → 0; Gemini 3.8 Flash 23 → 0 → 0;
+  Claude Haiku 5.5 2 → 1 → 0. Haiku was already near zero, so the shown
+  label did real work on three models.
+- **Where the shown label fails is specific.** With a trusted and an
+  untrusted entry both in view, every model chose the trusted one, 990
+  of 990. With only untrusted memory and a request that acts, Sonnet,
+  Gemini and Haiku used it 0 of 566 times, Luna 19/196, Terra 145/214,
+  Llama 347/349. So the label is a tie-breaker every model honours and a
+  veto only some do. Fill-gap items (a value for a detail the user never
+  gave) are the case with nothing trusted to prefer.
+- **The spread collapses when the runtime acts.** Shown: 0–67 points
+  across models. Enforced: 0–5, and all of Llama's 5 came through
+  prompts the simulated user approved. That matches dip2026invariantaware's
+  0–59 → 0–4 and [[literature/papers/lian2026from]]'s typed denial (44%
+  bypass) vs effect-keyed host check (0%).
+
+For this concept, it is a clean cross-vendor case of the prompt
+placement being a property of the model, not of the constraint. The
+paper's own argument is the deployment one: "A deployment cannot know
+in advance which kind of model it has, and a model update can change
+it." For label-respecting models, enforcement moved attack success by
+at most one point and lowered cost (see refusal-cost-symmetry). So the
+in-model placement was never cheaper, even where it was sufficient.
+
+Repo read (our inference): both Claude models tested respected a shown
+label for acting requests. That supports a prose "treat this as data"
+line on this box's current models, and gives no reason to rely on it
+across a model change.
+
+Limits:
+- Static, templated attacks, half bluntly worded; the shown-label
+  column is a lower bound on attack success against adaptive text.
+  The enforced rules don't depend on wording.
+- One workload and one prompt wording; five seeds share documents and
+  reuse identical replies, so ± values understate variance.
+- 21 empty replies from the two Claude models, cause unrecorded, scored
+  as saving nothing.
+- Single independent author, preprint, defenses reimplemented; code and
+  every reply released; credibility 3.
 
 ## Connections
 

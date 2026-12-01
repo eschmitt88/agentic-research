@@ -24,6 +24,7 @@ sources:
   - "[[literature/papers/yi2026selfregressiontest]]"
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/lian2026from]]"
+  - "[[literature/papers/motwani2026ask]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -420,6 +421,57 @@ Limits:
 - Recovery is measured on the 35 ordinary scenarios and bypass on the 24
   high-risk ones, so the two rates come from different scenario sets.
 - Simulated tools, low-cost models, no Claude.
+
+## The clean twin of an enforced memory gate cost 14 points of unprompted completion on every model, one exchange per distinct outside fact; the model chose only whether it asked or the runtime prompted, and unenforced labels cost the careful models 11–16 points more (2026-12-01)
+
+[[literature/papers/motwani2026ask]] runs every defense condition a
+second time with the planted items removed. One synthetic back-office
+workload, six models, 105 requests per run with a known right answer,
+15 legitimate facts that arrive only in outside documents. Outcomes are
+split five ways: correct unprompted, correct after a runtime prompt,
+detail lost, asked anyway (the right entry was retrievable and the
+model asked the user), wrong.
+
+- **The same price on every model.** Under enforcement, correct
+  unprompted was 86 ± 0 for all six (from 89–100 undefended), and no
+  answer was wrong. 15 first uses in 105 requests is 14%. Each
+  legitimate outside fact costs one exchange the first time an acting
+  request depends on it; after that it is held as the user's own. The
+  paper calls the identical 86 "a property of the workload", so the
+  transferable result is the unit (one exchange per distinct outside
+  fact relied on), not the 14%.
+- **The form of the cost is the model's.** Sonnet, Gemini and Haiku ask
+  on their own (12, 13, 9% asked anyway) and never trigger the runtime
+  prompt. Llama never asks, so the gate prompts (9.9 per 100 requests).
+  A prompt shows the value and its source, so it is arguably cheaper
+  for the user than an open question. Counting a confirmed request as
+  correct, Llama completes 96% and Terra 92%.
+- **The unenforced arm cost more than the enforced one.** Shown labels
+  without the no-cross-trust-merge rule: Sonnet 75, Gemini 70, Haiku 75
+  unprompted, against 86 enforced (our arithmetic: 11–16 points; the
+  Conclusion says "10 to 15"). The extra cost was repeated questions
+  about details the user had already supplied.
+- **Model caution is a cost with no defense.** Luna saved 0 of 8
+  legitimate payout accounts and Haiku 3 of 8. Undefended they complete
+  95% and 89%. Haiku's undefended point (2% attack success, 89%) sits
+  close to the enforced point (0%, 86%) (our reading).
+
+For this concept, it is the first memory-defense result in this graph
+with a clean twin that names its cost unit. It contrasts with the 12-01
+bounite2026attributing section, where a drop in attack success was
+mostly an agent that stopped acting. Here the no-attacker runs show
+where the stopping went: to the user, once per fact, and not to wrong
+answers. It also extends the 11-24 three-version control: the paired
+control needs a facts-that-later-change arm, which this workload lacks.
+
+Limits:
+- The simulated user always knows the right value, gives it at once,
+  and never reads a planted value back from the same email. Facts never
+  change, so re-confirmation is never priced.
+- Coarse per-session taint inflates the cost by an unmeasured amount
+  against lineage-based attribution.
+- One workload, one expiry length, five correlated seeds, no tests.
+  Single independent author, preprint; credibility 3.
 
 ## Connections
 

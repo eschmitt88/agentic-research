@@ -89,6 +89,7 @@ sources:
   - "[[literature/papers/vaid2026causal]]"
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/wang2026humansteered]]"
+  - "[[literature/papers/wang2026same]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2043,3 +2044,48 @@ Limits:
 - Table 13 is "selected entries", so its late misreads are not a rate.
 - Each version's r is computed on official results it was revised
   after. No arm kept the first proxy fixed.
+
+
+## The judge's rule for an unsettled record is part of its operating point: on fixed executions, "supported?" instead of "likely?" cut a lead from 8.33 to 1.33 in one judge and by a fifth in two others, because it lowered the two agents by 5.2 and 12.2 points (2026-12-01)
+
+The 11-03 section placed a judge's operating point in weights × prompt ×
+domain. [[literature/papers/wang2026same]] holds all of those and the
+executions fixed and changes one instruction: what to answer when the
+record does not settle completion. **Prediction** picks the more likely
+outcome. **Certification** endorses only what the record supports. The
+data are 300 AgentRewardBench task pairs, Qwen2.5-VL-72B vs Claude 3.7
+Sonnet.
+- **The rule acts per arm.** In Astra/final it lowered Qwen by 5.16 and
+  Claude by 12.17 points (our arithmetic, Table 1). The lead fell from
+  8.33 to 1.33 (reduction 7.00 [3.67, 10.50]), with the point ranking
+  unchanged. A uniform offset would leave the gap alone. This one
+  removes 84% of it.
+- **The size of the effect belongs to the judge.** Shares of the lead
+  removed (our arithmetic): 84% (Astra/final), 52% (Astra/expanded),
+  46% (Sonnet 4.5/expanded), 21% (Kimi K2.5/final, CI spans 0), 19%
+  (Sonnet/final, CI spans 0). Under Sonnet on more systems, a few gaps
+  grew. A reworded prompt kept the Astra/final effect.
+- **A third verdict keeps the effect and shows why.** With supported
+  success / supported failure / unresolved, the lead fell from 8.17 to
+  1.33. Claude had fewer supported failures (62.5% vs 74.3%) and nearly
+  twice the unresolved share (23.2% vs 12.7%). Arms that look tied on
+  supported success can differ in what the record failed to settle.
+- **Neither rule is the truth.** Expert labels give a 10.67-point lead.
+  The benchmarks' rewards give 0.67. The rule chooses which target the
+  number approximates.
+
+Rule (our inference): an LLM-judge oracle states its rule for the
+unsettled case beside its model and prompt. Where it scores two arms, it
+emits three verdicts. The unresolved share is reported per arm, because
+it is where a rule change moves the comparison. bounite2026attributing
+(hce-evaluation, 12-01) reached a third verdict from crashes. This is the
+judged-record version of it.
+
+Limits:
+- 2025 web-agent executions; judges see the agent's own reasoning trace,
+  which zhu2026who found pulls judges toward "completed". No ablation.
+- Sonnet 4.5 judges Claude 3.7 Sonnet. Vendor affinity is untested.
+- No interval on the certification lead itself. At 1.33 points the
+  "unchanged ranking" is unlikely to be resolved.
+- The wording control and missing-verdict checks are in a supplement
+  that is not public.

@@ -154,6 +154,7 @@ sources:
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/bounite2026attributing]]"
+  - "[[literature/papers/wang2026same]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -4565,3 +4566,48 @@ Limits:
 - The failures had ordinary causes (templates, content filters, client
   crashes). Silent truncations leave no trace, so the third verdict
   catches only what the transcript records.
+
+
+## A judged gap is its own estimand: per-arm calibration brought both scores closer and moved the lead error from +0.67 to +6.89, while 50 labelled pairs plus judge outputs on all 300 cut the gap's MSE by 17–37% (2026-12-01)
+
+A keep decision compares two arms. The quantity it acts on is their
+difference, not either score. Earlier sections here checked a judge per
+construct on a labelled sample, with false pass and false fail split
+(11-24). [[literature/papers/wang2026same]] shows that checking each arm's
+score does not check the difference. It uses fixed AgentRewardBench
+executions of two web agents on 300 shared tasks, scored by LLM judges.
+- **Better scores, worse gap.** Per-agent binary error correction moved
+  the signed errors from −6.50 / −5.83 to −1.52 / +5.37. The lead error
+  went from +0.67 to +6.89 (Table 4). Gap error = error_B − error_A, so
+  errors shared by both arms cancel. A per-arm correction that removes
+  them unequally breaks that. One chosen example; the paper says other
+  settings improved jointly.
+- **Estimate the difference directly.** Label both arms on a random
+  sample of items. Use the judge's paired difference on every item as a
+  control variate: μ̂ = Ȳ_S + β̂(Z̄ − Z̄_S), with β̂ fitted on the same
+  labelled pairs (PPI++). With 50 of 300 pairs (100 labels) and a human
+  reference, MSE fell 16.9–36.9% against the labelled pairs alone, in
+  10/10 judge × rule × view settings. Coverage was 94.2–94.7%. A constant
+  judge offset cancels in Z̄ − Z̄_S, so what helps is the judge tracking
+  per-item differences, not a small raw gap error.
+- **50 pairs barely resolve a 10-point lead.** The interval named the
+  reference leader in 48–62% of samples with regression and 41% without.
+- **The reference is a choice the size of the effect.** On the same
+  executions, expert labels give a 10.67-point lead and the benchmarks'
+  own rewards 0.67 (§6.1).
+
+Rule (our inference): when an LLM judge scores both arms of a keep
+decision, label both arms on the same random items. Estimate the
+difference from those pairs, with the judge's per-item difference on all
+items as the control variate. Do not compare two separately corrected
+rates. Report both arms' rates beside the gap, and name the reference.
+
+Limits:
+- One fixed cohort of 300 web tasks and one main agent pair. Error is
+  measured against a known cohort reference, so new tasks or judge
+  versions are out of scope.
+- β is fitted in-sample; coverage sits slightly under nominal.
+- Most controls and the runnable estimator are in a supplement that is
+  not public.
+- This hub's metrics.json loops are mostly programmatic. The rule bites
+  only where a judge produces the compared number.

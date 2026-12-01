@@ -62,6 +62,7 @@ sources:
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/yi2026selfregressiontest]]"
   - "[[literature/papers/lyu2026when]]"
+  - "[[literature/papers/wang2026same]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -854,6 +855,53 @@ Limits:
 - The probe gain is concentrated on five tasks, and the wording may have
   been developed on four of them.
 - The NL2Repo and dsh arms are four tasks and one or two runs each.
+
+## A verdict needs the link from requirement to object to observation, not more record: adding one archived relation moved a judged gap in each direction, and re-showing the same pages or adding screenshots did not (2026-12-01)
+
+The definition asks for events that "satisfy every requirement". The
+11-17 sections showed what hiding the deciding event does to a judge.
+[[literature/papers/wang2026same]] shows the case where every event is
+present but nothing links it to the requirement. Fixed web-agent
+executions; Astra judge, final view; two repetitions agree (Table 3).
+- **A real difference hidden.** The task was "select row 2, column 2".
+  Qwen clicked row 1, column 2; Claude clicked the requested cell. Both
+  reached a product page. Prediction endorsed both and certification
+  neither, so both rules reported a zero gap. With the saved layout
+  linking position, product and destination page appended, both rules
+  endorsed Claude only. Earlier screenshots did not help: the cell was
+  off-screen.
+- **A false difference created.** The task asked for a "Development
+  Laptop (PC)". The confirmation named a Dell XPS 13. Prediction read
+  Qwen's run as a wrong purchase and endorsed Claude only. The archived
+  product page linking the two names removed the lead. Certification
+  endorsed both only once identity *and* the configuration (Windows 8,
+  250 GB) were supplied.
+- **Volume is not the fix.** Re-presenting existing observations changed
+  nothing. The expanded view (two more screenshots) raised Claude's
+  certification more than Qwen's (14.50 → 18.00 vs 13.17 → 14.67), which
+  moved the lead without supplying the link.
+- **Relations were usually recoverable.** For 52 of the 59 executions
+  behind the main rule effect, annotators found the deciding relation
+  in the archive.
+
+Rule (our inference): a completion contract names, for each requirement,
+the relation that would satisfy it (this position held this item, this
+order had this configuration). The harness archives that relation at run
+time, so a judge or `/lint` can check it later. A gate that receives only
+the final page and a confirmation string should treat a positional,
+identity or configuration requirement as unverified. This is
+citation-anchoring's "resolves is not belongs" (11-02), applied to
+completion.
+
+Limits:
+- Two hand-picked cases, one judge. 52/59 says a relation existed, not
+  how often adding it flips a verdict or in which direction. That census
+  is in a supplement that is not public.
+- The paper notes that a supplied relation was not always used
+  correctly: object and time confusion persisted in some query and form
+  cases.
+- Web UI tasks. Research-agent analogues (which seed, which split) are
+  our extension.
 
 ## Connections
 
