@@ -1,0 +1,110 @@
+---
+kind: concept
+name: "write-time-structure-commitment"
+status: seedling
+added: "2026-12-04"
+source_papers:
+  - wang2024match
+  - zheng2025less
+  - bai2025autoschemakg
+  - amin2026beyond
+  - goyal2026does
+  - cao2026agentsk1
+sources:
+  - "[[literature/papers/wang2024match]]"
+  - "[[literature/papers/zheng2025less]]"
+  - "[[literature/papers/bai2025autoschemakg]]"
+  - "[[literature/papers/amin2026beyond]]"
+  - "[[literature/papers/goyal2026does]]"
+  - "[[literature/papers/cao2026agentsk1]]"
+used_by: []
+related_concepts:
+  - "[[concepts/verified-memory-writes]]"
+  - "[[concepts/structured-world-model]]"
+  - "[[concepts/llm-wiki-pattern]]"
+  - "[[concepts/citation-anchoring]]"
+  - "[[concepts/skill-library-lifecycle]]"
+related_experiments: []
+tags: [knowledge-organization, write-side, knowledge-graph-construction, schema-induction, schema-design, entity-resolution, entity-matching, information-extraction, graphrag, text-to-sql, provenance]
+---
+
+# write-time-structure-commitment
+
+## Definition
+
+When an agent turns a document collection into a knowledge structure (a
+graph, tables or typed notes), two commitments decide what the store can
+answer later: **the schema** (which types and relations exist, designed up
+front or induced from the data) and **identity** (which mentions refer to
+the same thing). Both are made at write time. They should be explicit,
+recorded operations, not side effects of extraction, because neither can be
+reliably repaired from the store afterwards.
+
+## Why it matters
+
+**Identity.** The strongest signal in the seed set comes from the failures.
+In [[literature/papers/amin2026beyond]], on filings (20 questions, 3
+attempts each, one model, one author), the graph arm solved 16/20 on all
+three attempts, text-to-SQL 10/20 and vector retrieval 3/20. **All six
+confident falsehoods came from text-to-SQL matching on a name** and
+conflating different people who share a surname. The paper credits
+resolving identity to an identifier before reading text. Our reading of its
+appendix: both stores held the same authoritative IDs, taken from the
+source data rather than built. The builder's own name-matched resolution
+covered 0.12% of the graph. So the result does not separate graph shape from
+an identify-first protocol. Graph retrieval also lost aggregation questions
+(6/15 vs 15/15 for SQL) at about 12× the tokens.
+
+How to resolve: [[literature/papers/wang2024match]] (COLING 2025, 8
+datasets, 10 LLMs from 2024) found that showing the candidates together and
+asking the model to **select** one or none beats pairwise yes/no matching.
+Mean F1 rose from 64.02 to 81.60 (GPT-3.5) and from 67.80 to 82.26 (GPT-4o
+mini), and selecting was also cheaper. A small filter model followed by a
+stronger selector reached 85.61 / 86.42 at about 0.53× the cost. That
+ordering is the durable result, not the absolute numbers. It is not
+uniform: comparing beat selecting on GPT-4o mini.
+[[literature/papers/zheng2025less]] merges duplicate entities in an
+LLM-built graph after extraction. Merging beat keeping synonym edges, and
+randomly merging the same fraction did slightly worse than no cleanup. But
+the 40% reduction is a tuned setting, the gain is an LLM-judged win rate of
+50.4–58.4%, there are no gold clusters, and its case study shows wrong
+merges.
+
+**Schema.** [[literature/papers/goyal2026does]] gives the durability
+argument. Across a writer-model swap, a fixed-schema graph moved by +0.0004
+± 0.0020, while model-written notes moved by up to 13 points. 80% of the
+notes deficit was information lost at construction. The case for induced
+schemas is weaker than its headline. [[literature/papers/bai2025autoschemakg]]
+induces 31.07M free "concept" phrases after extraction, with no entity
+resolution. Its "92% alignment" is a BERTScore figure that appears in no
+table, and **no arm compares induced against designed with the same
+extractor**. The concept layer adds at most 1.8 EM, with mixed sign.
+[[literature/papers/cao2026agentsk1]] is the designed-schema counterpoint:
+five fixed categories, with provenance stored per field.
+
+## Implementation guidance
+
+- **Write the schema down** (the [[concepts/llm-wiki-pattern]] schema file
+  or typed frontmatter). Keep the raw source so that anything the schema
+  drops can be re-extracted. goyal2026does found repair failed without it.
+- **Resolve before you write:** block candidates, show them together, and
+  select one or none. Prefer authoritative identifiers over name strings.
+  Record each merge so it can be reversed. This is a write gate in the
+  sense of [[concepts/verified-memory-writes]].
+- **Score merges against gold clusters**, not only on downstream QA.
+- This hub already does it (our inference). Citekey collision rules and
+  `/curate`'s URL dedup are resolve-on-write for papers, and `/ingest`'s
+  "match names loosely" step is resolve-on-write for concepts.
+
+## Open questions
+
+- No ingested source runs designed against induced schemas on one
+  extractor. Candidates 6, 8 and 9 in
+  `raw/_candidates/2026-12-04-kg-construction-gaps.md` claim to address it
+  and await `/curate`.
+- Does resolve-first still hold without authoritative IDs?
+  amin2026beyond is explicitly silent on this.
+- Graph vs tables vs agentic search is one n=20 study here. Candidates
+  15–18 are the follow-ups.
+- Retire or rewrite this concept if a controlled study shows post-hoc
+  cleanup matching write-time resolution at equal cost.

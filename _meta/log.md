@@ -989,3 +989,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-04 fetch-paper 2405.16884 → raw/papers/wang2024match.pdf
 2026-12-04 fetch-paper 2505.23628 → raw/papers/bai2025autoschemakg.pdf
 2026-12-04 fetch-paper 2610.37728 → raw/papers/amin2026beyond.pdf
+2026-12-04 ingest raw/papers/zheng2025less.pdf
+2026-12-04 ingest raw/papers/wang2024match.pdf
+2026-12-04 ingest raw/papers/bai2025autoschemakg.pdf
+2026-12-04 ingest raw/papers/amin2026beyond.pdf
+2026-12-04 seed concepts/write-time-structure-commitment (kg-construction-gaps recommendation 1, Eric by voice; recommendations 2–3 held) → mapped into mocs/knowledge-organization-for-research-agents
+2026-12-04 curate raw/_candidates/2026-12-04-kg-construction-gaps.md partial: items 1, 2, 7, 14 ingested as concept seeds; 14 items left for the sweep

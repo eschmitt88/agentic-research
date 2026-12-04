@@ -11,12 +11,13 @@ and `/new-experiment`.
 ## Maps of Content
 
 - [[mocs/knowledge-organization-for-research-agents]] — substrate /
-  write-side / read-side of agent memory; 13 concepts spanning
+  write-side / read-side of agent memory; 14 concepts spanning
   agent-native-memory, llm-wiki-pattern, file-as-bus, structured-world-model,
   skill-library-lifecycle, typed-claim-partition, citation-anchoring,
   selective-memory-retrieval, context-eviction-policy,
   multi-granularity-memory, verified-memory-writes,
-  web-grounded-literature, shared-substrate-contagion (added 2026-09-07 —
+  web-grounded-literature, write-time-structure-commitment (added
+  2026-12-04, write-side), shared-substrate-contagion (added 2026-09-07 —
   cuts across all three layers; the failure mode they share once the store
   has more than one writer). The runtime sub-theme split out to
   [[mocs/runtime-memory-policy]] on 2026-08-10; five concepts remain
@@ -109,6 +110,18 @@ constraint meets the action", and `typed-enforcement`'s entry in both MoCs
 described itself as "factored out from the gate's placement" without that
 placement existing as a concept. Orphan count back to 0.
 
+**New concept 2026-12-04 — `write-time-structure-commitment`** (`seedling`,
+6 sources). Seeded from the kg-construction-gaps triage
+(`raw/_candidates/2026-12-04-kg-construction-gaps.md`, recommendation 1):
+no concept covered building knowledge structures, so `/digest`'s
+concept-derived themes never queried the topic. It covers the two write-time
+commitments an agent makes when it turns documents into a graph, tables or
+typed notes: the schema (designed or induced) and identity (entity
+resolution). Four seed papers were ingested (wang2024match, zheng2025less,
+bai2025autoschemakg, amin2026beyond), plus goyal2026does and
+cao2026agentsk1 from the existing graph. It is mapped into the write-side
+layer of [[mocs/knowledge-organization-for-research-agents]].
+
 ## Literature / posts (recent)
 
 - [[literature/posts/gist-github-com-karpathy-llm-wiki]] — Karpathy's LLM Wiki gist (primary source for [[concepts/llm-wiki-pattern]]: compile-time curation, raw/wiki/schema layers)
@@ -118,6 +131,10 @@ placement existing as a concept. Orphan count back to 0.
 
 ## Literature / papers
 
+- [[literature/papers/amin2026beyond]] — Beyond Similarity Search (graph vs text-to-SQL vs vector retrieval on one filings corpus, 20 questions × 3 attempts, deterministic scoring: solved on all attempts 16 / 10 / 3. **All six confident falsehoods were text-to-SQL conflating people who share a surname.** The paper credits identity-first resolution, but both stores held source-provided IDs, so graph shape and protocol aren't separated. Graph lost aggregation 6/15 vs 15/15 at ~12× tokens. Single author, one model. rel 3 / cred 2)
+- [[literature/papers/bai2025autoschemakg]] — AutoSchemaKG (schema induced after extraction as 31.07M free concept phrases over ~52M chunks; no entity resolution. The "92% alignment" is BERTScore against type labels and appears in no table. No arm compares induced and fixed schemas on one extractor; the concept layer adds ≤1.8 EM, mixed sign. Code released, venue unconfirmed. rel 4 / cred 3)
+- [[literature/papers/wang2024match]] — ComEM (COLING 2025: selecting among candidates beats pairwise yes/no entity matching. Mean F1 64.02→81.60 (GPT-3.5) and 67.80→82.26 (GPT-4o mini), also cheaper; 3B filter then strong selector 85.61/86.42 at ~0.53× cost. 2024 models, single runs, consistency only per anchor. rel 4 / cred 3)
+- [[literature/papers/zheng2025less]] — DEG-RAG (post-hoc entity merging + triple reflection on LLM-built graphs. The 40% shrink is a tuned threshold; merging beats synonym edges; random merging is near-neutral. LLM-judged win rate 50.4–58.4%, no gold clusters, wrong merges in the case study. rel 3 / cred 2)
 - [[literature/papers/cai2026forkandflush]] — Fork-and-Flush (**the first matched-compute test of redirecting vs continuing in autoresearch loops.** The redirect is done by the controller: fork 4 branches, which keep the workspace and start with a fresh context, and continue from the best. Fork and flush each help about equally (0.57 / 0.55 vs 0.45 single, 0.71 both), and forking is the more consistent of the two. A prompt saying "pick a DIFFERENT approach" changed nothing. The +66% / +44% headline is a ratio of rescaled averages; the raw median per-task gain is about 7% / 4%. Compute is counted in tokens only. **A stall trigger never fired in 15 of 25 runs, because sub-noise gains kept resetting the clock**, so redirect-before-halt needs the noise band. No halt arm. MSR, 5 runs per cell, no code. rel 5 / cred 3)
 - [[literature/papers/hu2026winners]] — The Winner's Curse in Self-Improvement Loops (**keep-if-better is selection under noise, measured against a 600-item held-out set.** Greedy loops overstate held-out accuracy by 13–20 points with 16 selection items and 1–5 points with 256. This is pre-registered and the abstract reports its own nulls. Over whole runs on a reused set, no tested acceptance rule beat greedy; deciding one step at a time on fresh items, every calibrated rule did (Bayes gate +0.77 points per decision). That supports the noise band's halting counter but not applying the band to choosing the champion. A `--seeds` SD on the same items misses item-sampling error. Code in arXiv ancillary files; small Qwen models, prompt tasks. rel 5 / cred 4)
 - [[literature/papers/zhang2026judged]] — Judged Useless, Queried Anyway (**the third source where the prompt form of a controller rule fails and the harness form works.** Agents call failing results useless, yet rarely stop on that judgment. Masking every action except `finish` after k = 5 makes stopping follow the evidence, while a budget stated in the prompt turns into a deadline. The forced action is a stop; a redirect-to-backup arm adds only +0.7 to +5.4 points. k must exceed the real payoff lag (k = 5 cost up to 21 points when the source recovered). Reads below its framing: 4 of 7 agents are 7–8B models, and Sonnet 5 partly integrates the evidence unaided. Pre-registered, code released. rel 4 / cred 4)

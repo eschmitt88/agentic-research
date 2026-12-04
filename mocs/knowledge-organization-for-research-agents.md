@@ -17,6 +17,7 @@ concepts:
   - "[[concepts/verified-memory-writes]]"
   - "[[concepts/web-grounded-literature]]"
   - "[[concepts/shared-substrate-contagion]]"
+  - "[[concepts/write-time-structure-commitment]]"
 tags: [moc, knowledge-organization, agent-memory, architecture]
 ---
 
@@ -24,11 +25,11 @@ tags: [moc, knowledge-organization, agent-memory, architecture]
 
 How autonomous research agents store, structure, curate, and consult
 the knowledge they work with — in practice, not in principle. This
-MoC ties together the thirteen concepts that span this question across
+MoC ties together the fourteen concepts that span this question across
 three layers: the *substrate* (where memory lives), the *write-side*
 (how the library evolves and how outputs are organized), and the
 *read-side* (when and how stored knowledge is consulted during
-decision-making). The thirteenth, `shared-substrate-contagion`, cuts
+decision-making). One of them, `shared-substrate-contagion`, cuts
 across all three — it is the failure mode the layers share once the store
 is read and written by more than one agent.
 
@@ -98,7 +99,7 @@ state.
 ### Write-side: how the library evolves, how outputs are organized
 
 How knowledge gets *into* the substrate and how it gets *shaped*
-over time. Five sub-concepts cover different write-time concerns.
+over time. Six sub-concepts cover different write-time concerns.
 
 - **[[concepts/skill-library-lifecycle]]** — `insert/update/delete`
   as a learned curation policy over the library's life. Empirical
@@ -157,6 +158,19 @@ over time. Five sub-concepts cover different write-time concerns.
   not catch it. The symmetric result — removing the shared channel
   removes detection along with propagation — is why the answer is
   auditability rather than isolation.
+
+- **[[concepts/write-time-structure-commitment]]** — the structural
+  commitments made when an agent turns documents into a graph, tables or
+  typed notes: the schema (designed up front or induced) and identity
+  (which mentions are the same thing). Both are made at write time and
+  can't be reliably repaired from the store afterwards. Seeded 2026-12-04
+  from the kg-construction-gaps triage. The sharpest evidence is a failure
+  case: in [[literature/papers/amin2026beyond]] (n=20), all six confident
+  falsehoods came from text-to-SQL conflating people who share a surname.
+  [[literature/papers/wang2024match]] supplies the resolve recipe (select
+  among candidates rather than pairwise yes/no). On the schema side, no
+  ingested source yet compares designed and induced schemas on the same
+  extractor.
 
 ### Read-side: when and how stored knowledge is consulted
 
@@ -309,7 +323,10 @@ Concepts that *don't* belong here but might at next batch:
 If a future batch produces a concept on *agent-readable
 knowledge-graph synthesis* (taking many literature notes and
 producing a synthesized survey or MoC automatically), that would
-be a natural addition here.
+be a natural addition here. The construction half of that gap (turning
+documents into a typed structure) is now
+[[concepts/write-time-structure-commitment]]. Synthesizing a survey or
+MoC from many literature notes is still missing.
 
 ## Connections out
 

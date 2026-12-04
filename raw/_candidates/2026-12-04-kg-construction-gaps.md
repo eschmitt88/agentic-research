@@ -5,9 +5,17 @@ discovered: 2026-12-04
 source: discover
 n_requested: 20
 n_returned: 18
+partially_curated: 2026-12-04   # 4/18 ingested as concept seeds; 14 left for /curate — file left in place
 ---
 
 # Triage: knowledge-graph construction gaps
+
+> **Partially curated — 2026-12-04.** Recommendation 1 was applied (Eric,
+> by voice): [[concepts/write-time-structure-commitment]] was seeded from
+> items 1, 2, 7 and 14, which are ingested (see `## Curation` at the end).
+> Recommendations 2 and 3 are **held**: no harvest side-pass and no cs.DB
+> category, and the digest skill is unchanged. Items 3–6, 8–13 and 15–18
+> remain uncurated for the next `/curate` sweep.
 
 The question: when an agent builds a knowledge structure from a document
 collection, what does the literature say about (a) entity resolution across
@@ -89,7 +97,7 @@ Verdict per gap:
   also a blind spot**: a general read-side architecture question that was
   never surfaced.
 
-## Recommendation (nothing here is applied)
+## Recommendation (1 applied 2026-12-04; 2 and 3 held)
 
 1. **Seed the front, don't widen the filter globally.** The cheapest lever is
    a concept. Once a concept on schema commitment or resolve-on-write exists,
@@ -345,3 +353,28 @@ Read but not listed: 2502.11371 (RAG vs GraphRAG; its abstract reports
 not in the abstract), 2512.03413 (BookRAG), 2412.20942 (ontology-grounded KG
 under Wikidata), 2410.12189 (DocETL: 25–80% more accurate plans than
 baselines; open source).
+
+## Curation
+
+Partial, 2026-12-04. Only the seed items for recommendation 1 were handled;
+the rest are left for `/curate`.
+
+1. DEG-RAG (2510.14271): ingested → zheng2025less. Concept seed (identity).
+   The 40% graph shrink is a tuned threshold, not a measured effect, and the
+   "consistently improves QA" claim is an LLM-judged win rate of 50.4–58.4%.
+2. ComEM (2405.16884): ingested → wang2024match. Concept seed (identity:
+   the resolve recipe). Selecting does not win on every model; comparing
+   beat it on GPT-4o mini.
+7. AutoSchemaKG (2505.23628): ingested → bai2025autoschemakg. Concept seed
+   (schema). Corrections to the entry above: induction runs after
+   extraction, not jointly. "50M+" counts chunks, not documents. The
+   92% (intro) / 95% (abstract) alignment is BERTScore and appears in no
+   table. No arm compares induced and fixed schemas on one extractor.
+14. Beyond Similarity Search (2610.37728): ingested → amin2026beyond.
+   Concept seed (identity, graph vs tables). Corrections to the entry above:
+   scoring is deterministic, not an LLM judge. A dataset repo is cited
+   (ref [36]). The paper credits identity-first resolution, but it does not
+   separate that from graph shape, and its IDs come from the source data.
+
+Items 3–6, 8–13 and 15–18: open.
+
