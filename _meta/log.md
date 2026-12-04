@@ -995,3 +995,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-04 ingest raw/papers/amin2026beyond.pdf
 2026-12-04 seed concepts/write-time-structure-commitment (kg-construction-gaps recommendation 1, Eric by voice; recommendations 2–3 held) → mapped into mocs/knowledge-organization-for-research-agents
 2026-12-04 curate raw/_candidates/2026-12-04-kg-construction-gaps.md partial: items 1, 2, 7, 14 ingested as concept seeds; 14 items left for the sweep
+2026-12-04 16:53 auto_push retry of unpushed commits failed (see /home/eschmitt/.claude/hooks/auto-push.err)
+2026-12-04 16:57 post-ingest checks for write-time-structure-commitment: kg_lint clean except the pre-existing dead wikilink in literature/repos/hkuds-openharness.md; /sync-imports n/a in the hub. 16:53 auto_push failure was DNS (github.com unresolvable during the server restart); ef431cc pushed by hand
