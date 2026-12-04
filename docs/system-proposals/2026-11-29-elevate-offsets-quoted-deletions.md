@@ -7,7 +7,7 @@ change_type: edit
 adds_surface_area: false
 evidence_citekeys: [guo2026how, xie2026do]
 evidence_strength: "code-released (guo2026how; xie2026do adjacent); credibility ~3"
-status: proposed            # proposed | accepted | rejected | superseded
+status: accepted            # proposed | accepted | rejected | superseded
 recommendation: adopt
 ---
 

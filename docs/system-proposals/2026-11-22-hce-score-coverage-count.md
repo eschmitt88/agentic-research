@@ -7,7 +7,7 @@ change_type: edit
 adds_surface_area: false
 evidence_citekeys: [liu2026silent, xia2026does, chen2026when]
 evidence_strength: "code-released (liu2026silent, xia2026does, chen2026when); credibility ~3.3"
-status: proposed
+status: accepted
 recommendation: adopt
 ---
 
