@@ -983,3 +983,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-01 promote-moc declined (graph unchanged since 86756f6, 36/36 concepts mapped)
 2026-12-01 wrap curate closed 11-30 digest (20 ingested, 4 declined; papers 380 → 400)
 2026-12-04 proposals 2026-11-22 hce-score-coverage-count and 2026-11-29 elevate-offsets-quoted-deletions accepted (user, by voice) and applied to claude-system@25b5cc2, verbatim; smoke tests 39/39, test_jobs pass
+2026-12-04 discover kg-construction-gaps n=20 (Eric's gap investigation; hold: scope decision pending, do not ingest)
+2026-12-04 scope kg-construction-gaps: agent-built knowledge structures in scope (Eric, by voice); hold lifted, 18 candidates open for /curate
