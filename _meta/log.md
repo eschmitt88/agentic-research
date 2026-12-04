@@ -985,3 +985,7 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-04 proposals 2026-11-22 hce-score-coverage-count and 2026-11-29 elevate-offsets-quoted-deletions accepted (user, by voice) and applied to claude-system@25b5cc2, verbatim; smoke tests 39/39, test_jobs pass
 2026-12-04 discover kg-construction-gaps n=20 (Eric's gap investigation; hold: scope decision pending, do not ingest)
 2026-12-04 scope kg-construction-gaps: agent-built knowledge structures in scope (Eric, by voice); hold lifted, 18 candidates open for /curate
+2026-12-04 fetch-paper 2510.14271 → raw/papers/zheng2025less.pdf
+2026-12-04 fetch-paper 2405.16884 → raw/papers/wang2024match.pdf
+2026-12-04 fetch-paper 2505.23628 → raw/papers/bai2025autoschemakg.pdf
+2026-12-04 fetch-paper 2610.37728 → raw/papers/amin2026beyond.pdf
