@@ -20,6 +20,7 @@ source_papers:
   - shankar2024docetl
   - chen2026is
   - deng2025unstructured
+  - lin2024towards
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -37,6 +38,7 @@ sources:
   - "[[literature/papers/shankar2024docetl]]"
   - "[[literature/papers/chen2026is]]"
   - "[[literature/papers/deng2025unstructured]]"
+  - "[[literature/papers/lin2024towards]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -580,3 +582,51 @@ open. Seven of its authors built QUEST, inside which every ablation
 runs. The gold was produced with LLM assistance throughout. v1 reports
 10,000 annotation hours, while the authors' peer-reviewed version
 reports 4,110 for nearly the same documents.
+
+## A designed schema whose values are extracted only at query time beat chunk RAG on templated PDFs, but every arm queried the same tables, so the gain is segmentation, not tables, and identity was never resolved (2026-12-05)
+
+[[literature/papers/lin2024towards]] (ZenDB, ICDE 2025, Berkeley and
+Columbia, no code) splits the two commitments differently from every
+other source here:
+- **Schema: designed, but filled lazily.** An administrator declares
+  tables and attributes in SQL, each with a natural-language description.
+  At write time the system commits to only two things:
+  - a section tree recovered from header formatting (font, size,
+    numbering);
+  - which tree node holds each table and which node is each tuple.
+  An LLM labels one document per layout template, and rules copy that
+  labelling to the rest. Attribute values stay NULL until a query reads
+  them. So a new attribute costs no re-extraction pass. That is a third
+  option alongside designed-and-eager and induced.
+- **Identity: none.** Joins are only allowed within one document, and a
+  tuple is a tree node. The paper's motivating query counts construction
+  projects "across meetings" over 41 agendas from one city. A project
+  that recurs across meetings would be counted once per meeting. Nothing
+  in the design merges it (our inference; recurrence is not measured).
+
+The headline is "up to 61% precision / 80% recall over RAG". It does not
+bear on the tables-vs-chunks question under Open questions:
+- **Tables were held constant.** All five arms answer the same SQL
+  through per-predicate GPT-4-32k calls. Only the context changes: the
+  whole document, 128-token chunks, a LlamaIndex summary tree, or a
+  section node.
+- **The figures are absolute points, on one single-template set, each
+  against the weaker RAG arm.** Civic precision is 0.73 against RAG_seq's
+  0.12, and recall 0.84 against RAG_tree's 0.04. Against the stronger RAG
+  arm, the precision / recall margins are +21 / +15 on the six-template
+  paper set, +53 / +71 on Civic and +37 / +36 on Notice.
+- **The RAG budget was tiny.** At most 5% of the document was retrieved,
+  which is about one 128-token chunk per Civic document. Civic documents
+  have 40+ tuples each. ZenDB spent 1.8× RAG_seq's tokens.
+- **Whole-document GPT-4 tied ZenDB** except on Civic (+28 / +39 points
+  there), at 10–29× the tokens.
+
+What it does support: segment on the source's own section boundaries,
+and fix tuple boundaries at write time. A summary tree over fixed chunks
+did no better than flat chunks.
+
+Designed against induced is still unmatched. The paper cites Evaporate,
+which infers its schema, but does not run it. The template dependence is
+also untested: no arm uses non-templated documents. A collection of
+papers from many venues should expect the six-template set's numbers
+(precision 0.72, recall 0.53), not Civic's.

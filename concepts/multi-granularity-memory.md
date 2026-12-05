@@ -10,6 +10,7 @@ source_papers:
   - pham2026memorai
   - kerestecioglu2026human
   - xu2026single
+  - lin2024towards
 sources:
   - "[[literature/papers/yu2026hmem]]"
   - "[[literature/papers/sun2026rethinking]]"
@@ -28,6 +29,7 @@ sources:
   - "[[literature/papers/yu2026recursive]]"
   - "[[literature/papers/goyal2026does]]"
   - "[[literature/papers/li2026autorecsys]]"
+  - "[[literature/papers/lin2024towards]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -241,3 +243,45 @@ Two results are worth carrying:
   net protective depends on which attack class dominates, and no source
   yet measures the tradeoff directly — worth resolving before treating
   fine grain as a safety win.
+
+## A hierarchy over a document helps only when its levels are the document's own sections, and the header path is the coarse grain worth keeping (2026-12-05)
+
+[[literature/papers/lin2024towards]] (ZenDB) gives a non-agent but
+controlled data point for the construction half of this concept, on
+document collections rather than agent experience. Two hierarchies
+competed under the same GPT-4-32k answerer and the same queries (27, over
+3 PDF collections):
+- **RAG_tree:** LlamaIndex fixed-size leaf chunks with recursive LLM
+  summaries above them, retrieving one root-to-leaf path.
+- **ZenDB's tree:** levels recovered from the documents' own header
+  formatting. Each node's summary is its header path, an extractive
+  summary, and the one sentence most similar to the query.
+
+The chunk-summary tree did no better than flat 128-token chunks. Precision
+and recall were 0.51 / 0.38 for both on papers. On civic agendas they were
+0.20 / 0.04 against 0.12 / 0.13. The section-derived tree scored 0.72 /
+0.53 and 0.73 / 0.84. It also used fewer tokens than RAG_tree on all three
+sets.
+
+- **Grain boundaries matter more than having grains.** A recursive-summary
+  ladder whose leaves ignore semantic boundaries reproduces the
+  flat-store failure. This refines guidance #1: derive the coarse grain
+  from the source's own structure where it has one.
+- **The cheapest grain carried most of the weight.** The ablation values
+  are read off bar charts, so they are approximate. Dropping the header
+  path (the node's and its ancestors' headings) cost about 0.15–0.23
+  precision on two of three sets. Dropping the extractive summary cost
+  about 0.01–0.05. Dropping the query-scoped top-1 sentence cost about
+  0.35–0.45. So the best summary combined a structural grain with a fine
+  grain retrieved per query, routed top-down. That is the
+  [[literature/papers/zhu2026lossy]] pattern of escalating to finer
+  evidence, applied inside one document.
+- **For this hub (our inference).** Concept and literature notes already
+  have stable `##` headers. A reader that descends by header path and
+  then pulls the best-matching sentence within a section is the measured
+  recipe. Embedding whole notes or fixed chunks is the recipe that lost.
+
+Limits: one run, no chunk-swap ablation inside ZenDB, and the RAG
+baselines retrieved at most 5% of each document. The paper's "hierarchy"
+advantage is partly a budget advantage (ZenDB used 1.4–1.8× RAG_seq's
+tokens).
