@@ -5,7 +5,8 @@ discovered: 2026-12-04
 source: discover
 n_requested: 20
 n_returned: 18
-partially_curated: 2026-12-04   # 4/18 ingested as concept seeds; 14 left for /curate — file left in place
+partially_curated: 2026-12-04   # 4/18 ingested as concept seeds
+curated: 2026-12-05
 ---
 
 # Triage: knowledge-graph construction gaps
@@ -376,5 +377,104 @@ the rest are left for `/curate`.
    (ref [36]). The paper credits identity-first resolution, but it does not
    separate that from graph shape, and its IDs come from the source data.
 
-Items 3–6, 8–13 and 15–18: open.
+Items 3–6, 8–13 and 15–18: open (closed 2026-12-05, below).
 
+## Curation (2026-12-05)
+
+This closes the file. The verdict was `go/high` throughout (22% weekly, resources idle), re-checked
+between the two batches. All 14 open IDs were checked against the arXiv export API before
+fetching, and all matched their entries. Each source was read in full by its own reader. The
+main session applied the concept sections one at a time, insert-only, and one stale
+open-questions block in `write-time-structure-commitment` was rewritten. No new concepts.
+
+3. KGGen (2502.09956): ingested → mo2025kggen. Below the entry. The v2 abstract says
+   "comparable", not "far superior": MINE-2 is 80.63 vs GraphRAG 81.20, and the MINE-1 lead
+   depends on the model. Resolution runs as a batch pass after extraction, not while
+   extracting, and it is never evaluated on its own. The code is at stair-lab/kg-gen.
+4. CORE-KG (2510.26512): ingested → meher2025inside. Below. 28.25% and 73.33% are relative
+   changes (+5.7 and +12.2 points) on 20 documents, labelled by one expert, one run each.
+   20.3% of nodes are still duplicates with coreference on. Code is released.
+5. CAR (2611.24887): ingested → yu2026ground. At. The cross-paper merge is on exact
+   normalized name plus type and is never measured. Every ablation arm reads the same graph,
+   so there is no graph-vs-no-graph test. Code is promised, with no URL.
+6. Context Matters (scholarcommons 641): ingested → garimella2026context, **abstract only**,
+   because the PDF sits behind a Cloudflare challenge. At the abstract. The 86-point gap is
+   mostly the schema-guided arms near zero (best 7/50) against a ceiling of about 100%. The
+   schemas are LLM-generated, so this is schema vs no schema, not designed vs induced.
+8. TRACE-KG (2604.03496): ingested → abolhasani2026traceable. At. The entry leaves out that
+   entity resolution runs before relation extraction, hand-audited at 4.4% false merges. It
+   does not compare designed and induced schemas, and the fragmentation claim rests on
+   citations.
+9. DIAL-KG (2603.20059): declined. It claims SOTA graph and schema quality on its own metrics
+   with no schema-guided arm and no code, so it can't speak to designed vs induced. 7 and 8
+   cover induced schemas with stronger evidence.
+10. LLM-KGC survey (2510.20345): ingested → bian2025llmempowered. Above on facts, since the
+    entry missed the claimed venue (ICAIS 2025). Thin otherwise: a single student author, no
+    numbers, and it mischaracterizes AutoSchemaKG. It cites no designed-vs-induced
+    comparison. It is the source of the EDC lead below.
+11. Papers to Property Tables (2604.07584): ingested → rameshbabu2026from. Below. Artifacts
+    are released as arXiv ancillary files. Source-tier tags are per column per paper and set
+    by the extractor itself. Defaults and model-known constants are filed as "direct", and
+    the prompt was tuned on the scored papers.
+12. ZenDB (2405.04674): ingested → lin2024towards. Mixed. The cost saving is **30×**, not
+    30% (the entry copied an arXiv metadata error). 61/80 are points on one dataset against
+    the weaker baseline. Every arm queries the same tables, so the gain is document-native
+    segmentation, not tables over chunks. ICDE 2025 per the author page. No code.
+13. UDA-Bench (2510.27119): ingested → deng2025unstructured. Above. Published in PVLDB 19(9)
+    2026, with code and gold tables released (BIT-DataLab/Bench-U). But the published version
+    reports 4,110 annotation hours, not 10,000+. With the schema designed and handed over,
+    extraction F1 is 0.37–0.89 by dataset, and joins on extracted keys score about 0.18.
+15. RAGSearch (2604.09666): ingested → fan2026do. Below. Only the agent model is shared
+    across arms; corpus, embedder, top-k and graph-build model differ, and the graph headline
+    is the best of 5 backends. So the 20–30 point multi-hop lead does not isolate structure.
+16. Industrial KG retrieval (2606.06003): declined. 46 nodes, 23 queries, single author. The
+    "operator vocabulary" point stays recorded in the entry above, too thin to move a concept.
+17. Is GraphRAG Needed? (2606.25656): ingested → chen2026is. At. One dataset (STaRK-Prime),
+    one LLM, n = 109 by arithmetic. 1-hop RAG scored 76 vs GraphRAG 70 (p ≈ 0.47). Its arms
+    are matched, so it complements 15 rather than conflicting with it.
+18. Periplus (2611.31679): ingested → pham2026rethinking. Below. The numbers are right, but
+    navigation is a fixed routing harness, not an agent. The table arm is a RAG strategy
+    selector, and the gaps to DocETL are 1–4 questions. Code is released (umich-db/periplus).
+
+Read-but-not-listed (from the line above `## Curation`):
+
+- DocETL (2410.12189): ingested → shankar2024docetl. Below. v3 says 21–80%, and the 80% end is
+  against the authors' own LOTUS reimplementation. The resolve operator's one measured case
+  merged event types, and no merge was scored. PVLDB 2025.
+- 2502.11371 (RAG vs GraphRAG): declined. "Distinct strengths" with no numbers; 15 and 17 are
+  the controlled versions.
+- 2506.05690 (GraphRAG-Bench): declined. Findings are not in the abstract, and 15 and 17
+  already cover the graph-vs-flat question.
+- 2512.03413 (BookRAG): declined. Book-structure retrieval; 18 and 12 cover document-native
+  structure. It is a candidate second source for `navigable-plain-text-index` if that
+  concept is proposed.
+- 2412.20942 (ontology-grounded KG under Wikidata): declined. Designed-ontology grounding
+  with no induced arm. bian2025llmempowered also names it.
+
+Lead surfaced while curating, not in the file:
+
+- EDC (2404.03868): ingested → zhang2024extract. bian2025llmempowered and meher2025inside both
+  point to it as the nearest designed-vs-induced test. It runs both modes on one pipeline but
+  never scores them comparably. Its "designed" schema is the test sample's gold relations.
+  With a designed schema, giving it in the prompt beat aligning afterwards by about 4 F1.
+  EMNLP 2024, code at clear-nus/edc.
+
+**Totals:** ingested 13 of the file's items plus 1 lead, declined 6, duplicates 0. Papers
+404 → 418.
+
+**Full text vs entry** (14 read): 6 below, 5 at, 2 above, 1 mixed. The "below" readings came
+from released code the entry missed, from relative changes reported as headlines, and from
+unmatched arms reported as controlled.
+
+**Readers suggested these concepts; each waits for a second source:**
+`predicate-vocabulary-induction` (mo2025kggen); operator trace as procedural provenance
+(yu2026ground); store scoping (fan2026do); write-time relation denormalization vs read-time
+traversal (chen2026is); `document-native-segmentation` (lin2024towards; pham2026rethinking
+may be the second); `navigable-plain-text-index` (pham2026rethinking; lin2024towards and
+BookRAG are candidates); `provenance-grain` (rameshbabu2026from; deng2025unstructured is
+adjacent).
+
+**Open after this file:** no source compares designed and induced schemas, scored comparably,
+on one extractor; no source scores merges against gold clusters; no source runs graph vs
+tables vs agentic search on one matched corpus. The PVLDB version of UDA-Bench is not in
+`raw/` and could be re-ingested.

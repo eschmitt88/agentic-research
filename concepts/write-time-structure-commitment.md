@@ -127,13 +127,20 @@ five fixed categories, with provenance stored per field.
 ## Open questions
 
 - No ingested source runs designed against induced schemas on one
-  extractor. Candidates 6, 8 and 9 in
-  `raw/_candidates/2026-12-04-kg-construction-gaps.md` claim to address it
-  and await `/curate`.
+  extractor **and scores them comparably** (still open after the
+  2026-12-05 curation). zhang2024extract runs both modes but scores them
+  differently; abolhasani2026traceable and garimella2026context compare
+  schema against no schema, not designed against induced; candidate 9
+  (DIAL-KG) was declined because it has no schema-guided arm.
 - Does resolve-first still hold without authoritative IDs?
-  amin2026beyond is explicitly silent on this.
-- Graph vs tables vs agentic search is one n=20 study here. Candidates
-  15–18 are the follow-ups.
+  amin2026beyond is explicitly silent on this. No 2026-12-05 source scores
+  merges against gold clusters; abolhasani2026traceable's hand audit
+  (4.4% false merges) is the closest.
+- Graph vs tables vs agentic search: fan2026do (graph +20–30 on
+  multi-hop, unmatched corpora) and chen2026is (matched corpus, within
+  9/109) disagree in a way that points at corpus scope, not structure.
+  pham2026rethinking adds a navigable index but has no working table arm.
+  No source runs all three on one matched corpus.
 - Retire or rewrite this concept if a controlled study shows post-hoc
   cleanup matching write-time resolution at equal cost.
 
