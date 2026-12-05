@@ -12,6 +12,7 @@ source_papers:
   - cao2026agentsk1
   - garimella2026context
   - meher2025inside
+  - mo2025kggen
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -21,6 +22,7 @@ sources:
   - "[[literature/papers/cao2026agentsk1]]"
   - "[[literature/papers/garimella2026context]]"
   - "[[literature/papers/meher2025inside]]"
+  - "[[literature/papers/mo2025kggen]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -184,3 +186,55 @@ refined by one expert.
   faces, is left as future work. It is also weak evidence: one expert
   with no agreement figure, one run per arm, and Table I cells whose
   rates do not match their counts.
+
+## The most-used build-time resolver ships without any measure of its merges (2026-12-05)
+
+[[literature/papers/mo2025kggen]] (KGGen, NeurIPS 2025, Stanford) is the
+reference implementation the hub expected for resolving identity while
+building a graph. Read in full, it resolves *after* extraction, not
+during it. It extracts per source, unions the graphs, lowercases, and
+then runs one batch pass over entities and, separately, over predicates.
+The pass blocks items with S-BERT k-means into groups of 128, takes each
+item's top-16 neighbours by fused BM25 and embedding score, and asks an
+LLM which of them are duplicates and what the canonical alias is. Merges
+are kept in an alias → members map. The prompt has the "select"
+shape of [[literature/papers/wang2024match]] (anchor plus candidates,
+pick the matches). But it sees **name strings only**, with no source
+text, type or neighbours, and it asks only for variation "in tense,
+plural form, stem form, case, abbreviation, shorthand". So it is
+surface-form canonicalization. It cannot keep apart two entities that
+share a name, the failure behind [[literature/papers/amin2026beyond]]'s
+confident falsehoods (our inference from the prompt).
+
+What the paper does not show matters more than the recipe:
+
+- **No gold clusters, no ablation.** The evidence for the resolution
+  step is merge counts on one novel (entities 4,602 → 3,573 and edge
+  labels 3,180 → 2,448 at 1M characters), an anecdote and graph
+  pictures. Merge *quality* is never scored, and no benchmark is run
+  with resolution off. The authors concede "over or under
+  de-duplication" (Sec. 8).
+- **Its own downstream benchmark cannot see resolution.** On MINE-2
+  (WikiQA RAG), KGGen scores 80.63% and GraphRAG, which does no
+  resolution and had 0/100 valid triples, scores 81.20%. The answerer
+  also gets the source chunks behind each retrieved triple.
+- **MINE-1's lead is model-dependent and recall-only.** KGGen scores
+  66.07% against GraphRAG's 47.80%. But with the paper's stated default
+  extractor (Gemini 2.0 Flash) KGGen scores 44%. The metric is whether
+  an LLM judge can infer a fact from a 2-hop neighbourhood. Merging
+  raises node degree, so it also enlarges what gets retrieved, which
+  is uncontrolled (our inference).
+
+This reinforces "score merges against gold clusters": the most-used
+resolver has never been scored that way, and downstream QA left a graph
+with no resolution level with it. It adds two pieces of implementation
+guidance. **Give the resolver context beyond the name.** **Check that
+blocking does not split duplicates**: hard k-means partitions mean items
+in different clusters never meet. On timing, KGGen is post-hoc like
+[[literature/papers/zheng2025less]], so it does not answer this
+concept's retire condition. **Predicate merging** is an induced relation
+vocabulary. Reuse per relation type rises from about 5 to about 9.5 as
+the corpus grows, against about 2 for GraphRAG (Fig. 7). It sits between
+designed relations and [[literature/papers/bai2025autoschemakg]]'s
+unmerged phrases, and like them it was never checked for correctness or
+stability across extractor models.
