@@ -18,6 +18,7 @@ sources:
   - "[[literature/papers/suresh2026grounding]]"
   - "[[literature/papers/wang2026research]]"
   - "[[literature/papers/khan2026surfacing]]"
+  - "[[literature/papers/chen2026is]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -289,3 +290,34 @@ Limits before leaning on it:
   fix is a compiler with read-only access to the live source. The repair
   itself isn't isolated, since the compiler's lead predates the migration,
   so treat it as the mechanism to try, not evidence that it works.
+
+## Denormalizing an entity's neighbours into its page at write time beat traversing the same graph at query time, in one matched but small test (2026-12-05)
+
+[[literature/papers/chen2026is]] gives a controlled version of this
+pattern's core bet, that organizing knowledge once at ingest beats
+re-assembling it per query. It works over a biomedical knowledge base
+(STaRK-Prime: about 129K entity documents and 8.1M curated edges) with
+one LLM, one embedder and 20 documents per call. Two arms carry the
+same edges:
+
+- **Compile-time:** each entity's document gets its 1-hop neighbours
+  appended, grouped by relation type, before indexing. This is
+  essentially an entity page with a "related" section.
+- **Query-time:** retrieve the plain documents, then traverse 2 hops
+  from the top 5 hits and append the subgraph.
+
+The compiled pages scored Hit@1 76/109 against 67–71 for traversal, and
+67 for plain documents. The pages helped retrieval itself: with no LLM
+selection, the enriched index found the top answer 61 times against
+48. An autonomous agent searching the plain documents reached 75, at
+about 237K tokens per query.
+
+Our reading: this supports the hub's practice of writing
+`related_concepts:` and wikilinks *into* each concept page rather than
+relying on graph queries at read time. It also suggests that the links
+help because they are in the text that gets embedded and read, which
+A-Mem's link ablation above implies too. Limits: one domain, one model,
+one run, and a 9-question margin that is not significant at n = 109
+(unpaired p ≈ 0.47 against the best traversal variant). The page layout
+was 1 hop only. Whether 2-hop compiled pages help or drown the reader
+is untested.

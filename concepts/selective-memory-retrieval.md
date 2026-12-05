@@ -8,6 +8,7 @@ source_papers:
   - yang2026graph
   - wu2026gam
   - du2026memory
+  - chen2026is
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -49,6 +50,7 @@ sources:
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/chakraborty2026stunbench]]"
+  - "[[literature/papers/chen2026is]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -739,3 +741,44 @@ design warning applies to any drift evaluation of a maintained store.
 Sweeping the build-to-query gap measured nothing (7 / 4 / 4 errors at
 1 / 14 / 28 days), because scheduled refresh kept the swept variable from
 reaching retrieval. Only disabling refresh (4 → 45) recovered the signal.
+
+## Retrieving more raised gold coverage but not answers: graph context added at the end of the prompt was rarely returned, and the highest-coverage agent configuration scored lowest (2026-12-05)
+
+[[literature/papers/chen2026is]] measures always-on over-retrieval
+directly, as coverage against utilization on one biomedical knowledge
+base (STaRK-Prime, n = 109 by our arithmetic, Claude 3.7 Sonnet, one
+run per cell).
+
+- **Widening graph retrieval was not used.** Raising 2-hop traversal
+  from 100 paths / 5 entities to 500 paths / 20 entities lifted gold
+  coverage in the prompt from 77.5% to 83.5%. LLM answer recall stayed
+  between 45.4% and 48.2%, and was lowest at 20 entities.
+- **Position predicted use.** Of 237 gold entities present in prompts,
+  136 were returned. The hit rate was 85.5% in the first tenth of the
+  prompt, 26.3% at 30–40% and 0% in the last two tenths. By rank it was
+  97.9% at rank 1 and 0 of 19 beyond rank 50. Documents always came
+  first and graph triplets after, so position and source are
+  confounded. The paper credits position; no arm swaps the order.
+- **The agent's coverage and accuracy moved in opposite directions.**
+  Batch retrieval (several sub-queries per call) reached the highest
+  coverage, 88–94%, with the fewest tool calls. It also gave the lowest
+  Hit@1 of any agent configuration, 57–59/109 against 75 for the plain ReAct agent.
+  The final prompt held 219 documents (128K tokens) against 87 (67K).
+  Giving the agent a second store as a tool cost 9 questions, at twice
+  the tokens.
+- **The reader's habits matter too.** The LLM preferred canonical
+  entities over subtypes. Singular phrasing ("What is an...") produced
+  one answer when 14 correct ones were present. Part of the measured
+  gap is a scoring choice, since the benchmark's gold sets are
+  exhaustive lists.
+
+For this concept (our inference): report coverage and utilization
+separately, and treat a coverage gain as no gain until the answer moves.
+This is the same distinction as [[literature/papers/shen2026what]]'s
+residual bin, here on a structured knowledge base rather than a
+conversation log. Where extra context is unavoidable, place what you
+most need the reader to use first. Limits: the differences are a few
+questions out of 109, and the configurations were chosen on the test
+set. One appendix claim, that graph-only entities were "never"
+extracted, contradicts the paper's own Table 3 (about 5 of about 27
+were).

@@ -18,6 +18,7 @@ source_papers:
   - fan2026do
   - bian2025llmempowered
   - shankar2024docetl
+  - chen2026is
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -33,6 +34,7 @@ sources:
   - "[[literature/papers/fan2026do]]"
   - "[[literature/papers/bian2025llmempowered]]"
   - "[[literature/papers/shankar2024docetl]]"
+  - "[[literature/papers/chen2026is]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -473,3 +475,57 @@ it can be reversed" unmet, like KGGen. The cheap test is DocETL's resolve
 on one of wang2024match's gold-clustered sets, pairwise against select.
 The ingested sources still have no controlled test of pre- vs post-write
 resolution.
+
+## With the corpus, embedder and model held fixed, relations written into each entity's document beat traversal of the same edges, and a graph tool made an agent worse, all within 9 of 109 questions (2026-12-05)
+
+[[literature/papers/chen2026is]] (AWS/Cisco, ACL 2026 GEM workshop, no
+code) runs nine RAG set-ups over one knowledge base, STaRK-Prime: about
+129K biomedical entity documents plus the 8.1M PrimeKG edges. It uses
+Claude 3.7 Sonnet, one embedder and 20 documents per call throughout. It
+scores the entity IDs the LLM returns. The test set is n = 109 by our
+arithmetic (the paper does not state it), with one run per cell. Unlike
+[[literature/papers/fan2026do]], every arm searches the **same**
+documents and, where relations are used, the same edges. That makes it
+the closest the hub has to the control fan2026do lacked, on a different
+task.
+
+Hit@1, out of 109:
+- Documents only: 67.
+- **Each document with its 1-hop neighbours appended, grouped by
+  relation, before indexing: 76.**
+- Vector search plus 2-hop traversal of the curated KG, as triplets:
+  67–71 (69–72 with a compact grouped format).
+- KG only: 15.
+- A KG extracted from the documents by Bedrock's managed GraphRAG: 61.
+- Agent with one retriever: 75. The same agent with a KG tool added: 66.
+
+What it adds here (our reading):
+
+- **Relational information and graph-shaped retrieval are separate
+  variables.** Putting the edges into the indexed text was the largest
+  gain in the table. It changed what was retrieved as well as what was
+  read: retrieval-only Hit@1 rose from 48 to 61. Traversing the same
+  edges at read time added 0–4 questions over documents alone, and a
+  graph tool cost the agent 9. So *where* the relations are stored is
+  itself a write-time commitment, alongside schema and identity, and
+  "graph vs no graph" comparisons should say which one they vary.
+- **The extracted-graph arm lost to no graph** (61 vs 67) on the same
+  documents. It is the arm closest to fan2026do's LLM-built graphs.
+  This fits the reading above that fan2026do's 20–30 point multi-hop
+  lead came largely from corpus scope, not structure. It is
+  corroboration, not a test. The task is entity retrieval scored on ID
+  sets, not multi-hop QA. The extractor is an undocumented managed
+  service. No difference here reaches p < 0.05 (S2 vs S5 unpaired
+  p ≈ 0.47; agent with vs without the KG tool p ≈ 0.26; our
+  computation), and variants were picked on the test set.
+- **No table arm, and no resolution arm.** Identity is given by the
+  benchmark's IDs. The failure analysis names "set intersection across
+  structured attributes" as something neither vector search nor graph
+  augmentation handles. That is the case a typed or Cypher-filter arm
+  would test.
+
+For the open question on graph vs tables vs agentic search: there are
+now three sources. This one is matched on corpus and small. fan2026do
+is large and unmatched. [[literature/papers/amin2026beyond]] has n = 20.
+None compares structures over the same documents at a sample size that
+separates a few points from noise.
