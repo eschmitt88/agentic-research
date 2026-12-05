@@ -1013,3 +1013,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-05 ingest raw/web/scholarcommons-sc-edu-context-matters-llm-kg-schemas.md
 2026-12-05 ingest raw/papers/meher2025inside.pdf
 2026-12-05 ingest raw/papers/mo2025kggen.pdf
+2026-12-05 ingest raw/papers/abolhasani2026traceable.pdf

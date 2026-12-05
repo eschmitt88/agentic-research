@@ -42,6 +42,7 @@ sources:
   - "[[literature/papers/xu2026experience]]"
   - "[[literature/papers/jayaram2026how]]"
   - "[[literature/papers/motwani2026ask]]"
+  - "[[literature/papers/abolhasani2026traceable]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -1220,3 +1221,32 @@ Limits:
 - Remedies were tested only with non-diagnostic failures. Whether they also
   suppress learning from a tool that really broke is untested.
 - Single author, not peer reviewed, reviewed only by LLMs.
+
+## A gate that checks IDs and format passed every wrong merge: 27 of 249 audited graph edits were wrong, and the edit meant to prevent bad merges caused more of them (2026-12-05)
+
+[[literature/papers/abolhasani2026traceable]] builds a knowledge graph
+with a clean authority split. The LLM only proposes typed actions over
+existing IDs (MergeEntities, ModifyEntity, SplitClass, SetCanonicalRel,
+...). Deterministic code checks ID validity, action format and operation
+constraints, executes the approved actions and logs every action, applied
+or rejected, together with the prompt and the raw output. The paper is
+explicit that these controls "do not guarantee correctness".
+
+Its manual audit shows the split's limit. Of 249 entity-resolution
+actions on an 83-page corpus, 11 were false merges and 16 were "incorrect
+modify" edits that distorted an entity's name, description or type.
+ModifyEntity exists to *prevent* incorrect merges, and it produced more
+errors than merging did. Every one of these passed the validator, because
+a well-formed merge of two real IDs is valid by construction. So the gate
+certifies form, not coverage or faithfulness. Its value is that each bad
+write is localized, attributable and reversible from the action log,
+which is the credit-assignment gap this concept opens with.
+
+One preservation rule is worth copying. When two duplicate relations
+carry conflicting qualifiers (e.g. different time windows), both are kept
+with a remark instead of one overwriting the other. A merge whose
+qualifiers are a strict subset is absorbed into the superset.
+
+Caveats: one corpus, one author-run audit, no inter-annotator agreement,
+and no gated vs ungated comparison, so the validator's own contribution is
+unmeasured.

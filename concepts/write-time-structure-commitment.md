@@ -13,6 +13,7 @@ source_papers:
   - garimella2026context
   - meher2025inside
   - mo2025kggen
+  - abolhasani2026traceable
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -23,6 +24,7 @@ sources:
   - "[[literature/papers/garimella2026context]]"
   - "[[literature/papers/meher2025inside]]"
   - "[[literature/papers/mo2025kggen]]"
+  - "[[literature/papers/abolhasani2026traceable]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -238,3 +240,65 @@ the corpus grows, against about 2 for GraphRAG (Fig. 7). It sits between
 designed relations and [[literature/papers/bai2025autoschemakg]]'s
 unmerged phrases, and like them it was never checked for correctness or
 stability across extractor models.
+
+## Resolving identity before relations are written, with a hand-audited 4.4% false-merge rate; designed vs induced is still not compared (2026-12-05)
+
+[[literature/papers/abolhasani2026traceable]] (TRACE-KG, LoG 2026) is
+the first source here that makes both commitments as explicit, ordered,
+logged operations.
+
+**The order.** Mentions are extracted per chunk. Entities are resolved.
+Entity classes are induced over the resolved entities. Only then are
+relations extracted, and they may connect only resolved entity IDs
+present in the chunk. The relation schema is induced last. This is the
+reverse of [[literature/papers/bai2025autoschemakg]], which labels an
+already-extracted, unresolved graph.
+
+**The resolver.** It follows the block-then-select pattern from
+[[literature/papers/wang2024match]], run iteratively:
+- HDBSCAN neighbourhoods over multi-field embeddings;
+- the LLM picks MergeEntities, ModifyEntity or KeepEntity over explicit
+  IDs;
+- code validates and executes each action and logs it, applied or
+  rejected;
+- the loop re-clusters until a round has no accepted merges (at most 5
+  rounds).
+
+**Measured against people, not only QA.** On three ISO 55000-family
+standards (83 pages), 222 of 249 audited actions were correct. 11 were
+false merges (4.4%) and 16 were distorting edits (6.4%). 9 of 120 sampled
+entities were missed duplicates (7.5%). Processing the three documents
+jointly instead of separately cut resolved entities from 403 to 285
+(−29.3%) on identical mentions. That is the only cross-document number
+in the cluster. It measures compression; the audit is what speaks to
+correctness. Removing iterative resolution cost 7.1 points of MINE-1
+retrieval accuracy (91.4 → 84.3, 375 checks, one run). Removing schema
+induction cost 3.2 (→ 88.2). On this benchmark identity mattered more
+than types.
+
+**Schema evaluation.** Across 19 DBpedia-WebNLG domains, an LLM verifier
+labels each induced type against a held-out human ontology as
+EQUIVALENT, NARROWER, BROADER or UNRELATED. This is a typed alignment, a
+stricter test than AutoSchemaKG's BERTScore figure. Compatible coverage
+is 98.3% for concepts and 89.9% for relations, but exact coverage is
+50.2% and 56.8%. NARROWER counts as success, so a finer schema scores
+better, and there is no null or competing schema under the same
+protocol.
+
+**What it does not settle.**
+- No designed-schema arm. The Text2KGBench ontologies it evaluates
+  against were never given to its own extractor, and no
+  ontology-driven baseline appears anywhere.
+- The claim that schema-free graphs fragment "especially in long
+  technical documents" rests on citations. Its only baseline test is
+  connectivity on 592-word LLM-written articles. There, AutoSchemaKG had
+  the best primary score (95.1 vs 90.2), and KGGen, despite post-hoc
+  consolidation, was the least connected (46.1%).
+- Both "induced" systems keep a small designed core (our observation):
+  TRACE-KG's 13 fixed relation-group hints and eight qualifier keys,
+  AutoSchemaKG's five event relations.
+
+The first item under "Open questions" above should now read: two induced systems, no
+matched designed arm. The cheap experiment is TRACE-KG on Text2KGBench
+with the reference ontology injected versus induced, scored on the same
+gold triples.

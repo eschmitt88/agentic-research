@@ -6,6 +6,7 @@ added: "2026-04-24"
 source_papers:
   - mitchener2025kosmos
   - kamelhar2026gsar
+  - abolhasani2026traceable
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -30,6 +31,7 @@ sources:
   - "[[literature/papers/alfaqeeh2026beyond]]"
   - "[[literature/papers/singharoy2026quantifying]]"
   - "[[literature/papers/xie2026do]]"
+  - "[[literature/papers/abolhasani2026traceable]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -445,3 +447,22 @@ Limits:
 - 79.4% accuracy is measured; we do not know how much of the gap
   is closed purely by requiring anchors versus by improving the
   underlying reasoning. Ablation worth running downstream.
+
+## Every graph element carried a source-chunk anchor; on failed checks 19 of 96 elements were still not fully supported by it, mostly distorted or over-generalized rather than invented (2026-12-05)
+
+[[literature/papers/abolhasani2026traceable]] stores a provenance link,
+justification excerpt and confidence on every node and edge of a
+generated knowledge graph. Extraction is constrained so that a relation
+may only cite the focus chunk. A manual audit of 64 relation instances
+checked each element (head, relation, tail) against the chunk it cites:
+- relations behind successful fact checks: 88/96 grounded, 6
+  over-generalized, 2 distorted, 0 hallucinated;
+- relations behind failed checks: 77/96 grounded, 9 over-generalized, 6
+  distorted, 4 hallucinated.
+
+This is the write-time version of "a value that resolves is not a value
+that belongs" above. Every anchor resolved to a real chunk, and the
+errors that remained were mostly renderings that shift a predicate sense
+or drop a condition. A presence check on the anchor cannot see those.
+Fabrication was the smallest error category even among failures. Small
+sample, author-run, no agreement statistic.
