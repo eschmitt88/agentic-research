@@ -19,6 +19,7 @@ source_papers:
   - bian2025llmempowered
   - shankar2024docetl
   - chen2026is
+  - deng2025unstructured
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -35,6 +36,7 @@ sources:
   - "[[literature/papers/bian2025llmempowered]]"
   - "[[literature/papers/shankar2024docetl]]"
   - "[[literature/papers/chen2026is]]"
+  - "[[literature/papers/deng2025unstructured]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -529,3 +531,52 @@ now three sources. This one is matched on corpus and small. fan2026do
 is large and unmatched. [[literature/papers/amin2026beyond]] has n = 20.
 None compares structures over the same documents at a sample size that
 separates a few points from noise.
+
+## With the schema designed and handed over, LLM table extraction still reached only about 0.5 F1 on long or specialist documents, and joins on extracted keys scored about 0.18 (2026-12-05)
+
+[[literature/papers/deng2025unstructured]] (UDA-Bench, published as
+Bench-U in PVLDB 2026, artifacts released) is the designed-schema arm
+on its own. Domain PhD students fixed 147 attributes over five
+document collections up front, and graduate students hand-filled the
+tables as gold. Seven document-to-table systems were then given those
+attribute names and scored by output-tuple F1 against the gold
+(GPT-4.1-mini, single runs; v1 numbers read from bar charts).
+
+- **A designed schema does not rescue extraction.** On extract-only
+  queries, the six LLM-reading systems average about 0.83–0.86 F1 on
+  short, regular collections (WikiArt, NBA). They average 0.62 on
+  Legal, 0.49 on Finance (131k-token reports) and 0.47 on Healthcare
+  (our arithmetic). Filter queries lose another 0.12–0.23. System
+  choice spreads scores by at most 0.14 per dataset, against about 0.4
+  across datasets. So the commitment this concept describes is
+  necessary, not sufficient: what the store can answer is capped by
+  per-cell extraction accuracy on the hard documents. That supports
+  keeping the raw source for re-extraction.
+- **Cross-document identity is the weakest operation, and it is not
+  scored as such.** A join on extracted name keys (Disease.name =
+  Drug.disease) scores about 0.18 F1 on Healthcare, against about 0.51
+  for plain extraction there (five queries). The benchmark has gold for
+  the joined result but none for which mentions are the same entity. So
+  a failed join cannot be traced to resolution or to extraction. The
+  published version also uses an LLM judge to accept lexical variants
+  ("Lakers" = "Los Angeles Lakers") at scoring time. That resolves
+  identity for the system after the fact and hides the failure an
+  agent's own store would suffer (our inference).
+- **What "score against gold" should look like (our synthesis from its
+  design and gaps).**
+  - Fix the schema and fill gold for a sample by hand.
+  - Measure annotator agreement first. The published version's
+    agreement is 0.88 in finance and healthcare, which caps what any
+    score there means.
+  - State the match rule per type: exact for categorical values,
+    bounded relative error for numbers, a recorded judge for strings.
+  - Report per attribute. This benchmark reports per dataset only.
+  - Keep identity gold separate from field gold. This extends "score
+    merges against gold clusters" from the graph case to tables.
+
+Limits: it tests extraction given a designed schema, never schema
+choice or induction, so the designed-vs-induced question above stays
+open. Seven of its authors built QUEST, inside which every ablation
+runs. The gold was produced with LLM assistance throughout. v1 reports
+10,000 annotation hours, while the authors' peer-reviewed version
+reports 4,110 for nearly the same documents.
