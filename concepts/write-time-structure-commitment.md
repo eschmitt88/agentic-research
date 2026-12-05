@@ -23,6 +23,7 @@ source_papers:
   - lin2024towards
   - pham2026rethinking
   - rameshbabu2026from
+  - zhang2024extract
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -43,6 +44,7 @@ sources:
   - "[[literature/papers/lin2024towards]]"
   - "[[literature/papers/pham2026rethinking]]"
   - "[[literature/papers/rameshbabu2026from]]"
+  - "[[literature/papers/zhang2024extract]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -738,3 +740,56 @@ Weight: one domain, one scored model, single runs, prompt tuned on the
 same 30 papers, and an overall accuracy (94.69%) that the paper's own
 tier counts cannot produce. It does not bear on designed vs induced
 schemas, since only a designed schema is run.
+
+## EDC runs designed and induced schemas on the same data with one extractor but never scores them comparably; with a designed schema, giving it to the extractor beat aligning afterwards by about 4 F1 (2026-12-05)
+
+[[literature/papers/zhang2024extract]] (EDC, EMNLP 2024, NUS, code
+released) is the lead that [[literature/papers/bian2025llmempowered]]
+and [[literature/papers/meher2025inside]] point to. Read in full, it
+does not answer the first open question above.
+
+- **The setup is matched, the scoring is not.** Target Alignment and
+  Self Canonicalization share the same GPT-3.5 open-IE prompt, the same
+  definition and canonicalization prompts, and the same samples of
+  WebNLG, REBEL and Wiki-NRE. In the released code the only difference
+  is one flag. Target Alignment is scored by token F1 against gold
+  triples. Self Canonicalization is scored by two annotators on
+  precision only (number of triples unstated), plus an automatic
+  relation count and an embedding redundancy score. Recall is never
+  measured for it. The authors call token scoring "unsuitable" for the
+  induced mode. A matched rerun needs one judge for both modes, or a
+  mapping from induced to gold relations, and the outputs are not
+  released. So "rescore the induced output" is not as cheap as it
+  sounded.
+- **What can be lined up.**
+  - The designed schema is the set of relations in each test sample's
+    gold triples (159 / 200 / 45), an oracle-sized schema rather than a
+    schema written ahead of time.
+  - The induced schema came out larger on every dataset: 200 / 225 / 106
+    relations.
+  - Canonicalizing the open graph (529 / 667 / 204 relations) cost 1.1–3.6
+    points of human-judged precision.
+  - The induced mode's few-shot examples use the dataset's own relation
+    names, so it is primed with the designed vocabulary. This is the
+    same small designed core found in
+    [[literature/papers/abolhasani2026traceable]] and
+    [[literature/papers/bai2025autoschemakg]] (our observation).
+- **Timing within the designed mode.** Plain EDC applies the schema only
+  after extraction. Refinement retrieves the relevant schema relations
+  into the extraction prompt. With GPT-3.5 this raised Partial F1 by
+  4.8 / 5.3 / 4.6 points. With the retrieved relations removed, the gain
+  was only 0.6 / 1.1 / 0.6. On tiny schemas (4 and 7 relations), post-hoc
+  alignment roughly tied prompting with the full schema. Target
+  Alignment also *drops* every triple with no matching relation, the
+  same kind of loss as in [[literature/papers/garimella2026context]],
+  and the paper never counts it. Our reading: a designed schema should
+  reach the extractor, not only a later alignment pass, and any
+  alignment pass should log what it rejects.
+- **Identity.** EDC canonicalizes relations only. Entity de-duplication
+  is future work. One appendix probe of post-hoc entity dedup (CESI)
+  moved REBEL F1 by 0.004. That is too small and too indirect to bear on
+  the retire condition.
+
+The first open question now reads: three induced systems (AutoSchemaKG,
+TRACE-KG, EDC), still no matched designed arm. EDC's repo is the
+cheapest place to build one.
