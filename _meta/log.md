@@ -997,3 +997,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-04 curate raw/_candidates/2026-12-04-kg-construction-gaps.md partial: items 1, 2, 7, 14 ingested as concept seeds; 14 items left for the sweep
 2026-12-04 16:53 auto_push retry of unpushed commits failed (see /home/eschmitt/.claude/hooks/auto-push.err)
 2026-12-04 16:57 post-ingest checks for write-time-structure-commitment: kg_lint clean except the pre-existing dead wikilink in literature/repos/hkuds-openharness.md; /sync-imports n/a in the hub. 16:53 auto_push failure was DNS (github.com unresolvable during the server restart); ef431cc pushed by hand
+2026-12-05 fetch-paper 2502.09956 → raw/papers/mo2025kggen.pdf
+2026-12-05 fetch-paper 2510.26512 → raw/papers/meher2025inside.pdf
+2026-12-05 fetch-paper 2611.24887 → raw/papers/yu2026ground.pdf
+2026-12-05 fetch-paper 2604.03496 → raw/papers/abolhasani2026traceable.pdf
+2026-12-05 fetch-paper 2604.09666 → raw/papers/fan2026do.pdf
+2026-12-05 fetch-paper https://scholarcommons.sc.edu/aii_fac_pub/641/ → raw/web/scholarcommons-sc-edu-context-matters-llm-kg-schemas.md (abstract page only; PDF behind Cloudflare challenge)
