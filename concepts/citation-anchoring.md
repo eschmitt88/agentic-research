@@ -7,6 +7,7 @@ source_papers:
   - mitchener2025kosmos
   - kamelhar2026gsar
   - abolhasani2026traceable
+  - yu2026ground
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -32,6 +33,7 @@ sources:
   - "[[literature/papers/singharoy2026quantifying]]"
   - "[[literature/papers/xie2026do]]"
   - "[[literature/papers/abolhasani2026traceable]]"
+  - "[[literature/papers/yu2026ground]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -466,3 +468,35 @@ errors that remained were mostly renderings that shift a predicate sense
 or drop a condition. A presence check on the anchor cannot see those.
 Fabrication was the smallest error category even among failures. Small
 sample, author-run, no agreement statistic.
+
+## 16,819 of 16,820 declared literature anchors appeared in the agent's own log, and about 60% were never operated on: resolving to a read is not use (2026-12-05)
+
+[[literature/papers/yu2026ground]] makes an ideation agent declare the
+literature-graph nodes its proposal builds on, and audits the
+declarations against the tool log. Across 1,600 ideas in eight
+method–backbone groups, **16,819 of 16,820 declared node indices appear
+in the idea's log before submission**. So the anchors almost never
+point at something the agent did not see. This is stronger than the
+11-03 section's agents that cited unopened pages
+([[literature/papers/singharoy2026quantifying]]), because here the
+anchor target is an index into a frozen graph that only tools can return.
+
+But only 657/1,652 (39.8%, GPT-5.4) and 715/1,999 (35.8%, GLM-5.2) of
+CAR's declared nodes were operands of an accepted graph operation. The
+rest were looked up and then declared. The authors: an entity in a tool
+result "does not establish that the agent used it meaningfully".
+- The 11-02 section showed that a value can resolve and not belong.
+- The 11-24 section showed that a claim can resolve and drop its scope.
+- This adds a third gap: **a source can resolve to a read and not have
+  been used.**
+
+For this box (our inference): the log-appearance check is cheap and
+catches fabrication. The operand check is the stronger one, and it is
+available only where the agent's moves are typed edits that name their
+inputs. A literature note's wikilinks resemble the first kind. A concept
+section that names the specific number it takes from each source is
+closer to the second.
+
+Limits: index matching only. No check that a declared or operated-on
+node was necessary to the idea, or that the operation was sound. One
+paper, preprint, artifacts not yet released.

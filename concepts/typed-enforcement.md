@@ -53,6 +53,7 @@ sources:
   - "[[literature/papers/fei2026when]]"
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/ma2026detour]]"
+  - "[[literature/papers/yu2026ground]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1284,3 +1285,44 @@ Limits:
   when the policy was generated from prose the analysis never sees —
   contradiction-checking the output does not detect that the input was
   misread.
+
+## A structural validator on an ideation agent's graph edits caught 218 of 1,656 calls and bought a trace, not better ideas: removing it left novelty unchanged on both backbones (2026-12-05)
+
+The 2026-11-17 section found that an executable workflow "bought
+fidelity, not better answers" on SOP-Bench
+([[literature/papers/sun2026keeping]]). [[literature/papers/yu2026ground]]
+finds the same split in research ideation, with a cleaner ablation.
+CAR's ideation agent makes "creative operator" calls (bisociate,
+analogize, explore, elaborate). Each is a graph edit that a deterministic
+validator checks at the tool boundary before applying it. Examples:
+bisociate's bridge must be a new node joining two existing, unlinked
+nodes; analogize's target pair must be disjoint from its source; no
+operand may be a paper node. A failing call returns the violated
+condition.
+- **The check fires and is obeyed.** It rejected 218/1,656 attempts:
+  GPT-5.4 16/721, GLM-5.2 202/935 (126 of 200 GLM ideas). Most were
+  malformed arguments (90 bisociate calls with no type or description on
+  the new node). 176 rejections were followed immediately by an accepted
+  call of the same operator.
+- **It does not move quality.** CAR minus the no-validation arm, on a
+  retrieval-grounded novelty judge: −0.05 ± 0.11 (GPT-5.4) and +0.10 ±
+  0.10 (GLM-5.2), Holm p = 1.000. Free-form iteration with the same graph
+  tools and no operators at all: −0.02 and +0.37 (p 1.000 / .076). One
+  originality contrast against no-validation (+0.19) survives on GPT-5.4
+  only.
+- **The authors scope it the same way this note does:** the checks
+  "establish structural validity, not scientific correctness", and the
+  trace gives "procedural provenance, not causal necessity".
+
+For this concept: the 11-17 rule ("scope the claim to process") now has
+a second domain, and one where the checked object is the agent's
+reasoning step rather than a procedure. A typed check on a creative move
+enforces that the move has the declared *shape*. Whether the move was a
+good idea stays a semantic predicate, the escape hatch in "The honest
+limit". Value the validator for the audit trail it leaves. Don't count
+it as a quality lever without a no-validator arm.
+
+Limits: novelty and originality are LLM-judged. Validity is checked
+against expert ratings only on a separate NLP sample that was also used
+to tune the judge. Two backbones disagree on most component effects. The
+paper's code is not yet released.

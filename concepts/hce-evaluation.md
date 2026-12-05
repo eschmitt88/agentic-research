@@ -9,6 +9,7 @@ source_papers:
   - kamelhar2026gsar
   - starace2025paperbench
   - zhang2026what
+  - yu2026ground
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -161,6 +162,7 @@ sources:
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/deng2026autoalphabench]]"
   - "[[literature/papers/he2026recursive]]"
+  - "[[literature/papers/yu2026ground]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5006,3 +5008,37 @@ Limits:
 - "Four to six generations" counts the three runs with at least four
   releases. T3, the run with the single-agent control, released three.
 - Unreviewed; credibility 4.
+
+## A retrieval-grounded novelty judge saw the treatment arm's own source papers 5–30× as often as the baselines', and its expert agreement was measured on the sample used to tune it (2026-12-05)
+
+[[literature/papers/yu2026ground]] scores research ideas with a
+methodological-novelty (MN) judge. It retrieves up to 10 prior papers
+from Semantic Scholar per idea, and three cross-vendor judges rate how
+much of the method already appears there. Two features matter for this
+concept, and both are disclosed:
+- **The instrument's input depends on the arm.** The judge never
+  receives the generator's corpus, but its own retrieval finds it. Corpus
+  papers fill 9–13% of judged slots for the graph-reading arms (59–68% of
+  ideas see at least one), against 0.4–1.9% (4–12% of ideas) for the
+  baselines. The paper declines to sign the effect. Our inference: seeing
+  the papers an idea recombined should raise measured overlap, so the
+  bias probably runs against the treatment. The claimed margins over Base
+  and The AI Scientist would then be conservative. A masked re-score
+  would settle it. This is the 11-17 "judge's input packet is part of the
+  evaluator" point, with the packet assembled by retrieval per item.
+- **Validity was checked on the development set.** On 98 expert-rated
+  proposals from Si et al. 2025, the MN panel reached Spearman ρ =
+  0.391 ± 0.017. The extrapolated expert split-half reliability is 0.415.
+  The difference is −0.008 with a 95% CI of [−0.30, +0.25]. The same 98
+  proposals were used to choose the judge's retrieval and ranking
+  configuration. The 40 multidisciplinary topics actually scored have no
+  human labels. When experts agree at ρ ≈ 0.26 raw, "matches human
+  reliability" is a low and wide bar.
+
+Rule (our inference): when a judge retrieves its own evidence, report
+per arm how much of that evidence the arm itself consumed. Keep the
+judge-tuning sample apart from the agreement sample, as for any other
+selection step.
+
+Limits: one paper. The overlap figures are descriptive. Retrieval-based
+novelty "cannot establish novelty across the wider literature" (App. J).

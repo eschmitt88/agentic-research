@@ -14,6 +14,7 @@ source_papers:
   - meher2025inside
   - mo2025kggen
   - abolhasani2026traceable
+  - yu2026ground
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -25,6 +26,7 @@ sources:
   - "[[literature/papers/meher2025inside]]"
   - "[[literature/papers/mo2025kggen]]"
   - "[[literature/papers/abolhasani2026traceable]]"
+  - "[[literature/papers/yu2026ground]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -302,3 +304,49 @@ The first item under "Open questions" above should now read: two induced systems
 matched designed arm. The cheap experiment is TRACE-KG on Text2KGBench
 with the reference ontology injected versus induced, scored on the same
 gold triples.
+
+## A research-ideation agent merged its literature graph by exact normalized name and type, never measured the merge, and a relation-label shuffle left idea novelty unchanged (2026-12-05)
+
+[[literature/papers/yu2026ground]] (CAR) is the first source here where
+an *agent* builds a graph from a document collection and then consumes it
+for research ideation. It shows both commitments, as one research group
+actually made them:
+- **Schema: types designed, relations free.** One LLM call per paper
+  fills a fixed JSON layout: problems, methods, experiments, results,
+  claims, limitations, formulas, and "concepts" typed as method, metric,
+  task, material, assumption, hyperparameter, implementation detail or
+  concept. Relation labels are open vocabulary. The prompt gives six
+  illustrative families, asks for "domain-native terms", and requires a
+  written description on every edge.
+- **Identity: exact normalized string match.** After all ≤ 20 papers per
+  topic are inserted, names are lowercased, trimmed and stripped of
+  punctuation. Nodes with equal names and equal types are merged. There
+  is no embedding, LLM or candidate step. The authors say it "can leave
+  synonyms with different names as separate nodes". **No merge count,
+  gold clusters or extraction accuracy is reported.** A search snippet
+  described this as cross-paper entity resolution, which is true in name
+  only.
+- **The one schema probe was null.** Permuting relation labels while
+  keeping entity content and topology changed CAR's
+  methodological-novelty score by −0.04 ± 0.12 (GPT-5.4) and +0.19 ±
+  0.13 (GLM-5.2). Holm p = 1.000 on both, 40 topics × 5 ideas. The read
+  path is thin: one natural-language explorer query per idea plus
+  entity and edge lookups. So this says the open relation labels did not
+  matter *to this consumer*. It does not say relation schema is
+  irrelevant (our inference).
+- **The graph itself is never ablated.** Every ablation arm reads the
+  same graph. The nearest graph-vs-text contrast is RIA, which reads the
+  same 20 papers as text and ties CAR on novelty (−0.25, +0.16, ns), but
+  it differs in prompts and pipeline too.
+
+For this concept: a research-agent builder working carefully on
+everything else (Holm-corrected ablations, coverage accounting) still
+treated identity as a string-normalization afterthought and did not
+evaluate it. That supports the Definition's claim that identity has to
+be an explicit, recorded operation to get measured at all. "Score merges
+against gold clusters" stays unmet in the one agent-built literature
+graph here.
+
+Limits: preprint, code and graphs promised but not released. Novelty is
+LLM-judged, with no human rating of the generated ideas. The shuffle
+tests labels for one ideation read path only.
