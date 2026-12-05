@@ -9,6 +9,7 @@ source_papers:
   - li2025fm
   - qu2026coral
   - vaid2026causal
+  - shankar2024docetl
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -93,6 +94,7 @@ sources:
   - "[[literature/papers/aggarwal2026spectest]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/shen2026how]]"
+  - "[[literature/papers/shankar2024docetl]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2261,3 +2263,61 @@ Limits:
   ways under rules fixed beforehand, and the original labels give the
   same decisions.
 - Django only; pre-2024 issues. Recall was measured for Opus only.
+
+## A label-free optimizer whose only signal is a judge that writes its own criteria: τ = 0.642 against F1 over 30 plans, a fifth of which never saw the document, and its stop and top-1 decisions were never scored (2026-12-05)
+
+[[literature/papers/shankar2024docetl]] (DocETL, PVLDB 2025) is a widely
+used document-pipeline optimizer that runs with no labels. A generation
+agent rewrites each operation into candidate plans (100+ per operation;
+200+ variants on one task). A validation agent:
+- writes a task-specific validator prompt from the user's operation prompt
+  and a few sample outputs;
+- decides whether the current plan needs any change (the stop rule);
+- rates every candidate's outputs on a sample (1–4 in Alg. 3, 1–5 in
+  Sec. 4.2.2);
+- runs pairwise comparisons among the top 6 and keeps the plan with the
+  most wins.
+
+So the judge writes the criterion and also delivers the verdict, the
+combination the 09-28 section above ("the agent may write instruments, not
+verdicts") rules out.
+
+- **One check against gold, and it measures level, not the decision.**
+  GPT-4o wrote 10 instantiations each of three directives for 50 CUAD
+  contracts. The GPT-4o-mini validator's ranking of those 30 plans
+  correlated with their F1 ranking at Kendall's τ = 0.642. Six of the 30
+  (all chain plans) omitted the document placeholder, so the pipeline LLM
+  got no text. Separating those from working plans is easy, and part of
+  τ is a do-nothing detector (our inference). The paper does not report
+  which plan the judge picked, its F1 regret against the best of the 30,
+  or how often the "no change" verdict was right. As with
+  [[literature/papers/wang2026humansteered]]'s proxy (r = 0.88, sign
+  right 61%), a rank correlation over a spread-out pool says little
+  about the top-1 choice among close plans.
+- **The selection and the generator share a model.** In the main
+  experiments gpt-4o-mini both executes and judges, except Biodex. The
+  authors acknowledge the shared-bias risk and measure nothing. Selecting
+  from 100+ candidates on a small sample is the setting where
+  [[literature/papers/hu2026winners]]'s winner's curse applies. Neither
+  issue is addressed.
+- **The held-out side is clean in shape.** Reported gains are scored on
+  external gold the optimizer never saw: CUAD expert spans, Biodex
+  labels, review ratings and timestamps. That matches the
+  [[concepts/hce-evaluation]] split. Gains on that gold are real but
+  uneven: legal F1 +21% against LOTUS, all of it from recall (precision
+  0.401 vs 0.402); Biodex RP@25 +80%, but only against the authors'
+  reimplementation of LOTUS (+17–21% against LOTUS's published RP@5/10).
+  The one task with no gold, police misconduct, falls back on a second
+  LLM judge, checked against a single author (96/97/92% on 100/100/50
+  items).
+- **An author observation worth keeping.** They dropped LLM-synthesized
+  selection pushdown because agents judging relevance "are overly biased
+  by prompt wording and tend to be overly inclusive" (Sec. 3.3). That is
+  a judge failure seen by the builders and designed around rather than
+  measured.
+
+Rule (our inference): when a loop's only signal is a judge that writes its
+own criteria, validate it on the decisions it actually makes, stop or
+continue and top-1 of k, against a labelled pilot. Remove trivially broken
+candidates before computing any rank correlation, and report the selected
+plan's regret, not τ over the pool.

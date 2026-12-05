@@ -17,6 +17,7 @@ source_papers:
   - yu2026ground
   - fan2026do
   - bian2025llmempowered
+  - shankar2024docetl
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -31,6 +32,7 @@ sources:
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/fan2026do]]"
   - "[[literature/papers/bian2025llmempowered]]"
+  - "[[literature/papers/shankar2024docetl]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -426,3 +428,48 @@ fusion. Read against this concept:
   clustering-based, iterative and schema-guided. The full read found
   none of these. Check a survey's description of a system against the
   primary source before citing it.
+
+## A document-pipeline optimizer inserts resolve before every group-by on LLM-made keys, but its one measured case merged event *types* (233 → 83), not entities, and no merge was scored (2026-12-05)
+
+[[literature/papers/shankar2024docetl]] (DocETL, PVLDB 2025, Berkeley and
+Columbia, open source) makes identity an operator in a declarative
+pipeline. `resolve` has a pairwise comparison prompt and a resolution
+prompt that writes a canonical value. Directive 9 rewrites
+Reduce_K ⇒ Resolve_k → Reduce_K for any group-by key "derived from
+LLM-powered operations", and the optimizer inserts it without being asked.
+Three things are new for this concept:
+
+- **Timing is set by the first consumer of identity, not by extraction.**
+  Resolve runs after the map that extracts mentions and before the reduce
+  that groups on them. In this concept's terms that is post-extraction,
+  like [[literature/papers/mo2025kggen]], but pre-write for the
+  aggregated store. The useful rule (our inference) is to resolve a key
+  before the first operation that groups, joins or counts on it. Without
+  that step the Black Vault baseline had 233 event types (164 in the
+  table), mostly singletons, and aggregation was impossible.
+- **The same operator handles identity and induced-vocabulary
+  consolidation, and only the latter was measured.** The Black Vault
+  merge (233 → 83) consolidates LLM-emitted *event-type labels*. It is
+  closer to KGGen's predicate merging than to entity resolution. On
+  police records, the one task where entity identity mattered (227
+  documents, "Officer Smith" vs "J. Smith"), the paper gives no merge
+  count and no merge accuracy. The synthesized resolve went into *every*
+  arm, including the baseline, and the production team's own resolver
+  (domain clustering plus human annotation) was not compared.
+- **The resolver can see context, but its checks are circular.** The
+  comparison prompt may include each record's source text, which KGGen's
+  name-only prompt cannot. But comparison is pairwise yes/no, the shape
+  [[literature/papers/wang2024match]] found weaker than selecting one of
+  several candidates. The blocking threshold is set to keep 95% recall of
+  the pairs *the comparison prompt itself* calls duplicates, so a
+  systematic comparison error passes calibration. Values are replaced in
+  place by default, so the pre-merge string is not kept unless the user
+  adds a new key. Nothing like an alias map or merge log is described.
+
+For the guidance above: DocETL confirms "resolve before you write" as a
+default worth automating, and it is the most-deployed instance here.
+It leaves "score merges against gold clusters" and "record each merge so
+it can be reversed" unmet, like KGGen. The cheap test is DocETL's resolve
+on one of wang2024match's gold-clustered sets, pairwise against select.
+The ingested sources still have no controlled test of pre- vs post-write
+resolution.
