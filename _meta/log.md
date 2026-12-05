@@ -1026,3 +1026,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-05 ingest raw/papers/rameshbabu2026from.pdf
 2026-12-05 ingest raw/papers/zhang2024extract.pdf
 2026-12-05 curate raw/_candidates/2026-12-04-kg-construction-gaps.md ingested=13 declined=6 dup=0 (items 3-6, 8-13, 15-18 + 5 read-but-not-listed; +1 lead EDC ingested; items 1, 2, 7, 14 ingested 2026-12-04; verdict go/high throughout)
+2026-12-05 promote-moc declined (37/37 concepts mapped; only change since 86756f6 is write-time-structure-commitment, seeded 1b9d9d9 and already in knowledge-organization-for-research-agents; 12-05 curation added no concepts)
