@@ -1821,3 +1821,53 @@ What came out of it:
   - Review gates should state their effort level and never run at low.
 
 One commit message (`beece9e`) says papers 390 → 391 when the real count was 388 → 389. The next commit and the curation section both record the right number.
+The six batch-1 readers are still running, and each one's completion will notify me. Batch-2 PDFs are fetched and pushed (`672fabe`). Once a reader reports, I'll apply its concept sections and commit that paper. Then I'll re-check the verdict before starting batch 2.
+
+Item 6 is ingested and pushed (`6fd2346`). Five readers are still running.
+
+Item 4 is ingested and pushed (`46e5213`). Four readers are still running.
+
+Item 3 is ingested and pushed (`37590d2`). Three readers are still running.
+
+Item 8 is ingested and pushed (`1c41bed`). Two readers are still running.
+
+Item 5 is ingested and pushed (`96abcc9`). One reader (RAGSearch) is still running.
+
+Seven batch-2 readers are running (items 10, 11, 12, 13, 17, 18 and DocETL). I'll apply and commit each one as it reports.
+
+Item 10 is ingested (`d64283a`). The EDC reader has started (fetch `2f0c9f8`). Seven readers are running.
+
+DocETL is ingested (`7f0ecc8`). Six readers are still running.
+
+All 13 candidate ingests are in. The one reader still running is on EDC. Once it reports, I'll apply its sections, then write the `## Curation` record covering all 18 items plus the 5 read-but-not-listed papers. Then I'll archive the file to `_done/`.
+
+I closed the knowledge-graph-construction candidates file (`raw/_candidates/2026-12-04-kg-construction-gaps.md`, now in `_done/`). Nothing uncurated is left in `raw/_candidates/`. The headroom verdict stayed go/high the whole time, and everything is committed and pushed.
+
+**What happened to each item**
+- **13 ingested** from the file: items 3, 4, 5, 6, 8, 10, 11, 12, 13, 15, 17, 18, plus DocETL from the file's "read but not listed" line. I checked all their arXiv IDs against the arXiv API first, and all matched.
+- **1 extra paper ingested:** EDC (2404.03868). Two of the new notes pointed to it as the closest existing test of a designed schema against one the model infers from the data.
+- **6 declined, each with a recorded reason:**
+  - Item 9 (DIAL-KG): no arm with a designed schema to compare against.
+  - Item 16: 46 nodes and 23 queries, too small to matter.
+  - 4 of the "read but not listed" papers.
+- **0 duplicates.**
+- **Item 6 is abstract-only.** Its PDF is behind a Cloudflare challenge, so the raw file and the note both say only the abstract was read.
+- **Totals:** papers went from 404 to 418, with 28 new sections added across 11 concepts. No new concepts were created. `/promote-moc` declined, since all 37 concepts are already covered by a map.
+
+**Findings**
+- **The candidate entries overstated the papers more often than not.** Of the 14 sources read in full, 6 were weaker than their entry, 5 matched, 2 were stronger and 1 was mixed. The recurring problems:
+  - relative changes reported as headline numbers;
+  - unmatched comparisons described as controlled;
+  - released code the entry said didn't exist.
+- **One number in the file was wrong by a lot.** ZenDB's cost saving is 30×, not 30%; the entry copied an error from arXiv's metadata.
+- **The three questions behind this file are all still open:**
+  - No source scores a designed schema against an inferred one on the same extractor with comparable metrics. EDC comes closest but scores the two differently.
+  - No source scores entity merges against hand-labelled correct groupings. TRACE-KG's hand audit (4.4% wrong merges) is the nearest.
+  - No source compares graph vs tables vs agentic search on one matched corpus. The two graph-vs-flat-retrieval studies seem to disagree: one shows graphs 20–30 points ahead on multi-hop questions with unmatched corpora; the other, with a matched corpus, has all gaps within 9 of 109 questions. Together they suggest the corpus, not the graph structure, drove the gap.
+
+  I rewrote the concept's out-of-date "Open questions" (they still said the candidates were waiting for `/curate`); it was the only edit that changed existing text.
+- **7 suggested new concepts are held**, each waiting for a second source. Two could get one soon:
+  - `document-native-segmentation`, with ZenDB plus Periplus;
+  - `navigable-plain-text-index`, with Periplus plus ZenDB or BookRAG.
+
+I haven't run `/wrap` yet; the SessionEnd hook will cover it if you stop here.
