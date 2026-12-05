@@ -15,6 +15,7 @@ source_papers:
   - mo2025kggen
   - abolhasani2026traceable
   - yu2026ground
+  - fan2026do
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -27,6 +28,7 @@ sources:
   - "[[literature/papers/mo2025kggen]]"
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/yu2026ground]]"
+  - "[[literature/papers/fan2026do]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -350,3 +352,46 @@ graph here.
 Limits: preprint, code and graphs promised but not released. Novelty is
 LLM-judged, with no human rating of the generated ideas. The shuffle
 tests labels for one ideation read path only.
+
+## The largest graph-vs-agentic-search benchmark keeps a 20–30 point multi-hop lead for graphs, but its graph arms also had a different, per-dataset corpus, a 7B embedder and GPT-4o-mini extraction, so it does not isolate structure (2026-12-05)
+
+[[literature/papers/fan2026do]] (NYU Shanghai preprint, code released)
+runs dense RAG and five GraphRAG backends under single-shot retrieval,
+two training-free agents and RL-trained agents. It uses full test sets
+of six QA benchmarks and Qwen2.5-7B as the agent. The best graph backend
+leads dense by +27.23 Contain-EM on the multi-hop sets with single-shot
+retrieval. Under agents the lead is +21.58 (Search-o1), +31.60
+(GraphSearch) and +25.58 (RL). On general QA it is +0.5 to +5. On its
+face, agentic search barely replaces a graph on multi-hop questions.
+
+What qualifies it:
+
+- **The arms do not hold the same documents.** Dense searches the 2018
+  Wikipedia dump (about 21M passages) with e5-base-v2. Each graph is
+  built per dataset from "the context of each question" with
+  GPT-4o-mini, and HippoRAG2 also uses NV-Embed-v2 and GPT-4o-mini at
+  query time (App. B and the repo). A small store that likely contains
+  the gold paragraphs explains a multi-hop gap without any
+  structure. The gap is most robust exactly where open-corpus retrieval
+  is hardest: all five graph backends beat dense on 2Wiki and MuSiQue,
+  and agentic search *lowered* dense MuSiQue under every agent
+  (20.99 → 12.62–14.42).
+- **The headline is best-of-five per column.** Averaged over the five
+  graph backends, Search-o1's lead on HotpotQA is +1.17, and on NQ and
+  TriviaQA it is −3.08 and −2.21. Under F1 rather than Contain-EM,
+  graph trails dense by about 11 points on single-shot general QA, and
+  the HotpotQA lead under agents falls to +2.49 / −0.54 / +5.12. Only
+  MuSiQue keeps a large lead under both metrics.
+- **No seeds, one number per cell**, and two tables reporting the same
+  7B RL runs disagree on 7 of 8 cells.
+
+For this concept (our reading): the study speaks less to "graph vs
+agentic search" than to a third write-time commitment the Definition
+does not name, **which documents enter the store**. A store scoped to
+the task's sources may be doing the work credited to its shape. It has
+no table arm and studies no entity resolution, so the open question
+stays open. It does say what the missing control is: the same
+documents, the same embedder and the same token budget, varied only in
+structure. Until a source runs that, treat "graphs win multi-hop" as
+"a scoped, LLM-indexed store beat open-Wikipedia dense retrieval on
+multi-hop".
