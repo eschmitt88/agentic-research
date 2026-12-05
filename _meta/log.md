@@ -1017,3 +1017,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-05 ingest raw/papers/yu2026ground.pdf
 2026-12-05 ingest raw/papers/fan2026do.pdf
 2026-12-05 ingest raw/papers/bian2025llmempowered.pdf
+2026-12-05 fetch-paper 2404.03868 → raw/papers/zhang2024extract.pdf (lead surfaced by bian2025llmempowered and meher2025inside during kg-construction-gaps curation)
