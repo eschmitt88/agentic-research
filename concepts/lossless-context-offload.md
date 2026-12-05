@@ -26,6 +26,7 @@ sources:
   - "[[literature/papers/liu2026agents]]"
   - "[[literature/papers/chen2026compactbench]]"
   - "[[literature/papers/devoto2026letting]]"
+  - "[[literature/papers/pham2026rethinking]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -615,3 +616,43 @@ Limits:
 - Does the invariant hold under adversarial content? An offloaded
   span recalled later re-enters the window without whatever screening
   applied at first ingestion ([[concepts/verified-memory-writes]]).
+
+## A compiled index whose every field carries its source span, dereferenced by the harness on "not found": the fallback fired on 18% of questions, and the residual misses were pages that answered plausibly instead of abstaining (2026-12-05)
+
+[[literature/papers/pham2026rethinking]] (Periplus, CIDR '27) applies
+this invariant to a document index rather than a context window. The
+compiled page is the summary. The evidence span recorded for every
+extracted field is the address. The raw document is the store. The
+placement differs from the sections above. Recall is not offered as a
+tool the reader may skip. The harness **forces** it whenever the
+answerer returns exactly "not found". The fallback re-reads only the
+originating chunk, not the whole document.
+
+- **It was used.** The fallback fired on 18% of questions, pooled over
+  1,295 questions on screenplays and contracts. Compare the "offered,
+  rarely used" results above: 56% of settings that never recalled in
+  [[literature/papers/fan2026empirical]], and a 37% page-in rate in
+  [[literature/papers/sheshanarayana2026do]]. This supports the
+  2026-11-23 rule: make recovery a step the pipeline takes, not an
+  option the reader may take.
+- **The trigger is an abstention, and abstention misses the plausible
+  case.** The reported residual errors are exact values: the page "keeps
+  a clause's heading but drops the term within it". There are also
+  *why/how* questions, where compression dropped connective detail. Our
+  reading: in both cases the page holds something answer-shaped, so the
+  model answers and never says "not found", and the address is never
+  followed. This is [[literature/papers/nguyen2026cliffcompaction]]'s
+  "a visible gap is a better recall trigger than a plausible summary"
+  at the index level, and [[literature/papers/zhu2026lossy]]'s
+  write-before-query barrier in its specific form. A trigger based on
+  answer confidence, or on question type (exact value → always fetch
+  the span), is the obvious next arm. It was not run.
+- **Addresses exist only for what the schema captured.** Content that
+  fit no discovered category has no page and no span, so the fallback
+  cannot reach it except by a full rescan. So the address covers only
+  what the schema captured (see
+  [[concepts/write-time-structure-commitment]]).
+
+Limits: the fallback is not ablated. There is no accuracy figure without
+it and no count of how many triggered questions it answered correctly.
+The 18% is pooled over both corpora. Single run, one model.

@@ -21,6 +21,7 @@ source_papers:
   - chen2026is
   - deng2025unstructured
   - lin2024towards
+  - pham2026rethinking
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -39,6 +40,7 @@ sources:
   - "[[literature/papers/chen2026is]]"
   - "[[literature/papers/deng2025unstructured]]"
   - "[[literature/papers/lin2024towards]]"
+  - "[[literature/papers/pham2026rethinking]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -630,3 +632,62 @@ which infers its schema, but does not run it. The template dependence is
 also untested: no arm uses non-templated documents. A collection of
 papers from many venues should expect the six-template set's numbers
 (precision 0.72, recall 0.53), not Civic's.
+
+## A per-document schema discovered up front and then frozen ties the strongest stateless pipeline within 1–4 questions, but the "tables" arm in that comparison is a RAG strategy selector, so graph vs tables vs navigable index is still untested (2026-12-05)
+
+[[literature/papers/pham2026rethinking]] (Periplus, CIDR '27, University
+of Michigan, code released) adds a third shape to the graph-or-tables
+question: a **navigable plain-text page tree** per document. It makes
+both commitments, in this order:
+
+- **Schema: induced, then frozen before extraction.** One LLM call per
+  ~30K-char chunk proposes categories and field templates; proposals are
+  merged by exact dedup and the schema is fixed ("categories remain
+  fixed while subjects accumulate"). This is the opposite order to
+  [[literature/papers/bai2025autoschemakg]], which labels an
+  already-extracted graph. Content that fits no category has no page and
+  no evidence span; the authors call it a limitation. That is the
+  [[literature/papers/garimella2026context]] loss (the schema drops what
+  a later question needs) in a third system.
+- **Identity: co-presence, not a resolver.** A second extraction pass
+  re-reads every chunk with the whole merged record in context, so a
+  passage can attach to a subject another chunk introduced. Merging is
+  exact-string dedup and first-value-wins; near-duplicates are left
+  open. Nothing is counted or scored, and it works only while the record
+  fits the window. For the single documents tested it does; for a
+  collection it would not.
+- **One structural ablation.** Building the hierarchy top-down from the
+  LLM schema scored 55.5% against 47.1% for recursive embedding
+  clustering of leaf passages ("local similarity clusters nearby facts
+  but scatters the context that jointly answers a single question").
+  The dataset and n are not stated. It is induced-by-reading against
+  induced-by-similarity, not designed against induced.
+
+**The comparison.** GPT-5 builds and answers for every arm, on the same
+documents (30 screenplays / 885 Qs; 10 contracts / 410 Qs). Periplus
+scores 59.7 / 57.9 against DocETL (stateless, re-reads per question)
+59.8 / 58.8, full-document reading 56.0 / 57.3, GraphRAG 44.9 / 57.2 and
+"Doctopus" 54.3 / 55.4, at 70% / 72% fewer input tokens than DocETL.
+This is the same-documents control [[literature/papers/fan2026do]]
+lacked. Three qualifications:
+
+- **No table arm actually ran (our reading of the released code).** The
+  Doctopus runner treats each question as a "cell" and picks, per
+  question under a token budget, between an extractive sentence and RAG
+  over 1–10 chunks. No attribute table is extracted. It is also scored
+  on a ~60% test split, with its operating point chosen on that split.
+- **Ties.** Single run, no intervals. The gaps to DocETL are about 1 and
+  4 questions; on contracts Periplus, Naive and GraphRAG are within
+  about 3 questions. Unpaired 95% half-widths are ±3.2 / ±4.8 points
+  (our arithmetic).
+- **The graph lost on narratives and tied on contracts.** GraphRAG is
+  15 points behind on screenplays and 0.7 behind on contracts, at 3.5×
+  Periplus's build cost on contracts. The authors read this as question
+  locality: contract questions are "local and templated".
+
+For the open question on graph vs tables vs agentic search: add
+"navigable index" as a candidate third structure, and record that the
+first source to test it had no working table arm and is per-document
+only. The controlled experiment is unchanged: same documents, same
+model, a real extracted-table arm, and a corpus rather than one
+document, so that cross-document identity is in play.

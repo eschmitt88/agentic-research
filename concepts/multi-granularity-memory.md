@@ -11,6 +11,7 @@ source_papers:
   - kerestecioglu2026human
   - xu2026single
   - lin2024towards
+  - pham2026rethinking
 sources:
   - "[[literature/papers/yu2026hmem]]"
   - "[[literature/papers/sun2026rethinking]]"
@@ -30,6 +31,7 @@ sources:
   - "[[literature/papers/goyal2026does]]"
   - "[[literature/papers/li2026autorecsys]]"
   - "[[literature/papers/lin2024towards]]"
+  - "[[literature/papers/pham2026rethinking]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -285,3 +287,44 @@ Limits: one run, no chunk-swap ablation inside ZenDB, and the RAG
 baselines retrieved at most 5% of each document. The paper's "hierarchy"
 advantage is partly a budget advantage (ZenDB used 1.4–1.8× RAG_seq's
 tokens).
+
+## The grain set chosen by the LLM per document, top-down, beat embedding-clustered levels, and the hierarchy's construction cost is accounted in full (2026-12-05)
+
+[[literature/papers/pham2026rethinking]] (Periplus, CIDR '27) is a
+document index rather than agent memory. It speaks to two of this
+page's open questions.
+
+- **Who picks the grain set?** Here the LLM does, per document. Per-chunk
+  proposals are merged into root overview → categories → (grouping
+  nodes) → subjects with evidence-linked fields. Grains carry content at
+  every level, so routing can stop early, like a covering index. In the
+  one comparison reported, top-down LLM categories scored 55.5% against
+  47.1% for levels built by recursively clustering leaf embeddings. The
+  authors' explanation is that similarity "clusters nearby facts but
+  scatters the context that jointly answers a single question". The
+  dataset and n are not stated. Embeddings are still used *inside* a
+  category to split and merge groups, so the design is "the LLM picks
+  the top grains, similarity orders the rest".
+- **Routing is per level, by reading.** Each step is a short LLM call
+  over child descriptors of ~120 chars, with a 4,000-char routing budget.
+  That fixes fanout at 33, so a descent reads logarithmically many
+  pages. Subject-to-subject links let a query move sideways across
+  categories without re-descending. This is a fourth routing paradigm
+  beside entropy (MemGAS), hierarchy (H-MEM) and reconstruction
+  (MRAgent): **a budgeted read-and-choose descent**.
+- **Construction cost, accounted.** Build vs answer input tokens are
+  reported separately: 6.4M + 4.4M for 885 narrative questions, and
+  4.2M + 2.8M for 410 contract questions. The total is ~70% below a
+  stateless pipeline at equal accuracy (within 1–4 questions, single
+  run). This answers the "none of the sources account for construction
+  overhead" open question for one system. Building the hierarchy cost
+  more than answering from it.
+- **Back-pointers.** Every field links to its source span, and a "not
+  found" falls back to that chunk (18% of questions). This agrees with
+  [[literature/papers/zhu2026lossy]]'s finding that links between tiers
+  carry fidelity. The fallback is not ablated here, so it adds no
+  effect size.
+
+Limits: one document per hierarchy, one model, no intervals. Forcing
+global balance across categories is said to hurt accuracy, but no
+number is given.

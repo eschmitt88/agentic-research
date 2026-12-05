@@ -19,6 +19,7 @@ sources:
   - "[[literature/papers/wang2026research]]"
   - "[[literature/papers/khan2026surfacing]]"
   - "[[literature/papers/chen2026is]]"
+  - "[[literature/papers/pham2026rethinking]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -321,3 +322,48 @@ one run, and a 9-question margin that is not significant at n = 109
 (unpaired p ≈ 0.47 against the best traversal variant). The page layout
 was 1 hop only. Whether 2-hop compiled pages help or drown the reader
 is untested.
+
+## Compile-once measured against read-every-time on single documents: a page-tree index tied the best per-query pipeline and paid back its build after about 6–8 questions per document (2026-12-05)
+
+[[literature/papers/pham2026rethinking]] (Periplus, CIDR '27) is the
+pattern at single-document scale, measured against the per-query
+alternative the anti-RAG argument targets. The repo calls its variants
+`wiki_v6`–`wiki_v8`. The three layers map directly: raw document with
+evidence spans → one plain-text page per subject under LLM-discovered
+categories plus a root overview → a schema discovered per document and
+then frozen. Pages are capped (2,400 chars), and subjects link to each
+other laterally.
+
+- **The economic core, measured.** With GPT-5 throughout, the build cost
+  6.4M input tokens for 30 screenplays and 4.2M for 10 contracts. Answers
+  then cost ~5K / ~7K tokens per question against ~41K / ~61K for DocETL,
+  which re-reads the whole document every time. The build repays after
+  ~180 and ~80 questions, about 6 per screenplay and 8 per contract.
+  After that each question costs about one eighth. This is the first
+  break-even figure for compile-time curation in the hub. It is measured
+  against the most expensive alternative: plain RAG and RAPTOR were
+  cheaper than the compiled index on both corpora, at lower accuracy.
+- **Compilation matched per-query reading and did not beat it.**
+  59.7 vs 59.8 and 57.9 vs 58.8 (single run; 1 and ~4 questions). It did
+  beat feeding the whole document every time (+3.7 and +0.6 points).
+- **What compilation lost is the wiki's known risk, now located.** The
+  misses cluster on *why/how* questions ("compression drops the
+  connective detail") and on exact values ("keeps a clause's heading but
+  drops the term within it"). This hub's analogue (our inference):
+  concept sections that keep a finding's direction but drop its
+  denominator. Writing numbers with their denominators, as the ingest
+  rubric asks, is the guard.
+- **Maintenance is the unbuilt half here too.** Insert, delete and
+  reopening the schema when a document is amended are listed as future
+  work. This matches this page's "where compile-time curation breaks
+  down" question: the paper evaluates only static documents.
+- **A sizing rule for routing pages.** The paper derives fanout from the
+  read budget: ⌊4,000 / 120⌋ = 33 children per routing page, kept
+  within [17, 33] by split, borrow and merge. Our inference: `_meta/index.md`
+  and MoCs are this hub's routing pages, and a bound of that form
+  (descriptor length × fanout ≤ one read) is a lintable rule.
+
+Limits: one document per index, and corpus-level indexing is future
+work. One model, an LLM judge (98% agreement on 112 checked verdicts),
+input tokens only, and no latency reported. Navigation is a fixed
+per-level routing harness, not a tool-using agent.
