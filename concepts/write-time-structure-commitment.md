@@ -16,6 +16,7 @@ source_papers:
   - abolhasani2026traceable
   - yu2026ground
   - fan2026do
+  - bian2025llmempowered
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -29,6 +30,7 @@ sources:
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/fan2026do]]"
+  - "[[literature/papers/bian2025llmempowered]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -395,3 +397,32 @@ documents, the same embedder and the same token budget, varied only in
 structure. Until a source runs that, treat "graphs win multi-hop" as
 "a scoped, LLM-indexed store beat open-Wikipedia dense retrieval on
 multi-hop".
+
+## A 2025 survey of LLM KG construction cites no designed-vs-induced comparison and treats identity only as fusion after extraction (2026-12-05)
+
+[[literature/papers/bian2025llmempowered]] (single author, 50 references,
+no quantitative content) maps the field as ontology → extraction →
+fusion. Read against this concept:
+
+- **Schema.** It splits *extraction* into schema-based (static, or dynamic
+  and adaptive) and schema-free (structured generative, or open IE). It
+  presents "static schemas to dynamic induction" as the field's direction
+  but cites no study comparing the two on one extractor. So the first open
+  question is unanswered in the survey literature too, not only in this
+  hub. The nearest near-miss it names is EDC (Zhang & Soh, EMNLP 2024,
+  arXiv 2404.03868). EDC runs one GPT-3.5 pipeline with a given target
+  schema and without one, on the same three datasets. But the two modes
+  are scored differently: token F1 against gold triples for the given
+  schema, human precision and relation count for self-canonicalization.
+  Rescoring EDC's self-canonicalized output against the gold triples
+  would be a cheap matched comparison (our inference).
+- **Identity.** Entity alignment appears only as instance-level *fusion*
+  after extraction (KGGen, LLM-Align, EntGPT, ComEM). The survey never
+  raises when to resolve, identity across documents, or evaluation
+  against gold clusters. Our reading: the field's own map does not yet
+  treat identity as a write-time decision. That is consistent with
+  [[literature/papers/yu2026ground]] and [[literature/papers/mo2025kggen]].
+- **Caution.** It describes [[literature/papers/bai2025autoschemakg]] as
+  clustering-based, iterative and schema-guided. The full read found
+  none of these. Check a survey's description of a system against the
+  primary source before citing it.
