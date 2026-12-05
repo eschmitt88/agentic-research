@@ -11,6 +11,7 @@ source_papers:
   - goyal2026does
   - cao2026agentsk1
   - garimella2026context
+  - meher2025inside
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -19,6 +20,7 @@ sources:
   - "[[literature/papers/goyal2026does]]"
   - "[[literature/papers/cao2026agentsk1]]"
   - "[[literature/papers/garimella2026context]]"
+  - "[[literature/papers/meher2025inside]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -139,3 +141,46 @@ The authors trace the gap to relations the schema-guided extraction dropped.
   third. Full entity-type coverage added nothing. So schema scores like
   [[literature/papers/bai2025autoschemakg]]'s BERTScore alignment should not
   stand in for downstream evaluation.
+
+## Resolving identity before extraction cut duplicates by about a quarter but left one node in five duplicated, and no arm tried resolving afterwards (2026-12-05)
+
+[[literature/papers/meher2025inside]] ablates CORE-KG. CORE-KG resolves
+identity **before extraction**: Llama-3.3-70B rewrites each court opinion
+seven times, once per entity type, replacing mentions with canonical
+forms. GraphRAG then extracts triples and merges nodes by exact string and
+type only. The test set is 20 opinions of about 2,000 words, one graph per
+document, with no gold standard. The duplicates are fuzzy-match clusters
+refined by one expert.
+
+- **Size of the effect.** Without the coreference pass, the duplicate-node
+  rate goes from 20.3% to 26.0% (the abstract's "+28.25%" is relative). By
+  count it is 9.05 against 12.4 duplicates per case. **With the pass on,
+  one node in five is still a duplicate.** The examples are string
+  variants ("San Antonio" / "San Antonio, Texas", "Artesia" / "Artesia,
+  New Mexico") that the exact-string merge after extraction cannot
+  catch.
+- **It does not separate write-time from post-hoc resolution.** No arm
+  runs a resolver after extraction. The paper's own evaluator (RapidFuzz
+  ≥ 75 within a type, then human review) *is* such a resolver, and it was
+  used only to score. Our reading: the residual suggests the two stages
+  are complements, not substitutes. That leaves the retirement condition
+  under Open questions untested in either direction.
+- **The extraction prompt matters to identity too.** Run under GraphRAG's
+  default prompt, the coreference pass leaves *more* duplicate nodes than
+  the structured prompt does with no coreference (14.7 against 12.4 per
+  case, and more in 14/20 cases; our arithmetic from Table I). Its lower
+  duplicate *rate* comes from extracting more nodes (68 against 46). Pooled
+  over nodes, rather than averaged per case, removing the structured
+  prompt even lowers the duplicate rate. So that ablation's "+4.29%" is
+  an artifact of the per-case mean.
+- **Rewriting the source before extraction has a provenance cost (our
+  inference).** A wrong merge in the rewrite is invisible in the graph,
+  and no check is reported that the rewrites changed only mentions. If
+  you resolve by rewriting text, keep the original next to the rewrite
+  and record each substitution, as the reversible-merge guidance above
+  already asks.
+- **Scope.** The study is within-document only. Identity across
+  documents, the case an agent building one store from a collection
+  faces, is left as future work. It is also weak evidence: one expert
+  with no agreement figure, one run per arm, and Table I cells whose
+  rates do not match their counts.
