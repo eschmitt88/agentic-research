@@ -1003,3 +1003,10 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-05 fetch-paper 2604.03496 → raw/papers/abolhasani2026traceable.pdf
 2026-12-05 fetch-paper 2604.09666 → raw/papers/fan2026do.pdf
 2026-12-05 fetch-paper https://scholarcommons.sc.edu/aii_fac_pub/641/ → raw/web/scholarcommons-sc-edu-context-matters-llm-kg-schemas.md (abstract page only; PDF behind Cloudflare challenge)
+2026-12-05 fetch-paper 2510.20345 → raw/papers/bian2025llmempowered.pdf
+2026-12-05 fetch-paper 2604.07584 → raw/papers/rameshbabu2026from.pdf
+2026-12-05 fetch-paper 2405.04674 → raw/papers/lin2024towards.pdf
+2026-12-05 fetch-paper 2510.27119 → raw/papers/deng2025unstructured.pdf
+2026-12-05 fetch-paper 2606.25656 → raw/papers/chen2026is.pdf
+2026-12-05 fetch-paper 2611.31679 → raw/papers/pham2026rethinking.pdf
+2026-12-05 fetch-paper 2410.12189 → raw/papers/shankar2024docetl.pdf
