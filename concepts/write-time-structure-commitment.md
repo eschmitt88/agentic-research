@@ -10,6 +10,7 @@ source_papers:
   - amin2026beyond
   - goyal2026does
   - cao2026agentsk1
+  - garimella2026context
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -17,6 +18,7 @@ sources:
   - "[[literature/papers/amin2026beyond]]"
   - "[[literature/papers/goyal2026does]]"
   - "[[literature/papers/cao2026agentsk1]]"
+  - "[[literature/papers/garimella2026context]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -108,3 +110,32 @@ five fixed categories, with provenance stored per field.
   15–18 are the follow-ups.
 - Retire or rewrite this concept if a controlled study shows post-hoc
   cleanup matching write-time resolution at equal cost.
+
+## Schema-guided extraction discarded the relations QA needed; a schema-free graph under the same retriever did not (abstract only) (2026-12-05)
+
+[[literature/papers/garimella2026context]] (AAAI Fall Symposium 2026,
+**abstract only**, because the PDF was unreachable) has an LLM write a KG
+schema from four tiers of context. On 50 MedHop questions with 1-hop
+retrieval, the best schema-guided KG scored 14%, which is 7/50. The abstract
+says a schema-free KG under the same retriever closes an 86-point gap to an
+unstructured-retrieval ceiling. By our arithmetic that ceiling is about 100%.
+The authors trace the gap to relations the schema-guided extraction dropped.
+
+- **What it adds.** Retrieval was held fixed, so the loss sits in the schema
+  commitment at extraction time, at every context tier tried. This supports
+  the guidance to keep the raw source for re-extraction, and goyal2026does's
+  finding that most of the deficit is information lost at construction.
+- **What it does not settle.** It compares schema against no schema, not
+  designed against induced. The abstract gives no QA arm for a designed
+  schema. The open question above stands.
+- **Weight.**
+  - n = 50.
+  - The schema-free score is not stated.
+  - The ~100% ceiling may be an oracle setup (unverified).
+  - The context-tier gain is three questions (4/50 → 7/50, Fisher p ≈ 0.52;
+    our computation).
+- **Intrinsic schema quality did not predict utility.** Edge conformance
+  saturated at 78–80% from the second tier while QA still moved at the
+  third. Full entity-type coverage added nothing. So schema scores like
+  [[literature/papers/bai2025autoschemakg]]'s BERTScore alignment should not
+  stand in for downstream evaluation.
