@@ -8,6 +8,7 @@ source_papers:
   - kamelhar2026gsar
   - abolhasani2026traceable
   - yu2026ground
+  - rameshbabu2026from
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -34,6 +35,7 @@ sources:
   - "[[literature/papers/xie2026do]]"
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/yu2026ground]]"
+  - "[[literature/papers/rameshbabu2026from]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -500,3 +502,26 @@ closer to the second.
 Limits: index matching only. No check that a declared or operated-on
 node was necessary to the idea, or that the operation was sound. One
 paper, preprint, artifacts not yet released.
+
+## An evidence log with one anchor per column per document cannot say which record a value came from; the figure errors were values attached to the wrong record (2026-12-05)
+
+[[literature/papers/rameshbabu2026from]] makes its extractor write an
+evidence table beside a materials-data table: a location ("Table I",
+"Fig. 4", "Eq. (2)") and a source type for each column. The released
+log has one row per column per paper (1,102 rows for 30 papers × 37
+columns). A paper's experiment rows (about 14 on average) therefore share one anchor per
+field.
+
+The errors the paper names are of the kind such an anchor cannot catch:
+- a spall-strength point assigned to the wrong shot because two plotted
+  markers overlapped;
+- a free-surface velocity read from a trace when the shot table gave a
+  different value for the same shot.
+
+Both are the 11-02 "a value that resolves is not a value that belongs"
+case. The anchor ("Fig. 5") resolves, and the value is wrong for its
+record. A record-level anchor (figure, series, point, or table row) is
+the minimum that would let a check catch it (our inference).
+
+Limits: author-run, one domain, single runs, and the error examples are
+anecdotes without counts by type.

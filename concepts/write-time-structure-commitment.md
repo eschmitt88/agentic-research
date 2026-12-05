@@ -22,6 +22,7 @@ source_papers:
   - deng2025unstructured
   - lin2024towards
   - pham2026rethinking
+  - rameshbabu2026from
 sources:
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
@@ -41,6 +42,7 @@ sources:
   - "[[literature/papers/deng2025unstructured]]"
   - "[[literature/papers/lin2024towards]]"
   - "[[literature/papers/pham2026rethinking]]"
+  - "[[literature/papers/rameshbabu2026from]]"
 used_by: []
 related_concepts:
   - "[[concepts/verified-memory-writes]]"
@@ -691,3 +693,48 @@ first source to test it had no working table arm and is per-document
 only. The controlled experiment is unchanged: same documents, same
 model, a real extracted-table arm, and a corpus rather than one
 document, so that cross-document identity is in play.
+
+## A fixed schema with mandatory fields pulled defaults, model-known constants and user-typed values into a 37-column table, filed under source tiers (2026-12-05)
+
+[[literature/papers/rameshbabu2026from]] (JHU, preprint, prompt and
+ground truth released as arXiv ancillary files) is a designed-schema
+extractor at its simplest. One chat prompt gives Gemini 3 Pro 37 fixed
+columns per shock experiment, eleven physics formulas, and a source
+priority: text/table, then derived, then figure. On 30 materials papers
+it reports 94.93 / 92.04 / 83.49% accuracy by tier against a hand-built
+ground truth.
+
+Two points for this concept come from the released artifacts, not the
+paper:
+
+- **Mandatory fields push the extractor to write values the source does
+  not hold.** The prompt says "Compulsory Extraction … Don't leave it
+  empty", and it says to use the "standard value" for density and melting
+  point and room temperature for initial temperature when the paper is
+  silent. The evidence log shows assumed room temperatures in at least
+  18 of 30 papers, standard melting points in at least 7, and
+  literature sound speeds in one. Two papers also got values typed in by
+  the user during the chat. Most of these are labelled as direct or
+  calculated. The ground truth carries the same kinds of defaults, so
+  they score as correct. In [[literature/papers/garimella2026context]]
+  the schema cost was relations the extractor *dropped*. Here it is
+  values it *added*. Both happen at the moment of the schema commitment
+  (our inference).
+- **Provenance has a grain, and this pipeline's is the column.** The
+  evidence log has one row per column per paper (1,102 rows ≈ 30 × 37),
+  so every shot in a paper inherits one source label per field. The
+  paper says each entry is tagged. Compare
+  [[literature/papers/cao2026agentsk1]], which stores ⟨doc, section/page,
+  span⟩ per field value.
+
+Implementation guidance this adds:
+- A designed schema should **allow an explicit "absent" and an explicit
+  "default / external" state per field**, separate from extracted values.
+  Do not make fields compulsory.
+- Record provenance at the grain of the stored value. Column-level
+  provenance cannot say which record a wrong value came from.
+
+Weight: one domain, one scored model, single runs, prompt tuned on the
+same 30 papers, and an overall accuracy (94.69%) that the paper's own
+tier counts cannot produce. It does not bear on designed vs induced
+schemas, since only a designed schema is run.

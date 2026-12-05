@@ -5,6 +5,7 @@ status: seedling
 added: "2026-05-11"
 source_papers:
   - kamelhar2026gsar
+  - rameshbabu2026from
 sources:
   - "[[literature/papers/calboreanu2026iterative]]"
   - "[[literature/papers/kamelhar2026gsar]]"
@@ -29,6 +30,7 @@ sources:
   - "[[literature/papers/singharoy2026quantifying]]"
   - "[[literature/papers/gunsilius2026inference]]"
   - "[[literature/papers/yang2026characterizing]]"
+  - "[[literature/papers/rameshbabu2026from]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -579,3 +581,44 @@ Limits:
   per-type breakdown.
 - Coding agents in public repositories. No per-model split.
 - Codebook coverage is not shown to be saturated.
+
+## Source type predicted accuracy, and two models' agreement ranked the types the same way without ground truth; but the extractor typed its own values and filed defaults as "direct" (2026-12-05)
+
+[[literature/papers/rameshbabu2026from]] types every extracted value in a
+materials-data table by evidence provenance: **direct** (text or table),
+**calculated** (from given formulas) or **figure** (read off a plot). This
+is the tool-observed / model-inferred split in this concept's
+Definition, applied to extraction. The type drives control in a small
+way. Figure values make the row "⚠ Needs Review", and a direct–calculated
+conflict beyond tolerance is flagged with both kept.
+
+- **The type carries a base rate.** Against a hand-built ground truth
+  (30 papers, 11,967 cells, 0.5% numeric tolerance), accuracy was
+  94.93% direct, 92.04% calculated, 83.49% figure.
+- **A label-free signal ranked the types the same way.** The same prompt
+  run on Claude Opus 4.5 agreed with Gemini 3 Pro on 89.26 / 85.54 /
+  47.75% of fields by type. Agreement needs no gold, so a deployment can
+  measure it per type on a new corpus. Its spread is wider than the
+  accuracy spread. By our bound, disagreement on 52% of figure fields
+  means Claude's figure accuracy is at most about 64%.
+- **But the writer set its own types, and they leak.** The released
+  evidence log shows the extractor labelling protocol defaults (room
+  temperature, in at least 18 of 30 papers), model-known constants
+  (melting points) and user-typed values as `DIRECT (P1)` or
+  `CALCULATED (P2)`. One named error is a value read off a VISAR trace
+  when the shot table held the direct value. The priority rule was
+  broken and the type did not show it. This is the 11-24 rule that the
+  agent's own account cannot set the type, now in an extraction
+  pipeline. The missing type is **external / default**, between
+  grounded and absent, a sibling of *wrong source* (11-02).
+- **What the type predicts is confounded.** Different fields fall in
+  different types (moduli are mostly calculated, spall pullback
+  mostly figure). Tiers are 9,835 / 1,918 / about 214 cells. No arm
+  holds the field fixed, and none removes the priority order. So this
+  shows that provenance type predicts accuracy here. It does not show
+  that ordering sources by type improves it.
+
+Limits: one domain, one scored model, single chat-UI runs, prompt tuned
+on the evaluation papers, ground truth of unstated authorship with no
+agreement figure, and headline figures that do not reconcile with the
+paper's own counts.
