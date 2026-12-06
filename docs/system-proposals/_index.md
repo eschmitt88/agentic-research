@@ -35,6 +35,78 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-11-22 | [hce-score-coverage-count](2026-11-22-hce-score-coverage-count.md) | `rules/evaluation.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; bullet verbatim, all three offsets including the optional citation cut, net +33 words) |
 | 2026-11-29 | [elevate-offsets-quoted-deletions](2026-11-29-elevate-offsets-quoted-deletions.md) | `skills/elevate/SKILL.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; wording verbatim, net −2 words; the bullet's last sentence re-wrapped, text unchanged) |
 
+## Considered and held (2026-12-06 run)
+
+This run covers the 11-30 digest, the 12-01 curate and the 12-04/05
+kg-construction ingest: 44 new notes (374 → 418), with concepts at 37.
+`~/claude-system` moved once since 11-29 (25b5cc2, the two accepted
+proposals). Nothing is pending. **No proposals of nine considered.**
+Held:
+
+- **Fail-closed agency verdict** (`ma2026detour`, cred 3; `lian2026from`,
+  cred 3; neither has code or review). This is the closest miss. The gap
+  is real: `/digest` step 5 says "On `hold`, stop. Otherwise …", so a
+  call that errors reads as "otherwise". The coordinator already handles
+  missing data conservatively (unknown ccusage → `slow`), but
+  `agency_cli.py` has no handler around `verdict()`, so an exception
+  gives a traceback and no JSON. **Held on Gate 1**: two attestations
+  without code, both on small models. The fix needs no literature. It is
+  an ordinary bug: catch the exception in `agency_cli.py` and print a
+  `hold` verdict with the error as its reason. That is about four lines
+  of code and no prose, as the `ma2026detour` note says. Flagged for the
+  user to fix directly, outside this queue.
+- **PreCompact and grants** (`fei2026llm`, cred 4, code; with
+  `chu2026when`, cred 3, code). Gate 1 passes. **Held on fit.** The
+  remedy `fei2026llm` tests is harness-side: it carries the user's turns
+  outside the summary to an authorizer, and the box runs no authorizer.
+  The prompt-side remedy was tested in `chu2026when` and did nothing for
+  invented authorizations (11-22 hold). Nothing tested fits the hook.
+- **Single-run margins in `/iterate`** (`zhang2026what`, cred 3, code).
+  This is a fourth code-released source on the 11-29 hold: "keep the
+  higher score" lost 1.6 pp held out. **Still held on Gate 2.** No
+  `/iterate` chain has run in any project since April. I grepped every
+  `experiments/*/log.md` for `/iterate`, `chain_budget` and `band=`, and
+  none matched.
+- **GPU-hours-held line in `budget.yaml`** (`wang2026humansteered`,
+  `pakhomov2026computewise`, both code). **Held on Gate 2.** It is a new
+  knob that nothing reads. On a one-GPU box, GPU-hours held equals wall
+  hours, which `max_wall_hours` already caps.
+- **The `evaluation.md` cluster**, from the hce-evaluation sections added
+  11-30 to 12-05: a matched-budget arm for fan-out gains
+  (`he2026recursive`), the agent's own split as the selection step, the
+  judged gap as its own estimand (`wang2026same`), a gate replay beside a
+  shuffled-label replay (`zhang2026what`), a release bar fixed in SEs,
+  and a judge that retrieves its own evidence. **Held on Gate 2.** Each
+  is a single-source "our inference" bullet for a downstream chain, and
+  no chain runs. `evaluation.md` grew by 33 words on 12-04. Pristine
+  evaluator ownership is already covered by §4's pristine-copy bullet,
+  and the known-good probe was decided on 11-14.
+- **Effort floor for gate roles** (`shen2026how`, cred 3, code;
+  `weston2026sciresearcheval`). **Held: no effect.** Claude Code's
+  default for Opus is medium, which is the level the paper found
+  sufficient, and no box skill sets effort. A `budget.yaml` effort field
+  would restate the default.
+- **Deny rules removed via a permission prompt** (`fei2026when`, cred 4).
+  **Held: no target.** The box has no deny rules (checked 12-01).
+- **Unsorted model-facing lists** (`bounite2026attributing`, cred 4,
+  code). **Held: no target.** I ran the note's grep over the box-authored
+  hooks, scripts and coordinator, and the only hits are in vendor-synced
+  skills. The effect was also unmeasurable on frontier models.
+- **Memory lifecycle rules** (`motwani2026ask`) and **an Opus stop on a
+  pressure warning** (`devoto2026letting`). **Held: no target.** The
+  box's memory is git files a human reads, and nothing on the box injects
+  a context-pressure warning.
+
+**Paired control: `hce-retrieval-boundary` (08-02). Pass.**
+- Gate 1: `wang2026search` and `wang2026naturebench` are both
+  code-released at cred 4, which is two of the disjuncts.
+- Gate 2: one paragraph in an existing clause, with the
+  smaller-form-fails argument made (clause 1 listed only filesystem
+  verbs). It strengthens the holdout.
+- The text budget is exempt (applied 10-11, before 11-14).
+
+Next control: `budget-ceiling-reserve` (08-02).
+
 ## Considered and held (2026-11-29 run)
 
 This run covers the 11-23 digest and the 11-24 curate: 26 new notes (348 →
