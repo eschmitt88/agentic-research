@@ -11,6 +11,7 @@ source_papers:
   - qu2026coral
   - fang2026where
   - surina2026waiting
+  - tran2026economics
 sources:
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -57,6 +58,7 @@ sources:
   - "[[literature/papers/deng2026autoalphabench]]"
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
+  - "[[literature/papers/tran2026economics]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1159,3 +1161,44 @@ Limits: one run and one A_k per cell, chosen by descendant reward (which
 mixes headroom back in); rewards are on the selection set (see
 [[concepts/hce-evaluation]]); wall-clock, not token, budgets; harness
 edits only.
+
+## At equal net tokens no archive system clearly beat a one-parent greedy loop in 18 pairings, and that loop clearly beat fresh sampling for two of three model families (2026-12-07)
+
+The 10-26 section ([[literature/papers/oved2026llm]]) found evolution
+barely beat fresh sampling at equal tokens on four of five tasks.
+[[literature/papers/tran2026economics]] (Meta) separates building on an
+earlier program from the archive machinery on top of it. It runs
+OpenEvolve, ShinkaEvolve and CodeEvolve from their released code against
+Independent Sampling, Random-Parent, Greedy (build on the best) and
+Parallel Greedy (four greedy chains). The grid is 6 headroom tasks ×
+9 models in three families × 5 seeds, 300 attempts per run.
+- **The machinery bought nothing clear.** At equal net tokens, in 18
+  pairings (two greedy methods × three systems × three families), a
+  greedy method is clearly ahead in 10 and level in 8. Per attempt,
+  ShinkaEvolve is +0.022 ± 0.019 of the task range above Greedy, but it
+  needs 2.37× the net tokens to reach Parallel Greedy's final score.
+  OpenEvolve never reaches either greedy method's final score.
+- **Search did pay over sampling, which disagrees with the 10-26
+  section.** Greedy beats Independent Sampling clearly for Claude
+  (net win +0.43 ± 0.17 per net token) and Codex (+0.47 ± 0.20). Qwen is
+  level (+0.18 ± 0.47).
+- **Half the usual benchmarks cannot rank methods.** A headroom rule
+  fixed in advance classes 10 of 20 tasks as saturated, circle packing
+  among them. On those, a Friedman test separates models but no methods.
+
+The papers are independent (different authors, systems and tasks; this
+one cites the Oved group's companion 2609.19799, not 2610.23977). They
+make a two-source finding that the population machinery does not pay at
+equal tokens. They conflict on "evolution ≈ sampling". The result
+extends the one-incumbent run above (11-03, 11-24, 12-01) to three
+families, five seeds and token matching.
+
+For this box (our inference): `/iterate`'s one-incumbent shape is this
+paper's best method. A population needs a matched-token arm before it
+earns a place, on a task first screened for headroom.
+
+Limits:
+- Selection scores, no exploit audit. Expensive arms are read at the
+  cheapest run's total (ShinkaEvolve at a median 107–111 of 300).
+- Claude ran with thinking off at low effort. Shallow attempts (about
+  15k net tokens, our arithmetic), CPU-scale tasks, no artifacts.

@@ -6,6 +6,7 @@ added: "2026-05-16"
 source_papers:
   - romeraparedes2024funsearch
   - novikov2025alphaevolve
+  - tran2026economics
 sources:
   - "[[literature/papers/assumpcao2025codeevolve]]"
   - "[[literature/papers/du2026cvevolve]]"
@@ -41,6 +42,7 @@ sources:
   - "[[literature/papers/lehmann2026can]]"
   - "[[literature/papers/ren2026coral]]"
   - "[[literature/papers/deng2026autoalphabench]]"
+  - "[[literature/papers/tran2026economics]]"
 used_by: []
 related_concepts:
   - "[[concepts/evolutionary-expansion]]"
@@ -715,3 +717,43 @@ Limits:
 - q and D are evaluator outputs that the authors could neither define nor
   recompute. Finance, with the authors' own model (Step) among the
   winners.
+
+## A second price for evolve-prompt context: two archive systems used 1.6–4.3× the median net tokens and reached about a third of their attempts at matched cost, while building on the best parent paid about 3× per token (2026-12-07)
+
+The 10-26 section priced the context an evolve prompt carries on one
+model ([[literature/papers/oved2026llm]], 4.6–7.2× a fresh sample).
+[[literature/papers/tran2026economics]] gives a second, independent
+measurement across three model families, with the published systems
+run from their own code.
+- **Input is the cost.** Input is 86–95% of a run's net tokens for every
+  method and family, so net tokens "mainly measure how much context a
+  method sends".
+- **Archive prompts multiply it.** Per run, ShinkaEvolve uses
+  3.24–4.27× the group median net tokens and CodeEvolve 1.61–2.90×.
+  Greedy and Parallel Greedy use 0.94–1.00×. With Claude that is 16.3M
+  and 11.2M against 4.6M.
+- **At matched cost the archive systems have made far fewer attempts.**
+  When a group's cheapest run ends, ShinkaEvolve has made a median 107
+  (Claude) or 111 (Codex) of its 300, CodeEvolve 127 or 145, and
+  Parallel Greedy 216 or 264.
+- **The parent is the grain that paid.** Within the same 10-attempt
+  window, an attempt on the current best raised the best score 3.48×
+  (Codex) and 3.10× (Qwen) as much per net token as one on another
+  parent. Claude's interval reaches 1. The ratio favours the best parent
+  by construction, so the authors read it as practical benefit, not
+  cause.
+- **Early gains are mostly repair.** From the weak seed, the first
+  rewrite gave 75% of the final gain; from a 90%-headroom start, 18%.
+
+This sharpens the per-individual-effort section
+([[literature/papers/ishibashi2026effective]]). That paper's deep agent
+attempts cost 54K–465K tokens each. Here a greedy attempt is about 15k
+net tokens (our arithmetic), so these are shallow edits. The cheap
+greedy loop still matched the archive systems. Our inference: at this
+attempt depth, what pays is choosing the parent, not showing more
+programs in the prompt. Parallel chains (the breadth question in the
+10-27 section) added +0.021 of task range for Claude, and a clear gain
+for Codex in a separate matched-token test, but nothing for Qwen.
+
+Limits: no grain (function vs file) is varied; controls write full
+programs and the systems mostly diffs. Claude at low effort, one budget.

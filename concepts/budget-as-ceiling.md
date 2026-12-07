@@ -9,6 +9,7 @@ source_papers:
   - kamelhar2026gsar
   - khan2026token
   - pakhomov2026computewise
+  - tran2026economics
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -92,6 +93,7 @@ sources:
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/zhou2026ree]]"
+  - "[[literature/papers/tran2026economics]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2748,3 +2750,45 @@ Limits:
   and that n is not given.
 - The early-stop cost is a correlation, not an arm. Grok's cause is the
   authors' reading of transcripts, with no counts.
+
+## Tripling attempts from 1,000 to 3,000 tripled the cost with no clear gain on three tasks, cold restarts never beat one 300-attempt run, and the cost unit reversed a method ranking (2026-12-07)
+
+The 10-26 section found that equal tokens is the right unit for a
+compute-neutral comparison, and that on [[literature/papers/oved2026llm]]'s
+data it barely moved the result because the cheap arm had saturated.
+[[literature/papers/tran2026economics]] shows the case where it decides
+the result. With Codex, CodeEvolve ranks first per attempt (+0.64 z) and
+Parallel Greedy first per net token (+0.49). ShinkaEvolve and CodeEvolve
+use up to 4.3× the median net tokens, and the cheap comparator is itself
+an iterative greedy loop that is still climbing. So the currency matters
+when the cheap arm has not saturated, as the 10-26 section predicted.
+
+Three findings on how a budget should be spent:
+- **Diminishing returns.** Sonnet, Greedy and BG, three tasks, 5 seeds.
+  1,000 → 3,000 attempts roughly tripled TRU per run (NanoGPT Greedy
+  66k → 199k; Topology BG 150k → 624k) with no clear gain. Of the six
+  300 → 1,000 steps, only one has an interval above zero (NanoGPT BG,
+  +0.007 ± 0.006; our reading of Table 9).
+- **Cold restarts lost or tied.** Splitting 300 Greedy attempts into
+  3 × 100 or 6 × 50 runs from the seed never beat one run. 3 × 100 was
+  clearly worse on Optimizer Search and clearly slower pooled (area
+  under the cost-return curve −0.078 ± 0.036 of headroom, 15 groups).
+  This is another independent source for the 11-02 and 10-20 findings
+  that a cold restart under a shared cap loses
+  ([[literature/papers/srinivasan2026continue]],
+  [[literature/papers/zhou2026athanor]]).
+- **A stall rule with a kept state did pay.** BG keeps Greedy but, after
+  20 attempts without a new best, alternates with up to four side lines
+  from the run's other top programs. That gained +0.029 ± 0.019 of
+  headroom on 6 unseen tasks (Sonnet, 48 runs per arm): a redirect that
+  keeps the incumbent, confounded with a structural-change prompt.
+
+For this box (our inference): the stall counter is a better place to
+redirect than to halt, provided the redirect keeps the best program.
+The 1,000-attempt plateau is in CPU-scale program search, and an
+`/iterate` chain runs a handful of GPU-bound cycles, so the plateau's
+location does not transfer. The shape (front-loaded gain, then flat)
+matches the 12-01 campaign section's cost per +0.01 rising sixfold.
+
+Limits: one model (Sonnet) and 3 tasks per test, list prices, selection
+scores.

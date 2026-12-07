@@ -8,6 +8,7 @@ source_papers:
   - hambardzumyan2026aira
   - ouyang2026skillos
   - novikov2025alphaevolve
+  - tran2026economics
 sources:
   - "[[literature/papers/banu2026harness]]"
   - "[[literature/papers/chandran2026autoresearch]]"
@@ -34,6 +35,7 @@ sources:
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhou2026ree]]"
   - "[[literature/papers/shen2026how]]"
+  - "[[literature/papers/tran2026economics]]"
 used_by: []
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
@@ -650,3 +652,45 @@ Limits:
   so cross-model differences are confounded with time.
 - The brief was held fixed, so effort-versus-content cannot be compared
   here.
+
+## Strong-first handoff kept Opus 5.5's quality at 0.41× the list-price cost with level net tokens and 1.44× the total tokens, and per net token a stronger model beat a better search method (2026-12-07)
+
+The AlphaEvolve split in "Why it matters" puts the cheap model on
+breadth and the strong one on depth. [[literature/papers/tran2026economics]]
+tests the reverse handoff over time. In SFG, Opus 5.5 makes the first
+30 Greedy attempts and Haiku 4.5 the other 270. The test uses 4 unseen
+tasks × 8 seeds and compares against Opus 5.5 alone.
+- **Quality held: 0.981 vs 0.954 of headroom closed** (ratio 1.028
+  [1.010, 1.049]). Most of the gain is one task, NanoGPT Recipe
+  (0.868 → 0.980), where Haiku is simply the better Greedy proposer.
+  The other three moved by ≤ 0.011.
+- **The saving depends on the unit.** TRU (list price) 0.41×
+  [0.39, 0.46], net tokens 0.92× [0.86, 1.12], and total tokens 1.44×
+  [1.41, 1.53]. A Haiku call averaged 22.6k input / 2.0k output tokens
+  against Opus's 13.8k / 1.5k. Haiku's tool sends a larger fixed
+  prompt. So the saving is the 4:1 price ratio applied to similar
+  work, not less work.
+- **Model before method, per net token.** Win chance on the same task:
+  - strongest vs weakest model: 95% Claude, 77% Codex, 91% Qwen;
+  - Parallel Greedy vs Independent Sampling: 82%, 75%, 66%.
+  Parallel Greedy was picked after the fact, so the authors call its
+  column an upper estimate. **Per TRU, Codex's Luna is level with Sol**,
+  so for that family the cheaper model is the better buy.
+- **In four parallel chains (SFPG)** it ranked first per TRU in both
+  families; no interval of its quality lead excludes zero.
+
+This connects to two sections above. Each attempt is a fresh
+coding-agent session, so the handoff splits by session, the form the
+10-20 caching section says survives prefix caching. And **all Claude
+runs had thinking off at low effort**. The 11-24 and 12-01 sections found
+the effort setting can move a ranking more than the model, so "Opus 5.5
+beats Haiku by 95%" is a statement about one model–effort pair.
+
+For this box (our inference): `budget.yaml` names `opus` for both roles.
+An Opus-first, cheaper-later split inside a long `/iterate` chain is the
+cheapest test this paper suggests. Size its saving in the bill this box
+actually pays (subscription quota), not in list price, and state the
+effort of each side.
+
+Limits: one pair per family, a fixed switch at 30 attempts, Claude at
+list price without cache discounts, CPU-scale tasks, no artifacts.
