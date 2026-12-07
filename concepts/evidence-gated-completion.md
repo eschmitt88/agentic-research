@@ -66,6 +66,7 @@ sources:
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/shen2026how]]"
+  - "[[literature/papers/zhang2026from]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2506,3 +2507,45 @@ Limits:
   regressed two strong models)? Gating completion is a different
   intervention from gating actions, but the same closed-loop caution
   applies.
+
+## A loop's own completion gates had 10 defects that its harness passed on; a separately commissioned acceptance agent found 8, and 4 of the 10 let unfinished work pass (2026-12-07)
+
+"The gate's own instruments fail quietly" (09-15, hickey2026saltbench) and
+programmable-evaluator-oracle's "Checkers are oracles too" (11-17)
+found defects in gates by reading them.
+[[literature/papers/zhang2026from]] counts them in a production loop that
+already does this concept's core move. An agent's "done" never counts.
+Only unit, end-to-end and CI exit codes merge a task, and a final UAT
+stage checks the result.
+
+- **10 defects in the gate scripts and prompts** that decide pass, fail
+  or pause (Table IX). The factory's own unit and e2e suites found 0, and
+  had passed on each commit where a defect was found. A second agent
+  "commissioned to perform acceptance testing of the factory" found 8, a
+  production run 1, and an earlier template UAT 1. One defect was
+  introduced by the fix for another, and the second agent caught that too.
+- **Both faces of the gate** (by our reading of Table IX). About 4 were
+  false accepts: a verdict whitespace strip that let PASS hide open
+  defects, a UAT-ID check satisfied by an ID in a comment, an e2e skip
+  pattern too wide, and a final report that hid lost auth or stuck CI.
+  About 5 were false fails or misrouting: CRLF from `jq` reporting 15 of
+  16 UAT IDs missing, a push failure failing the task instead of pausing,
+  an empty branch pausing forever.
+- **The shapes are cheap boundary cases:** single-item lists in tests,
+  input normalisation differing between gate and test, IDs matched
+  anywhere in the text. These are the "drive the detector down every
+  branch" probes of 09-15.
+
+Read with care. "Harness 0" is partly by construction: a defect the
+harness caught would fail before commit and never be listed. There is no
+total count of defects, no false-positive count for the second agent, and
+no model named for it. "Independent" means it did not write the gates.
+Attribution was hand-coded with no second rater, and n = 10 in one
+factory.
+
+Rule (our inference): a gate is code that decides "done", so it needs a
+violating-case suite of its own: multi-item, whitespace-padded, CRLF and
+comment-embedded inputs. A change to a gate is acceptance-tested by an
+agent briefed only with the gate's contract, not by the session that wrote
+it. For this box, that applies to `/lint`'s checks, the HCE checks and the
+hooks.

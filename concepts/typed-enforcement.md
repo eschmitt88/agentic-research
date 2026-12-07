@@ -54,6 +54,7 @@ sources:
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/yu2026ground]]"
+  - "[[literature/papers/zhang2026from]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1326,3 +1327,41 @@ Limits: novelty and originality are LLM-judged. Validity is checked
 against expert ratings only on a separate NLP sample that was also used
 to tune the judge. Two backbones disagree on most component effects. The
 paper's code is not yet released.
+
+## Rules naming a mechanical check recurred 5/55 against 0/49 for prose rules, but both arms were prose, so the comparison cannot test whether code beats prose (2026-12-07)
+
+The 10-13 floor (mcmillan2026instruction) and the 11-17 field audit
+(voria2026do) compare prose rules with a check that actually runs.
+[[literature/papers/zhang2026from]] reports a comparison that looks like
+the same question and is not. In a single-operator agent factory, each of
+104 pitfall rules is coded "check-backed" if its text, as first
+committed, *names* a mechanical check (a command, a test case, a gate),
+and "prose-only" otherwise.
+
+- **Result.** Check-backed rules recorded 5 recurrences in 55 (9.1%) and
+  prose rules 0 in 49. The paper's pre-stated claim (checks recur less)
+  fails. No test is reported. By our Fisher test, two-sided p = 0.059.
+- **The paper's explanation.** A Poisson thinning model (Prop. 2): a rule
+  with higher detection can show more recurrences if checks are attached
+  to frequent failures. All 5 recurrences are frequent platform failures
+  (Windows shell editing ×2, a stalled e2e test, a socket, a report
+  format) in the two classes with the highest check-backed share (63–64%).
+- **Two reasons it cannot speak to this concept (our reading).**
+  - Both arms are text an agent reads. Whether the named check existed as
+    a hook or gate, or ran, is not coded. This concept's claim is about
+    enforcement in code, not about a rule that mentions a check.
+  - Recurrence is self-reported. A check that fires makes its failure
+    visible and likely written down, and a prose rule's miss may pass
+    unseen. That detection asymmetry pushes in the same direction as the
+    frequency confound.
+
+So the box principle ("a rule that must hold goes in code") is neither
+supported nor undercut here. The usable item is methodological. To test
+it in the field, code each rule by whether an automatic check existed at
+the rule's commit, and compare recurrence on class-matched failure rates,
+counting check-detected and human-noticed recurrences separately. The
+same paper's gate-defect result (see evidence-gated-completion, 12-07) is
+the reminder that "in code" also means the code needs its own tests.
+
+Limits: one operator, 20 days, 5 events, keyword-coded failure classes,
+private repositories. The paper was written by the pipeline it studies.

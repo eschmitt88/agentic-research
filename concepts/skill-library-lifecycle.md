@@ -8,6 +8,7 @@ source_papers:
   - cho2026skillret
   - zhang2026what
   - yi2026selfregressiontest
+  - zhang2026from
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -77,6 +78,7 @@ sources:
   - "[[literature/papers/zhang2026what]]"
   - "[[literature/papers/yi2026selfregressiontest]]"
   - "[[literature/papers/thareja2026evaluating]]"
+  - "[[literature/papers/zhang2026from]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2028,3 +2030,43 @@ Limits:
 - One run per product. Claude Code ran Sonnet 4.6. No data or code
   release, and an unreviewed preprint with internal arithmetic
   inconsistencies (e.g. 71.9% vs 72.4% by its own counts).
+
+## Rules ported across 6 repositories recorded 0 recurrences in 123 copies, and the human gate on self-changes rejected 0 of 88 proposals while proposals per task rose from 0.40 to 1.50 (2026-12-07)
+
+The 11-24 section (yang2026ai) left admission with the human who accepts
+the change. [[literature/papers/zhang2026from]] is a single-operator case
+study of a loop built that way, and the closest published analogue to this
+box. Agents write pitfall rules and factory proposals. Only the human
+applies a proposal or ports a rule into the shared template that seeds
+later projects. Rules are never deleted (assumed monotone). Six
+repositories of one lineage were reconstructed from git over 20 days.
+
+- **Porting, measured thinly.** 104 native rules, 123 ported copies,
+  18 origin→recipient pairs, with the template as hub. 5 of 104 rules
+  (4.8%) recorded a recurrence, all where they were written. 0 of 123
+  ported copies recorded one in the recipient. Recurrence is a "seen
+  again" note someone wrote. Recipients were 3–18 days old, and the planned
+  before/after test per failure class was not run. That is consistent
+  with transfer, not evidence of it, and the paper says as much.
+- **The human gate deferred; it did not filter.** Of 88 proposals in
+  task-delivering repos, 36 were applied, 52 left open, **0 rejected**.
+  Proposals per delivered task went 0.40, 0.95, 0.80, 1.00, 1.50 in
+  project order. Tasks fell from 60 to 6, and one project (the paper
+  pipeline) changed the factory as it was built. Per active day it is
+  also about 1.2 → 3.0 (our arithmetic). The measure is inflow to the
+  queue, not human effort.
+- This is the insert-without-delete regime the lifecycle sections warn
+  about, run in production. Nothing in the loop shrinks the queue or the
+  rule set, and the operator's load did not fall as rules accumulated.
+
+For this box (our inference): `docs/system-proposals/` holds 22
+proposals, all `accepted`, none rejected. As in the paper, the human step
+is not shown to filter. Unlike the paper, `/elevate` screens before it
+writes a proposal ("most cycles produce none"), so filtering may sit
+upstream. Track decided/open/rejected per month, and ported-rule
+recurrence, before reading porting as working. Treat a rule's absence of
+"seen again" notes in a young project as no data.
+
+Limits: one operator, 6 related repos, 20 days, private repositories
+(commit hashes only), self-reported recurrence. The paper was written by
+the pipeline it studies.
