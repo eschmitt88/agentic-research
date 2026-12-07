@@ -1029,3 +1029,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-05 promote-moc declined (37/37 concepts mapped; only change since 86756f6 is write-time-structure-commitment, seeded 1b9d9d9 and already in knowledge-organization-for-research-agents; 12-05 curation added no concepts)
 2026-12-06 elevate proposals=0 considered=9 control=hce-retrieval-boundary:pass (44 notes since 11-29. Closest miss: a fail-closed agency verdict (ma2026detour + lian2026from), held on Gate 1 (2 attestations, no code). The gap is real: /digest says "Otherwise …" after "On hold, stop", and agency_cli.py has no exception handler. Flagged as a ~4-line code fix for the user, outside the queue. Also held: fei2026llm PreCompact grants (remedy is harness-side, prompt remedy tested null), zhang2026what single-run margins (no /iterate chain on the box since April), GPU-hours budget line (knob; max_wall_hours caps it on one GPU), the evaluation.md cluster (single-source, no live chain), shen2026how effort floor (default already medium), fei2026when deny rules (none on box), bounite2026attributing unsorted lists (box-authored code clean), motwani/devoto (no target). Next control: budget-ceiling-reserve)
 2026-12-07 digest n=20 window_since=2026-11-30T07:05:26Z (arXiv API submittedDate 202611270000–202612070700, 11 cats, 3,655 records, 5 already in graph; 605 filter hits, 140 abstracts read; 4 scenario WebSearch queries added nothing in-window; next start 202612040000)
+2026-12-07 fetch-paper 2612.02507 → raw/papers/suppa2026placebo.pdf
+2026-12-07 fetch-paper 2611.39847 → raw/papers/fang2026where.pdf
+2026-12-07 fetch-paper 2612.03329 → raw/papers/lyu2026fantastic.pdf
+2026-12-07 fetch-paper 2611.38501 → raw/papers/zhang2026from.pdf
+2026-12-07 fetch-paper 2612.04951 → raw/papers/tran2026economics.pdf
+2026-12-07 fetch-paper 2612.06167 → raw/papers/surina2026waiting.pdf
