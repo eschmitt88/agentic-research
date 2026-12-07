@@ -582,3 +582,19 @@ Two proposals are now waiting for your decision: 11-22 `hce-score-coverage-count
 `_meta/elevate.log` has an uncommitted cron warning that I left alone. It says the CLI sign-in expires between 12-05 and 12-08. Cron jobs will start failing then unless you run `claude setup-token` and put the token in `~/.claude/.env` (`CLAUDE_CODE_OAUTH_TOKEN`).
 
 That notification is only the four-minute sleep I started while the subagent ran. Nothing changed: the cycle is finished and pushed (8e8ff33).
+I made no proposals this week. Nine ideas came out of the 44 papers added since 11-29, and none passed both gates. The paired control (`hce-retrieval-boundary`) still passes, so the gates haven't become stricter. The held section is in `docs/system-proposals/_index.md`, the line is in `_meta/log.md`, and both are committed and pushed (`ed9042a`). I didn't touch `~/claude-system`.
+
+**One thing worth fixing yourself.** The closest miss was "no verdict = hold" for the agency check. It failed the evidence gate because only two preprints support it, neither with released code. But the gap is real and needs no literature to justify a fix:
+- `/digest` step 5 says "On `hold`, stop. Otherwise …". If the verdict call fails, that reads as permission to carry on.
+- When usage data is missing, the coordinator already falls back to `slow`. But `agency_cli.py` doesn't catch errors from `verdict()`, so any error produces a traceback and no JSON.
+- About four lines in `agency_cli.py` would fix it: catch the error and print a `hold` verdict with the error as its reason. I'd treat it as an ordinary bug fix rather than a proposal.
+
+**Held, in brief:**
+- **PreCompact and permission grants** (`fei2026llm`, strong evidence): the tested fix needs an authorizer outside the model, and the box runs none. The prompt-wording fix was tested elsewhere and didn't work.
+- **Single-run margins in `/iterate`** (now four sources): no `/iterate` chain has run on the box since April.
+- **GPU-hours line in `budget.yaml`:** with one GPU, `max_wall_hours` already caps it.
+- **Six possible additions to `evaluation.md`:** each rests on one paper's inference about a chain that isn't running.
+- **Minimum effort for gate roles:** Claude Code's default for Opus is already medium, the level the paper found sufficient.
+- **Three with nothing to change:** the box has no deny rules, its own code has no unsorted lists shown to a model, and memory is git files a human reads.
+
+Next week's control is `budget-ceiling-reserve`.
