@@ -9,6 +9,7 @@ source_papers:
   - novikov2025alphaevolve
   - romeraparedes2024funsearch
   - qu2026coral
+  - fang2026where
 sources:
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -53,6 +54,7 @@ sources:
   - "[[literature/papers/du2026critic]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/deng2026autoalphabench]]"
+  - "[[literature/papers/fang2026where]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1075,3 +1077,46 @@ Limits:
   statistics are reported, although the introduction promises them.
 - One batch per cell. D is an evaluator output the authors could not
   recompute. Finance, one undated test window.
+
+## In one-incumbent loops that accept on one evaluation, 44–96% of accepted steps sat inside 2σ of re-evaluation noise, late revisions broke at least as many questions as they repaired in 16 of 18 settings, and selecting on a two-evaluation mean did not help (2026-12-07)
+
+The 11-23 section ([[literature/papers/zeng2026resolution]]) found
+one-rollout selection at chance on a frozen skill pool, and 16 rollouts
+per candidate as the one fix tested. [[literature/papers/fang2026where]]
+looks inside the keep-if-better loops of EvolveMem
+([[literature/papers/liu2026evolvemem]]), MemPro, AutoResearchClaw and
+GEPA. Each revision is split into repairs F (wrong → right), regressions
+B (right → wrong) and the flips an unchanged version makes.
+- **Most accepted steps are unresolvable.** Of the accepted steps, 50–96%
+  per loop on LoCoMo and 44–83% on LongMemEval change the score by less
+  than 2σ of re-evaluating an unchanged version. The authors: such gains
+  "need not be spurious", but one evaluation cannot tell them from noise.
+- **The gain is one early step.** Every score-raising aligned edit in
+  EvolveMem and ARC closed/r0 came before semantic retrieval was enabled.
+  On a fixed 12-recipe menu, a proposer that took the next item for the
+  bottleneck stage reached +12.3 pts, against +7.9 (LLM) and +8.3
+  (random orders). +10.5 of its +12.3 came in round 1.
+- **Then regressions win.** Repair volume fell from the early to the late
+  half in 18 of 18 method × dataset settings. Late revisions broke at
+  least as many questions as they repaired in 16 of 18. After subtracting
+  no-edit flips, ARC closed/r0's late net is [−1.26, −0.54] pp.
+- **More draws averaged did not help, but pairing may have.** In 5-run
+  matched controls:
+  - unmodified MemPro gained +3.24 ± 1.40 pp held-out;
+  - evaluating twice and selecting by the mean gained +2.59 ± 2.12;
+  - paired acceptance gained +4.76 ± 0.84 (Welch p = 0.08). It counts
+    stable repairs and regressions per question, excludes fragile
+    questions, and adds repair rounds.
+  This differs from 11-23, where more rollouts per candidate was the
+  helpful change. Two draws averaged is far from 16. What carried the
+  (non-significant) edge here was per-question pairing, at about 2.8×
+  the agent tokens.
+
+For this box (our inference): `/iterate` with `band=none` accepts any
+strictly positive single-run delta, which is the rule these loops use.
+Where an experiment writes per-example predictions, logging |F| and |B|
+against the seed experiment beside Δ costs no extra run. A late-chain
+"improvement" with B ≥ F is the pattern this paper found at the plateau.
+
+Limits: memory-QA pipelines, binary outcomes (nonzero F1 or a judge), a
+154-question selection set for the arms, and 1–5 runs per arm.

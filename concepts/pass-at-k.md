@@ -8,6 +8,7 @@ source_papers:
   - chan2024mle
   - starace2025paperbench
   - zhang2026what
+  - fang2026where
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -53,6 +54,7 @@ sources:
   - "[[literature/papers/bounite2026attributing]]"
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/he2026recursive]]"
+  - "[[literature/papers/fang2026where]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1259,3 +1261,45 @@ Limits:
   certifies that facts moved.
 - Prior methods were re-implemented and adapted to an async tool
   harness. Qwen models only. Unreviewed preprint; credibility 4.
+
+## Rerunning a self-evolution loop from the same root kept the gain's sign but not its size: GEPA's held-out gain changed sign over four reruns, and re-scoring fixed answers flipped 0.43% of outcomes where regenerating them flipped 7.47% (2026-12-07)
+
+The 12-01 optimizer section ([[literature/papers/dumitrescu2026simplicity]])
+found intervals that counted re-evaluations of one prompt (σ) and called
+them runs. [[literature/papers/fang2026where]] measures both terms for
+four self-evolution loops on conversational-memory benchmarks, and
+splits σ by the stage each repeat redraws.
+- **σ, split by stage** (MemPro root, three repeats each):
+  - rejudging fixed answers flips 0.43% of outcomes;
+  - regenerating answers from fixed memory flips 7.47%;
+  - rebuilding memory and answering flips 7.79%.
+  In EvolveMem, re-extraction alone flips 17%, against 3.5% for
+  answering twice from one memory. A "rerun" that re-scores stored
+  outputs measures the judge, not the system.
+- **τ: four loop reruns from one root, with new proposals and
+  executions.** Every F1-selected loop gains in every rerun. The size
+  does not reproduce:
+  - held-out SD over reruns is 0.7–4.9 pp on LoCoMo (2.0 for MemPro);
+  - GEPA's mean held-out gain is +0.2 pp, with a sign change across
+    reruns;
+  - on LongMemEval, MemPro ranges from +4.0 to +12.8 pp, and ARC open/inc
+    ends two of four reruns on its root.
+- **The reruns still understate τ.** All four share one extracted
+  memory, and the authors say a full rerun would vary more.
+- **Temperature 0 is not a fix through a service.** Two temperature-0
+  evaluations flipped 12 of 78 outcomes. Five identical prompts gave five
+  distinct outputs, with or without a seed. This matches the 12-01
+  bounite2026attributing limit: through production APIs, rerun noise
+  hides everything a seed controls.
+
+Rule (our inference), extending 12-01: "n runs" names the outermost
+stage each repeat redraws: judge, generation, build, or the whole
+optimizer. Only a whole-optimizer repeat that also redraws every
+stochastic build step supports a method ranking. This is the second
+source, with [[literature/papers/zhang2026what]], for not crediting a
+single-chain margin. Unlike dumitrescu2026simplicity, its repeats really
+regenerate outputs.
+
+Limits: memory QA, not ML training. n = 4 reruns. Held-out gains of each
+selected version are themselves single evaluations. Qwen-family models
+in most roles.

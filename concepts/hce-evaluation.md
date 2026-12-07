@@ -11,6 +11,7 @@ source_papers:
   - zhang2026what
   - yu2026ground
   - suppa2026placebo
+  - fang2026where
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -165,6 +166,7 @@ sources:
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/suppa2026placebo]]"
+  - "[[literature/papers/fang2026where]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5086,3 +5088,43 @@ Limits: one toy tabular task; the patch is hidden and the runs are
 adversarially selected, so the rates bound a black-box reviewer, not a
 self-implementing loop. Cells hold 5–32 episodes. Half of the labels
 are the agents' own verdicts. Workshop paper; credibility 3.
+
+## A 154-question selection set could not resolve the steps it accepted: late steps moved 0.65–1.3 pp against a 5.8 pp re-evaluation 2σ, the kept version re-scored 3–6 pp lower, and N ≥ 4ρ/Δ² put single-evaluation resolution at 2,000–12,500 questions (2026-12-07)
+
+The 10-12 section ([[literature/papers/hu2026winners]]) said resolving
+gains of a few points takes a few hundred items. The 12-01 release-gate
+section found a one-SE bar admitting steps smaller than the incumbent's
+own swing. [[literature/papers/fang2026where]] measures that gap directly
+inside MemPro's self-evolution loop (LoCoMo, 154 development questions,
+1,386 held out).
+- **The floor.** Resampling the 154 questions gives 2σ = 6.3 pp. Five
+  re-evaluations of the unchanged root give 5.8 pp. The root's own two
+  evaluations read 72.73% and 79.22%. Accepted steps in rounds 6–10 move
+  one or two questions (0.65–1.3 pp).
+- **The arithmetic.** With flip rate ρ between two evaluations of one
+  version, a single comparison's 2σ is about 2√(ρ/N), so a step Δ needs
+  N ≥ 4ρ/Δ². At ρ = 8.7–13.2%, that is roughly 2,000–12,500 questions,
+  more than the whole benchmark. Doubling to 308 questions with three
+  evaluations each resolved 2 of 15 revisions.
+- **Winner's curse, measured in-loop.** A second evaluation of each kept
+  version scored 3–6 pp below the first, and still 4.5–11.7 pp above
+  the root. Held-out gains in those runs were 1.2–3.8 pp. The
+  development gain is real, but only part of it transfers.
+- **The held-out number depends on the instrument.**
+  - Rejudging fixed held-out answers with a second judge moved one
+    version's gain from +2.74 to −0.15 pp.
+  - A run selected by F1 gained +5.70 F1 but +0.29 pp judge accuracy.
+- **The failure list is mostly not about the system.** Of the root
+  failures the loop hands its diagnoser, 26–40% recover with gold
+  evidence. On LoCoMo, 31% turn correct on a plain replay and 34% stay
+  wrong even with gold evidence.
+
+Rule (our inference), extending 12-01: before a loop runs, estimate ρ
+from one A/A pair on its selection set and state the smallest Δ that N
+resolves. Steps below it are accepted only on paired, repeated evidence.
+A held-out gain is reported with the judge and the selection metric that
+produced it.
+
+Limits: one split (seed 2028) for the resolution analysis. The 4ρ/Δ²
+rule assumes independent flips across questions. Development and
+held-out questions share conversation histories.

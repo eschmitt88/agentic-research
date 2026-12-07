@@ -9,6 +9,7 @@ source_papers:
   - zhang2026what
   - yi2026selfregressiontest
   - zhang2026from
+  - fang2026where
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -79,6 +80,7 @@ sources:
   - "[[literature/papers/yi2026selfregressiontest]]"
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhang2026from]]"
+  - "[[literature/papers/fang2026where]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2070,3 +2072,44 @@ recurrence, before reading porting as working. Treat a rule's absence of
 Limits: one operator, 6 related repos, 20 days, private repositories
 (commit hashes only), self-reported recurrence. The paper was written by
 the pipeline it studies.
+
+## Edits to a component every query reads broke 4–6% of correct answers whether or not they hit the diagnosed stage: 427 of 499 regressions fell where the edit changed the context, and gating to the diagnosed category kept no more repairs than a random gate (2026-12-07)
+
+The 11-30 section ([[literature/papers/yi2026selfregressiontest]]) gated
+edits to a skill against tests of what that skill already does. The
+admission sections ask for a paired run of S against S ∪ {candidate}.
+[[literature/papers/fang2026where]] shows what such a run must count,
+from every executed edit in two memory self-evolution loops (EvolveMem,
+AutoResearchClaw), each paired with the parent it modified.
+- **Aiming well buys repairs, not safety.** Edits that targeted the
+  parent's bottleneck stage repaired 34–41% of its failures, against
+  8–20% for the rest, and carried every gain beyond noise (26 of 26).
+  Both groups broke 4–6% of previously correct questions. 14 of 46
+  misaligned edits repaired beyond noise and lost it to regressions.
+- **The route is the shared component.** A retrieval knob, an extraction
+  template or an answer prompt serves every query.
+  - 59–84% of parent-correct questions got a different context after an
+    edit, and 427 of 499 regressions fell on them.
+  - Two answer-prompt edits changed no context and still lost 12.5% of
+    correct answers.
+- **Scope cannot be read off the diagnosis.** An offline control applied
+  each edit only inside its diagnosed category. It kept 31% / 26% / 27%
+  of repairs, against 34% / 25% / 27% for random category gates of the
+  same size. The authors: the affected set "has to be measured rather
+  than inferred from its diagnosis".
+- **Repair rounds help partly.** Shown only the questions a revision
+  fixed and broke, a fresh session cut stable regressions per revision
+  from 2.5 to 1.4 in one arm, but from 3.0 to 2.7 in another, where none
+  of 9 repair children was accepted. SRT's repair against a frozen suite
+  (11-30) is the same move, with clearer gains.
+
+For this box (our inference): a rule in `CLAUDE.md`, a skill, or a
+`.claude/rules/` file with broad `paths:` is a shared component. An
+/elevate proposal is usually argued from the case that motivated it.
+Admission evidence should report what the change breaks on cases it was
+not aimed at (|B|, not just net), because aiming it well did not lower
+that here.
+
+Limits: the shared-component cause is correlational (context change also
+tracks edit size), and the category gate re-composed recorded answers
+rather than running. Memory-QA pipelines with Qwen models.
