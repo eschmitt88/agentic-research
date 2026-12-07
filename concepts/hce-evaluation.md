@@ -13,6 +13,7 @@ source_papers:
   - suppa2026placebo
   - fang2026where
   - surina2026waiting
+  - lyu2026fantastic
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -169,6 +170,7 @@ sources:
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
+  - "[[literature/papers/lyu2026fantastic]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5170,3 +5172,43 @@ split that selection never read.
 
 Limits: values read from figures (no tables); three A0 draws per
 benchmark give a rough floor, not an SE.
+
+## A benchmark that hands the agent every reference and hides only the scored settings: some model led on 45 of 48 tasks, each model on 12–34, and of 9 showcased leads 4 held on every setting (2026-12-07)
+
+The 12-01 REE section asked that "beats the expert" carry the reference
+kind, what each side got, and the starter count.
+[[literature/papers/lyu2026fantastic]] (FantasticML, 48 tasks) fills them:
+- **Reference:** re-run, tuned within the agent's action space; best of a
+  median 10 reproduced published methods.
+- **What each side gets:** the agent receives *every reference's code*
+  (reran the strongest in 69–100% of runs; "nearly all" leads keep its
+  core), at least the slowest reference's verification time, GPUs and the
+  network. Withheld: scored settings, data, metric, reference scores. The
+  frontier is the starting point, not the holdout.
+- **Starter count:** not reported for any task.
+
+Read that way, "above the human SOTA on 45 of 48" narrows:
+- It is any of seven models, one run each; per model 12–34 (our count;
+  see [[concepts/pass-at-k]]).
+- Task scores average settings, and per-setting results exist only for
+  nine showcased leads. Four lead everywhere; the rest trail somewhere
+  (e.g. behind QF3+ and four other references on the hardest RL setting).
+- As with FrontierCS 2 (10-27), the split is structural and no
+  development-to-final gap is reported. Agents covered 48–68% of the
+  scored settings in development, and within a model leads held more often
+  when development matched evaluation: the 12-01 "agent's own split is the
+  selection step", seen from the benchmark side.
+- Evaluations were patched after hacks were found in the evaluated runs and
+  affected submissions re-scored, uncounted. The builder loop also traces
+  "every zero or outlier agent score" to a task flaw, a revision channel
+  that can move scores either way.
+
+Rule (our inference): cite a FantasticML lead per model, and note that the
+reference code was in the workspace and the lead is setting-averaged.
+
+For this box (our inference): when an `/iterate` baseline averages
+settings, report a per-setting win count beside the mean, above all for
+the largest-scale setting, which an averaged lead can hide.
+
+Limits: one run per model per task; unreviewed; about 3,000 H100-h per
+model to replicate; credibility 4.

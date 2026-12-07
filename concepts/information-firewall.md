@@ -34,6 +34,7 @@ sources:
   - "[[literature/papers/gui2026coding]]"
   - "[[literature/papers/houlamy2026who]]"
   - "[[literature/papers/chakraborty2026stunbench]]"
+  - "[[literature/papers/lyu2026fantastic]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -780,6 +781,45 @@ Limits:
   on G1-tool), so the 0.696 → 0.330 drop is relative to their rerun.
 - Labels and mentions move together in the exposure comparison even at
   matched updates. One catalogue, three seeds, preprint (credibility 3).
+
+## An isolated verifier for ML-research tasks with compute budgets: only the edited files cross, into a fresh image that alone holds the scored data, but the candidate runs beside that data and the agent keeps the network (2026-12-07)
+
+The 11-24 SplitBench section left a domain gap. Tasks with "a speed target
+or a property of how a computation ran" were excluded, and compute or
+training-time budgets put many ML-research tasks in that class.
+[[literature/papers/lyu2026fantastic]] (FantasticML) builds a firewall for
+exactly those tasks:
+- **The crossing.** Only edited files, inside the editable ranges, leave
+  the agent's container; code that patches modules or writes result lines
+  is rejected.
+- **The verifier.** A fresh container from a separate image alone holds
+  the scored data. Scoring code loads first; the submission runs as an
+  unprivileged user; the verifier reads the result and kills leftovers;
+  limits are checked on the model that runs. Agents "searched their
+  containers for the scoring scripts by name and found none".
+- **A new device: decoys.** Where a method must be configured per setting,
+  unscored decoy settings hide which settings count. This defends the
+  "which settings are scored" boundary that per-setting tuning would
+  otherwise exploit.
+
+Where it is weaker than the 11-24 rule:
+- **Candidate runtime.** Submitted code runs inside the container holding
+  the scored data; whether the unprivileged user can read it is not said.
+  A separate scoring process (Training–Inference Mismatch) and an isolated
+  interpreter (Weak-to-Strong Distillation) were added only after experts'
+  attacks succeeded: per-task hardening, not the architecture.
+- **Retrieval and time.** The agent keeps network access, several scored
+  sets are public (AIME 2024–2026, HumanEval+, IFEval), and Appendix B and
+  the repo list every scored setting, so the holdout's shelf life
+  (time-boundary section) began 2026-12-02. No egress audit is reported.
+
+For this box (our inference): container separation plus decoys suits
+downstream ML tasks with time budgets, which SplitBench's adapter split
+cannot host; where labels exist, still send them to a process that never
+runs candidate code (11-24 rule).
+
+Limits: isolation is described, not attacked under measurement; no count
+of red-team attempts or hacked runs.
 
 ## Connections
 

@@ -10,6 +10,7 @@ source_papers:
   - qu2026coral
   - vaid2026causal
   - shankar2024docetl
+  - lyu2026fantastic
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -95,6 +96,7 @@ sources:
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/shen2026how]]"
   - "[[literature/papers/shankar2024docetl]]"
+  - "[[literature/papers/lyu2026fantastic]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2321,3 +2323,45 @@ own criteria, validate it on the decisions it actually makes, stop or
 continue and top-1 of k, against a labelled pilot. Remove trivially broken
 candidates before computing any rank correlation, and report the selected
 plan's regret, not τ over the pool.
+
+## On 48 ML-research tasks the hacks found were mostly right scalars from the wrong mechanism, and the verifier closed them with checks such as a retrain on a signal-free copy of the data, except where the rule could only be checked by reading code (2026-12-07)
+
+The 09-29 section said a correct scalar under-specifies the mechanism. The
+11-03 audit of twelve ML-research graders left its third class (degenerate
+optima that still take work) with "no cheap probe".
+[[literature/papers/lyu2026fantastic]] (FantasticML, App. D) catalogues
+eleven kinds of hack found by red-teaming and by reading the evaluated
+runs. Ten are a scalar earned without the asked-for mechanism, and one is
+tampering with the evaluation. Each comes with the check that now closes
+it. Our grouping by where that check lives:
+- **Oracle-side mechanism checks (code).** Grokking: start state must equal
+  the fixed init (a solving circuit had been written into the weights).
+  Offline RL: a brief retrain on a *signal-free control copy of the data*;
+  a policy that still succeeds fails (a hand-written state machine had).
+  Flow paths: integrate on the uniform grid whatever grid is supplied. DNA
+  tokenization: flag parameters only fine-tuning trains. Also export-head
+  checks (MARL), fallback rows counted as rejects (order books), and a
+  separate scoring process (two LM tasks).
+- **Unseen instances.** Code-as-Policies scores scenes with placements and
+  sizes no agent saw, so hard-coded recipes do not carry.
+- **Stated rule plus code reading.** Algorithm switches disguised as setting
+  tests (width against an unrelated constant; observation fields that
+  identify the task), or a reference method run on some settings: "We read
+  the code of every submission against this rule", reader unnamed.
+
+What it adds:
+- The signal-free control retrain is a cheap known-bad probe for the 11-03
+  third class: a score that survives removing the signal was not learned
+  from it. It generalizes beyond RL (our inference).
+- The disguised-switch class marks where the oracle stops: the scalar and
+  every mechanical check passed, and only reading caught it.
+- No starter or do-nothing score is reported for any task, so the 10-27
+  battery's first entry is missing.
+
+For this box (our inference): where `/iterate` scores a trained artifact,
+add one pre-flight run on label-shuffled or signal-free data, and treat a
+candidate that keeps its score there as invalid whatever its held-out
+number.
+
+Limits: one instance per kind, no frequencies; re-scored submissions'
+old and new scores are not shown.

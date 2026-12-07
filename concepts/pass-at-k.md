@@ -9,6 +9,7 @@ source_papers:
   - starace2025paperbench
   - zhang2026what
   - fang2026where
+  - lyu2026fantastic
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -55,6 +56,7 @@ sources:
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/fang2026where]]"
+  - "[[literature/papers/lyu2026fantastic]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1303,3 +1305,37 @@ regenerate outputs.
 Limits: memory QA, not ML training. n = 4 reruns. Held-out gains of each
 selected version are themselves single evaluations. Qwen-family models
 in most roles.
+
+## "Above the human SOTA on 45 of 48 tasks" is any of seven models at k = 1: per model it is 12–34, five of the 45 leads are under one point, and no agent run is repeated (2026-12-07)
+
+The 11-16 section ([[literature/papers/shi2026hard]]) showed that a
+cross-model oracle over single runs is largely what chance produces when
+every item ranks the models alike. It also showed that the fair baseline is
+the best model's second attempt. [[literature/papers/lyu2026fantastic]]
+(FantasticML) puts such an oracle in its abstract. "Frontier LLMs develop
+methods that outperform the human state of the art on nearly every task"
+rests on Table 2, which is one run per model per task.
+- **Per model (our count from Table 2):** Fable 34, Opus 31, Astra 28,
+  Gemini 27, Muse 24, Qwen 13 and Kimi 12 of 48, a mean of 24.1. Four or
+  more models lead on 24 tasks, and exactly one does on 3.
+- **On the overall mean, three of seven models beat the reference:** Fable
+  34.7, Opus 31.0 and Astra 30.0, against 28.9. Gemini sits at 28.7.
+- **The margins are thin where the oracle adds a task.** The best lead is
+  under 1 point on 5 tasks (+0.2 to +0.6) and under 2 on 8. The score has a
+  noise floor f built in, but f is never stated in score units, and no
+  agent run is repeated. So we cannot tell how many of the 45 a second
+  draw would keep.
+- **The best model's second attempt is the missing comparator.** Fable
+  alone reaches 34. Whether Fable at k = 2 would match the seven-model
+  oracle is exactly the 11-16 question, and here it cannot be answered.
+
+Rule (our inference): a benchmark headline of the form "some agent beats X
+on n tasks" is a best-of-models count. Quote it next to the per-model
+counts and the number of runs behind each cell. When it is cited, mark it
+k = 1 per model with no run-to-run spread. This applies the 10-27 "k = 1
+benchmark" caution to a lead count rather than a mean.
+
+Limits: our counts treat any positive difference as a lead, as the paper
+does. They include three fallback-model cells (Protein Inverse Folding for
+both Claude models; Availability Poisoning and Protein Inverse Folding for
+GPT-6.2 Astra).
