@@ -1041,3 +1041,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-07 ingest raw/papers/surina2026waiting.pdf
 2026-12-07 ingest raw/papers/lyu2026fantastic.pdf
 2026-12-07 ingest raw/papers/tran2026economics.pdf
+2026-12-07 digest-autoingest n=6 verdict=go/high (items 1-6 of 2026-12-07-digest; 34% → 35% weekly; papers 418 → 424, 23 sections across 14 concepts; concepts held at 37; entries vs full text: 1 above (lyu), 3 at (suppa, fang, surina), 2 below (zhang2026from, tran on its Why); items 7-20 + 12 near misses left for /curate; kg_lint clean except the pre-existing hkuds-openharness dead link)
+2026-12-07 promote-moc declined (concept set unchanged since 9dd647c, 37/37 concepts mapped; the 12-07 autoingest added sections only)
