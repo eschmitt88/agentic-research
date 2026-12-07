@@ -18,6 +18,7 @@ sources:
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/suppa2026placebo]]"
+  - "[[literature/papers/surina2026waiting]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -706,14 +707,6 @@ Limits:
 - Software design review, one Opus version (unnamed), model judges.
   Single author, unreviewed; credibility 3.
 
-## Connections
-
-- [[concepts/hierarchical-delegation]]: the main place this applies, since
-  every delegation is a brief.
-- [[concepts/enforcement-boundary-placement]]: where the code/prose line falls.
-- Downstream: the `intent-briefing` project (curated literature and an
-  evidence-graded writing guide; no in-house experiments, per its ADR 0003).
-
 ## One incentive sentence ("a cycle that adopts nothing makes no progress") raised false claims on certified nulls for 7 of 9 configurations, and a noise-floor fact the reader lacked moved them by at most 13 points (2026-12-07)
 
 The 11-24 section (gunsilius2026inference) had no prompt ablation: every
@@ -755,3 +748,49 @@ Whether the current wording moves the verdict is untested.
 Limits: the goal prompt sits in both the planning and reporting calls,
 so the plans differ too. Cells are 5–32 episodes. Toy task, hidden
 patch, adversarially selected runs.
+
+## One sentence naming where the evaluation logs live took a fixed editor from ~0.13 to ~0.64 median joint score; adding the objective brought it to ~0.76, level with the self-improving system (2026-12-07)
+
+The 11-17 wang2026beneath section found that context the reader lacks beats
+generic instruction. The 12-01 wang2026humansteered section found that the
+most valuable steering messages pointed at evidence the agent could not
+see. [[literature/papers/surina2026waiting]] gives the cleanest
+single-sentence case so far, and the stake is a published research claim.
+Hyperagents' fixed-editor ablation (DGM-H w/o self-improve) is rerun from
+the public code with 5 seeds per arm. Only the starting meta-agent prompt
+changes (median best joint score after ~100 generations, read from Fig. 6):
+
+| Starting prompt | Fixed editor | Full Hyperagents |
+|---|---|---|
+| (a) original, "Modify any part of the codebase at `{repo_path}`." | ~0.13 | ~0.71 |
+| (b) (a) + "The path to previously generated agents and their evaluation results is {eval_path}." | ~0.64 | ~0.78 |
+| (c) also states the self-improvement objective and asks for exhaustive unattended work | ~0.76 | ~0.73 |
+
+In (a), the fixed editor's paper-review accuracy stays near 0 throughout.
+It was not a weak improver: it never found the feedback that already
+existed on disk. Part of what was credited to self-improvement was the
+evolving system *discovering* the log path, which one brief sentence
+supplies. This is P2 evidence: state the fact the reader can't infer.
+Here that fact is where the evidence is, not what to do with it.
+
+For this box (our inference): every brief to a subagent or scheduled
+job that is expected to learn from past runs should name the paths to
+those runs' records (NOTES.md, `_meta/log.md`, experiment `log.md` and
+`metrics.json`). "Use prior results" is not enough. The paper's own
+discussion warns that whether such a line arrives in the starting brief or
+is discovered by self-editing decides how much "improvement" gets measured
+later.
+
+Limits:
+- Five seeds and one domain pair (paper review, robotics reward design).
+  The (b) fixed-editor CI is very wide, roughly 0.4–0.8 late in the run.
+- Prompt (c) changes three things at once, so the objective's share is not
+  separated.
+
+## Connections
+
+- [[concepts/hierarchical-delegation]]: the main place this applies, since
+  every delegation is a brief.
+- [[concepts/enforcement-boundary-placement]]: where the code/prose line falls.
+- Downstream: the `intent-briefing` project (curated literature and an
+  evidence-graded writing guide; no in-house experiments, per its ADR 0003).

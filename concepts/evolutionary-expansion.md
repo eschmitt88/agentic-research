@@ -10,6 +10,7 @@ source_papers:
   - romeraparedes2024funsearch
   - qu2026coral
   - fang2026where
+  - surina2026waiting
 sources:
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -55,6 +56,7 @@ sources:
   - "[[literature/papers/dumitrescu2026simplicity]]"
   - "[[literature/papers/deng2026autoalphabench]]"
   - "[[literature/papers/fang2026where]]"
+  - "[[literature/papers/surina2026waiting]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1120,3 +1122,40 @@ against the seed experiment beside Δ costs no extra run. A late-chain
 
 Limits: memory-QA pipelines, binary outcomes (nonzero F1 or a judge), a
 154-question selection set for the arms, and 1–5 runs per arm.
+
+## A same-start swap at scale: over 15 model × benchmark runs, an evolved editor beat the initial one on shared targets by a median +0.012 (−0.047 to +0.057, 3 × 3 edits per editor), and one prompt sentence shrank Hyperagents' fixed-editor gap (2026-12-07)
+
+The 10-26 chen2026auditing section's rule: "the improver improved"
+needs a same-start swap at matched budget (4 of 26 RSI papers ran one).
+[[literature/papers/surina2026waiting]] makes it the main experiment
+(*editor advantage*). After 10–20 generations of harness self-editing on
+five models × three benchmarks, the evolved editor A_k and the initial A0
+each make 3 edits of the same 3 archive targets, same history, 6 h cap.
+- **Task reward rose in every run; editing ability barely did.**
+  Best-so-far validation reward climbed in all 15 cells. ē(A_k − A0)
+  was positive in 12: median +0.012, range −0.047 to +0.057, no test
+  (Fig. 4). A sign test over cells gives p ≈ 0.035 (our arithmetic), so
+  read "not consistently better", not "no effect".
+- **What evolved was cheaper editing.** Tokens per edit fell in 13 of
+  15 cells (Kimi-K3.1-Pro Polyglot ~53k → ~7k).
+- **The evolving-vs-frozen gap moved with the prompt.** The paper reruns
+  Hyperagents' fixed-editor ablation (5 seeds, median best joint score).
+  Original prompt: ~0.71 vs ~0.13. Plus one sentence naming the eval-log
+  path: ~0.78 vs ~0.64. Plus the objective: ~0.73 vs ~0.76 (see
+  [[concepts/intent-level-briefing]]).
+
+After the 10-20 he2026does section (DGM's gap was viability), this is the
+second published evolving-vs-frozen gap that shrinks or closes on inspection,
+here through prompt information alone. chen2026auditing's Prop. 3 said
+such a gap cannot show a better improver; these two show what it measured.
+
+For this box (our inference): an /iterate- or /elevate-style loop that
+edits its own skills should not expect to get better at proposing. Expect
+it to get cheaper per proposal. Credit improver gains only from a
+same-target swap against the current, well-briefed starting version, and
+put the effort into the starting brief first.
+
+Limits: one run and one A_k per cell, chosen by descendant reward (which
+mixes headroom back in); rewards are on the selection set (see
+[[concepts/hce-evaluation]]); wall-clock, not token, budgets; harness
+edits only.

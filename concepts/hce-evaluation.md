@@ -12,6 +12,7 @@ source_papers:
   - yu2026ground
   - suppa2026placebo
   - fang2026where
+  - surina2026waiting
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -167,6 +168,7 @@ sources:
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/fang2026where]]"
+  - "[[literature/papers/surina2026waiting]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5128,3 +5130,43 @@ produced it.
 Limits: one split (seed 2028) for the resolution analysis. The 4ρ/Δ²
 rule assumes independent flips across questions. Development and
 held-out questions share conversation histories.
+
+## Three runs of one unchanged initial agent read 2.5–8 points apart on validation, and "improves across all models" is a best-so-far max on that same selection set (2026-12-07)
+
+[[literature/papers/surina2026waiting]] splits each benchmark into train
+and validation. Editors see train trajectories and per-task scores, but
+only the *mean* validation reward per generation. That keeps per-task
+leakage out (A.5). The mean validation reward then does every other job:
+- it drives parent selection;
+- it is shown back to editors in the history;
+- it picks the evolved editor, through mean descendant reward;
+- it scores the editor swap;
+- it is the headline "held-out validation reward".
+
+No third split is scored. This is the 12-01 he2026recursive pattern again
+("the headline climb was read on the selection set").
+
+Fig. 3 sizes the noise, though the paper doesn't use it this way (our
+reading). The GLM, Sonnet and Opus runs share an identical A0 (same
+harness, same GLM-5.3-Flash task agent), yet generation 0 differs:
+
+| Benchmark | Generation-0 r(A0), three runs |
+|---|---|
+| Terminal-Bench (45 tasks) | ~0.555, ~0.60, ~0.62 |
+| ARC-AGI-3 | ~0.595, ~0.64, ~0.675 |
+| Polyglot | ~0.555–0.58 |
+
+Each best-so-far curve is a max over ~20–40 such draws, and some climbs
+are smaller than the spread (GLM Polyglot ~0.57 → ~0.59). The bias runs
+two ways: the task-reward climb is inflated by selection
+([[literature/papers/hu2026winners]]), while the editor-swap null is
+conservative, since A_k was picked for high validation-side descendant
+reward (our inference).
+
+Rule (our inference), extending the 10-27 repeated-baseline rule: when
+several runs start from the same agent, report the spread of their initial
+evaluations as the noise floor. It costs nothing. Then quote gains on a
+split that selection never read.
+
+Limits: values read from figures (no tables); three A0 draws per
+benchmark give a rough floor, not an SE.

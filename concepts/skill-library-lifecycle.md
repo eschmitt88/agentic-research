@@ -10,6 +10,7 @@ source_papers:
   - yi2026selfregressiontest
   - zhang2026from
   - fang2026where
+  - surina2026waiting
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -81,6 +82,7 @@ sources:
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/zhang2026from]]"
   - "[[literature/papers/fang2026where]]"
+  - "[[literature/papers/surina2026waiting]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2113,3 +2115,43 @@ that here.
 Limits: the shared-component cause is correlational (context change also
 tracks edit size), and the category gate re-composed recorded answers
 rather than running. Memory-QA pipelines with Qwen models.
+
+## Ten to twenty generations of self-written editor tooling (reviewers, log triage, regression screens) cut tokens per edit in 13 of 15 runs but did not reliably raise edit quality: the library codified what the model already does (2026-12-07)
+
+The 11-23 guo2026how section found that deleting skill content the model
+writes unprompted cost nothing (+0.6). [[literature/papers/surina2026waiting]]
+shows the insert side, for tools an agent writes for itself. Over 10–20
+generations of harness self-editing, evolved meta agents accumulated:
+- a separate-context code reviewer;
+- failure-prioritised log excerpts;
+- a review-diff recorder;
+- an interface self-check run at submit;
+- a regression screen that prints each failing task beside the advice
+  earlier editors injected into the task prompt (App. D).
+
+In a same-target swap the evolved editor's edits were worth a median
++0.012 over the initial editor's (12 of 15 cells positive, untested), at
+fewer tokens per edit in 13 of 15. The authors: the tooling "mostly
+codifies routines that a capable initial agent can already discover and
+perform". It changes *how*, not *which*; stronger base models changed which.
+
+Two lifecycle points follow:
+- **Admission.** A skill that saves tokens but doesn't change outcomes
+  passes a cost gate and fails a quality gate. The 11-16 section's
+  untested rule (beat "no change" on turns or tokens) would admit this
+  library; a quality-only gate would not. Price the right loop: editor
+  tokens fell while edited task agents' rose (Polyglot ~20k → 100–200k
+  per task under Claude editors, Fig. B.3).
+- **Staleness of accumulated advice.** One evolved editor built a tool
+  for the case where earlier injected instructions have become
+  misleading. The authors add that "additional harness structure can also
+  backfire if accumulated instructions mislead later edits". That is the
+  10-26 quiet-staleness finding, rediscovered by the agent itself.
+
+For this box (our inference): skills written by /iterate- or /elevate-style
+loops should be expected to pay in cost per run, not in better proposals.
+Admit them on a paired cost measurement, and don't credit them with
+quality unless a same-input comparison shows it.
+
+Limits: one run per cell, small swap n; A0 could run the evolved tools
+inside the targets it edited, which understates the library's effect.
