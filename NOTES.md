@@ -1000,3 +1000,38 @@ Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta
 - Next digest: start `submittedDate` at 202611270000 (the 11-30 method note).
 - Still open: cron long-lived token; /digest SKILL.md harvest docs; downstream worktree `git log --all`
   check; /propose's first autonomous agency-branch write.
+
+## 2026-12-07 — weekly rollup (12-01 → 12-07, autonomous + voice decisions)
+
+### Did
+- 12-04: proposals 11-22 `hce-score-coverage-count` and 11-29 `elevate-offsets-quoted-deletions` accepted
+  (by voice), applied verbatim to claude-system@25b5cc2 (smoke 39/39). /discover `kg-construction-gaps` (20);
+  scope widened to agent-built knowledge structures; seeded `write-time-structure-commitment` (rec 1) into
+  `mocs/knowledge-organization-for-research-agents`. Concepts 36 → 37.
+- 12-05: /curate closed the kg file → `_done/` (`feb15bb`): 4 seeds + 13 items + EDC lead ingested, 6 declined.
+  Papers 400 → 418, 28 sections / 11 concepts.
+- 12-06: /elevate proposals=0, considered=9; control `hce-retrieval-boundary` passed.
+- 12-07: /digest 20 candidates (arXiv API, 3,655 records); autoingest items 1–6 at go/high, papers 418 → 424,
+  23 sections / 14 concepts. /promote-moc declined 12-05 and 12-07 (37/37 mapped).
+
+### Findings
+- Entries still overstate: kg sweep 6 weaker / 5 match / 2 stronger / 1 mixed (14 read); 12-07 batch 1 above /
+  3 at / 2 below. ZenDB saves 30×, not 30% (arXiv metadata error copied into the entry).
+- kg-construction-gaps' three questions stay open; the one matched-corpus graph-vs-flat study shows the gap
+  vanishing, so corpus, not structure, likely drove the 20–30-point multi-hop wins.
+- Fail-closed verdict gap confirmed and still unfixed: `agency_cli.py` has no handler around `verdict()`, and
+  /digest step 5 ("On hold, stop. Otherwise …") reads a failed call as permission.
+- `fang2026where` reruns unchanged systems: a real source for the single-run-margin caution. `zhang2026from`
+  can't test "rules that must hold go in code" (both arms are prose).
+- 12 reader-suggested concepts held for a second source (7 kg, 5 digest); nearest: `document-native-segmentation`,
+  `navigable-plain-text-index`. 12-04 auto-push failed on DNS during a restart; pushed by hand (`ef431cc`).
+
+### Next
+- **Cron token, urgent:** `_meta/elevate.log` warns the CLI sign-in expires 12-05→12-08; `~/.claude/.env` still
+  has no `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`).
+- Fail-closed verdict: ~4-line catch in `agency_cli.py` emitting `hold` + /digest step-5 wording (bug fix, not proposal).
+- Curate items 7–20 + 12 near misses in `raw/_candidates/2026-12-07-digest.md`. Next digest starts at 202612040000.
+- Decide kg-construction-gaps recs 2–3 (harvest side-pass, cs.DB; held), and whether >10 MB PDFs move to DVC
+  (12 tracked under `raw/`, `lyu2026fantastic` the latest). Next /elevate control: `budget-ceiling-reserve`.
+- Still open: /digest SKILL.md harvest docs; downstream worktree `git log --all` check; /propose's first
+  autonomous agency-branch write.
