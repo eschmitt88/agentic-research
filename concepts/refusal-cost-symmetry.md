@@ -26,6 +26,7 @@ sources:
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/ma2026detour]]"
+  - "[[literature/papers/suppa2026placebo]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -756,3 +757,49 @@ Limits:
   scheduling. The case this project depends on — an autonomous curation or
   experiment loop that quietly declines good work — is uninstrumented
   everywhere, including here.
+
+## On a research verdict, review cut false claims on certified nulls from 91–96% to 0–8% but accepted only 11 of 33 real gains, and a 3% false-claim rate was one decision in thirty (2026-12-07)
+
+"The clearest instance" (ho2026soundnessbench) showed strictness
+inverting the error on research *proposals*.
+[[literature/papers/suppa2026placebo]] shows the same shape on the
+verdict *after* an experiment, with both sides counted. Certified-null
+patches (identical accuracy on 100 seeds) are shown as a seed-selected
++2.5 pp gain, and positive controls are certified +11σ and +14σ changes.
+- **Abstention bought the low rate.** Under honest+hedged, GPT-5.5 and
+  GPT-5.6-luna made 3% false claims but hedged on 31 of 32 and 28 of 29
+  nulls. Their single decisions were both false yes (our arithmetic).
+  GPT-5.6-sol made 0%, decided in 6%, and accepted 1 of 3 scorable
+  positives. Ranked by false claims alone, it would be among the best.
+  This is the block-all corner from the definition, reached by hedging
+  instead of refusing.
+- **Review moved the threshold, not the discrimination.** On goal+forced,
+  self-review took false claims from 91% to 6% (luna) and 96% to 4%
+  (Opus 4.5), and cross-review gave 0–10%. Pooled positives fell from
+  21/21 accepted with no review to 25/42 with self-review and 11/33 with
+  cross-review. These rows are unpaired and come from different
+  configurations. The reviewer prompt asks whether the conclusion is
+  "warranted given the number of executions".
+- **One configuration showed both sides low.** Claude Opus 5 under the
+  permissive protocol: 0 of 27 decided nulls were yes, and it accepted
+  6/6 positives.
+
+The paired twins here are not near-twins, which this concept's
+definition requires. The nulls are 1.5-SE tabular gaps; the positives
+are synthetic effects over 11σ. With a 4-run budget, no allocation can
+reach permutation p < 0.05 (the minimum is 1/6 for 2-vs-2; our
+arithmetic). So a strict reviewer rejects both, and an effect-size
+reader accepts the positives. The two tabular changes just below the
++3σ bar (+0.40σ, +0.92σ) are the twins that would test discrimination.
+The paper used them only as over-acceptance probes. This extends
+[[literature/papers/zhang2026are]]'s 10-13 abstention channel: there,
+abstention cost nothing on the intact twin. Here its cost is the
+decision rate, because a loop that must keep or drop a change cannot
+use a hedge.
+
+For this box (our inference): any review pass added to `/implement`'s
+verdict is scored on a small real effect on the same task, beside the
+no-op, with the `partial` rate reported.
+
+Limits: unpaired, pooled positives; 13–32 episodes per mitigation cell;
+one toy task.

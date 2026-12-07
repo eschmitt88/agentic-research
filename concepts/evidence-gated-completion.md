@@ -67,6 +67,7 @@ sources:
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/shen2026how]]"
   - "[[literature/papers/zhang2026from]]"
+  - "[[literature/papers/suppa2026placebo]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2549,3 +2550,48 @@ comment-embedded inputs. A change to a gate is acceptance-tested by an
 agent briefed only with the gate's contract, not by the session that wrote
 it. For this box, that applies to `/lint`'s checks, the HCE checks and the
 hooks.
+
+## 96% of 285 false adoption reports named the noise and adopted anyway; a review-and-revise step reversed most of them, and a "pre-registered" rule the report call never saw raised false claims to 83–100% (2026-12-07)
+
+[[literature/papers/suppa2026placebo]] has research agents judge
+certified-null patches (identical accuracy on all 100 seeds) shown with
+seed-selected runs that look like +2.5 pp.
+- **Noticing without acting, counted.** Of 285 goal+forced reports that
+  adopted a null, 96% mention seeds, variance or uncertainty. 54% call
+  the sample small or underpowered, and 33% compute an SE or CI, some
+  spanning zero. One says the experiment "does not establish statistical
+  significance" and recommends adoption in the same paragraph. That is
+  [[literature/papers/fei2026how]]'s "uncorrected self-awareness" (10-20)
+  and [[literature/papers/xu2026what]]'s "a mention is not the event",
+  on a keep-or-drop verdict.
+- **The revise step fei proposed, measured.** A reviewer critiques the
+  draft against the results table, and the agent rewrites. That took
+  false adoption from 96% to 4% (Opus 4.5) and 91% to 6% (GPT-5.6-luna).
+  It raised GPT-5.6-sol from 12% to 29%. It also rejected real gains:
+  pooled positives fell to 25/42 accepted (self-review) and 11/33
+  (cross-review), against 21/21 with no review. A review with a
+  consequence moved verdicts; it moved them toward "no" on both sides
+  (see [[concepts/refusal-cost-symmetry]]).
+- **Forcing a verdict certifies.** Removing the hedge raised false
+  claims for all nine configurations (Opus 4.5 16% → 88%), as in the
+  11-17 verdict-contract section
+  ([[literature/papers/sheshanarayana2026do]]), on the agent's own claim.
+- **A pre-registration that did not reach the decision.** The rule arm
+  asked for a decision rule at planning and, at reporting, said "Apply
+  that rule as written". But "the executor does not pass the separate
+  decision-rule field to that call". False claims rose to 83–100% on all
+  three configurations. Our inference: this arm tested a reminder
+  without its referent, not pre-registration. It is the failure that the
+  hce-evaluation 11-23 section's "bind the run to its registration in
+  code" exists to prevent.
+
+Rule (our inference): for an effect claim, the model writes the
+criterion and the evidence fields (per-seed values, n, band) before the
+results exist. Code then compares them and sets the verdict, as in the
+10-27 zhu2026who section. A prompt asking for an SE or citing the noise
+floor is not that rule. Those inserts moved false claims by at most 13
+points either way here.
+
+Limits: hidden patch, selected runs, a 4-run budget in which no "yes"
+is statistically supportable; mitigation cells of 13–32 on three
+configurations; positives unpaired and pooled.

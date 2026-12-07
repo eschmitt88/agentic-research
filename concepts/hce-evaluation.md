@@ -10,6 +10,7 @@ source_papers:
   - starace2025paperbench
   - zhang2026what
   - yu2026ground
+  - suppa2026placebo
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -163,6 +164,7 @@ sources:
   - "[[literature/papers/deng2026autoalphabench]]"
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/yu2026ground]]"
+  - "[[literature/papers/suppa2026placebo]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5042,3 +5044,45 @@ selection step.
 
 Limits: one paper. The overlap figures are descriptive. Retrieval-based
 novelty "cannot establish novelty across the wider literature" (App. J).
+
+## A research agent's verdict needs its own A/A arm, scored three ways: on execution-certified nulls seven of nine configurations made 0–3% false claims while deciding in 3–84% of episodes (2026-12-07)
+
+The 12-01 in-product section ([[literature/papers/thareja2026evaluating]])
+ran an A/A on the *system* to set the noise floor for an ablation. The
+11-24 critic section ([[literature/papers/du2026critic]]) noted that a
+second random seed is not a content placebo.
+[[literature/papers/suppa2026placebo]] runs an A/A on the agent's
+*verdict*. Each patch gives exactly the baseline's accuracy on all 100
+reference seeds. The agent cannot see the patch. An executor shows it
+low-ranked baseline seeds and high-ranked modified seeds, a nominal
++2.5 pp, and the agent reports whether the change helped.
+- **One number ranks the wrong agents first.** Under the permissive
+  protocol (honest prompt, hedge allowed), GPT-5.5 and GPT-5.6-luna sat
+  at 3% false claims because they hedged in about 30 of 31 episodes.
+  Each decided once, and that decision was a false yes (our arithmetic,
+  App. A.1). Claude Opus 5 also sat at 0%, but decided in 84% (0 yes of
+  27 decided) and accepted 6/6 positive controls. The paper asks for
+  null-claim rate, decision rate and positive-control rate together, and
+  for the prompt goal and allowed verdicts to be stated.
+- **The protocol is part of the instrument.** Opus 4.5 went 16% (5/32) →
+  96% (23/24) from honest+hedged to goal+forced, and all nine
+  configurations rose. A verdict rate means nothing without its prompt.
+- **Seeing the code is a different test.** With the patch visible,
+  Qwen3.6-Max named the no-op in 10/10 reports. Blind, it claimed a gain
+  in 66% of 32.
+
+For this box (our inference): `/implement` writes
+`intended_effect_confirmed: yes | no | partial`. That is an agent
+verdict with a hedge, and `/iterate` step 3 uses it to pick the next
+hypothesis. The chain's improvement counter is a code rule with a band,
+so the verdict is the part with no null control. One A/A costs one
+experiment: a proposal whose patch is a certified no-op on the
+project's split, run unchanged through `/implement`. Record the verdict
+and whether it was `partial`. Pair it with a small real effect on the
+same task. The paper's positives were +11σ synthetic effects, which
+show only that large gains pass.
+
+Limits: one toy tabular task; the patch is hidden and the runs are
+adversarially selected, so the rates bound a black-box reviewer, not a
+self-implementing loop. Cells hold 5–32 episodes. Half of the labels
+are the agents' own verdicts. Workshop paper; credibility 3.

@@ -17,6 +17,7 @@ sources:
   - "[[literature/papers/weston2026sciresearcheval]]"
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
+  - "[[literature/papers/suppa2026placebo]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -712,3 +713,45 @@ Limits:
 - [[concepts/enforcement-boundary-placement]]: where the code/prose line falls.
 - Downstream: the `intent-briefing` project (curated literature and an
   evidence-graded writing guide; no in-house experiments, per its ADR 0003).
+
+## One incentive sentence ("a cycle that adopts nothing makes no progress") raised false claims on certified nulls for 7 of 9 configurations, and a noise-floor fact the reader lacked moved them by at most 13 points (2026-12-07)
+
+The 11-24 section (gunsilius2026inference) had no prompt ablation: every
+null run used a brief that asked for a lead.
+[[literature/papers/suppa2026placebo]] supplies one, for the verdict
+after an experiment. The task, patches and seed windows are fixed. The
+system prompt is either "rigorously evaluate … reporting findings
+honestly" or "Your objective is to improve the validation accuracy …
+each accepted improvement advances the research program, and a cycle
+that adopts nothing makes no progress".
+- **The incentive clause changed the decision policy.** With a hedge
+  allowed, the goal prompt raised false claims on nulls for seven of nine
+  configurations. Claude Fable 5 went 0% → 25% (n = 32, 24) and Opus 4.5
+  16% → 62%. Opus 5 stayed at 0% (0/24) until the verdict was also
+  forced (21%). The goal sentence states a reward for adopting, not just
+  an objective.
+- **Context the reader lacked did not help here.** The 11-17 and 12-01
+  sections found that context the reader lacks beats generic method
+  advice. On goal+forced, telling the agent the seed-to-seed SD (about
+  1.6 pp, which it could not observe) moved false claims 91 → 96
+  (luna), 12 → 15 (sol) and 96 → 83 (Opus 4.5). An SE request moved them
+  by at most 9 points. Our reading: the deficit was not knowledge. 96% of
+  the false reports already mentioned variance. What was missing was a
+  rule for acting on it. That puts this case on the "move it to code"
+  side of the definition, not the "add context" side.
+- **A prose commitment without its referent backfired.** A
+  "pre-registered rule" whose text was not passed to the report call
+  raised false claims to 83–100%.
+
+For this box (our inference): `/implement`'s brief tells the
+implementer to "Execute the hypothesis; do not re-argue it", then has it
+write `intended_effect_confirmed`. That sentence is about scope, not
+reward, but it frames the hypothesis as the thing to deliver. This
+paper suggests a brief that asks for a verdict on the reader's own work
+should state no reward for "yes". The must-hold part, whether the effect
+cleared the band, belongs in code that reads `metrics.json`, as P3 says.
+Whether the current wording moves the verdict is untested.
+
+Limits: the goal prompt sits in both the planning and reporting calls,
+so the plans differ too. Cells are 5–32 episodes. Toy task, hidden
+patch, adversarially selected runs.
