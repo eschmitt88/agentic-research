@@ -35,6 +35,7 @@ sources:
   - "[[literature/papers/houlamy2026who]]"
   - "[[literature/papers/chakraborty2026stunbench]]"
   - "[[literature/papers/lyu2026fantastic]]"
+  - "[[literature/papers/bacon2026evidencetree]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -820,6 +821,52 @@ runs candidate code (11-24 rule).
 
 Limits: isolation is described, not attacked under measurement; no count
 of red-team attempts or hacked runs.
+
+## The feedback channel narrowed to log E and a status, with held-out outcomes behind a provider the agent cannot call; the guarantee assumes the separation and no audit attacks it (2026-12-08)
+
+The 10-13 and 10-26 sections found that a narrowed score channel holds
+only if the candidate's runtime and the raw files are also out of reach
+([[literature/papers/farahbakhsh2026agentdiscover]],
+[[literature/papers/yao2026explicit]]).
+[[literature/papers/bacon2026evidencetree]] draws the boundary in the
+agent's tool list:
+- **What crosses.** The LLM's MCP tools submit, activate and collect a
+  typed claim and replay the ledger. Collect returns log E and a status,
+  "nothing else". Provider credentials and outcome methods are not in the
+  tool list. The client cannot create providers, submit observations or
+  supply e-values. In the LLMServingSim episodes the agent saw the
+  observation count, cumulative log E, threshold and status, and not the
+  simulator source, provider state or hidden schedules.
+- **The order is part of the boundary.** The compiler fixes the test from
+  the claim and the provider's declarations, and the ledger fixes the
+  error level, before the provider opens the resource. In 36 CausalGame
+  sessions all 36 claims were fixed before release and replayed exactly.
+- **The feedback from a closed claim may steer search, not its own
+  data.** In LLMServingSim the agent had to close claim A and use its
+  protected state to choose later experiments, but claim B's resource was
+  fixed and disjoint before any of its outcomes were collected.
+
+The paper is explicit that the statistics assume the firewall. Validity
+needs the provider's outcomes to satisfy the null conditional on
+everything the investigator has seen, and "these operations record
+obligations but do not make them true". This is the 10-26 point (the
+bound and the file boundary are one mechanism), stated by the authors
+and assigned to the provider and deployer. The integration audits test
+only the success path. Malformed requests, compiler rejection, process
+isolation and leakage through unrecorded channels are named as untested.
+In the Concrete trace the provider ran on the investigator's machine,
+and the investigator was Codex CLI with its own tools.
+
+For this box (our inference): a tool list is a firewall only for the
+channels it lists. An agent with Bash or Read beside the MCP tools can
+read the held-out files directly unless they sit where those tools
+cannot reach, which is the "probe the wall" rule in
+[[concepts/hce-evaluation]]. The useful import is the shape: the agent
+fixes the claim through a typed call, and code that the agent cannot
+call releases and scores the held-out data.
+
+Limits: separation specified, not attacked; one provider per audit, all
+built by the authors; workshop paper; credibility 3.
 
 ## Connections
 

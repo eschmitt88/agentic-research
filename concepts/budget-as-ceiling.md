@@ -10,6 +10,7 @@ source_papers:
   - khan2026token
   - pakhomov2026computewise
   - tran2026economics
+  - bacon2026evidencetree
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -94,6 +95,7 @@ sources:
   - "[[literature/papers/wang2026humansteered]]"
   - "[[literature/papers/zhou2026ree]]"
   - "[[literature/papers/tran2026economics]]"
+  - "[[literature/papers/bacon2026evidencetree]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2792,3 +2794,53 @@ matches the 12-01 campaign section's cost per +0.01 rising sixfold.
 
 Limits: one model (Sonnet) and 3 tasks per test, list prices, selection
 scores.
+
+## Certifying every promotion of a live search: no false promotion in 150 episodes against 27.3% for a z-test at every look, at 3.4 accuracy points and power 0.12 for 1–2 point gains, while the explorer moved the end point more than any rule (2026-12-08)
+
+The 09-28 paragraph on [[literature/papers/qu2026propose]] estimated
+that an anytime-valid keep rule needs fresh runs after each decision,
+about 6 for a 1σ gain and 24 for 0.5σ, and so certifies nothing at
+`/iterate`'s sample sizes. The 11-16 section found that a per-round
+e-test kept false keeps low and that power came from a loss margin
+([[literature/papers/gao2026trustworthy]]).
+[[literature/papers/bacon2026evidencetree]] measures the price in a live
+search where every observation is two fresh training runs. Best-first
+search on an 840-point Iris MLP grid, 4,800 training runs per episode,
+150 episodes per arm, truth from a 500-seed oracle:
+
+| Promotion rule | episodes with a false promotion | median obs per promotion | final true acc. |
+|---|---|---|---|
+| Pilot mean only (a bare `>`) | 98.7% | 0 | 92.9 |
+| z-test pooled with the selecting pilot | 58.0% | 1 | 93.4 |
+| z-test at every look | 27.3% | 8 | 93.3 |
+| EvidenceTree, three certified arms | 0.0% (99% UB 4.2) | 38–50 | 89.9–90.5 |
+| Successive halving, reports winner | 7.3% | 0 | 96.5 |
+| Successive halving, certified | 0.0% | 12 | 96.3 |
+
+- **The cost is power on small gains.** Certified local search ended 3.4
+  points below the z-test arm (paired 99% interval 0.5 to 6.3). For a
+  1–2 point gain it needed a median 214 observations (428 training runs)
+  and had power 0.12, against 0.71. It stalled at one-step optima. That
+  is the 09-28 prediction (certification is slow for gains small
+  against run-to-run noise), measured on a real search.
+- **False promotions cost less than certification did.** The bare `>`
+  falsely promoted in 98.7% of episodes, and 13.5% of its promotions
+  lowered true accuracy, yet it ended 3.0 points above the certified
+  arm. The explorer mattered more than any rule: successive halving
+  reached 96.3–96.5 with or without certification.
+- **Counting the selecting draws as evidence doubled the z-test's
+  failures** (27.3% → 58.0%). The 09-28 rule that the run that made a
+  candidate look best is inadmissible evidence for it now has a count.
+
+For this box (our inference): when a chain's product is its final
+configuration, certifying each keep spends power that the end point
+needs. Keep a cheap rule inside the chain and certify the claim at the
+end, on data the chain never selected on. That is
+[[concepts/hce-evaluation]]'s certify-after-search, and it agrees with
+the 09-28 point that a halt is not an inference. Per-step certification
+pays only where each keep is itself reported as a result.
+
+Limits: a toy task (Iris, one hidden layer) with a myopic explorer and
+uniform random starts, so half the supported gaps are ≥ 5 points; zero
+false promotions is "not a sharp test of α" (the authors); workshop
+paper; credibility 3.

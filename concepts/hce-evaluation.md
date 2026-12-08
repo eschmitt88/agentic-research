@@ -15,6 +15,7 @@ source_papers:
   - surina2026waiting
   - lyu2026fantastic
   - nguyen2026paperanchor
+  - bacon2026evidencetree
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -173,6 +174,7 @@ sources:
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
+  - "[[literature/papers/bacon2026evidencetree]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5266,3 +5268,68 @@ Limits: one model family; percentile scale only; prose numbers only,
 shifted 2–4 points or ~6%; 42 of 300 targets lacked the planned table
 occurrence; reviewers not prompted to act on errors they find.
 Preprint; credibility 3.
+
+## Dropping an inconclusive confirmation and retrying on fresh data raised false support from 1.70% to 6.60% at three retries and 53.98% at the budget; keeping it in the e-value product held 2.28–3.48% (2026-12-08)
+
+The 09-28 section split the import from
+[[literature/papers/qu2026propose]]: one look plus multiplicity for a
+static holdout, anytime-valid e-values only for data that arrive after
+the candidate is fixed. The 11-16 section added an asserted reuse price
+([[literature/papers/gao2026trustworthy]]).
+[[literature/papers/bacon2026evidencetree]] builds the fresh-data branch
+as a harness and measures one way it fails. An LLM submits a typed claim
+through MCP. A compiler fixes the test and a ledger fixes its error
+level, and only then does a host-side provider release held-out outcomes.
+A replication on a fresh resource keeps the claim's index, level and
+accumulated log E.
+
+- **The retention ablation.** A scripted investigator searches an
+  eight-way tree in which every confirmation draw is a fair ±1, so every
+  claim is null (5,000 seeds, α = 0.05, adaptive e-LOND). The arms differ
+  only in what follows a verification that reaches its cap inconclusive:
+
+  | After an inconclusive result | 0 retries | 1 | 2 | 3 | to budget |
+  |---|---|---|---|---|---|
+  | Discard, restart from E = 1, fresh stream | 1.70 | 3.46 | 5.02 | 6.60 | **53.98** |
+  | Retain, continue the product, same stream | 1.70 | 2.80 | 3.30 | 3.48 | 2.28 |
+
+  "To budget" gives the first inconclusive claim up to 64 attempts.
+- **Fresh data did not save the discard arm.** Each retry opens a new
+  independent stream, so nothing spent is re-read. Restarting from E = 1
+  turns k retries into k + 1 tests at the same level; the product keeps
+  them one test. The file drawer is enough on its own.
+- **The order held on the success path.** In 36 CausalGame sessions every
+  claim was fixed before release and replayed exactly. In the UCI
+  Concrete trace the claim was supported only by the two shards together
+  (log E 1.670 + 1.144 = 2.814 against a bar of 2.800). Dropping the
+  first shard would have left it unsupported.
+
+What this changes here:
+- **The price of the "first number disappointed" clause, in its weaker
+  form.** `evaluation.md` §1 forbids re-running the final pass because
+  the first result disappointed. The ablation does not re-read anything,
+  and false support still reached α at two retries (5.02%) and passed it
+  at three (6.60%). Re-reading
+  the same `test/` split is the stronger violation and is not measured
+  here.
+- **A renewable holdout allows the retry, a static one does not.**
+  EvidenceTree's guarantee permits a replication launched because the
+  first was inconclusive, provided it runs on a fresh resource and the
+  product is kept. A task with a renewable holdout (fresh seeds, a
+  simulator, a new lab batch) could adopt that rule: retry allowed,
+  reset forbidden. A static `test/` split has no fresh resource, so the
+  09-28 conclusion stands and the one-look rule holds.
+- **"Say so" can be code (our inference).** §2 says that when a task has
+  had several final passes across chains, the report must say so. That
+  is a prose rule. The ledger is its code form: an append-only per-task
+  record of every final pass (evaluator hash, score, date) that the
+  reporting step reads and cannot omit. Experiments live downstream, so
+  this is a claude-system proposal.
+
+Limits:
+- The ablation runs the e-process code in-process. It bypasses the MCP
+  interface, the compiler and the provider boundary (App. F), and the
+  investigator is a script, not an LLM.
+- Validity rests on the provider's conditional-null assumption, which the
+  harness records and does not check.
+- NeurIPS workshop paper, author-run audits; credibility 3.
