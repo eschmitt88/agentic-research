@@ -11,6 +11,7 @@ source_papers:
   - zhang2026from
   - fang2026where
   - surina2026waiting
+  - chettupalli2026certifying
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -83,6 +84,7 @@ sources:
   - "[[literature/papers/zhang2026from]]"
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
+  - "[[literature/papers/chettupalli2026certifying]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2155,3 +2157,83 @@ quality unless a same-input comparison shows it.
 
 Limits: one run per cell, small swap n; A0 could run the evolved tools
 inside the targets it edited, which understates the library's effect.
+
+## A valid with-and-without admission costs tens to hundreds of paired variants per skill, a same-activity placebo can pass it honestly, and a refusal is not a harm verdict (2026-12-08)
+
+The admission sections above ask for a prospective paired run of S
+against S ∪ {candidate} ([[literature/papers/shang2026hypothesis]]),
+repeated and on tasks the skill was not written from, with a neutral text
+of similar length as the control for a generic gain (11-23,
+[[literature/papers/zeng2026resolution]], mitra2026agent).
+[[literature/papers/chettupalli2026certifying]] builds that gate for a
+registry and prices it. A skill is examined on fresh variants from a
+generator whose seed is committed before a public beacon value exists.
+The arms run concurrently, a betting test with a futility margin decides,
+e-LOND sets each exam's level, and alpha is spent over a skill's
+resubmissions.
+- **What the gate costs.** On SkillsBench's released outcomes, the
+  median helpful curated skill needs about 56 paired variants at a
+  per-exam α and 135 under library-wide control (bootstrap 31–75,
+  62–178). The benchmark gives 18 units, and those are harness-model
+  configurations, not variants. With them a one-off BH analysis
+  certifies 21 of 87 skills, which replicate on held-out halves, but
+  e-LOND over skills in arrival order certifies 2.4 on average. On
+  SWE-Skills-Bench (10 units per cell) no betting test admits anything,
+  since admission needs about 7 straight wins. In simulation at a 10-pt
+  lift and 80% power the gate needs 148 variants, against 137 for a
+  fixed-n test. A useless skill uses 227 before it is refused.
+- **What passed and what did not.** The live exams were mostly single
+  API calls with the skill as prompt text, on task families the authors
+  built. The authors' helpful skills were admitted in 28–52 variants on
+  Haiku 5.5 and Nemotron 3.5 Super VL, and three published skills
+  (APA 7, AP style, Sentry commit messages) in 11–72, graded on rules
+  those skills state. Placebos, a skill carrying answers for 300
+  public seeds, and wrong-instruction skills were refused. On DeepMind's
+  mathematics generator, which the authors did not build, all three
+  published math skills lowered the pass rate (−2.9 to −19.6 pts) and
+  were refused. The one OpenHands run, on SkillsBench, had 29 of 87
+  tasks scorable and admitted nothing.
+- **A matched-length placebo from the same activity helped.** Generic
+  newsroom advice, with none of the graded AP rules, was admitted on
+  both models (Haiku 9/1, Nemotron 8/0 at the decision). With it Haiku
+  wrote "over" for "more than" in 12 of 31 briefs, against 0 without.
+  The gate certifies that a text raises the pass rate, not why. The
+  paper's correction to the neutral-text control: a control that cannot
+  help comes from an unrelated activity. A same-activity placebo instead
+  tests whether the specific rules add anything to general advice.
+- **Refusal is not a verdict in either direction.** A wrong-convention
+  skill lowered the pass rate in 12 of 12 discordant variants and was
+  refused with an upper bound on its lift still at +0.166, so it was not
+  certified harmful. A skill written to be wrong helped Nemotron by
+  +5.7 pts over 600 variants, because it cut token-limit hits from 35%
+  to 1%. It ran to the cap unadmitted, and replays put its median
+  admission at about 1,205 variants.
+
+This supports the 11-30 point ([[literature/papers/zhang2026what]]) from
+the other side. At three trials a loss is detectable only above about
+24 pp, and at 18 configurations a gain survives sequential, multiple
+testing for about 2 skills in 87. In both directions, per-skill evidence
+from a fixed benchmark is too thin for a per-skill decision that has to
+hold up under monitoring and many candidates. It is not too thin for a
+one-off fixed-sample analysis.
+
+Rule (our inference):
+- Label a skill change judged on a handful of sessions or tasks
+  "uncertified", not "helps". The certified version needs a generator,
+  concurrent arms and tens of variants for a large lift, hundreds for
+  a 10-pt one.
+- Control for a generic gain with a matched-length text from an
+  unrelated activity. Report a same-activity placebo separately, as the
+  "is it the rules?" test.
+- Keep "refused" separate from "harmful" in any skill ledger. Harm needs
+  its own test and its own error budget.
+
+Limits:
+- Admissions come only from author-built single-call families; the one
+  external family produced only refusals.
+- Error rates and costs come from simulation with nuisance parameters
+  that have no published values.
+- SkillsBench costs assume configurations behave like variants, which
+  the paper cannot test.
+- Two models. Two-author preprint with released ledger, transcripts and
+  verifier; credibility 3.

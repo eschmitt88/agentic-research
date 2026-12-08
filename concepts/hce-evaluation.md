@@ -18,6 +18,7 @@ source_papers:
   - bacon2026evidencetree
   - bhatti2026same
   - ronan2026where
+  - chettupalli2026certifying
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -179,6 +180,7 @@ sources:
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/bhatti2026same]]"
   - "[[literature/papers/ronan2026where]]"
+  - "[[literature/papers/chettupalli2026certifying]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5444,3 +5446,54 @@ for `evaluation.md` §4; route to /elevate.
 Limits: one scorer bug, shown on a 0.3-point difference at n = 270; the
 paper does not measure how often it moves published comparisons.
 Single-author preprint; credibility 3.
+
+## A useless skill resubmitted 20 times passed a per-exam gate 42.4% of the time and 2.4% under lineage alpha-spending; every commitment counts, finished or not (2026-12-08)
+
+The section above ([[literature/papers/bacon2026evidencetree]], same date)
+measured one route to a false pass: dropping an inconclusive confirmation
+and retrying on fresh data. qu2026propose (09-28) named near-copy
+resubmission as a threat. [[literature/papers/chettupalli2026certifying]]
+prices that threat in a skill registry and bounds it with an error
+budget over a skill's lineage of versions.
+- **Fresh data per attempt does not help.** Each exam draws new hidden
+  variants, so nothing is re-read. A useless skill sent to a valid
+  per-exam betting gate was still admitted within 5 attempts 12.7% of
+  the time and within 20 attempts 42.4% (98.1% under a re-checked
+  interval). Running attempt k at min(α_t, α·γ_k), with Σγ_k ≤ 1, held
+  it at 2.4%. bacon2026evidencetree found the same thing on its
+  retry path: fresh streams with a reset level inflate false support,
+  and keeping the product holds it.
+- **Abandoning counts.** Every commitment uses up an e-LOND index and a
+  lineage attempt whether or not its exam finishes, and commitments stay
+  visible in the log. So an author cannot abort a bad exam and restart
+  at the same level. This is the file-drawer rule written as
+  bookkeeping.
+- **Cheap when FDR control already binds.** Past about 50 exams in a
+  registry with online FDR control, the e-LOND level is the stricter one
+  in all but 0.52% of exams, and the choice of lineage schedule moves a
+  helpful exam's cost by under 0.5% (simulation). The paper's entropy price (Theorem 7) binds in a new
+  registry or where each lineage is budgeted on its own.
+- **One tempting composition fails.** "Stop each exam at 1/α, then run
+  e-BH over the window" admits nothing (Table 3, power 0), because every
+  stopped e-value sits just above 1/α.
+
+For this concept's split (one look for a static holdout, e-values only
+for data that arrive after the candidate is fixed), the paper supplies
+the renewable side in its cleanest form. Each exam's items come from a
+generator seeded with a committed secret mixed with a beacon value that
+did not exist at commit time. The holdout is fresh for every exam, and
+a skill cannot carry its answers: a planted table for 300 public seeds
+gave 12 passes with the skill and 12 without. A static `test/` split has
+neither property, so the one-look rule still holds there.
+
+Rule (our inference): if a loop may resubmit a candidate (a retried
+patch, a re-proposed rule, a re-run final pass), the attempts share one
+error budget fixed before the first attempt, and every started attempt
+counts. Linking attempts into a lineage is a policy choice; the paper
+links by author, task class and similarity.
+
+Limits: the resubmission rates are simulated. The live resubmission
+check had D = 0 throughout with Haiku, which the paper calls an
+implementation check, not evidence. A seed leaked by the proctor
+defeats commit-reveal. Preprint with released ledger and verifier;
+credibility 3.

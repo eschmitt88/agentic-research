@@ -11,6 +11,7 @@ source_papers:
   - fang2026where
   - lyu2026fantastic
   - ronan2026where
+  - chettupalli2026certifying
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -59,6 +60,7 @@ sources:
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/ronan2026where]]"
+  - "[[literature/papers/chettupalli2026certifying]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1405,3 +1407,45 @@ engine, Blackwell only; RTX 5080 and GB10 results descriptive; one
 cold-cold pair per device; intervals are item-sampling error conditional
 on the runs. No downstream reversal shown. Single-author preprint with a
 public pre-registration; credibility 3.
+
+## A stored comparator broke every gate in simulation (65–99% false admission, the anytime-valid ones included), and the estimate at an early stop overstated a 5-pt lift by 67% (2026-12-08)
+
+The 11-24 section ([[literature/papers/wang2026harness]]) set the rule
+that a level from an earlier collection is not a baseline, after the same
+temperature-0 configuration moved 0.23 between collections.
+[[literature/papers/chettupalli2026certifying]] tests that rule in a
+skill-admission simulation and adds what an early stop does to the
+number reported.
+- **The stale-baseline cell.** The comparator arm comes from a stored
+  run, the provider's model has since improved by 0.5 logit (about
+  +8 pts of pass rate under the default model; our arithmetic), and the
+  skill does nothing. False admission: fixed-n t 65.4%, discordant SPRT
+  69.7%, mSPRT 75.6%, grid betting 66.3%, re-checked t 98.7%. Under
+  concurrent arms the valid gates stay at or below 5%. The paper's
+  reading: running the arms concurrently matters more than the choice of
+  test.
+- **Shared state across items breaks the paired null too** (E21, grid
+  gate, 2.9% under the design). A model change that hits only one arm:
+  15.5%. Shared effects over blocks of ten items: 11.5%. 20% repeated
+  seeds: 7.4%. An exam-level lift shift of ±0.05: 22.2%. The fixed-n
+  test fails in the same cells. The design forbids memory, caching or
+  batching shared across items; ronan2026where (same date, above) shows
+  that batched serving couples requests.
+- **An early stop inflates the estimate.** Because exams stop when the
+  evidence is strong, the estimate at admission overstated a true 5-pt
+  lift by 67%. The anytime-valid lower bound kept ≥ 98.1% coverage but
+  sat just above zero, so it certifies that a skill helps, not by how
+  much. To get the effect size, keep running after the decision.
+- **Re-checking is the familiar failure, now with numbers.** A t-test
+  re-run after every item admitted 20.0–34.5% of useless skills, and a
+  95% interval checked every ten items 9.7–19.9%, against a nominal 5%.
+
+Rule (our inference), extending the 11-24 rule: a delta against a stored
+number is a cross-collection comparison even at temperature 0 and even
+under a valid sequential test. Re-run the comparator in the same batch.
+When a loop stops on a good result, report the stopped estimate beside
+a bound or a continued run, not alone.
+
+Limits: simulation with one drift size, about as large as the 10-pt
+design lift, so the 65–99% figure reflects that choice. No measured
+provider drift. Skill-admission setting. Preprint; credibility 3.
