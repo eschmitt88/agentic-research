@@ -19,6 +19,7 @@ sources:
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/surina2026waiting]]"
+  - "[[literature/papers/chen2026what]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -786,6 +787,56 @@ Limits:
   The (b) fixed-editor CI is very wide, roughly 0.4–0.8 late in the run.
 - Prompt (c) changes three things at once, so the objective's share is not
   separated.
+
+## A handoff study that crossed full request against an orchestrator's brief, and structured against summary returns, found no replicable effect, but it never varied how the brief was written (2026-12-08)
+
+The candidates file filed [[literature/papers/chen2026what]] as a null
+against this page. Read against the definition above, it tests something
+narrower. An orchestrator splits a synthetic request with a joint
+constraint across parallel children and a merger. The factors are what
+the child sees (the raw request, padded with up to 16k tokens of declared
+distractors, or the orchestrator model's own brief), what it returns (a
+structured record or a summary instructed to quote each requirement
+line), and whether the merger rereads the request. Nothing varies the
+brief's style or content. Intent against procedure, stated reasons, and
+the context the author would take for granted are not manipulated, and
+the brief prompt is not printed.
+
+What it does show, on this task:
+- **A model-written brief was at least as good as the raw request at
+  the child.** Across three independently generated task sets the
+  full-minus-brief contrast went +16.0, −20.1, −2.1 (Qwen3-8B, I² 86%).
+  It was within 0.0–6.6 points for four newer models, and full-request
+  children hit length limits more often. Brief cells quoted at most a
+  quarter of the cross-branch rules verbatim and still conformed as
+  well (descriptive; the paper does not attribute losses to a stage).
+  This fits the 11-23 "deleting what the reader would write itself cost
+  nothing" more than it argues against handing over context. The raw
+  request is the system's own input plus noise, not context the author
+  held back.
+- **A stated return shape is not a followed one.** In the pilot, mergers
+  answered with a bare scalar that the parser rejected. In the
+  confirmatory layer, all 756 Qwen3-8B "summary" returns were a bare
+  assignment (median 10 tokens). Told to quote every requirement line,
+  93.9% of returns passed the check. With GPT-5.6-luna, the orchestrator
+  answered the task itself in 29 of 144 workflows instead of briefing.
+  The last two produced significant "interface effects" (+17.0; +20.8
+  and −19.4) until manipulation checks traced them.
+
+For this page: no change to the definition. The open boundary
+"Context, not capability, is the reader's deficit" is untouched. Every
+arm started from the same complete request, and the merger could reread
+it in half the cells, so no arm tested context the author held and the
+system lacked. The return-shape part of P2 gains a practical corollary
+(our inference): when a delegation's value depends on the return's
+form, check a sample of returns for that form before trusting what the
+parent did with them.
+
+Limits: no Claude writer or reader. GPT-6.1 tiers scored 100% in every
+cell, so their equivalence says the task was easy. The ±10-point margin is
+wider than several effects on this page. Six authored lineages, Boolean
+domains, artifacts on request. Same group as chen2026signed (11-17
+section above). Preprint; credibility 3.
 
 ## Connections
 

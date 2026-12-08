@@ -19,6 +19,7 @@ source_papers:
   - bhatti2026same
   - ronan2026where
   - chettupalli2026certifying
+  - chen2026what
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -181,6 +182,7 @@ sources:
   - "[[literature/papers/bhatti2026same]]"
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/chettupalli2026certifying]]"
+  - "[[literature/papers/chen2026what]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5496,4 +5498,52 @@ Limits: the resubmission rates are simulated. The live resubmission
 check had D = 0 throughout with Haiku, which the paper calls an
 implementation check, not evidence. A seed leaked by the proctor
 defeats commit-reveal. Preprint with released ledger and verifier;
+credibility 3.
+
+## One prompt set, one model, three independently generated task sets: two interface effects flipped sign (I² 86–87%, between-set SD 12–14 points), and manipulation checks traced a confirmatory 17-point effect to empty returns (2026-12-08)
+
+The 11-24 passos2026one section found a hypothesis at p = 0.0088 on one
+backend that failed on the next. The 12-01 thareja2026evaluating census
+found half of infrastructure defects first presenting as model failures.
+[[literature/papers/chen2026what]] shows both in one preregistered
+program on a multi-agent handoff design (seven separately frozen layers,
+about 8,800 workflows, exact scoring under intention to treat).
+- **The task set is a sampling unit.** Prompts, model (Qwen3-8B),
+  settings and the six task lineages were held fixed. Only the generator
+  templates, constants and domains changed between three root sets of 36
+  requests. Full-request minus brief went +16.0, −20.1, −2.1 (I² 86%,
+  τ 13.9 points). Structured minus summary went −3.5, +2.1, +21.5 (I²
+  87%, τ 12.3). Within single sets, three such contrasts reached Holm
+  p ≤ .009. No pooled effect was significant. Resampling roots
+  within one set gives an interval that does not include this variance.
+- **Three instrument failures, each a "significant effect".**
+  - Structured beat summary by 17.0 points (p < .001) because all 756
+    Qwen3 summary returns were bare assignments, median 10 tokens. With
+    real summaries the sign reversed (−7.6).
+  - A visibility effect in Llama tracked truncation the treatment
+    caused (15–22% length stops with the full request, 4–6% without).
+    Counting truncation as conformant moved it from −10.4 to +6.9.
+  - GPT-5.6-luna's +20.8 and −19.4 came from an orchestrator that
+    answered instead of delegating in 29 of 144 workflows. With those
+    excluded, both were 0.0.
+- **Equivalence at the ceiling is not a bound on the design.** The last
+  layer added TOST at ±10 points on five newer models. Both GPT-6.1
+  tiers scored 100% in every cell, so their bounds of 0.0–2.7 say the
+  task was too easy, as the paper notes. The informative bounds came from
+  the models below the ceiling (gpt-oss-20b ≤ 6.6, Gemma-4-12B ≤ 5.6).
+  Power for two of the four tests at a true zero was stated as ≤ 0.12.
+
+Rule (our inference):
+- A design or interface effect measured on one generated task bank is
+  a single draw. Before it becomes advice, replicate it on at least one
+  independently generated bank and report the between-bank spread.
+- Run a manipulation check per arm before reading a difference: did the
+  arm produce the treatment (a summary, a delegation), and do length
+  stops or parse failures differ by arm?
+- Report an equivalence bound only from a model that is off the
+  ceiling on the task.
+
+Limits: three root sets (k = 3) make τ² imprecise. All are instances of
+the same six lineages, so between-lineage variance is not measured.
+Qwen3-8B only for the meta-analysis. Artifacts on request; preprint;
 credibility 3.

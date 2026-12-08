@@ -40,6 +40,7 @@ sources:
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/he2026recursive]]"
+  - "[[literature/papers/chen2026what]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -812,3 +813,62 @@ Limits:
 - Prior methods were re-implemented with adaptations. The self-written
   prompt's level 3 is a cross-batch, descriptive reading. Unreviewed;
   credibility 4.
+
+## Seven preregistered layers on one fan-out–merge: field-indexed returns and full-request children flipped sign between task sets and stayed within ±10 points on newer models, and a single context was never dominated at about a fifth of the frontier cost (2026-12-08)
+
+The 11-17 section ([[literature/papers/chen2026signed]]) rewrote guidance
+2 from "field-indexed handoffs do not drift" to "handoffs need a checked
+contract". [[literature/papers/chen2026what]], by the same four authors
+and on the same orchestrator–branches–merger topology, crosses three
+interface factors on synthetic requests with a joint constraint ("a delay
+or a packaging change, not both"): children see the full request or the
+orchestrator's brief; they return a free-text summary or a structured
+record; the merger rereads the request or sees only the returns. Exact
+scoring, no LLM judge, intention to treat, about 8,800 workflows over
+seven separately frozen layers.
+- **Fields alone, second test.** Structured minus summary went +17.0
+  (v3), then −7.6 once summaries were real, then +11.5 and +21.5 on two
+  fresh task sets (Qwen3-8B; I² 87%, pooled +6.5, n.s.). On four newer
+  models it was within 0.0–5.6 points (TOST at ±10). The v3 +17.0 came
+  from Qwen3's summary workers returning a bare assignment, median 10
+  tokens. Agreement with the 11-17 rewrite, not an independent source.
+- **The child's view.** Full request minus brief went +16.0, −20.1,
+  −2.1 across the three task sets (I² 86%). Brief cells quoted at most a
+  quarter of the cross-branch rules verbatim and conformed as well as
+  full-visibility cells. Full-request children wrote longer outputs and
+  hit length limits (Llama 15–22%, GLM-4.7-Flash 16.7–18.1%), which
+  produced every "visibility effect" that survived on a newer model.
+- **The merger rereading the request** was the one consistent sign:
+  +3.5, +3.5, +6.2 (pooled +3.9, I² 0%, Holm p = .47). The 11-17 rule
+  says a second reading of the source can fix what a field cannot. This
+  is the direction it predicts, not yet established.
+- **The single context.** One call reading the whole request was the
+  cheapest cell for every one of nine models and was never dominated on
+  conformance and cost. With GPT-6.1 (both tiers at 100% in every cell)
+  it cost $0.013–0.028 per workflow against $0.072–0.218 for the
+  parallel cells. It was not the most conformant everywhere: with
+  Qwen3.6-35B the structured parallel cells scored 92–100% against
+  81–83%, and with Qwen3-8B on fresh task sets the best parallel cell
+  (chosen on the data) led by 13.9–15.3 points. A verbatim-checklist arm
+  built to beat it never did, at 1.6–5.9× its tokens.
+
+This adds a fourth case to the 12-01 ladder
+([[literature/papers/he2026recursive]]): every child here could be given
+the whole request, the shared-information regime where teams did not
+beat the compute-matched vote. lyu2026when (12-01) found the same price
+shape on long builds.
+
+Rule (our inference): when the whole task fits one context, start with
+one agent, and make a fan-out show a conformance gain that pays for its
+several-times token cost (here 5–6× at the frontier). Read guidance 2 as
+the 11-17 rewrite has it. A field in the return does not keep a joint
+rule; a merger with the source in view or a code check on the merged
+result is what can. Check that each arm did its treatment (did the
+child summarize, did the orchestrator delegate, did the output stop at
+the length limit) before reading a difference as an interface effect.
+
+Limits: six authored lineages with small Boolean domains; three task
+sets are new instances of the same lineages. No Claude models. The
+GPT-6.1 equivalence is at the ceiling, and the local newer models ran at
+1k tokens only. Brief and summary prompts are not printed and artifacts
+are on request. Same group as chen2026signed. Preprint; credibility 3.
