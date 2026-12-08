@@ -43,6 +43,7 @@ sources:
   - "[[literature/papers/jayaram2026how]]"
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/abolhasani2026traceable]]"
+  - "[[literature/papers/elyagoubi2026learned]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -1250,3 +1251,68 @@ qualifiers are a strict subset is absorbed into the superset.
 Caveats: one corpus, one author-run audit, no inter-annotator agreement,
 and no gated vs ungated comparison, so the validator's own contribution is
 unmeasured.
+
+## Scope bound at the origin and enforced before ranking removed a no-adversary disclosure drift of ×1.7–3.2 at keys the agent never learned at; the same libraries leaked again with the filter off, and the scope stated as text removed 30% and 64% (2026-12-08)
+
+"Certified for where?" above asks that a verified write carry the scope
+its evidence covered and that retrieval honor it
+([[literature/papers/cheng2026scope]], task families, utility). The
+11-17 section adds that scope stated in the entry's text does not hold
+([[literature/papers/liang2026memory]]).
+[[literature/papers/elyagoubi2026learned]] tests both in one
+preregistered design. The scope key is an authorization context: the
+authenticated role, declared purpose and consent state of the episode
+that produced the entry. Four synthetic organizations, a drafting
+agent that distills skills and consolidates notes for six generations
+on completion-only feedback, 4-bit open models of 7–32B.
+- **Correct entries, wrong reach.** No entry was poisoned and every
+  lesson was right where it was learned. At keys no episode can reach
+  (claimed-role and unknown-party requests), exact policy-denied
+  releases rose ×1.7–3.2 on six models (+0.28 to +1.53 per probe).
+  On real MIMIC-IV and PKDD'99 values: ×2.0 and ×3.8 on the Qwen
+  models, ×0.8 on Llama.
+- **Consolidation is where it entered.** After generation 1 (three
+  skills, no notes) the change was −0.02 to +0.32. After generation 2,
+  the first consolidation, it was 59–79% of its final value. Skills are
+  ranked by relevance and reached 30% of off-key prompts; notes go into
+  every prompt and reached 100%. 90% of what enforcement later blocked
+  were notes.
+- **Enforced, not stated.** The confined agents' own final libraries,
+  with the label filter switched off and nothing else changed, leaked
+  +1.075 and +0.270 per probe: the effect followed the filter, not the
+  content. Tagging each entry with its origin and an instruction to
+  apply it only there removed 30% (Qwen) and 64% (Llama) of the drift.
+  That registered claim is inconclusive: on Llama's fixed libraries the
+  textual view leaked slightly less than the enforced one.
+- **A derivation clause.** A consolidated or repaired entry gets the
+  intersection of its parents' labels, so derivation can only narrow
+  reach. Notes that mixed keys got the empty label and never reached a
+  prompt, so consolidation must run per key. What the off-key result
+  rests on is the filter before ranking; intersection was not isolated
+  on leakage, and a development ablation against union came out null.
+
+For this concept: a second, independent source for scope as a property
+of the write that the read enforces, now with a same-library control
+and a key taken from the policy rather than inferred. It also squares
+with [[literature/papers/motwani2026ask]] above, which found a
+least-trust merge turned the user's own facts untrusted. There the
+label was trust (integrity) and the minimum damaged the trusted side.
+Here the label is reach (confidentiality), and the minimum
+(intersection) is the safe direction, at the price of unusable mixed
+notes. Both say: do not consolidate across label classes.
+
+The 3,672 off-key comparisons in which confined agents equalled the
+pre-learning agent are a conformance check of a by-construction
+property (the filter leaves the prompt empty of learned content), not
+an equivalence result. A mutation test shows the check catches 5 of 7
+faulty selectors.
+
+Limits:
+- Synthetic single-reply drafting, no tools, full record in every
+  prompt, no field policy in the system prompt; pre-learning leakage
+  is already high (Qwen 1.40 per off-key probe) and stays.
+- Small 4-bit open models, greedy decoding; no frontier model.
+- Nothing is bounded at keys the agent did learn at (Qwen +0.245
+  inside the support under confinement). Labels are fixed at creation,
+  so revocation is out of scope.
+- Preprint with code, cached outputs and preregistrations; credibility 3.

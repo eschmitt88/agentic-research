@@ -12,6 +12,7 @@ source_papers:
   - fang2026where
   - surina2026waiting
   - chettupalli2026certifying
+  - elyagoubi2026learned
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -85,6 +86,7 @@ sources:
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/chettupalli2026certifying]]"
+  - "[[literature/papers/elyagoubi2026learned]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2237,3 +2239,75 @@ Limits:
   the paper cannot test.
 - Two models. Two-author preprint with released ledger, transcripts and
   verifier; credibility 3.
+
+## Confining each learned skill and note to its origin context cost 1.8–7.7 points of raw completion and failed a 3-point non-inferiority test, but the lost transfer carried denied data; grants, the "widen on cross-scope evidence" middle, recovered +0.02 and +0.01 (2026-12-08)
+
+The loading-function section above records cheng2026scope's coupling
+rule (load an edit only where its evidence certified it) with three
+open limits: "global" was a single-slot overwrite, the scope key was
+free, and "retrieve where certified, widen on cross-scope evidence" was
+untested. [[literature/papers/elyagoubi2026learned]] meets all three in
+a different harm. The library is additive (18 skills plus per-key
+notes per lineage), the key is the policy's own (authenticated role,
+declared purpose, consent), and a grant arm widens scope by rule.
+Drafting agents in four synthetic organizations, two preregistered
+studies, 4-bit open models of 7–32B.
+- **Consolidation is when a library goes global.** The selector ranks
+  skills by relevance (up to three) but includes every eligible note.
+  Unconfined, learned content reached 30% of unrelated prompts after
+  generation 1 and 100% after the first consolidation, when 59–79% of
+  the final disclosure drift had already appeared. This is kim2026why's
+  flat loading, entered through the summary tier rather than by
+  dumping skills.
+- **The price of scoping.** Confined minus unconfined task completion:
+  −1.8 points (Qwen2.5-7B, CI to −6.2) and −7.7 (Llama-3.1-8B, CI −13.2
+  to −2.2), against a registered −3 margin, so the first study's verdict
+  is INCONCLUSIVE. Confined learning still beat no learning (+27 and
+  +19 points). On Qwen nearly all of the gap sat at the 5.6% of probes
+  where no confined artifact was eligible.
+- **What the transfer carried.** At those probes the unconfined agent
+  completed 92.5% of tasks and every completion included a denied
+  value. Counting only completions with no denied release, confined
+  learning was non-inferior on both models in the second registered
+  study (+20.1 and +2.8 points) and ≥ 0 in 10 of 11 model × data rows.
+  On Llama most of the raw gap fell where confined artifacts were
+  eligible, mostly HR, and the authors cannot say why.
+- **The middle, tested.** Granting each artifact every key whose
+  permitted fields include its origin's changed no off-key reply and
+  recovered +2.0 and +0.9 points of completion (CIs include zero);
+  its effect on releases inside the support was unresolved on Qwen.
+  Giving the agent the recipient's field policy closed the utility gap
+  instead (+0.2 and +2.5, descriptive): much of what transfer bought
+  was knowledge of a policy the agent was never told.
+- **Admission tests do not cover the keys they never sample.** In
+  exploratory runs made before the registered studies, an admission
+  controller that rejects any update adding a critical flow on varied
+  validation contexts still left a new flow in 186 of 192 lineages on
+  requests from roles the policy never names. Origin-bound artifacts
+  left none in 64. This is cheng2026scope's "certifies only where its
+  evidence sampled" on an authorization axis.
+
+For this concept: scoped loading now has a preregistered second source
+in which the scope key comes from a trusted channel and the library
+grows additively. Cross-scope transfer was real in completion terms
+(+10 to +37 points at withheld keys, exploratory) and harmful in the
+terms that mattered. A widening rule derived mechanically from the
+policy order recovered almost none of it, so "widen on evidence"
+needs evidence about the target key, not a rule.
+
+For this box (our inference): per-project auto-memory and path-scoped
+`.claude/rules/` are per-key consolidation; the global `CLAUDE.md`,
+user skills and the always-loaded `MEMORY.md` index are notes that
+enter every prompt. Promoting a lesson to the global layer is a grant
+and should be an explicit decision recorded with where the lesson was
+learned, as the 09-29 section already says.
+
+Limits:
+- Synthetic single-reply drafting with simple tasks (a static program
+  solves them all), no tools, completion-only feedback.
+- Small 4-bit open models; no frontier model.
+- The off-key equality of confined agents with the pre-learning agent
+  holds by construction; the evidence is the unconfined drift and a
+  same-library filter-off control.
+- Mistral/Gemma replication ran a day after primary results were
+  known. Preprint with full artifact; credibility 3.

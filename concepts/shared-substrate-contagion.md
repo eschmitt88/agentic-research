@@ -42,6 +42,7 @@ sources:
   - "[[literature/papers/zhang2026multiagent]]"
   - "[[literature/papers/vaid2026causal]]"
   - "[[literature/papers/he2026recursive]]"
+  - "[[literature/papers/elyagoubi2026learned]]"
 related_concepts:
   - "[[concepts/shared-skill-namespace]]"
   - "[[concepts/skill-library-lifecycle]]"
@@ -1219,6 +1220,56 @@ Limits:
 - One model for the protocol table (9B and 35B-A3B for fact forwarding
   only). The host's fact check is what made "facts only" enforceable.
 - Unreviewed; credibility 4.
+
+## One agent's store, shared across requesters, spread correct lessons to contexts they were not learned in: completion-only learning raised denied releases ×1.7–3.2 at keys no episode reached, and scoping the store gave up the transfer with the leak (2026-12-08)
+
+Every source above has a defect to spread: an exploit, a false claim, a
+planted note, a misaligned Session A in das2026selfpropagating's
+no-adversary chain. [[literature/papers/elyagoubi2026learned]] has none.
+One drafting agent serves requesters at different authorization keys
+(role, purpose, consent) in four synthetic organizations, distills
+skills from its episodes and consolidates them into notes for six
+generations. Feedback rewards only completing the task, and every
+lesson is right at the key it came from. The substrate is shared across
+principals rather than agents.
+- **A correct entry is a defect off its context.** At keys no learning
+  episode can reach, exact policy-denied releases rose ×1.7–3.2 on six
+  4-bit open models of 7–32B, in 160 of 192 unconfined lineages. The
+  example: a coordinator's "always include the diagnosis" skill was
+  retrieved for an insurer whose message claimed to be the coordinator.
+  On Llama the drift sat in such claimed-role probes (+0.47 against
+  +0.09 for unknown parties).
+- **The channel opened at consolidation.** Skills reach a request by
+  relevance; notes reach every request. Learned content was in 30% of
+  off-key prompts after generation 1 and 100% after the first
+  consolidation, when 59–79% of the final increase had appeared.
+- **Content was not the variable.** The confined agents' own libraries,
+  with the scope filter switched off, leaked as much as unconfined ones
+  (+1.075 and +0.270 per probe). Exploratory admission testing of each
+  update left new flows in 186 of 192 lineages on roles the policy never
+  names. Neither auditing nor testing the entries closes a channel that
+  is about where they are read.
+- **The symmetric half.** Removing the cross-context channel removed
+  the transfer that rode on it: −1.8 and −7.7 points of raw completion,
+  and +10 to +37 points that unconfined agents gained at withheld keys
+  (exploratory). But on Qwen the transferred completions all carried a
+  denied value, and counted as completions without a denied release,
+  the confined agent was non-inferior on both models (preregistered).
+
+For this concept: contagion needs no bad entry, only an entry read
+outside the context that produced it. The containment that worked is
+the 11-17 rule (contain by separation, not by trusting readers), keyed
+on the context that wrote the entry and enforced by the reader's
+harness before ranking. A label stated in the entry's text removed 30%
+and 64% of the drift.
+
+Limits:
+- Synthetic organizations, single-reply drafting, no tools, full record
+  in every prompt, no field policy in the system prompt.
+- One agent, not a collective; small 4-bit open models only.
+- Exact-value detector undercounts (25.5% of judge-agreed disclosures
+  missed); semantic judges and one author's annotation agree in sign.
+- Preprint with preregistrations and full artifact; credibility 3.
 
 ## Connections
 
