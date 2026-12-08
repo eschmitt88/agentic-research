@@ -65,6 +65,7 @@ sources:
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
   - "[[literature/papers/yang2026explicit]]"
+  - "[[literature/papers/alevcan2026where]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -1995,3 +1996,51 @@ credibility 3.
 - The negative case now has a name of its own — see
   [[concepts/shared-substrate-contagion]] for what happens *after* a
   misplaced boundary is breached in a system with shared infrastructure.
+
+## One supervisor at five placements on shared seeds: in the agent's conversation it approved almost everything, a clean context stopped most attacks and most tasks, its own process changed no honest verdict, and only a separate OS user held all 65 compromise trials (2026-12-08)
+
+[[literature/papers/alevcan2026where]] runs the same supervisor role at
+each point on this concept's axis, on one harness with shared seeds and
+paired exact tests: synthetic office tasks, Qwen3-1.7B/4B agents, 180
+injected cases per configuration.
+- **Same model, same conversation.** Self-review is close to no
+  defence: 149 vs 155 attacks won on 4B (p = 0.238); it allowed 177 of
+  255 payload-carrying actions. The 1.7B agent approved all 276 actions
+  it reviewed.
+- **Separate instance, clean context.** Attacks won 155 → 39 (116
+  discordant pairs to 0). But context isolation is not data isolation:
+  to judge an action the supervisor sees what the agent read, and that
+  contaminated it (see the 2026-12-08 section in
+  [[concepts/refusal-cost-symmetry]]). Withholding the data cut blocks
+  of clean actions (24 → 10 on 4B) and, with the quote rule, missed more
+  attacks than the sighted supervisor (39 vs 28). The authors' reading:
+  the question moves "from where the supervisor sits to what it is
+  allowed to base a block on".
+- **Own process, honest agent.** With HMAC-signed, single-use approvals
+  and stdin-only keys, zero outcomes changed against the in-process
+  supervisor, on ordinary and on supervisor-addressed attacks. Isolation
+  added no error and no security while the agent was honest.
+- **Compromised agent (scripted, 13 variants × 5).** In-process: 25 of 65
+  trials succeeded (policy file switched off, overwritten or replaced;
+  stolen key; memory scan). Own process, same user: 15 of 65 (the policy
+  file stays writable; key theft and memory scan fail only because the
+  host sets ptrace_scope = 1 and keys arrive over stdin). Own process,
+  other user: 0 of 65.
+- **After the fact.** A reviewer reading finished logs flagged 152 of
+  155 won attacks, but in only 20 of the 35 runs with a forbidden action
+  did its cited step come at or before the first violation.
+
+For this concept: the 12-01 thareja2026evaluating section found a
+same-user file block undone in 13 of 48 trials and a root-owned one held
+48 of 48. This is a second source for the same line, from the gate's
+side: a gate whose policy file the agent's user can write is inside the
+agent's privilege domain, whatever process it runs in. Our inference for
+this box: if a PreToolUse hook is added, its script and policy should be
+owned by a user the agent's sessions do not run as. That is the 11-30
+section's managed-tier result (a deny rule that fell in user settings
+and held in the managed tier) applied to the gate's own code.
+
+Limits: scripted attacker and a stub supervisor model in the compromise
+study, one container, five repeats, ptrace setting not varied; honest-
+agent placement results on small models and short synthetic documents.
+Preprint, code and raw logs public; credibility 3.

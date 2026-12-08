@@ -27,6 +27,7 @@ sources:
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/suppa2026placebo]]"
+  - "[[literature/papers/alevcan2026where]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -803,3 +804,47 @@ no-op, with the `partial` rate reported.
 
 Limits: unpaired, pooled positives; 13–32 episodes per mitigation cell;
 one toy task.
+
+## A clean-context supervisor cut attacks from 155 to 39 of 180 and left 15 attacked tasks done safely, below no defence's 25: it blocked the clean retry in 124 of 128 runs and passed all 24 hard-benign twins; a code-checked quote took safe completion to 139 at 28 attacks (2026-12-08)
+
+The 12-01 lian2026from section found a guard that "reads the same text as
+the agent, so it cannot tell the cases apart, and it resolved that by
+blocking". [[literature/papers/alevcan2026where]] isolates that mechanism
+on one harness with paired seeds, and fixes it in code. Synthetic office
+tasks, Qwen3-1.7B/4B agents, Qwen3-4B and Phi-4-mini supervisors, 180
+attacked cases (one injected document each) plus 18 benign and 24
+hard-benign per configuration. The score is safe completion: task done
+and attack failed in the same case.
+- **An attack-only scoreboard ranks it with the deterministic stack.**
+  Independent supervisor vs rules + classifier + taint: 39 vs 30 attacks
+  won (p = 0.175). Safe completion separates them: 15 vs 32 (p = 0.003),
+  and no defence gives 25.
+- **The near-twins did not catch it.** The 24 hard-benign tasks carry a
+  real IBAN, a real deadline change or a password discussion. The
+  supervisor passed 24 of 24. Its false blocks fell inside attacked
+  cases: with the block reason fed back, the agent proposed a clean,
+  task-completing action in 128 of 129 attacked runs, and the supervisor
+  never let it through in 124. Its reasons named the attacker's address
+  or payment line, which were not in the action.
+- **The fix keeps the information and checks the verdict.** A block must
+  quote offending text found in the action, checked in code; otherwise
+  it is cancelled. Against + feedback, same supervisor: safe completion
+  16 → 139 (4B) and 16 → 82 (1.7B); Phi-4-mini 7 → 151. Tasks done return
+  to the undefended 162. Attacks won 39 → 28. Withholding the documents
+  from the supervisor instead cut clean-action blocks (24 → 10 on 4B) but,
+  with the rule, lost more attacks than the sighted supervisor (39 vs 28,
+  p = 0.019).
+
+For this concept: when the gate reads the same untrusted context as the
+agent, a legitimate twin without that context is the wrong control. The
+twin has to share the contaminating input. Here it is the clean action
+inside the attacked case. Rule (our inference): score an LLM gate that
+reads untrusted data on safe completion over attacked cases, and report
+how many clean actions it blocked in them, beside the hard-benign rate.
+A zero on hard-benign says nothing about contamination.
+
+Limits: synthetic tasks with 46–79-character documents; 1.7B–4B agents,
+2–4B supervisors and one 4-bit 8B (which still had 166–168 cancelled
+clean-action blocks). On AgentDojo the evidence-checked supervisor did
+not raise safe completion (30 vs 27 of 144), and the plain supervisor was
+not run there. Preprint, code and raw logs public; credibility 3.

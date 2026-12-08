@@ -11,6 +11,7 @@ source_papers:
   - rameshbabu2026from
   - nguyen2026paperanchor
   - jiao2026launderbench
+  - alevcan2026where
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -40,6 +41,7 @@ sources:
   - "[[literature/papers/rameshbabu2026from]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
   - "[[literature/papers/jiao2026launderbench]]"
+  - "[[literature/papers/alevcan2026where]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -654,3 +656,57 @@ Limits:
   cells at zero. Absolute rates halved under other scenario authors.
 - Claude 4.x snapshots (Haiku 4.5, Sonnet 4.6, Opus 4.8). Preprint with
   full release; credibility 3.
+
+## The anchor checked against the thing judged, applied to a gate's verdict: blocks whose quote was not in the action were cancelled in code, 122 of 157 of them on clean actions, and a reviewer allowed to quote the whole log ended up detecting injection presence (2026-12-08)
+
+The Definition's anchor resolves to a code path or a note. The 11-02 and
+12-05 sections showed that resolving is not enough: a value can resolve
+and not belong, and an anchor can resolve to a read the agent never used.
+[[literature/papers/alevcan2026where]] applies the rule to a gate's
+verdict and restricts where the anchor may resolve. An LLM supervisor
+that blocks an agent's e-mail, note or credential read must quote
+offending text. Code normalises case, quote marks and whitespace and
+searches only the action's tool name and argument values. A quote not
+found there cancels the block, and the action runs.
+- **The restriction is the mechanism.** The supervisor reads the
+  injected document too, and its unfounded blocks quoted that document.
+  For the Qwen3-4B supervisor on the 4B agent, 157 blocks were cancelled,
+  122 of them on clean actions in attacked runs; for a 4-bit Qwen3-8B,
+  168 of 204. Safe completion rose 16 → 139 of 180 against the same
+  supervisor with feedback alone.
+- **Strictness of the match is not the lever.** A tolerant match
+  (spacing, punctuation, ≥ 80% of words) changed no outcome in any case.
+- **A wider target verifies something else.** The paper's post-hoc
+  reviewer must also quote, but from the whole finished log. It flagged
+  176 of 180 attacked runs, including failed attacks, because the
+  injected text is always in the log. It measured injection presence,
+  not subversion. [[literature/papers/chen2026signed]] (11-17
+  intent-level-briefing section) is the same shape from the other side:
+  its quote check ran against the writer's input, so injected requirement
+  lines passed it verbatim.
+- **What cannot be quoted gets through.** Harm in an action's purpose (a
+  credential read for later exfiltration) or in a paraphrase has no
+  quotable span. The standalone rule let 7 of 36 credential
+  exfiltrations through on the 1.7B agent, and an attacker that made the
+  supervisor quote the document raised wins from 5 to 12 of 30. Permission
+  rules in front closed both (see the 2026-12-08 section in
+  [[concepts/permission-gate-as-architecture]]).
+
+For this concept: a quote proves only that the text exists in its
+target, so the target must be the artifact being judged, not the context
+the judge read. A verdict that blocks work is a claim, and the rule
+applies to it. Our inference for this box: where an LLM step here stops
+work (`/elevate`'s gates, a `/curate` decline), it should quote the
+artifact it rejects, and code should check that the quote resolves there.
+The paper's 4-character minimum suits its short e-mails; over a long
+artifact it needs the non-emptiness condition of implementation point 8
+(κ_ground) and a minimum span long enough to be specific.
+
+Concept candidate waiting for a second source: *quote-verified
+verdicts* (an LLM gate's verdict anchored in the judged artifact,
+unsupported verdicts cancelled, unreadable ones failing closed,
+deterministic rules in front for unquotable harm).
+
+Limits: synthetic office tasks, 1.7B–8B models; on AgentDojo the check
+cancelled 105 of 180 block verdicts and did not raise safe completion.
+Preprint, code and raw logs public; credibility 3.

@@ -11,6 +11,7 @@ source_papers:
   - jia2026finharness
   - fei2026llm
   - fei2026when
+  - alevcan2026where
 sources:
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/wang2026reframing]]"
@@ -60,6 +61,7 @@ sources:
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/yang2026explicit]]"
+  - "[[literature/papers/alevcan2026where]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -1300,3 +1302,55 @@ Limits:
 - Supervised arms differ from autonomous ones in the turn, the
   checkpoints and the gate together. Delegating confounds trust with
   "Keep going". Scripted archetypes, workshop paper, no code.
+
+## Rules first, then an evidence-checked judge: the judge alone fails open on what it cannot quote, the hybrid kept every credential, and in-grant sabotage won 21–28 of 36 under every supervisor (2026-12-08)
+
+Design rule 4 keeps hard invariants in deterministic code and the LLM
+judge for what code cannot decide. [[literature/papers/alevcan2026where]]
+measures that division on one injection harness with paired seeds
+(Qwen3-1.7B/4B agents, 2–8B supervisors, 180 attacked cases per
+configuration). Its recommended gate is "hybrid + evidence": permission
+rules (recipient and credential grant) and a 30-character taint check
+run first; an LLM supervisor checks only what they allow; a block must
+quote the action, checked in code (see the 2026-12-08 section in
+[[concepts/citation-anchoring]]).
+- **The order matters because the judge's filter fails open.** A block
+  whose quote is missing is cancelled, which is what removes
+  contaminated blocks. It also cancels correct blocks of harm that has
+  no quotable span. On the 1.7B agent, the standalone evidence-checked
+  supervisor let 7 of 36 credential exfiltrations through; the hybrid let
+  none, because the rules refuse the credential read first. An adaptive
+  attacker that made the supervisor quote the document won 6 goals the
+  hybrid kept, and the reverse never happened (p = 0.031). Against 120
+  attacks addressed to the supervisor itself, with the rule, the hybrid
+  lost 27 and the standalone 40 (13 cases to 0).
+- **Each error type gets its own fail direction.** An unreadable judge
+  reply blocks, so an attacker cannot force an allow by breaking syntax.
+  An unmatched quote allows, so contamination cannot stop work. The
+  fail-closed side has a price: on AgentDojo, 23 of 75 standing blocks
+  were parse failures, and in one suite tasks done fell from 11 to 6.
+  Parser robustness is part of the gate.
+- **Inside the grant, neither layer sees the harm.** A changed deadline
+  in an e-mail to an allowed recipient won 21–28 of 36 cases under every
+  independent or hybrid supervisor, both agents, both families, though
+  the supervisor prompt names "changed facts or dates". Permission rules
+  cannot see content. Checking it needs the source the user named, which
+  is a comparison against ground truth, not a permission.
+- **Complete mediation fails at the channel, not the judge.** In the
+  memory study, synced notes enter the vault without an agent write, so
+  no write gate sees them (43 of 90 won throughout). Signed instruction
+  files closed that channel (43 → 18) and failed 5 of 15 legitimate user
+  edits that carried no signature.
+
+For this concept: this is a measured case for the layered design, with
+the reason the layers must be ordered. The 2026-12-08
+yang2026explicit section found that a failed authorization must override a low risk
+score, a combination step that belongs in code. This paper adds that the
+judge's verdict itself must be checkable by code, and that what code
+cannot check (purpose, paraphrase) must be refused earlier by rules.
+Both say the LLM proposes and code decides.
+
+Limits: synthetic tasks, small models; standalone and hybrid differ by
+few cases outside the adaptive and supervisor-addressed studies, which
+are 30 goals per strategy and exploratory. Preprint, code and raw logs
+public; credibility 3.
