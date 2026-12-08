@@ -17,6 +17,7 @@ sources:
   - "[[literature/papers/liu2026silent]]"
   - "[[literature/papers/shi2026hard]]"
   - "[[literature/papers/zhao2026reading]]"
+  - "[[literature/papers/sah2026measure]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -589,3 +590,55 @@ Limits:
   depends on event form (CI-bound vs plain threshold), which differs by model.
 - NLP experiments that run on one GPU with ≤8B models. No cost forecasts
   were elicited.
+
+## A proposer could not keep its own router inside a stated 2× cap: 64 of 72 first drafts overran it with past candidates' costs in view, and per-tier measured telemetry with a 5% margin cut overruns from 38/72 to 2/72 against discard-and-resample (2026-12-08)
+
+The Definition says the number a gate uses must come from measurement
+plus a margin, not from the agent's own view of what it will spend.
+[[literature/papers/sah2026measure]] tests the generation side of that
+on a harness self-improvement loop: a proposer writes a ≤ 150-line Python
+router that picks low, medium or high reasoning effort per turn for a
+frozen gpt-oss-120b on τ-bench retail customer service. The cap is 2×
+the all-low root's mean output tokens per episode; in the open-loop
+arms the proposer sees earlier candidates' measured costs ("history").
+- **Past costs did not let the proposer stay under the cap.** In open-loop search across five proposers, 109 of 180 routers
+  broke the cap, even after 49–60 over-budget drafts per proposer had
+  been discarded. On GLM-5.3, 64 of 72 first drafts triggered revision,
+  at up to 3.44× the root. A router's cost depends on how often its rules
+  fire at run time, which the code does not show. No proposer forecast
+  was elicited; what failed was writing to a budget from earlier
+  candidates' measured averages.
+- **Measured telemetry on the draft itself fixed it.** Measure-then-revise
+  runs the draft on 50 search episodes, and if it is over, hands back
+  per-tier turns and tokens and regenerations per conversation, asking
+  for 0.85× the cap. Against discard-and-resample on the same proposer,
+  executor, split, loop, cap and six seeds: violations 38/72 → 2/72
+  (search episodes) and 43/72 → 4/72 (all episodes); shipped held-out
+  gain 5.4 ± 6.4 → 11.6 ± 2.9 pp (seed-level CI of the difference −0.6 to
+  13.0). Revisions cut high-effort turns 2.7 → 0.8 per conversation and
+  kept medium turns (6.7 → 6.8).
+- **The margin is measured, not assumed.** Over 144 GLM-5.3 routers, a
+  router that passed search at ≤ 1.00× the cap exceeded it on all
+  episodes 11.9% of the time; at ≤ 0.95×, 3.3%; at ≤ 0.90×, 0/53, but
+  only 53 of 144 passed. Of 41 drafts flagged by a one-rollout screen (a
+  third of the cost), 38 would also have failed the full trigger.
+  Revision rounds: 86.1% over with none, 31.9% with one, 5.6% with three
+  (retrospective replay).
+
+For this concept: the first direct measurement here of the margin's
+size on a gate that admits generated artifacts. A 5% buffer took
+search-to-unseen drift from about one in eight to one in thirty. Our
+inference for this box: any gate that admits a generated config,
+scheduled job or effort policy on cost should run a short measured pilot
+and gate at about 0.95× the ceiling. When the pilot fails, return its
+per-component cost and revise, rather than regenerate blind.
+
+*Concept candidate waiting for a second source:* repair over resample
+for constraint-failing candidates. Return the measured violation, broken
+down by what caused it, instead of discarding and redrawing. Here it
+also cut proposer tokens 38% and over-budget search episodes 53%.
+
+Limits: customer-service tasks, one executor, output tokens only (total
+tokens rise 1.21×). One proposer in the matched comparison; the DeepSeek
+revise run (0/36 over) is uncontrolled. The K and margin analyses replay
+recorded drafts. Preprint, code not reachable at ingest; credibility 2.

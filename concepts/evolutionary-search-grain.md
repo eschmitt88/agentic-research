@@ -7,6 +7,7 @@ source_papers:
   - romeraparedes2024funsearch
   - novikov2025alphaevolve
   - tran2026economics
+  - sah2026measure
 sources:
   - "[[literature/papers/assumpcao2025codeevolve]]"
   - "[[literature/papers/du2026cvevolve]]"
@@ -43,6 +44,7 @@ sources:
   - "[[literature/papers/ren2026coral]]"
   - "[[literature/papers/deng2026autoalphabench]]"
   - "[[literature/papers/tran2026economics]]"
+  - "[[literature/papers/sah2026measure]]"
 used_by: []
 related_concepts:
   - "[[concepts/evolutionary-expansion]]"
@@ -757,3 +759,48 @@ for Codex in a separate matched-token test, but nothing for Qwen.
 
 Limits: no grain (function vs file) is varied; controls write full
 programs and the systems mostly diffs. Claude at low effort, one budget.
+
+## Prose rules vs an effort router as the edit space: six prose and guard settings shipped −3.0 to +0.2 pp and routers up to +11.6, but four prose settings ran on a shifted split, their proposer is unnamed, and only the routers could buy compute (2026-12-08)
+
+The declared-search-space section above said the grain that
+matters is what the loop may touch. [[literature/papers/sah2026measure]]
+compares two declared spaces on one frozen executor (gpt-oss-120b, τ-bench
+retail customer service, all-low effort root): 150- or 400-word prose
+guidelines, optionally with a Python pre-write guard, vs a ≤ 150-line
+Python router that can only choose low, medium or high effort per turn
+and cannot touch the prompt.
+- **Prose rules that fix failures break successes.** On the matched
+  50/65 split, rules written to correct failed tasks raised them 2.3–3.3
+  pp and dropped previously successful tasks 26 pp. Guards hurt guarded
+  tasks in 32 of 36 candidates, because they fire only at the write,
+  after the plan is already said. The mean step from parent to child is
+  negative in five of six settings (−0.8 to −4.4 pp). This is the
+  late-regression pattern of the 12-07 evolutionary-expansion section
+  ([[literature/papers/fang2026where]]); the paper cites
+  [[literature/papers/he2026does]] for it.
+- **The comparison is not edit type at fixed compute.** Four of the six
+  prose settings, including the −3.0, search on τ-bench's training tasks
+  and test on its test tasks, a shift (all training tasks carry order IDs;
+  40% of test tasks have conditional requests) the routers never face.
+  The two prose settings on the routers' split give 0.0 ± 4.9 and +0.2 ±
+  1.6 (three seeds). Prose stays at the root's low effort; routers spend
+  1.6–1.9×, and uniform medium alone buys +9.1 pp. The prose arms'
+  proposer is not named. Python is not the explanation either: five
+  single-trigger Python routers, which also buy compute, gain at most
+  1.0 ± 1.8.
+
+For this concept: an edit space that controls how much compute is spent
+can win against an all-low start by spending, and the paper's
+compute-matched reference says that is most of what happened (see the
+2026-12-08 section in [[concepts/budget-as-ceiling]]). The prose null
+holds on its own terms but is weak evidence about prose rules for a
+frontier agent: three seeds, a single-seed SE of about 3.5 pp, and
+guidelines auto-written from failure traces for a 120B model at low
+effort. Our inference for `/elevate`: what transfers is the measurement.
+A rule written to fix observed failures should be scored on the tasks
+that already passed, as a flip count, not only on the failures it
+targets.
+
+Limits: one executor and domain, three seeds per prose setting, nine
+blind-control prose seeds unreported. Preprint, code not reachable at
+ingest; credibility 2.

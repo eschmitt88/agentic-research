@@ -13,6 +13,7 @@ source_papers:
   - bacon2026evidencetree
   - bhatti2026same
   - ronan2026where
+  - sah2026measure
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -100,6 +101,7 @@ sources:
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/bhatti2026same]]"
   - "[[literature/papers/ronan2026where]]"
+  - "[[literature/papers/sah2026measure]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2932,3 +2934,47 @@ the ceiling also sets how noisy the run is.
 Limits: single-turn benchmarks on two small Qwen3 models in vLLM; the
 truncation stratification is from one exploratory pair of runs.
 Single-author preprint; credibility 3.
+
+## A 2× per-episode cap on the evolved harness, with uniform effort as the compute-matched reference: the shipped routers matched uniform medium (49.7% vs 48.2%, t = 0.80) at 1.79× vs 1.64×, and the cap, not generation, decided what shipped (2026-12-08)
+
+The 10-19 section ([[literature/papers/ding2026harnessdelta]]) found
+that harness-evolution gains often come from the evolved artifact
+spending more per task, and asked for two things: cap the artifact's
+per-task spend, and credit gains against a baseline run at its cost.
+[[literature/papers/sah2026measure]] does both, on τ-bench retail
+customer service with a frozen gpt-oss-120b executor. The loop evolves
+Python routers that choose reasoning effort per turn, capped at 2× the
+all-low root's mean output tokens per episode.
+- **The reference answers the attribution question.** Uniform medium
+  effort, no loop, gains 9.1 ± 2.1 pp at 1.64×. The best loop arm,
+  six seeds, ships 11.6 ± 2.9 at 1.79×; the absolute difference (49.7%
+  vs 48.2%) is not significant. The authors conclude the loop is
+  "automated, training-free compute calibration". Started from uniform
+  medium instead of all-low, the loop lost accuracy under both caps
+  tested (−1.2 and −5.0 pp).
+- **The cap is where gains are lost.** The paper splits the shipped gain
+  into the archive's best held-out gain, minus cap loss (best minus best
+  within cap), minus selection loss. Five proposers: 172 of 180 routers
+  beat the root, 109 broke the cap, and the share within cap fell from
+  50% in round 1 to 25% in round 4, so later rounds went to compliance,
+  not accuracy. GLM-5.3 with discard-and-resample: 11.3 − 1.6 − 4.3 =
+  5.4 pp. With measured revision of over-budget drafts: 12.3 − 0.6 −
+  0.1 = 11.6. The ceilings are close; the difference is in what survives
+  the cap and selection.
+- **Headroom is left on the table.** An in-sample per-task oracle gets
+  +12.5 pp at 1.23× by sending only 27 of 65 tasks to medium. No
+  deployable method found that allocation: a text classifier, three
+  reimplemented learned allocators and the loop all land near the
+  uniform-medium line.
+
+For this concept: the per-artifact cap is a second ceiling, separate
+from the loop's own spend, which the paper reports (proposer tokens,
+wall clock) but does not cap. Our inference for this box: a loop that
+edits a harness, skill or effort setting should declare the artifact's
+per-task cap in its search space and report, beside its gain, the
+uniform-effort ladder at each tier with cost multipliers. A gain that
+does not clear the tier at matched cost is a compute purchase.
+
+Limits: one executor whose accuracy responds to effort (on two others
+uniform effort did nothing); customer service, not research; three seeds
+for most arms. Preprint, code not reachable at ingest; credibility 2.
