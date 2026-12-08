@@ -51,6 +51,7 @@ sources:
   - "[[literature/papers/xu2026recurscibench]]"
   - "[[literature/papers/chakraborty2026stunbench]]"
   - "[[literature/papers/chen2026is]]"
+  - "[[literature/papers/srivastava2026you]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -782,3 +783,46 @@ questions out of 109, and the configurations were chosen on the test
 set. One appendix claim, that graph-only entities were "never"
 extracted, contradicts the paper's own Table 3 (about 5 of about 27
 were).
+
+## The agent's own gate failed where the context held a plausible answer: with a summary in context, agents left 48–62% of gist questions unsearched, and one unconditional rule took no-search to 0–18% and recall up 5–47 points (2026-12-08)
+
+This page's definition puts the read decision in the agent, gated by its
+own uncertainty. [[literature/papers/srivastava2026you]] measures that
+gate on a compacted coding session, where the full record sits one tool
+call away and the question is about earlier work.
+- **The gate tracked visible gaps, not real ones.** With Claude Code's
+  summary and the transcript path, Haiku and Sonnet searched on >90% of
+  exact questions (a path, number or command the summary visibly lacks)
+  but answered 60–62% of gist questions (a decision, result, reason)
+  from the summary without opening the record, scoring 51–58% on gist.
+  The record-only agent, with no summary, searched on every gist run.
+  On Codex the gate also tracked model size: Luna made no recall call in
+  90% of runs, Sol in 56%.
+- **An unconditional rule replaced the gate.** "Before answering
+  anything about earlier work in this session, search it" took
+  no-search runs to 0–18%. Recall rose 5–8 points on Claude (CIs
+  reaching or crossing zero) and 22–47 where skipping had been common. Where the
+  question itself said to search (cross-session lookup), the rule added
+  nothing.
+- **It did not carry to planning.** Haiku with only a pointer and the
+  same rule made no recall call in 82% of resumption plans and planned
+  from what it was shown. The rule names "answering about earlier work";
+  a plan is not phrased that way.
+- **Raw rows beat distilled facts for specifics.** A Mem0 store kept
+  13–15% of exact details and 65–78% of gist answers, against 83–93%
+  and 78–96% from the record. On gist alone, Luna with the record tied
+  Sol with Mem0.
+
+For this concept: agent-gated retrieval assumes the agent notices what it
+lacks. A summary that offers a plausible answer hides the gap (the
+write-before-query barrier of [[literature/papers/zhu2026lossy]], seen
+from the reader). For questions about the past, a rule tied to the
+question type ("about earlier work → search first") worked better than
+uncertainty. That narrows the 11-03 "distilled lesson can outweigh the
+raw record" reading: distilled memory lost the strings here, and the
+cases where it wins are about guidance, not recall of specifics.
+
+Limits: four engineers at one company, 100 questions per family, single
+runs, LLM judges with no human audit; the questions were written from
+the record. Single author whose company sells the recall backend; no
+code or data. Preprint; credibility 2.

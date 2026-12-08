@@ -27,6 +27,7 @@ sources:
   - "[[literature/papers/chen2026compactbench]]"
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/pham2026rethinking]]"
+  - "[[literature/papers/srivastava2026you]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -656,3 +657,75 @@ originating chunk, not the whole document.
 Limits: the fallback is not ablated. There is no accuracy figure without
 it and no count of how many triggered questions it answered correctly.
 The 18% is pooled over both corpora. Single run, one model.
+
+## Real Claude Code compactions kept 6% of exact details; the record beside the summary, plus one sentence telling the agent to search it, recovered 81–94%, and without the sentence a plausible summary left 48–90% of questions unsearched (2026-12-08)
+
+The sections from 2026-10-27 to 2026-11-17 record an address offered and
+rarely used: 56% of settings never recalled in
+[[literature/papers/fan2026empirical]], three calls in
+[[literature/papers/busch2026ctxagent]], a 37% page-in rate in
+[[literature/papers/sheshanarayana2026do]]. The 11-23 and 12-05 sections
+answered by forcing the read. [[literature/papers/srivastava2026you]]
+tests a third placement: the read stays optional, and a standing rule in
+the system prompt says when to make it ("Before answering anything about
+earlier work in this session, search it. Do not say you cannot find
+something until you have searched."). The setting is the cell this page
+says an address is for: questions about a session's past (commands,
+error lines, numbers from tool output) at 70–72 real Claude Code
+compaction points from four engineers at one company.
+- **What the summary held.** The summary text contained 2 of 174 exact
+  answers. With Claude Code's kept messages and re-attached files, the
+  post-compaction context held 6% of exact and 40% of 135 gist answers.
+  Survival was 60% for current state and 0% for commands and error
+  lines. This is lencevicius2026when's derived-vs-observed split on real
+  compactions.
+- **The record recovered it.** Same model, same 100 questions per
+  family, same judge: summary only 22–35%, summary plus the record behind
+  a recall tool and the rule 81–94% (Haiku 5.5, Sonnet 5.5, gpt-6-luna,
+  gpt-6.1-sol), plain JSONL plus grep and the rule 77–94%. A Mem0 store
+  of extracted facts kept 13–15% of exact details.
+- **The sentence decided whether the address was used.** Without it,
+  Claude with the transcript path (which Claude Code's summary already
+  states) searched on >90% of exact questions, where the summary visibly
+  lacks the string, but answered 60–62% of gist questions from the
+  summary unopened. Codex's summary names no file; given one, Luna made
+  no recall call in 90% of runs. The rule took no-search to 0–18% and
+  added 5–8 points where skipping was rare and 22–47 where it was common.
+  An agent with no summary at all searched on every gist run without the
+  rule.
+- **The interface shapes what is found.** The same rule over raw JSONL
+  gave Claude 64–69% on gist against 78–82% from per-block rows.
+
+For this page: this is the first positive matched result for the address
+in the graph, and it locates the earlier nulls. The address goes unused
+when the context holds something answer-shaped
+([[literature/papers/nguyen2026cliffcompaction]]'s "a visible gap is a
+better recall trigger than a plausible summary", now measured at 48–62%
+skipping on gist). An unconditional rule, stated where compaction cannot
+remove it, is a cheaper fix than forcing every read. It sits between
+"offer" and "force": the pipeline does not fetch, but the reader is told
+not to trust the summary about the past.
+
+For this box (our inference, checked 2026-12-08): the PreCompact hook
+prints the transcript path and says to read it "if after compaction the
+summary looks like it dropped something". That conditional is the trigger
+that failed on gist questions here. The paper's form is unconditional and
+lives in the system prompt. Whether hook output survives into the
+post-compaction context was not checked.
+
+A further use, waiting for a second source: the team's transcripts kept
+as one searchable store answered "what did an agent do next after X
+failed with Y" for 70–72% of 60 questions with small models, against 0
+for any summary and 12–13% for a favourable Mem0 store. The companion
+paper on swarms is by the same author.
+
+Limits:
+- Recall questions and judged plans, not completed tasks; the
+  workspace-backed nulls above measured task success.
+- Four engineers at one company, 35 sessions per family sample, single
+  runs; exact questions were sampled from the content compaction drops.
+- Families differ in question sample (37 of 100 shared) and judge (Astra
+  for Claude, Sol for Codex, grading its own answers). Lookup mixes tool
+  versions.
+- Single author whose company sells the recall backend; the grep control
+  reproduces the main result. No code or data. Preprint; credibility 2.

@@ -75,6 +75,7 @@ sources:
   - "[[literature/papers/lyu2026when]]"
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/wang2026cost]]"
+  - "[[literature/papers/srivastava2026you]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -778,6 +779,61 @@ Limits:
   ρ = 0.25 only) hold tasks fixed and say nothing about task sampling.
 - Inserted failures are synthetic. Whether they repeat an action the
   agent then imitates (Figure 3 shows such a loop) is not stated.
+
+## On real Claude Code compactions the summary kept current state (60%) and lost commands and errors (0%); a reset to a pointer plus a search rule held recall but plans stayed on task 13–16 points less often, and each compaction paused the agent a median 61 s (2026-12-08)
+
+The open questions below ask whether an agent can recover from a bad
+compaction by re-reading the transcript, and what compaction costs.
+[[literature/papers/srivastava2026you]] measures both on 72 compaction
+points from four engineers' Claude Code sessions at one company.
+- **What the policy keeps.** Claude Code's post-compaction context
+  (summary, kept messages, re-attached files) stated the answer to 60% of
+  current-state questions, 36–42% of decisions, reasons and results, 16%
+  of paths, 4% of numbers and 0% of commands and error lines. Survival
+  fell with distance (33% near, 15% far). This is the 10-27
+  lencevicius2026when split (derived facts carried, observed ones not)
+  on real compactions, and it is consistent with Belcak et al.'s finding
+  that compaction keeps task benchmarks near full history: acting next
+  needs the current state.
+- **Recovery works when the agent is told to look.** The summary ends
+  with the transcript path in every Claude Code compaction studied. With
+  a shell and that path, Haiku and Sonnet scored 73–78% on recall (22–23%
+  without access), but answered 60–62% of gist questions from the
+  summary. A system-prompt rule to search first took recall to 81–89%
+  (details in [[concepts/lossless-context-offload]]).
+- **A long window is not the alternative.** Haiku given everything since
+  the previous compaction (median 186k tokens, no tools) scored 56%
+  against 90% with search on 50 questions. 10 of 29 exact answers
+  predated the window; inside it, 12 of 19 against 17 of 19.
+- **Cost.** The 72 compactions paused the agent a median 61 s (p90 129 s)
+  at a median 336k tokens. A cached re-summary cost $0.08–0.23. A running
+  note written by the small model in the background cost $0.008–0.013 per
+  point.
+- **Lighter policies, with the record kept** (Haiku and Luna, recall
+  tool and rule). Recall against compaction: running note +1 / +2,
+  hand-off +1 / −1, pointer only +6 / −2, none significant. Staying on
+  the real task in a judged plan: running note −11 / −5, hand-off −16 /
+  −5, pointer only −16 / −13 (Haiku's two CIs exclude zero). Without the rule,
+  Sonnet with the record and no summary found the real first action at
+  32 of 38 points against 38 of 38 with the summary. In a pilot where
+  the summary arm lacked the kept messages and files, the arms tied.
+
+For this concept: once the record is kept and searchable, the summary's
+job narrows to orientation (task, state, next step), which is what it
+keeps best. The 12-01 lyu2026when result points the same way from the
+task side: a reset to a pointer plus workspace loses little. The detail
+that compaction drops belongs to the store, and the read needs a rule.
+A background note is the cheapest observed way to keep orientation
+without a minute-long synchronous summary. It is a single untuned prompt
+on 38 points.
+
+Limits:
+- Recall and judged plans only; no resumed task was run.
+- One company, three Claude Code users supply every compaction point;
+  questions were sampled from the record by model writers.
+- Summary-free resets were run with Sonnet (no rule), Haiku and Luna
+  only. Single author whose company sells the recall backend; no code
+  or data. Preprint; credibility 2.
 
 ## Connections
 
