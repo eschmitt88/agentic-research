@@ -1060,3 +1060,15 @@ I wrote this week's digest, then fetched and ingested the top 6 papers. Each pap
 - **Lint and `/promote-moc`:** the knowledge-graph lint is clean apart from the dead wikilink in `hkuds-openharness`, which was already there. `/promote-moc` declined because all 37 concepts are already in a MoC; that and the autoingest are logged in `769aa43`.
 - **Left for `/curate`:** the candidates file stays in `raw/_candidates/` with items 7–20 and the 12 near misses.
 - **Uncommitted file:** `_meta/elevate.log` was already modified when I started and I left it alone.
+I added the weekly rollup to `NOTES.md` as a Did / Findings / Next entry for 12-01 → 12-07, then committed and pushed it (`b612d39`). The entry runs 34 lines counting the heading and blank lines, about 29 of actual content. The daily journal files only record when sessions ended, so I took the content from `_meta/log.md`, the per-skill logs and the git history.
+
+**What the week covered:**
+- **Proposals:** you accepted 11-22 and 11-29, and both were applied to claude-system.
+- **Knowledge-graph sweep:** the `kg-construction-gaps` search was run and fully curated, which added the new concept `write-time-structure-commitment`.
+- **`/elevate` (12-06):** made no proposals.
+- **12-07 digest:** the top 6 papers were ingested automatically.
+- **Totals:** papers 400 → 424, concepts 36 → 37. `/promote-moc` declined each time it ran.
+
+I dropped Next items that are now settled: the two accepted proposals, the old 11-27 start date for the digest, and the 12-01 list of ideas to send to `/elevate`, which it looked at and held on 12-06. The fix for what happens when the agency check fails is still in Next, because `agency_cli.py` still has nothing that catches an error from the verdict call.
+
+**Needs you soon:** `_meta/elevate.log` warns that the command-line sign-in used by the scheduled jobs expires between 12-05 and 12-08. `~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`, so the scheduled jobs will start failing around tomorrow unless you run `claude setup-token` and add the token there.

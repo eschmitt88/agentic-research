@@ -1871,3 +1871,31 @@ I closed the knowledge-graph-construction candidates file (`raw/_candidates/2026
   - `navigable-plain-text-index`, with Periplus plus ZenDB or BookRAG.
 
 I haven't run `/wrap` yet; the SessionEnd hook will cover it if you stop here.
+I curated the 12-07 digest and archived the file to `_done/`; no uncurated candidate files are left. Everything is committed and pushed, ending with the session wrap in `761d326`.
+
+**Dispositions:**
+- **Already in the graph (6):** items 1–6, ingested yesterday.
+- **Ingested (14):** items 7–20, taking papers from 424 to 438. Each paper got its own commit and added 3–4 sections to existing concepts. The coordinator verdict stayed `slow/low` all session because other jobs were using the GPU, so I ingested one at a time and re-checked the verdict every two items. It never went to `hold`.
+- **Declined (16):** the 14 near misses and the 2 older out-of-window leads (Skill-V, AutoCompact), each with a one-line reason in the file's `## Curation` section.
+- **`/promote-moc`:** declined. No concepts were added, so all 37 are still mapped. It was logged without a commit of its own.
+
+**What the full texts showed:**
+- **The digest still overstates.** Of the 14 summaries, 5 matched the paper and 9 overstated it; none understated it. The "Why" lines overstated in nearly every item.
+- **Two numbers were wrong:**
+  - Item 7 (PaperAnchor) says "≤3/100"; the actual drop is 3.26 points.
+  - Item 13 says "132 of 143 misses"; it is 132 of 143 out-of-scope actions, and there were 119 misses.
+- **The "2.7% flip on an RTX 5080" doesn't apply here** (item 10). It comes from one setup (Qwen3-4B on vLLM under WSL2, heavy load, 4,096-token budget), and smaller output limits gave 0%. No project on this box serves through vLLM, so it shouldn't set an `/iterate` noise floor.
+- **Item 13's most useful result for this box is on the agent side.** With the scope written into the request, the agent took 0 out-of-scope actions in 384 reruns. That matters more here than the permission-checker numbers, since unattended runs rely on scope stated in the prompt.
+- **Item 12 doesn't test intent-level briefing.** It reaches advice about fixed fields in handoffs only: brief style is never varied and no Claude model was tested.
+- **Item 16's "Haiku and Sonnet launder" claim is narrow.** It comes from the arm where no origin was marked weak. On the real weak-origin test they laundered 2 and 0 cases of 100.
+- 14 suggested concepts are waiting for a second source. The closest is a "task-identity channel", where `lyu2026fantastic` looks like the second source.
+
+**For `/elevate`:**
+- The rule for scoring runs that hit their budget now has two sources but isn't in `evaluation.md`.
+- The PreCompact hook relies on the agent deciding to search on its own. Item 14 found agents often don't search unless told to.
+
+**Still open from 12-07:**
+- The cron `CLAUDE_CODE_OAUTH_TOKEN` is still missing.
+- The fail-closed verdict catch in `agency_cli.py` is still unwritten.
+
+`_meta/digest.log` was already modified when the session started and is still uncommitted; I left it alone.
