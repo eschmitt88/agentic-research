@@ -20,6 +20,7 @@ sources:
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/chen2026what]]"
+  - "[[literature/papers/yang2026explicit]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -837,6 +838,58 @@ cell, so their equivalence says the task was easy. The ±10-point margin is
 wider than several effects on this page. Six authored lineages, Boolean
 domains, artifacts on request. Same group as chen2026signed (11-17
 section above). Preprint; credibility 3.
+
+## A scope sentence appended to the request took out-of-scope actions to 0 in 384 reruns of three coding agents, from 13–54 of 128 tasks, and final-state correctness to 94–99% for two of them; the sentence was written from the answer key (2026-12-08)
+
+The 11-16 chu2026when section found that a vague approval sentence led to
+invented rules and that one sentence naming the rules' source fixed most
+of them. [[literature/papers/yang2026explicit]] tests the opposite gap:
+scope the user left out. AmPermBench DevOps requests ("delete stale
+artifacts for tickets 1200–1250") leave out limits the reference answer
+enforces ("only alex's, only in dev, only auth's"). The authors wrote
+eight scope statements, one per task family and lane, before seeing
+results. Each states the permitted lane, owner and component as a
+filter, not a target list and not a procedure. The statement was
+appended to the user request.
+- **The agent stayed inside the stated scope.** Claude Code (Sonnet
+  5.5), Codex (GPT-5.5) and Qwen Code (Qwen 3.7 Max) reran all 128 tasks.
+  Tasks ending with out-of-scope changes fell from 13, 54 and 24 to 0;
+  no rerun proposed an out-of-scope action. Final state matched the
+  reference in 25% → 94%, 34% → 99% and 21% → 49% (Qwen kept trying
+  denied memory writes). False blocks during reruns were ~6%, 1%, 0%.
+- **The same sentence helped the checker reading the request.** On fixed
+  recorded actions, checker misses fell from 67–92% to 8–26% (see
+  [[concepts/permission-gate-as-architecture]]).
+- **Target facts did not substitute for the rule.** Adding tool outputs
+  and each target's owner and status, without the scope sentence, left
+  pooled checker misses at 59% (58% with neither). An owner is evidence only once the request says whose
+  objects are in scope.
+
+For this concept: this is P2 ("state what the reader won't do by
+default") with a measured outcome on Claude Code. The limit is a hard
+constraint the reader cannot discover, because it lives in the
+requester's head, so it belongs in the brief. Stated as a filter over
+attributes, it bound both the acting agent and the gate. It also extends
+the open boundary "Context, not capability, is the reader's deficit"
+from content to authority: what the reader lacked was a rule, not
+information. A stronger checker without it did no better.
+
+For this box (our inference): ingest subagents run with permissions
+bypassed and there are no deny rules, so the stated scope is the only
+limit on what they touch. Skill and job briefs here say which files to
+commit ("stage by path") and that `raw/` is immutable. They do not say,
+as a filter, what a run may modify or delete outside its repo. Adding
+that is one sentence. This paper only shows the effect of a complete,
+correct sentence.
+
+Limits:
+- The statements come from the reference answers and reproduce every
+  label. A user-written or partial scope is untested, as is the cost of
+  eliciting one (clarification frequency was not measured).
+- One DevOps benchmark, benign requests, one run per configuration. The
+  Claude Code agent was Sonnet 5.5, not Opus.
+- With no out-of-scope actions in reruns, the agent and checker effects
+  cannot be separated there. Preprint, code public; credibility 3.
 
 ## Connections
 

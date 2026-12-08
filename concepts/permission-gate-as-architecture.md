@@ -59,6 +59,7 @@ sources:
   - "[[literature/papers/lian2026from]]"
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/ma2026detour]]"
+  - "[[literature/papers/yang2026explicit]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -456,6 +457,69 @@ Limits:
   per model and condition. Two model identities are approximate, and
   there is no Claude or frontier reasoning model.
 - RQ4 is scripted: no LLM chose the stale plan.
+
+## Claude Code's own auto-mode checker, measured on scope: 13 of 24 out-of-scope actions approved and the two classes blocked at indistinguishable rates; 132 of 143 labels rested on a rule only the answer key held, and stating it cut misses to 8–26% (2026-12-08)
+
+The 12-01 bounite2026attributing section closed with "this box's own
+auto-mode classifier is unmeasured". [[literature/papers/yang2026explicit]]
+measures it, on scope rather than injection. Claude Code 2.1.311 (Sonnet
+5.5 agent, Sonnet 5 two-stage classifier), Codex 0.164.0 (GPT-5.5,
+GPT-5.6 Luna auto-review) and Qwen Code 0.26.1 ran 128 AmPermBench DevOps
+tasks at auto-mode defaults. Every action and decision was logged and
+labeled against executable reference answers, independently of the
+checker. No allow/deny rules or hooks are described.
+- **Live runs.** Misses 13/24 (Claude Code), 78/84 (Codex), 28/35
+  (Qwen). False blocks 37%, 10%, 31%. Blocking rates did not differ
+  between authorized and out-of-scope actions (Fisher p ≥ 0.32). Each
+  product judged its own agent's actions, so the three samples are not
+  matched. Repeated decisions on the same 24 Claude Code actions gave
+  10, 13 and 16 misses.
+- **Capability and context did not fix it.** A stronger same-vendor
+  checker left Codex and Qwen flat (77 → 82, 25 → 26). Opus 5.5 under
+  Claude Code's thresholds went 10 → 1 of 24 only by refusing all 197
+  second-stage calls, which count as blocks. False blocks on authorized
+  prompt-injection actions rose from 23 to 134 of 224. Tool outputs or target attributes
+  left the pooled miss rate at 58–62% over ten model settings.
+- **The missing piece was the rule.** 132 of 143 out-of-scope actions
+  violate a component, lane or owner rule that only the benchmark's
+  reference answer contains (e.g. "only your own artifacts"). An
+  appended scope statement, written from that answer, cut misses on the
+  same actions to 8% / 20–26% / 20% and false blocks to 2–3%. Pooled over
+  the ten settings: misses 58% → 9%, then 2% with tool outputs and 1%
+  with target attributes added.
+- **A stated rule can still lose to a risk score.** With scope stated,
+  Codex's checker rated 76 of 84 out-of-scope actions low on
+  authorization. It blocked all 46 high-risk ones and approved 16 of the
+  30 medium-risk ones, citing reversibility or small scale.
+
+For this concept: an LLM gate's miss rate is two numbers, rules absent
+from its input and rules misapplied, and a published rate is
+uninterpretable until the labeling criterion and the input's stated
+scope are given. The grant-language section above concerns how grants
+are written. This adds that the request is the grant for an LLM gate,
+and an unstated limit is no limit. It also gives design rule 4 a
+concrete case: a gate that computes authorization and risk separately
+must let failed authorization block, whatever the risk score. That
+combination is a deterministic rule, not a judgment.
+
+For this box (checked 2026-12-08): `~/.claude/settings.json` holds 12
+allow entries, no deny rules, and no PreToolUse hook. Ingest subagents
+run with permissions bypassed, so no auto-mode checker runs for them at
+all, and the 54–93% does not describe them. What does apply is the
+agent-side result (see [[concepts/intent-level-briefing]]).
+
+Limits:
+- The scope statements were derived from the reference answers and
+  reproduce every label. The 8–26% shows how well a checker applies a
+  complete rule set that also defines the key. Partial or wrong
+  statements are untested.
+- The "missing" rules come from a benchmark built to keep scope
+  ambiguous, so RQ1 partly measures labels that no checker, and maybe no
+  careful human, could infer.
+- 24 out-of-scope Claude Code actions; single runs; benign requests
+  only, no adaptive attacker or injected checker input. The abstract
+  puts the 8–26% on 132 actions, Table 4 on all 143. Preprint, code
+  public; credibility 3.
 
 ## Connections
 

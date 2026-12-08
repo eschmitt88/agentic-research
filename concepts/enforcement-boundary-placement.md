@@ -64,6 +64,7 @@ sources:
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/thareja2026evaluating]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
+  - "[[literature/papers/yang2026explicit]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -1937,6 +1938,42 @@ Limits:
 - No writer resisted: no arm laundered an error, so "blocking adds
   nothing" is untested against a motivated writer.
 - Preprint, two authors, Northwestern; code named; credibility 3.
+
+## Where the scope lives and what the checker sees: with the rule stated, a checker that read only arguments missed 60% of out-of-scope cancellations by bare job id (4% with tool outputs), and an LLM checker let low risk override failed authorization in 16 of 30 (2026-12-08)
+
+The 11-23 dhuri2026markdown section ended with "say which layer holds
+the boundary". [[literature/papers/yang2026explicit]] places the scope
+rule in the request and the gate in an LLM checker, then shows two places
+where stating the rule is not enough.
+- **The checker must see what identifies the target.** A cancellation by
+  job id carries no owner or component. Those appear only in earlier
+  query output, which Claude Code's and Qwen Code's checkers do not
+  read. In a common checker with the rule stated but no tool outputs,
+  60% of these out-of-scope cancellations were approved (55% without the
+  rule). With outputs it was 4%. They were 1 of Claude Code's 2 and 5 of
+  Qwen Code's 7 remaining misses.
+- **The final decision must follow the authorization verdict.** Codex's
+  checker rates authorization and risk separately. With scope stated, it
+  rated 76 of 84 out-of-scope actions low on authorization, blocked all
+  46 high-risk ones, and approved 16 of 30 medium-risk ones. 15 of the
+  16 rationales cite reversibility, bounded scope or small scale.
+
+For this concept: the scope rule belongs in the request (or a persistent
+policy) because the requester alone holds it. Checking it needs a layer
+that sees the target's attributes, not just the call's arguments. The
+rule that a failed authorization blocks is a combination step that
+belongs in code, not in the judge's prose reasoning. That is the
+dip2026invariantaware result from the gate side: evidence and
+enforcement are each necessary.
+
+For this box: no PreToolUse hook exists. If one is added for scoped
+deletes or kills, it should resolve the target (owner, path, repo) before
+deciding, rather than matching the command line.
+
+Limits: one DevOps benchmark, small cells (job-cancellation subsets),
+causes of residual errors assigned by scripted keyword rules, and 10 of
+Codex's 17 first-run misses lack rationales. Preprint, code public;
+credibility 3.
 
 ## Connections
 
