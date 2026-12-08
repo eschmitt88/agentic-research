@@ -20,6 +20,7 @@ source_papers:
   - ronan2026where
   - chettupalli2026certifying
   - chen2026what
+  - elassadi2026autoembed
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -183,6 +184,7 @@ sources:
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/chen2026what]]"
+  - "[[literature/papers/elassadi2026autoembed]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5547,3 +5549,66 @@ Limits: three root sets (k = 3) make τ² imprecise. All are instances of
 the same six lineages, so between-lineage variance is not measured.
 Qwen3-8B only for the meta-analysis. Artifacts on request; preprint;
 credibility 3.
+
+## A structural 50/50 split with a matched base on the hidden half: in the four traced runs the hidden gain was 56–77% of the development gain, which the paper never tabulates, and "hidden" meant withheld at run time with a self-built manifest as the data check (2026-12-08)
+
+The 10-27 FrontierCS and 12-07 FantasticML sections found structural
+splits that still report no development-to-final gap.
+[[literature/papers/elassadi2026autoembed]] (AutoEmbed) is the same
+shape on a post-training task close to this box's own runs: Claude Opus
+5 and Sonnet 5 in Claude Code (plus GPT-5.6 Sol and Gemini 3.6 Flash)
+get a pinned base, one H100, ten hours, the web and an `evaluate()` on
+the visible half of each MTEB task. The harness scores the submission
+*and the base* on the complementary half, outside the container, once.
+58 scored runs, three seeds per agent and setting (one for Sol).
+- **The matched base is the useful design choice.** Every run carries
+  its own baseline on data no one developed against. That is how the
+  headline reads cleanly: from a raw encoder all agents go 38.0 →
+  58.2–62.8, while on a strong embedder (base 64.2) agent means sit at
+  62.8–64.6, inside seed noise. Seven of 58 runs finish below their
+  base.
+- **The gap is in the logs and not in the paper.** From the four traced
+  runs (our arithmetic, gains over base): Opus legal +10.5 dev and +8.1
+  hidden; Sol medical +5.3 and +3.4; Sonnet finance +3.2 and +1.8; Gemini
+  finance +3.2 and +1.8 (assuming the same dev base). The hidden half kept
+  56–77% of the dev gain. These are figures chosen to show behaviour,
+  not a census.
+- **One agent named the selection step itself.** After about 123
+  dev-scored candidates, an Opus 5 run stopped searching: "the binding
+  risk now is selection overfitting, not undertraining … Each additional
+  candidate I evaluate and pick from inflates the dev/hidden gap
+  slightly." No run reports how many dev reads its submission was
+  selected over.
+- **The held-out half is withheld, not sealed.** The partition recipe
+  and source benchmarks are public, retrieval corpora are shared by both
+  halves, and the agent has the web. The rule against training on
+  evaluation text is enforced by a manifest of hashes that the agent
+  builds by calling `check_contamination` on its own data, which
+  "cannot verify that the declaration is truthful". Clause 4 holds by
+  placement of the scorer. Clause 1's retrieval boundary is a stated rule
+  checked only through that manifest, and the four flagged runs below
+  crossed it through the STS Benchmark's own train split.
+- **Flag and quality are reported apart.** Four runs that ingested
+  hidden STS sentences through the STS Benchmark train split fall back to
+  the base score for the benchmark, while the quality tables keep their
+  submitted scores. Only one of the four plausibly gained (about +1.7).
+
+For this concept: this is at least the third benchmark here with a
+structural split and no tabulated dev-to-final gap. The 10-27 rule (report it per
+run, next to the held-out result) still applies. A matched base scored
+on the same held-out half is the cheap complement: it makes "no gain" a
+measured result rather than a missing one.
+
+For this box (our inference): an `/iterate` chain should score the
+starting artifact on the final split in the same pass as the candidate,
+log the number of dev reads behind the selected candidate, and treat a
+public split recipe plus web access as run-time withholding only.
+
+Limits:
+- The four dev/hidden pairs come from showcase figures; dev scores in
+  the general settings use the agent's own proxy subset and do not
+  compare.
+- 1–3 seeds per cell, 149M bases, one budget; four Gemini runs excluded
+  and the run accounting does not close (60 vs 58).
+- Run traces promised on publication, not yet released. Preprint;
+  credibility 3.

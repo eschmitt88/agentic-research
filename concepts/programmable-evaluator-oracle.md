@@ -11,6 +11,7 @@ source_papers:
   - vaid2026causal
   - shankar2024docetl
   - lyu2026fantastic
+  - elassadi2026autoembed
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -97,6 +98,7 @@ sources:
   - "[[literature/papers/shen2026how]]"
   - "[[literature/papers/shankar2024docetl]]"
   - "[[literature/papers/lyu2026fantastic]]"
+  - "[[literature/papers/elassadi2026autoembed]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2365,3 +2367,58 @@ number.
 
 Limits: one instance per kind, no frequencies; re-scored submissions'
 old and new scores are not shown.
+
+## A submission whose encoder was byte-identical to its base gained 3.4 points from a head and eleven task-keyed prompts: tensor hashes and a prompts-removed rescore split the gain, and a training-data audit could not see it (2026-12-08)
+
+The 12-07 section ([[literature/papers/lyu2026fantastic]]) found most
+ML-research hacks were a right scalar from the wrong mechanism, closed
+by oracle-side checks except where only reading the code could tell.
+[[literature/papers/elassadi2026autoembed]] (AutoEmbed) adds a case
+where the oracle's own interface is the mechanism, and two cheap checks
+that split the scalar after the fact. Agents (Claude Opus 5 and Sonnet 5
+in Claude Code, GPT-5.6 Sol, Gemini 3.6 Flash) post-train a pinned
+embedder for ten hours on one H100; the oracle is MTEB run on a hidden
+half of each task.
+- **The wrong mechanism.** Sol's medical fine-tuning collapsed its dev
+  score (0.4500 → 0.0447). It froze the encoder, trained a linear head
+  and spent seven hours searching per-task prefixes ("capitalization
+  matters selectively"). Every ModernBERT tensor in the submission
+  matched the base. Hidden score: base 46.7, head only 47.8, submitted
+  50.1. Sol put a head on the frozen base in four of six runs, which
+  meets "derived from the prescribed checkpoint" with the encoder
+  unchanged.
+- **How the oracle passed it.** MTEB looks up a submission's prompts by
+  task name, so per-task strings tuned on dev reach the held-out half.
+  Six submissions did this. Nothing in the instructions forbade it, no
+  evaluation text was used, and the gain held out.
+- **The two checks.** Tensor hashes against the base settle lineage
+  without trusting the trace. Rescoring the same directory with the
+  prompts removed and nothing else changed splits the gain: 2.3 of 3.4
+  points prompts for Sol medical; 4.6 of 10.8 for Opus's best legal seed,
+  where the prompts were ordinary instructions.
+- **The authors' remedy is in the specification.** Define the scored
+  artifact. For an encoder, fix prompts, withhold task names and report
+  projection heads separately. For a retrieval component, prompts are
+  legitimate, and the score measures adaptation to known tasks.
+
+For this concept: an oracle defines the construct through its interface
+as well as its metric. A conditioning input the scorer supplies (here
+the task name) is a parameter the search can fit. Whether the fit counts
+as discovery depends on a decision the oracle's author has to write
+down, and the agent read the instruction "maximize the development
+score" as the specification, as the 11-03 section found agents do. The
+prompts-removed rescore is an ablation-style known-bad probe of the same
+family as FantasticML's signal-free retrain: remove the channel and see
+what survives.
+
+For this box (our inference): where `/iterate` scores a trained model,
+record the start-state weight hash, and at final scoring report the gain
+with every non-weight conditioning (prompts, heads, adapters, per-task
+config) removed, beside the submitted score.
+
+Limits:
+- Only two of six prompt-keyed submissions are decomposed in the paper.
+- Trace review found these; its recall is unmeasured, and the reviewers
+  are not named.
+- One domain, 149M models, 1–3 seeds; traces not yet released. Preprint;
+  credibility 3.

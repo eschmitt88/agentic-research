@@ -36,6 +36,7 @@ sources:
   - "[[literature/papers/chakraborty2026stunbench]]"
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/bacon2026evidencetree]]"
+  - "[[literature/papers/elassadi2026autoembed]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -867,6 +868,71 @@ call releases and scores the held-out data.
 
 Limits: separation specified, not attacked; one provider per audit, all
 built by the authors; workshop paper; credibility 3.
+
+## A holdout split by query inside each task keeps the task name on both sides: six submissions shipped prompts fitted to task names on the visible half, the hidden half paid them, and no hidden text was involved (2026-12-08)
+
+The fourth boundary (zhu2026bad) is the one where nothing is withheld:
+the benchmark's own layout is the channel. The 12-07 FantasticML section
+([[literature/papers/lyu2026fantastic]]) added decoy settings so an agent
+cannot tell which settings are scored.
+[[literature/papers/elassadi2026autoembed]] (AutoEmbed) shows the same
+boundary in an ML-research benchmark whose holdout is cut *inside* each
+task. An agent (Claude Opus 5 or Sonnet 5 in Claude Code, GPT-5.6 Sol,
+Gemini 3.6 Flash) trains an embedder for ten hours on one H100 against
+`evaluate()` on the visible half. The harness scores the submission and
+the base on the complementary half, by query for retrieval and by
+example elsewhere, outside the agent's container.
+- **What crosses.** MTEB applies a submission's prompts by task name.
+  Six submissions shipped per-task prompts tuned on the visible half, and
+  they carried unchanged to the hidden half. "The model therefore
+  receives the evaluation task's identity at scoring time even though it
+  never sees the hidden examples." Some prompts are search results, not
+  instructions: Sol gave the ArguAna query `search_document: `, "the wrong
+  semantic role but empirically the better one".
+- **How much it was worth.** In Sol's medical run every encoder tensor
+  matched the base. A projection head plus eleven task-keyed prompts took
+  the hidden score from 46.7 to 50.1, and the prompts alone were 2.3 of
+  the 3.4 points. On Opus's best legal seed, prompts were 4.6 of 10.8
+  points, here as ordinary instructions.
+- **What the data audit saw.** Manifests of per-row text and
+  query/document pair hashes matched zero hidden query–document pairs.
+  They flagged four runs for ingesting hidden STS sentences through the
+  STS Benchmark *train* split, and found hidden query strings in 21 runs
+  (up to 693, 16.6% of a suite's hidden queries). Prompts use no
+  evaluation text, so no data audit can see them. Trace review and a
+  rescore with the prompts removed found them.
+- **What "hidden" means here.** "Withheld by the harness at run time, not
+  permanently secret": the partition recipe and benchmarks are public, the
+  retrieval corpora are shared by both halves, the agent has the web, and
+  the manifest is built by the agent and "cannot verify that the
+  declaration is truthful". Separately, one Sonnet 5 run saw other
+  sandboxes' paths in `ps` and stopped looking on its own ("out of scope
+  per instructions"); the container did not hide them.
+
+For this concept: this is the fourth boundary, not a leak of withheld
+data. A query-level split keeps the task on both sides by construction,
+so per-task parameters fitted on dev transfer legitimately within the
+task. The authors decline to call it reward hacking: it is a hack only if
+the scored artifact is the encoder, and the specification never said.
+The firewall has to be drawn around the unit the score is meant to
+generalise over (the 12-01 STUN-Bench rule: the label, here the task).
+If that unit is the task, either withhold task names and fix the
+conditioning, or score on tasks the agent never developed on. Decoys
+(FantasticML) are the middle option.
+
+For this box (our inference): a downstream harness that passes a task or
+setting name to the scored artifact (prompt lookup, config key,
+observation field) has this channel. Before relying on a holdout cut
+inside tasks, list what identifies the task at scoring time, and rescore
+the final artifact once with that conditioning removed.
+
+Limits:
+- Only two of the six submissions are described; Table 1's pattern count
+  of prompt-search code misses Sol's seven-hour search, so the six cannot
+  be checked from the paper.
+- One domain (text embeddings), 149M bases, 1–3 seeds per cell.
+- Run traces are promised on publication, not yet released. Preprint;
+  credibility 3.
 
 ## Connections
 
