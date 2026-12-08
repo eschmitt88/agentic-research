@@ -10,6 +10,7 @@ source_papers:
   - zhang2026what
   - fang2026where
   - lyu2026fantastic
+  - ronan2026where
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -57,6 +58,7 @@ sources:
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/lyu2026fantastic]]"
+  - "[[literature/papers/ronan2026where]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1339,3 +1341,67 @@ Limits: our counts treat any positive difference as a lead, as the paper
 does. They include three fallback-model cells (Protein Inverse Folding for
 both Claude models; Availability Poisoning and Protein Inverse Folding for
 GPT-6.2 Astra).
+
+## At temperature 0 a warm vLLM restart flipped 0–0.013% of graded answers on three Blackwell GPUs and 2.73% on an RTX 5080 under load (0 under lighter caps), while request order, a cold compile cache and the device each flipped 3.7–5.0%, and accuracy moved under a point: the floor belongs to the configuration, not the model (2026-12-08)
+
+The 12-01 section ([[literature/papers/bounite2026attributing]]) found a
+deterministic vLLM rerun to be an A/A of zero on one instance. Two
+instances with identical flags, one that compiled its graph and one that
+loaded it from cache, differed on 116 of 397 verdicts.
+[[literature/papers/ronan2026where]] takes that floor apart in a
+pre-registered design: Qwen3-4B-Instruct-2507, 2,244 single-turn benchmark
+items, vLLM's offline engine with fixed scheduler caps, budget 4,096, four
+Blackwell GPUs, 16 runs per device.
+- **A warm restart in the same order measures none of the other terms.**
+  It flipped 0.013%, 0% and 0% on a GB300, an RTX PRO 6000 and a GB10.
+  Changing only the request order flipped 3.7–4.6% on every device; an
+  empty compile cache up to 4.7%, depending on the start (autotuned kernel
+  choice); another GPU 3.8–5.0% (registered pair excess +3.89 [2.90,
+  4.97]). 70–75% of texts changed under each.
+- **The RTX 5080 (this box's card) is the exception, and the exception is
+  load.** Its warm restarts flipped 2.73% (descriptive; WSL2, native build
+  of the same vLLM commit). One of three restarts landed in a different
+  output state, so the three pairs are 0, 4.1 and 4.1 (our arithmetic): a
+  state change costs about what reordering does. Under the closest prior
+  work's smaller output caps the same card flipped 0. The 4,096 budget
+  raised preemption from 251 to 1,837–2,202 per run on 16 GB.
+- **Through a server, concurrency is the floor.** On Qwen3-1.7B through
+  vLLM's HTTP server at concurrency 96, fresh servers disagreed on 4.7–6.1%
+  of graded answers. At concurrency 1, or in the offline engine, they
+  reproduced every text: arrival timing decides which requests share a
+  forward pass. Prefix caching added 0.4 points.
+- **Batch-invariant kernels removed the order and restart terms on the
+  three sm12x cards** (RTX PRO 6000, GB10, RTX 5080: byte-identical within
+  and across devices) **but not on the GB300**, whose cold and warm caches
+  still differed by 3.46% (registered H1b failed). Whether it holds is a
+  property of the build's kernel table for the model's shapes.
+- **Churn is not score movement.** Warm-restart accuracy spanned 70.5–71.3
+  across all four GPUs while 4% of items flipped. The paired SE is
+  √d/n: about 0.35 points at 2.73% churn and n = 2,244, 0.45 at 4.5%, and
+  1.3 at 4.5% and n = 250 (our arithmetic, unweighted).
+
+This adds the mechanism to three results above: bounite2026attributing's
+instance effect is the compile-cache term (second source for it);
+fang2026where's temperature-0 service flips and wang2026harness's
+local-model collection drift are what batching and restarts produce when
+nothing pins them.
+
+Rule (our inference):
+- When the metric is generated or graded by a locally served model, a
+  temperature-0 A/A is ≥ 3 fresh starts (one from a cold cache) and ≥ 2
+  shuffled request orders, at the eval's real budget and concurrency. k
+  seeds at temperature 0 in a warm offline engine redraw nothing; a band
+  of zero from them is the zhang2026double "tight is not reliable" case.
+- Put the margin in score units (√d/n from the A/A's discordant items),
+  not the flip rate. Log engine commit, scheduler caps, concurrency,
+  batch-invariant flag and preemption count per run, and compare arms only
+  within one configuration.
+- `/iterate`'s noise band (std over `--seeds N`) is unaffected for
+  ordinary training runs; this applies where the scored output comes from
+  an LLM.
+
+Limits: two Qwen3 models (1.7B, 4B), greedy, single-turn benchmarks, one
+engine, Blackwell only; RTX 5080 and GB10 results descriptive; one
+cold-cold pair per device; intervals are item-sampling error conditional
+on the runs. No downstream reversal shown. Single-author preprint with a
+public pre-registration; credibility 3.

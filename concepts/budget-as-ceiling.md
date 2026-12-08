@@ -12,6 +12,7 @@ source_papers:
   - tran2026economics
   - bacon2026evidencetree
   - bhatti2026same
+  - ronan2026where
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -98,6 +99,7 @@ sources:
   - "[[literature/papers/tran2026economics]]"
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/bhatti2026same]]"
+  - "[[literature/papers/ronan2026where]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2896,3 +2898,37 @@ Limits: one benchmark; one registered pair; provider-default reasoning
 settings, unmatched across models; serving drift unresolved; token and
 dollar curves are retrospective (the state a run had reached, not what
 a budget-enforcing controller would do); preprint, credibility 3.
+
+## An output-token budget truncated a fifth to a quarter of answers, a budget change mixed recovery with rerun noise of the same size, and on a 16 GB card the budget set the load that took a restart floor from 0 to 2.73% (2026-12-08)
+
+The censoring-instrument section ([[literature/papers/hickey2026saltbench]])
+and the 11-24 input-cap section
+([[literature/papers/weston2026sciresearcheval]]) treat a ceiling inside a
+measurement as something that censors runs. [[literature/papers/ronan2026where]]
+shows the same for a per-answer output budget in greedy LLM evaluation, and
+one more effect: the budget changes the noise floor.
+- **Truncation first.** With per-item budgets from the eval files (1,024
+  tokens; 512 for MMLU-Pro), Qwen3-1.7B hit `finish_reason=length` on 25.2%
+  of MMLU-Pro, 22.0% of MATH-500 and 20.0% of LiveCodeBench. At 4,096,
+  2.5%, 4.8% and 15.4% were still truncated.
+- **A budget change is not one effect.** Raising the budget lifted
+  MATH-500 by +4.4. Split by stratum, the 55 truncated items rose 3.6 →
+  38.2, and the 195 already-finished items fell 85.1 → 81.0, a −4.1 move
+  of rerun noise, since the two runs were different server processes.
+  On Qwen3-1.7B through a server, a 768-token budget truncated 252–260
+  answers per run against 55–69 at 4,096 and cost 3.3 points.
+- **The budget is a load setting.** Under a 4,096 budget the RTX 5080
+  (16 GB, the box's card) preempted 1,837–2,202 sequences per run, and its
+  warm restarts flipped 2.73% of graded answers. Under smaller per-benchmark
+  caps it preempted 251 and flipped 0. The output states tracked the
+  preemption count on every device (see [[concepts/pass-at-k]], same date).
+
+Rule (our inference): report the truncated count per arm with any
+LLM-generated score, and when a budget changes, report the change on the
+truncated and finished strata separately. Measure the rerun floor at the
+budget and concurrency the comparison will use: on a memory-bound card
+the ceiling also sets how noisy the run is.
+
+Limits: single-turn benchmarks on two small Qwen3 models in vLLM; the
+truncation stratification is from one exploratory pair of runs.
+Single-author preprint; credibility 3.

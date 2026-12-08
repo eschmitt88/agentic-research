@@ -17,6 +17,7 @@ source_papers:
   - nguyen2026paperanchor
   - bacon2026evidencetree
   - bhatti2026same
+  - ronan2026where
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -177,6 +178,7 @@ sources:
   - "[[literature/papers/nguyen2026paperanchor]]"
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/bhatti2026same]]"
+  - "[[literature/papers/ronan2026where]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5404,3 +5406,41 @@ short limit (the order flips by 30 steps); provider-default reasoning
 settings, so GPT-mini ran without reasoning; serving drift moved
 MiniMax 21 points between collections; arXiv preprint with an
 anonymized artifact; credibility 3.
+
+## A scorer with process state: identical generations scored 69.6 and 69.3 on IFEval because lm-evaluation-harness refills missing checker arguments from Python's global random (2026-12-08)
+
+`evaluation.md` §4 records the evaluator's content hash at chain start and
+scores a do-nothing submission beside it. A hash proves the code is
+unchanged. It does not prove the code's verdict is a function of the
+submission. [[literature/papers/ronan2026where]] found one that is not, in
+a widely used harness.
+- **Same texts, two scores.** Two batch-invariant vLLM runs produced
+  byte-identical generations and IFEval prompt-level scores of 69.6 and
+  69.3. The IFEval checkers vendored in lm-evaluation-harness (0.4.13 and
+  main at filing) drop falsy instruction kwargs and refill them inside
+  `build_description()` from Python's global `random`, at about 25 call
+  sites (e.g. a sentence-count threshold and its relation). A fixed
+  response's verdict depends on how many draws preceded it in the process.
+  A three-sentence response scored both True and False (issue #4602);
+  langdetect seeding is a separate known source (#4213). The author's fix
+  is to seed per item.
+- **The serving path is evaluator state too, when a model generates the
+  output.** Turning on batch-invariant mode moved MATH-500 to 74.4 against
+  71.6 and 73.2 under default serving, so the flag is a configuration
+  change, not a determinism switch.
+
+With [[literature/papers/fang2026where]] (rejudging fixed answers with an
+LLM judge flipped 0.43% of outcomes; the 12-07 section of
+[[concepts/pass-at-k]]), this is the second source that re-scoring fixed
+outputs is not a no-op. One is an LLM judge, the other a rule-based checker
+with hidden RNG state.
+
+Proposed check (our inference): at chain start, beside the hash and the
+do-nothing score, score one fixed output set twice, in two orders, in
+fresh processes, and log the number of verdicts that differ. Non-zero is a
+finding about the evaluator, as a hash mismatch is. A one-clause candidate
+for `evaluation.md` §4; route to /elevate.
+
+Limits: one scorer bug, shown on a 0.3-point difference at n = 270; the
+paper does not measure how often it moves published comparisons.
+Single-author preprint; credibility 3.
