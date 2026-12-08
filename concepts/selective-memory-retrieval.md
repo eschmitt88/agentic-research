@@ -52,6 +52,7 @@ sources:
   - "[[literature/papers/chakraborty2026stunbench]]"
   - "[[literature/papers/chen2026is]]"
   - "[[literature/papers/srivastava2026you]]"
+  - "[[literature/papers/wang2026verified]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -826,3 +827,39 @@ Limits: four engineers at one company, 100 questions per family, single
 runs, LLM judges with no human audit; the questions were written from
 the record. Single author whose company sells the recall backend; no
 code or data. Preprint; credibility 2.
+
+## An applicability statement inside the lesson kept its procedure off 24 of 30 near-miss tasks, against 7 with the statement removed; a random item at matched delivery scored 25 of 48 against 28 for the top-ranked one (2026-12-08)
+
+The 11-17 section (liang2026memory) found an always-loaded memory
+applied out of scope even when it kept its scope, and the 12-08
+elyagoubi2026learned section in [[concepts/verified-memory-writes]]
+found scope stated as text removed only 30–64% of a disclosure drift.
+[[literature/papers/wang2026verified]] gives a case where scope stated
+as text did most of the work. Each S-Code lesson carries an
+"applies when" statement (≤ 200 chars). In a content ablation (three
+repair families, one fixed item always delivered, 16 applicable and 10
+near-miss targets each, Sonnet 4.5, 48 calls):
+- **On near-miss tasks the statement held the procedure back.** Lesson
+  with statement: procedure started on 6 of 30 near-miss tasks. Summary
+  of the same run: 16 (paired +3/−13, p = 0.02). Lesson with the
+  statement removed: 23, and 16 of 30 passed against 21 for the full
+  lesson and for no memory (unpaired, descriptive).
+- **On applicable tasks it did not cost reach.** The procedure started
+  on 43 of 48 with the statement and 40 without; passes 32 and 33.
+- **Which item, beyond whether one, was not resolved.** One store of
+  ten lessons, 24 targets × 2 repeats. A lexical gate with the top
+  item: 28 passes; always deliver the top item: 27; deliver a random
+  item whenever the gate opens: 25; nothing: 25. Gated vs random +7/−4,
+  p = 0.46.
+
+For this concept: the reader's decision to apply a delivered lesson can
+be steered by a condition the writer put in the lesson. That fits the
+11-17 result rather than contradicting it: there the memory was a
+relaxation of caution with no stakes check; here the item is a procedure
+whose condition names a task shape the reader can test. The difference
+between this result and elyagoubi2026learned's is the kind of entry
+(a procedure vs disclosed data), and it is untested.
+
+Limits: three families, a fixed item, 30 near-miss tasks, one model,
+author-built tasks; the success effect of the statement is unpaired.
+Preprint, harness code public; credibility 3.

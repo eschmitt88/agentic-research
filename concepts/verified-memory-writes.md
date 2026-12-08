@@ -44,6 +44,7 @@ sources:
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/elyagoubi2026learned]]"
+  - "[[literature/papers/wang2026verified]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -1316,3 +1317,74 @@ Limits:
   inside the support under confinement). Labels are fixed at creation,
   so revocation is out of scope.
 - Preprint with code, cached outputs and preregistrations; credibility 3.
+
+## A write trigger in code: lessons distilled only where a failing check passed again after an edit beat no memory by 10.6–12.0 pp, beat an unfiltered summary of the same runs by 4.6–6.9 pp that the tests could not separate from zero, and 21 of 66 came from runs that failed hidden tests (2026-12-08)
+
+The 10-27 section above (khezresmaeilzadeh2026claim) ends with a
+write-time rule: log an action as attempted and upgrade it only on a
+re-observed effect. [[literature/papers/wang2026verified]] (S-Code)
+builds that rule into a coding harness's lesson store. A candidate
+lesson is written only from a completed turn in which one check failed,
+an `apply_patch` edit followed, and the same check (identical hashed
+arguments) then passed, with no edit after the pass and the turn's last
+check passing. One tool-free call turns the bounded evidence (check,
+failure excerpt, edited paths) into a ≤ 400-character lesson plus a
+≤ 200-character applicability statement. Candidates are quarantined and
+encrypted, and reach later sessions of the same actor and workspace
+only after the owner approves, as context labelled untrusted.
+- **The trigger is selective, and a prompt decides how much it
+  fires.** Of 288 source runs, 93 were solved with no failed check, 82
+  had no qualifying repair, 45 produced candidates the reviewer
+  rejected, and 68 produced approved lessons. Asking the agent to rerun
+  its check after editing raised approvals on 144 sources from 37 to 66
+  (34 gained, 5 lost).
+- **A flip certifies a local recovery, not a correct lesson.** 21 of
+  the 66 approved reminder-prompt lessons came from runs that failed
+  their hidden tests. A tool that exits 0 for any output (BIRD's query
+  tool) never fires the trigger. The paper says the pass "leaves open
+  whether the edit caused" it.
+- **Against a memory of the same runs, the edge is small.** With the
+  same model (Sonnet 4.5), the same target budgets and the same lexical
+  router (top-1, threshold 0.28, matched item length), lessons beat no
+  memory by +10.6 and +12.0 pp (Holm 0.033, 0.025). They beat one
+  summary per source run by +4.6 and +6.9 pp (Holm 0.20, 0.19), positive
+  in every suite, trailing in 3 of 12 stores, and +2.3 pp on adapted
+  benchmark subsets.
+- **What the control does not hold fixed is the gate itself.** The
+  summary store holds all 24 runs of a history, unfiltered; the lesson
+  store holds the 2–10 that passed the trigger and the authors' review.
+  No arm restricts summaries to the triggered runs, or writes lessons
+  from all runs without the trigger. So the trigger's own contribution,
+  apart from the human filter and the lesson format, is unmeasured.
+- **The content is what acts.** With the lesson's procedure removed, or
+  an unrelated lesson in its place, behaviour fell to the summary's or to
+  no memory's level (checks completed 14 and 10 of 48, against 34). This
+  is the half of mitra2026agent's 11-16 question the paper can answer:
+  the effect follows the text delivered. Whether the writer would have
+  written the same lesson without the failure is not tested.
+
+For this concept: the trigger is the "upgrade on a re-observed effect"
+rule as code, and it is cheap (6–13 distillation calls per store). It
+answers *did a repair happen here*, a fourth question beside the
+Definition's coverage, preservation and faithfulness. It does not answer
+whether the lesson is right (11-03, one outcome is not evidence) or
+needed (11-16). Its gain over writing down everything is within noise
+on this evidence.
+
+Our inference for this box: `/wrap` Findings, `/implement` diagnostics
+and auto-memory entries carry no trigger. A cheap version is a
+"repair-backed" mark, set only when the session log shows the same
+command failing, an edit, and the command passing; everything else stays
+unbacked. The rerun-reminder result says the instruction to rerun the
+reproduction command is what makes the evidence exist.
+
+Concept candidate waiting for a second source: *repair-triggered
+lesson acquisition* (write a lesson only from an observed
+fail → edit → pass of an identical check; measure acquisition rate
+apart from utility; treat the rerun prompt as part of the mechanism).
+
+Limits: one model, one run per cell, author-built recurring suites,
+every admitted lesson reviewed by the authors, stores of 2–10 lessons, a
+research router in place of the product's recency retrieval; earlier
+campaigns on another model were mostly null. Preprint, harness code
+public; credibility 3.

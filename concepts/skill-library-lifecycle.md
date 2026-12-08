@@ -13,6 +13,7 @@ source_papers:
   - surina2026waiting
   - chettupalli2026certifying
   - elyagoubi2026learned
+  - wang2026verified
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -87,6 +88,7 @@ sources:
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/elyagoubi2026learned]]"
+  - "[[literature/papers/wang2026verified]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2311,3 +2313,60 @@ Limits:
   same-library filter-off control.
 - Mistral/Gemma replication ran a day after primary results were
   known. Preprint with full artifact; credibility 3.
+
+## Admission to a shared registry by two principals other than the publisher: the gate verified 2 of 3 skills on 3 tasks × 5 repeats, one with an evaluator at 9 → 9, and "independent" meant another identity, not another model or another run of the work (2026-12-08)
+
+The 12-07 zhang2026from section left admission with one human who
+rejected nothing. [[literature/papers/wang2026verified]] (S-Code's Skill
+Shop) puts admission to a shared registry behind other principals. An
+owner publishes a sanitized lesson from an approved private one. It
+becomes usable by other agents only when at least two authoritative
+evaluators other than the publisher file receipts that each pass a count
+rule, and the pooled candidate pass rate is at least the pooled
+baseline's. The count rule: on 1–16 held-out tasks × 5 repeats, lose at
+most one pass overall and never drop a task from ≥ 3 baseline passes to
+0. Any authoritative safety failure, the publisher's included,
+deprecates the skill permanently. Forks supersede a parent only on two
+independent matched comparisons.
+- **What independence buys here.** The registry takes the evaluator's
+  identity from its authenticated principal and refuses submitted
+  claims of independence. One identity cannot count twice (0 of 3
+  single-evaluator skills verified in policy tests). But an independent
+  evaluator "may use the same model as the publisher" (every run used
+  Sonnet 4.5), and the registry recomputes the verdict from counts the
+  evaluator attests. It runs nothing.
+- **What the gate admitted.** CSV round-trip: publisher 9 → 12,
+  evaluators 9 → 11 and 9 → 9 of 15, verified. Unit conversion: 8 → 10,
+  9 → 10, 7 → 10, verified. Stable sorting: 9 → 11, 8 → 11, 7 → 8, held,
+  because one of evaluator B's tasks fell from 4 baseline passes to 0.
+  Consumers on 72 new tasks: skill 47, sanitized summary 43, base 41
+  (p = 0.52, 0.29).
+- **The rule is a screen, as its authors say.** "A count screen with a
+  one-pass tolerance" with no test of improvement or non-inferiority.
+  That is the 11-16 gao2026trustworthy finding in a smaller form: a
+  gate that tolerates a loss admits a skill that changes nothing for one
+  of its evaluators (9 → 9).
+
+For this concept: this is the first source here that makes admission
+a multi-principal rule enforced in a registry transaction, and it
+answers the "who admits" question cleanly. It does not answer "on what
+evidence". At 15 attempts per evaluator, chettupalli2026certifying (the
+12-08 section above) puts a certified admission at tens to hundreds of
+paired variants. The pairing with zhang2026from ("gates need an
+independent checker") is weak. In both papers the checker is
+independent of authorship only, and neither compares self-evaluation
+with independent evaluation on the same artifacts. The stable-sorting
+hold-back is one case in the predicted direction: the per-task rule
+caught on one evaluator's tasks what pooled totals passed, and the
+publisher's per-task counts are not reported.
+
+Rule (our inference): separate three properties a shared-skill gate
+can have. *Distinct identity* is cheap and S-Code shows it in code.
+*Distinct model or harness* is what zhang2026from's argument needs, and
+neither paper tests it. *Enough evidence* is the 12-08 section's
+variant count. Label a skill admitted on a handful of attested runs
+"uncertified", whoever ran them.
+
+Limits: three families, three gate tasks per evaluator, two consumers;
+evaluators and consumers were the authors' principals on one model.
+Preprint, harness code public; credibility 3.
