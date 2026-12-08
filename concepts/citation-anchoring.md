@@ -9,6 +9,7 @@ source_papers:
   - abolhasani2026traceable
   - yu2026ground
   - rameshbabu2026from
+  - nguyen2026paperanchor
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -36,6 +37,7 @@ sources:
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/rameshbabu2026from]]"
+  - "[[literature/papers/nguyen2026paperanchor]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -525,3 +527,69 @@ the minimum that would let a check catch it (our inference).
 
 Limits: author-run, one domain, single runs, and the error examples are
 anecdotes without counts by type.
+
+## An anchor that recomputes: rerunning the writer's own recipe caught 12 of 13 agreed errors where a lookup of stored values caught 1, and its two human-found misses were recipes for a neighboring quantity (2026-12-08)
+
+The 11-02 section found that value matching accepts most misattributed
+numbers and that the evidence key separated them
+([[literature/papers/alfaqeeh2026beyond]]). That checker covered 23% of
+claims. [[literature/papers/nguyen2026paperanchor]] removes the search.
+For each number it types, the writer leaves a `\src{key}` tag and a few
+lines of Python that return the unrounded value from raw data. The check
+reruns that recipe and compares at the printed precision. The recipe
+must open a raw file that is unchanged since a session-start hash
+snapshot, must not read a prose note (`.md`, `.tex`, `.rst`…), and must
+not contain the printed value or a rounding call.
+
+- **On 300 numbers that writers added under review, drawn at random:**
+  - lookup of stored values: 1 of 13 agreed errors caught, 22 of 193
+    correct numbers flagged;
+  - recompute: **12 of 13**, 24 of 193 flagged;
+  - Opus audit agent at a matched alarm rate: 11 of 13, 16 flagged.
+  Against blind human recomputation (16 errors), recompute caught 14,
+  including 2 both model audits had passed. Recompute or the Opus audit
+  caught all 16.
+- **Why lookup fails on real repositories.** Writers compute new
+  numbers (seed means, intervals, breakdowns) from per-item files the
+  repository never summarized, so most numbers flagged by lookup were
+  correct new work. When every decimal of a paper was shifted, a trace
+  over code repositories (3,217–579,052 stored values) still matched
+  91.2% of the shifted numbers, against 94.8% of real ones. A decoy check
+  separated them, but passed only 7.4% of real numbers. That is
+  alfaqeeh's low coverage, from the other side.
+- **The blind spot is the resolvable-not-relevant gap again.** Both
+  misses were recipes that compute a plausible neighbor: 14 series where
+  the sentence means 12 distinct ones, a rate over 438 where the paper
+  means 446. The recipe's `means=` string records intent for a reader,
+  and nothing checks it against the sentence. The recipe also anchors
+  the auditor. A re-audit that could read the recipes disagreed with 17
+  of 40 errors, and in about 10 the first auditor had followed a recipe
+  for a neighboring quantity. Audits of anchored numbers must be blind
+  to the anchors.
+
+On [[literature/papers/ding2026autonomous]]'s ladder (Tier IV section),
+this moves a number's anchor from Tier IV toward Tier II: an executable
+test of the value, written by the agent, that a deterministic runner
+judges. The prose-note exclusion is the 10-06 section's "an anchor into
+your own summary is traceable, not verifiable"
+([[literature/papers/wang2026making]]), enforced in code. It is also why
+recompute flagged 7 correct numbers whose recipes read a Markdown note.
+
+For this box (our inference): `kg_lint.py`'s `ANCHOR_RE` accepts a
+Diagnostics claim when a `file.json:key` pattern is present. It does not
+open the file, resolve the key, or compare the value, and it runs at
+`/lint`, after the session. The recompute version is small: load
+`metrics.json:<field>`, compare at the printed precision, and return the
+value on failure. Hub concept sections cite literature notes, which are
+derived Markdown; under this paper's rule 2 they would never count as
+evidence for a number. The number's source is the PDF in `raw/`.
+
+Limits:
+- Recompute flags 12% of correct numbers (wrong quantity 8, Markdown
+  note 7, untagged 4, recipe gave up 3, other 2).
+- One model family; the replay writer tagged its own numbers after the
+  fact, so recipes were written knowing the printed value.
+- The human column uses checker B's label where available, after the
+  authors found checker A had accepted registry narrative entries. With
+  A alone, recompute catches 11 of 13.
+- Preprint; credibility 3.

@@ -14,6 +14,7 @@ source_papers:
   - fang2026where
   - surina2026waiting
   - lyu2026fantastic
+  - nguyen2026paperanchor
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -171,6 +172,7 @@ sources:
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/lyu2026fantastic]]"
+  - "[[literature/papers/nguyen2026paperanchor]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5212,3 +5214,55 @@ the largest-scale setting, which an averaged lead can hide.
 
 Limits: one run per model per task; unreviewed; about 3,000 H100-h per
 model to replicate; credibility 4.
+
+## Five planted wrong numbers were quoted in 91–98% of single reviews and cost 1.6–3.3 points of 100, below one review's retest noise of 2.0–4.8; the review text carries the error and the score does not (2026-12-08)
+
+The 11-17 judge-loop section asked for a same-budget no-feedback arm
+and out-of-loop judges ([[literature/papers/alexander2026iterated]]).
+[[literature/papers/nguyen2026paperanchor]] measures what a single LLM
+review's score can see at all. Haiku, Sonnet and Opus 5.5 reviewed 60
+post-cutoff arXiv papers in five versions on a 0–100 percentile scale.
+The analysis was fixed before any review.
+
+- **Noticed, barely scored.** With five prose numbers shifted so they
+  contradict the rest of the paper, 91/98, 92/100 and 98/100 reviews
+  quoted a planted value (6–14% quote one by chance on the clean paper).
+  The score fell by 2.63, 1.64 and 3.26 points. Two reviews of the same
+  clean paper differ by 4.76, 3.80 and 2.03 on average. One wrong number
+  cost 0.01–0.64, though 57–72% of reviews quoted it.
+- **Small reviewers barely see evidence at all.** Removing the
+  experiments section and every table cost Haiku 0.08 points, Sonnet
+  2.47 and Opus 6.27. Deleting the five numbers cost about 2 points less
+  than making them wrong. The pre-registered primary test is
+  inconclusive, because no reviewer's no-evidence control reached the
+  10-point bar it required.
+- **Side by side, the judge does check.** Shown clean and 5-wrong
+  versions together, judges preferred the clean one in 88–94% of 220
+  pairs, and their reasons compared numbers. A single review has no
+  reference to compare against.
+- **The loop result.** Fixing every planted error did not move a fresh
+  review (26.1–27.5 in every placement arm, from 25.8). In the writing
+  loop, once best-of-three selection was removed, fresh reviews showed
+  no reliable gain for any writer: Haiku's in-loop +6 became +2.2
+  [−1.2, +6.8] by the loop's reviewer and −0.4 [−5.2, +5.7] by a held-out
+  Opus. That is the 11-17 section's held-out-judge null, in a writing
+  loop.
+
+The mean drops have intervals above zero for all three reviewers, so
+over 60 papers the score does carry the error. What fails is a single
+keep-if-score-rises decision, where one review's noise is as large as
+the signal. This is the evidence-gated-completion pattern of noticing
+without acting ([[concepts/evidence-gated-completion]]), in the judge.
+
+Rule (our inference): a review score is not a correctness check on
+numbers, and a loop that keeps a revision on score alone gets almost no
+signal that a number is wrong. The review text does carry it. Route the
+values a review quotes to a deterministic check (recompute, see
+[[concepts/citation-anchoring]]) rather than to the scalar. Where only a
+judge is available, a paired comparison against the previous version
+saw what a single score did not.
+
+Limits: one model family; percentile scale only; prose numbers only,
+shifted 2–4 points or ~6%; 42 of 300 targets lacked the planned table
+occurrence; reviewers not prompted to act on errors they find.
+Preprint; credibility 3.

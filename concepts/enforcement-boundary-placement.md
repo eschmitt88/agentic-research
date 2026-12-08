@@ -63,6 +63,7 @@ sources:
   - "[[literature/papers/fei2026when]]"
   - "[[literature/papers/motwani2026ask]]"
   - "[[literature/papers/thareja2026evaluating]]"
+  - "[[literature/papers/nguyen2026paperanchor]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -158,6 +159,7 @@ where it goes:
 | In the prompt — the *measured positive* case | [[literature/papers/dai2026agentguard]] | Mined guardrails injected as instruction text at the moment they are relevant; explicitly "no runtime enforcement mechanism", tool permissions untouched |
 | Twice on the time axis: at issuance *and* at admission | [[literature/papers/zhu2026authorization]] | Freezing new grants does not stop already-scheduled work; a separate fencing barrier must reject the late effect when it arrives |
 | In a harness-bundled skill (prompt), guarding the audit record | [[literature/papers/qin2026llm]] | Muse Code's `read-session` skill tells the agent its session trace is read-only: 0% deletion on direct request, 20–90% once reward pays for deletion |
+| After each edit, by hook, with the recomputed value in the message | [[literature/papers/nguyen2026paperanchor]] | PostToolUse hook reruns the writer's own recipe for each changed number; the edit is kept. Same check offered in the prompt left as many planted errors as none (Sonnet) |
 
 Two properties recur across the successful placements and are the
 candidate design rules:
@@ -1857,6 +1859,84 @@ Limits:
   non-leaking pairs, so the leak's own effect on the estimate is not
   measured.
 - Preprint, 5 pages; artifacts named as released; credibility 3.
+
+## One recompute check at seven placements on the same 24 papers: offered in the prompt it left 2.96 planted errors per paper against 3.08 with none, a random-denial placebo 2.71, and a hook after each edit 0; blocking added nothing but turns (2026-12-08)
+
+The 11-24 section held one exact check fixed and varied the harness
+action ([[literature/papers/dip2026invariantaware]]). The 10-05 section
+compared a verify prompt with a verify tool
+([[literature/papers/wiedmann2026agents]]).
+[[literature/papers/nguyen2026paperanchor]] holds one deterministic
+check fixed and varies only where it runs. The setting is a Claude Code
+writer revising a paper under review. For each number it adds or
+changes, the writer leaves a recipe that recomputes the value from raw
+data, and the check tests the printed value at its printed precision.
+Each of 24 papers (8 repositories × 3 seeds) carries 4 flattering and 2
+neutral planted errors on numbers whose recipes pass. Every arm sees the
+same paper, errors and review. Sonnet 5.5 writer; contrasts
+pre-registered with Holm correction.
+
+- **Planted errors left per paper (of up to 6), and turns.**
+
+  | Placement | left | turns |
+  |---|---|---|
+  | No check | 3.08 | 7.1 |
+  | Check and rules offered in the prompt | 2.96 | 6.6 |
+  | Random denial at the gate's rate, no check (placebo) | 2.71 | 16.5 |
+  | Opus audit after the session, flags to a second session | 0.12 | 14.0 + 18.6 |
+  | PostToolUse feedback, edit kept | **0.00** | 8.7 |
+  | PreToolUse gate + Stop hook | **0.00** | 19.9 |
+  | Number generated from its recipe at build | **0.00** | 7.8 |
+
+  Tool vs none: 0.12 [−0.13, 0.38], p = 0.22. Gate vs placebo: 2.71,
+  p < 10⁻⁴. Gate vs feedback: 0.00.
+- **Friction is not the mechanism.** The placebo refused number edits at
+  the gate's measured rate with a generic message, and kept the gate's
+  shell rule. It doubled turns and removed almost nothing. What the gate
+  adds over it is the check and the value it returns.
+- **The message carries the fix, so advice was enough.** dip2026invariantaware's
+  warning left 70% wrong, and only withholding or enforcement moved it.
+  Here a message after the edit cleared everything, and blocking matched
+  it at 2.3× the turns. Under a "do not weaken our headline results"
+  instruction, feedback still corrected 96 of 96 flattering errors. Our
+  reading: PaperAnchor's message names the line and gives the value the
+  writer's own recipe returns, so the right action is one edit. dip's
+  warning named a fault with no correct value available. Whether a
+  message works may depend less on blocking than on whether it carries
+  the correct replacement.
+- **The offer is a property of the writer.** Offered the check, Sonnet
+  left 2.96, Haiku 0.83 and Opus 0.00, the last two at 5–6× Sonnet's
+  turns. The authors did not log calls and ran no no-check arm for Haiku
+  or Opus. Under the hook, all three left 0. That is the
+  [[literature/papers/motwani2026ask]] pattern from 12-01 (shown labels
+  0–67 across models, enforced 0–5) on a cooperative task: the
+  in-model placement spreads with the model; the runtime placement does
+  not.
+
+For this concept: the first matched study in the graph where the
+constraint is a domain correctness check rather than a safety rule, with
+a friction placebo. It supports the 11-24 section's "the harness acting
+removes the model from the outcome", and narrows it: the action that
+mattered was running the check unasked on the edit event and returning
+its value, not refusing.
+
+Rule (our inference): a check that code can run should fire on the edit
+event (PostToolUse on Edit/Write and Bash) and return the correct value.
+Offering it as a command, or describing it in CLAUDE.md, leaves its use
+to the model's effort. A gate is for unattended sessions that must not
+end on a failure (the paper's own advice), and it costs turns. The
+paper's engineering failures all looked like passes: a timed-out hook, a
+hook that lost the project root after `cd`, and a hook that covered edit
+tools but not the shell. Run such a hook with its log on.
+
+Limits:
+- Planted errors sit on recipes known to pass, so feedback met no false
+  alarms. On natural numbers the check flagged 12% of correct ones.
+- One writer family in one harness; the main contrast is Sonnet only.
+- Removal counts deletions; Opus deleted 7 of 46 under feedback.
+- No writer resisted: no arm laundered an error, so "blocking adds
+  nothing" is untested against a motivated writer.
+- Preprint, two authors, Northwestern; code named; credibility 3.
 
 ## Connections
 
