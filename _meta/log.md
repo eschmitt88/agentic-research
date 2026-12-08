@@ -1072,3 +1072,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-08 ingest raw/papers/alevcan2026where.pdf
 2026-12-08 ingest raw/papers/wang2026verified.pdf
 2026-12-08 curate raw/_candidates/2026-12-07-digest.md ingested=14 declined=16 dup=6 (items 1-6 already in graph from 12-07 autoingest; 14 near misses + 2 out-of-window leads declined; verdict slow/low throughout, one at a time; summaries vs full text 5 at / 9 above / 0 below, Why lines mostly above; papers 424 → 438)
+2026-12-08 promote-moc declined (graph unchanged since 9dd647c, 37/37 concepts mapped; the 12-08 curate added sections only)
+2026-12-08 wrap curate closed 2026-12-07 digest (14 ingested, 16 declined, 6 dup; papers 424 → 438); promote-moc declined

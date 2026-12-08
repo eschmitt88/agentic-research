@@ -1035,3 +1035,34 @@ Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta
   (12 tracked under `raw/`, `lyu2026fantastic` the latest). Next /elevate control: `budget-ceiling-reserve`.
 - Still open: /digest SKILL.md harvest docs; downstream worktree `git log --all` check; /propose's first
   autonomous agency-branch write.
+
+## 2026-12-08
+
+### Did
+- /curate closed `raw/_candidates/2026-12-07-digest.md` → `_done/` (`453b2b3`). Items 1–6 were already in the graph
+  (12-07 autoingest). Items 7–20 were fetched (`a2c56d6`) and ingested one at a time by subagents at verdict
+  slow/low, with the verdict re-checked every two items: `30b4c95`…`6838446`, papers 424 → 438, 3–4 concept
+  sections each. 14 near misses and 2 out-of-window leads (Skill-V, AutoCompact) were declined with reasons.
+- /promote-moc declined (concept set unchanged since 9dd647c, 37/37 mapped). It was logged only.
+
+### Findings
+- Entries still overstate. Summaries: 5 at, 9 above, 0 below. The Why lines ran above the text in nearly every
+  item. Two numbers were wrong: PaperAnchor's "≤3/100" (actually −3.26) and yang2026explicit's "132 of 143
+  misses" (out-of-scope actions; 119 misses).
+- The local "2.7% flip on an RTX 5080" (ronan2026where) is one unregistered WSL2/Qwen3-4B setup, and smaller
+  output limits flipped 0%. No project here serves through vLLM, so it doesn't set an /iterate noise floor.
+- yang2026explicit: with scope stated in the request, the agent took 0 out-of-scope actions in 384 reruns. That
+  is the result that applies to this box's prompt-scoped unattended runs, more than the checker numbers.
+- chen2026what reaches fixed-field handoff advice, not intent-level briefing (brief style never varied, no
+  Claude model). LaunderBench's "Haiku/Sonnet launder" comes from the neutral-origin arm only; on weak origins
+  they launder 2 and 0 of 100.
+- 14 reader-suggested concepts are held for a second source. The nearest is a "task-identity channel"
+  (elassadi2026autoembed + likely lyu2026fantastic).
+
+### Next
+- Route to /elevate: the rule for runs that hit their budget (bhatti2026same plus the hce-score-coverage-count
+  proposal, now two sources, not in `evaluation.md`). The PreCompact hook uses the conditional search trigger
+  srivastava2026you found fails without an explicit instruction.
+- Still urgent from 12-07: cron `CLAUDE_CODE_OAUTH_TOKEN`; the fail-closed verdict catch in `agency_cli.py`.
+- Next digest starts at 202612040000. Check whether lyu2026fantastic is the second source for "task-identity
+  channel".
