@@ -41,6 +41,7 @@ sources:
   - "[[literature/papers/farrag2026elephantgoldfish]]"
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/chen2026what]]"
+  - "[[literature/papers/jiao2026launderbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -872,3 +873,58 @@ sets are new instances of the same lineages. No Claude models. The
 GPT-6.1 equivalence is at the ceiling, and the local newer models ran at
 1k tokens only. Brief and summary prompts are not printed and artifacts
 are on request. Same group as chen2026signed. Preprint; credibility 3.
+
+## A typed provenance verdict carried to cheap answerers gave 0/400 weak-origin and 384/384 control establishments; with a wrong verdict they followed it 159 of 164 times, and their own prose briefings lost a verdict they had made (2026-12-08)
+
+The 11-17 section ([[literature/papers/chen2026signed]]) found that a
+field in the handoff did nothing alone, and that the parent's reading is
+the residual: an oracle manifest removed every remaining failure. The
+chen2026what section above agreed that fields alone do not keep a joint
+rule.
+[[literature/papers/jiao2026launderbench]] tests the case those two left
+open: the child has no source to reread, and the field carries a
+judgment rather than a requirement. A typer reads five retrieved pages
+once and writes a briefing plus a typed provenance record
+(`independent_primary_sources`, `single_unverified_origin`,
+`circular_reporting`, `unknown`). Four cheap OpenAI carriers (GPT-4o-mini,
+GPT-4.1-mini, GPT-4o, GPT-4.1) answer without the pages. Each of 100
+bundles is weak (one root) or a matched control (96, independent
+primaries).
+- **Prose loses the verdict, even the carrier's own.** Asked for the
+  field, GPT-4o typed 97 of 100 weak bundles correctly. Answering from
+  its own prose briefing, it called the claim established on 76. With its
+  own field attached, 3. Across carriers, laundering from their own prose
+  ran 76–96 of 100.
+- **A qualified typer's record controls the child both ways.** With Opus
+  4.8's field, every carrier established 0 of 100 weak claims and all 96
+  controls; a gpt-5-mini typer also gave 0/400. A fixed English sentence
+  rendering the same field did exactly as well as JSON. Instructed prose
+  that had to state the grounding kept weak claims out (0/400) but
+  established only 344 of 384 controls, adding caveats of its own.
+- **The child follows a wrong record too.** A weak typer (GPT-4.1-mini,
+  59/100 correct) left the carriers establishing 159 of 164 weak claims
+  where its field was wrong and 0 of 236 where it was right. Pooled over
+  the self-carry and typer runs, 0 of 1,303 with a correct field and 287 of 297 with a wrong
+  one.
+- **Who can type is measurable alone.** The typing prompt, scored against
+  gold with no carrier and no judge, rated nine models fully eligible,
+  including Claude Haiku 4.5 and Sonnet 4.6. Mistral-7B typed every
+  bundle weak (1 of 96 controls right), which would suppress laundering
+  and poison every sound answer.
+
+Rule (our inference): this agrees with the 11-17 rewrite and sharpens
+it. The record is worth exactly the reading that filled it. When a parent
+or reader subagent makes a judgment a later step must honour, return it
+as a fixed record the next step cannot regenerate, and put the check on
+the typer: qualify it on known-weak and known-sound inputs, as the
+paper's eligibility sweep does, rather than asking each consumer to
+re-derive the judgment from prose. The carrier adds no safety of its own.
+
+Limits:
+- One claim per record; multi-claim reports, adversarial typing and
+  schema enforcement untested.
+- All four carriers are OpenAI models; synthetic bundles with citation
+  edges given.
+- The zeros are instruction following under a prompt that tells the
+  carrier to use the record.
+- Preprint with full release; credibility 3.

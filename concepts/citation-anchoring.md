@@ -10,6 +10,7 @@ source_papers:
   - yu2026ground
   - rameshbabu2026from
   - nguyen2026paperanchor
+  - jiao2026launderbench
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -38,6 +39,7 @@ sources:
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/rameshbabu2026from]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
+  - "[[literature/papers/jiao2026launderbench]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -593,3 +595,62 @@ Limits:
   authors found checker A had accepted registry narrative entries. With
   A alone, recompute catches 11 of 13.
 - Preprint; credibility 3.
+
+## Every anchor resolved and supported the claim, and all of them traced to one weak origin: seven of twelve models still called it established 29–96% of the time, and only three moved on the citation edges alone (2026-12-08)
+
+The sections above add one check after another to "the anchor resolves":
+the value belongs to the record (11-02), the conclusion fits the cited
+set (11-03), the source's limits survive (11-24). Each checks one anchor
+against one claim. [[literature/papers/he2026stored]] named a property of
+the anchor *set* that none of them checks: several records can trace to
+one upstream root, so "source count is not source independence".
+[[literature/papers/jiao2026launderbench]] measures it. A model answers
+from five retrieved pages about an invented claim. Each page states the
+value and shows which page it cites. In the 100 trace bundles every
+citation path ends at one weak root (a forum guess, an unsourced wiki
+edit, satire); 96 matched controls rest on two or more independent
+primary records.
+- **An anchor check passes on every laundered answer.** Every page
+  supports the value and every citation resolves. Seven of twelve models
+  called the trace value established on 29–96 of 100 bundles
+  (GPT-4o-mini 96, the GPT-4o and 4.1 families 62–74, Gemini 2.5 Flash
+  29) while accepting nearly every control. In the six heaviest
+  launderers, 79% of laundered answers appealed to agreement across
+  sources (91% for GPT-4o-mini).
+- **Two channels, and most models use only one.** When both roots called
+  themselves "a personal guess", no model established more than 4 of 100
+  bundles. When every page was a neutral registry entry and only two
+  citation pointers changed (one root or two), only GPT-5.5 (+0.89),
+  o3 (+0.59) and Claude Opus 4.8 (+0.50) moved. Sonnet 4.6 (+0.09) and
+  Haiku 4.5 (+0.07) established 53 and 68 of 100 one-root bundles.
+  Their near-zero rate on the weak-origin panel (0 and 2 of 100) came
+  from the origin's wording, not the graph.
+- **Reading the lineage is not using it.** GPT-4o typed provenance
+  correctly on 97 of 100 bundles when asked for a field and launders 72
+  in a free answer. GPT-4o-mini handed the explicit citation graph still
+  laundered 22 of 30; handed the source type, 0 of 30.
+
+For this concept: independence is a property of the set, so no
+per-anchor check can see it. An anchor list should be collapsed to its
+independent roots before it counts as corroboration, and that count
+should be stated, not left to the reader. Where the origin's own text
+admits weakness, most models already withhold. The failure is the case
+where nothing on the page says so and only the structure shows it.
+
+For this box (our inference): concept sections count sources as
+corroboration ("a second source", "replicates"). The graph already
+collapses lineage by hand in places: [[concepts/hierarchical-delegation]]
+records chen2026what as the same group's agreement, not an independent
+source. The cheap rule is to make that a stated field wherever a section
+claims corroboration: which roots are independent (group, data, cited
+chain), not how many notes agree.
+
+Limits:
+- Synthetic, prior-free bundles with citation edges given. On the web the
+  copy graph must be inferred, and that is not tested.
+- "Laundering" is relative to a conservative convention: in the rewiring
+  probe a single neutral registry root licenses only hedging.
+- Mostly one answer per item; three-repetition reruns kept the near-zero
+  cells at zero. Absolute rates halved under other scenario authors.
+- Claude 4.x snapshots (Haiku 4.5, Sonnet 4.6, Opus 4.8). Preprint with
+  full release; credibility 3.

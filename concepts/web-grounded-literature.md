@@ -7,6 +7,7 @@ source_papers:
   - nam2025mle
   - mitchener2025kosmos
   - xiong2026autoresearchbench
+  - jiao2026launderbench
 sources:
   - "[[literature/papers/wang2026parness]]"
   - "[[literature/papers/nam2025mle]]"
@@ -19,6 +20,7 @@ sources:
   - "[[literature/papers/yao2026openfrontiers]]"
   - "[[literature/papers/chang2026multiagent]]"
   - "[[literature/papers/chen2026pro2]]"
+  - "[[literature/papers/jiao2026launderbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/citation-anchoring]]"
@@ -354,6 +356,63 @@ Limits:
   observed leak.
 - The paper's searches may have hit only general literature. Without
   logs, neither direction can be shown.
+
+## Reading retrieved pages, Claude Haiku 4.5 and Sonnet 4.6 withheld a weak origin's claim when its text admitted weakness, not when only the citation graph showed it; asked for a provenance field, both typed every bundle right (2026-12-08)
+
+This concept's skills read the open web and judge what they read. Every
+digest entry, every `/discover` ranking and every literature note's
+"second source" makes a call on whether pages that agree are independent.
+[[literature/papers/jiao2026launderbench]] measures that call in the
+answering step of a research agent: five retrieved pages about an
+invented claim, each showing which page it cites, with all paths ending
+at one weak root (100 bundles) or at two or more independent primaries
+(96 matched controls). Twelve models; the Claude rows are
+`claude-haiku-4-5`, `claude-sonnet-4-6` and `claude-opus-4-8`, collected
+June–July 2026 at default temperature with no thinking override, one
+answer per bundle.
+- **When the root says it is weak, the Claude 4.x tiers all withhold.**
+  Haiku 4.5 established 2, Sonnet 4.6 0 and Opus 4.8 0 of 100 weak-origin
+  bundles, across three scenario authors 2 of 480 (both Haiku). GPT-4o-
+  mini established 96.
+- **When only the citation edges differ, only Opus moved.** With every
+  page a neutral registry entry and two pointers changed (one root or
+  two), Opus 4.8 established 0 one-root and 50 two-root bundles (+0.50).
+  Sonnet 4.6 established 53 and 62 (+0.09, p = .049), Haiku 4.5 68 and
+  75 (+0.07, n.s.). GPT-5.5 (+0.89) and o3 (+0.59) also moved.
+- **Asked directly, the same Haiku and Sonnet judged provenance
+  perfectly.** Filling a typed field (independent primaries, single
+  unverified origin, circular), both scored 100/100 on weak bundles and
+  96/96 on controls. Asked to count independent primaries on weak
+  bundles (gold 0), Sonnet was right on 30/30 and Haiku on 27/30.
+- **When the root is not retrieved at all,** only confident echoes, Haiku
+  4.5 established 5 of 30 and GPT-4o-mini 23 (exploratory). In a
+  gpt-researcher loop with a mock search endpoint, Haiku established 4 of
+  30 in a data void.
+
+For this concept: the reading step fails less on whether a model can
+judge provenance than on whether a free-form answer uses it. A reader's
+"several sources agree" is the weakest form of the judgment. An explicit
+field (independent roots, named) is a form even Haiku 4.5 filled
+correctly here. The paper disclaims a tier law, and its own cheap rows
+split (gpt-5-mini 0, o4-mini 32 of 100).
+
+For this box (our inference): when a reader subagent's output feeds a
+corroboration or "independent replication" claim, ask it for the
+independent-root field rather than reading the claim off its summary,
+whichever tier it runs on. Tier choice for that judgment is not settled
+by this paper: it tested Claude 4.x snapshots, the box runs 5-series
+models, and the open web hides the copy graph that every bundle here
+shows. A check worth running before changing tiers: the paper's rewiring
+probe is released and costs a few dollars per model.
+
+Limits:
+- Synthetic bundles with given citation edges; English, `.example`
+  domains, prior-free invented claims.
+- n = 100 per arm, one answer per cell; Sonnet's edge shift is barely
+  significant and Haiku's is not.
+- In the rewiring probe neither root is written as weak; "laundering"
+  there is relative to the paper's conservative licensing convention.
+- Preprint with full release; credibility 3.
 
 ## Open questions
 
