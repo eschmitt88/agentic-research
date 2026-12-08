@@ -11,6 +11,7 @@ source_papers:
   - pakhomov2026computewise
   - tran2026economics
   - bacon2026evidencetree
+  - bhatti2026same
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -96,6 +97,7 @@ sources:
   - "[[literature/papers/zhou2026ree]]"
   - "[[literature/papers/tran2026economics]]"
   - "[[literature/papers/bacon2026evidencetree]]"
+  - "[[literature/papers/bhatti2026same]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2844,3 +2846,53 @@ Limits: a toy task (Iris, one hidden layer) with a myopic explorer and
 uniform random starts, so half the supported gaps are ≥ 5 points; zero
 false promotions is "not a sharp test of α" (the authors); workshop
 paper; credibility 3.
+
+## The ceiling's value and unit reorder models: GPT-mini led MiniMax by 22–37 points at 10 steps and trailed by 25–40 at 150, the dollar version was refuted on one harness, and one limit-blind run reads every smaller limit only while serving holds (2026-12-08)
+
+The 11-03 section found that a ceiling's unit steers what the agent
+buys, and the 11-24 section that a uniform token cap censored only the
+arms that spent more ([[literature/papers/weston2026sciresearcheval]]).
+[[literature/papers/bhatti2026same]] measures what a step ceiling does
+to a model comparison on SWE-bench Verified, five models, two
+limit-blind harnesses, 150 fresh tasks, every run snapshotted after each
+command and graded at each limit on the repository it left.
+- **The limit is part of the ranking (pre-registered, both harnesses).**
+  GPT-mini − MiniMax: terminus-2 +21.7 [+9.7, +33.0] at 10 steps and
+  −24.7 [−36.0, −13.7] at 150; mini-swe-agent +36.7 and −40.0.
+  Exploratory: 4 of 10 pairs reverse on mini-swe-agent, each an early
+  submitter against a model that keeps working. In a leaderboard audit,
+  13 of 20 submissions had a findable limit (11 at 250 steps with $3),
+  and the leaderboard table shows none.
+- **The unit is part of it too.** In tokens and dollars the reversal
+  holds on mini-swe-agent. On terminus-2 it is inconclusive in tokens
+  and refuted in logged dollars under the registered rule, and confirmed
+  at billed prices only if the call that crosses the budget may finish.
+  "A budget must name its unit, pricing basis and stopping rule."
+- **One long run gives every smaller limit, under conditions.** If the
+  harness never shows the agent its limit, a run at 150 or 250 steps
+  stopped at step c is the same process as a run with limit c
+  (Proposition 1). Replay matched live snapshots within ±5 points at
+  every limit. Against independent real 30-step runs, it came within 4
+  points in 3 of 4 cells and missed by 21 for MiniMax on mini-swe-agent,
+  whose serving host changed between collections; the swap point moved
+  from 30–50 calls to by 30. A 10-step emulation for GPT-mini was not
+  confirmed.
+- **Telling the agent its limit is a different deployment.** A 30-step
+  reminder raised confirmed completion for three of five models, and
+  102 reminded runs against 7 ended on an unconfirmed completion call.
+- **Cost.** Grading live checkpoints took 0.33× the agents' container
+  time; full replay with grading 1.84×. For one known limit, grading
+  that step suffices; the full curve is for finding where orders cross.
+
+For this box (our inference): a comparison of arms under one ceiling is
+a comparison at that ceiling, not of the arms. When `/iterate` arms or
+downstream model choices run under a wall or token budget, report the
+budget's value, unit and stopping rule with the result, and where the
+arms finish at different rates, check one other budget before calling
+the winner. Keeping the budget hidden from the agent and snapshotting
+state per step is what makes the other budgets cheap to read.
+
+Limits: one benchmark; one registered pair; provider-default reasoning
+settings, unmatched across models; serving drift unresolved; token and
+dollar curves are retrospective (the state a run had reached, not what
+a budget-enforcing controller would do); preprint, credibility 3.

@@ -68,6 +68,7 @@ sources:
   - "[[literature/papers/shen2026how]]"
   - "[[literature/papers/zhang2026from]]"
   - "[[literature/papers/suppa2026placebo]]"
+  - "[[literature/papers/bhatti2026same]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2595,3 +2596,41 @@ points either way here.
 Limits: hidden patch, selected runs, a 4-run budget in which no "yes"
 is statistically supportable; mitigation cells of 13–32 on three
 configurations; positives unpaired and pooled.
+
+## The declaration is not the outcome in either direction: 167 of 292 MiniMax runs that never submitted already passed, and a leaderboard that counts only declarations ranked the pair backwards (2026-12-08)
+
+This concept's definition puts "done" in the harness's verdict, not the
+agent's claim, usually because the claim runs ahead of the evidence.
+[[literature/papers/bhatti2026same]] measures the other direction on
+SWE-bench Verified: work that exists without the claim. MiniMax-M3,
+stopped by a real 30-step limit on mini-swe-agent, submitted in 8 of
+300 runs. Of the 292 that never declared done, 167 already passed the
+hidden tests; one run wrote its fix at step 18 and was still
+re-running the failing case at 30. The leaderboard's step-limit chart
+counts a run only on its declaration, so it scored MiniMax 3% against
+58% on the repository, and ranked GPT-mini first where the repository
+ranks it second (pre-registered; both harnesses).
+- **A reminder moved the declarations, not the work.** Told its 30-step
+  limit, three of five models declared done more often, and 102
+  reminded runs against 7 ended on a last-turn completion call the
+  harness did not confirm.
+- **Early partial credit did not predict the final outcome** (AUROC
+  0.42–0.48 at step 10), so a stopped state is graded whole, not
+  extrapolated.
+
+With the 11-17 section ([[literature/papers/alexander2026iterated]]:
+24 of 99 budget-cut revisions broke a working submission), the rule
+reads both ways: a budget stop is neither a completion nor a failure,
+and the outcome is the state a verifier reads. What the declaration
+adds is a signal the user has without a verifier: 125 of the 292
+undeclared MiniMax states failed, and only the hidden tests said which.
+
+Rule (our inference): score agent runs from the artifact or state they
+left, and record the declaration as a separate field (declared,
+undeclared, budget-stopped). Report the declared rate per arm beside
+the score. Where arms differ in it, the score and the declaration can
+rank them differently, and both are results.
+
+Limits: one benchmark, one model pair at one short limit; the stopped
+state is graded with the benchmark's hidden tests; preprint,
+credibility 3.

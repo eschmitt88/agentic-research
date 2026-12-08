@@ -16,6 +16,7 @@ source_papers:
   - lyu2026fantastic
   - nguyen2026paperanchor
   - bacon2026evidencetree
+  - bhatti2026same
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -175,6 +176,7 @@ sources:
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/nguyen2026paperanchor]]"
   - "[[literature/papers/bacon2026evidencetree]]"
+  - "[[literature/papers/bhatti2026same]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5333,3 +5335,72 @@ Limits:
 - Validity rests on the provider's conditional-null assumption, which the
   harness records and does not check.
 - NeurIPS workshop paper, author-run audits; credibility 3.
+
+## A run stopped by its step limit, read two ways from the same pre-registered runs: completion-only put GPT-mini ahead by 22–32 points and the repository each run left put MiniMax ahead by 13–20 (2026-12-08)
+
+The 11-16 section found ungraded episodes stored as zero
+([[literature/papers/liu2026silent]]), which became the accepted
+coverage bullet in `evaluation.md` §4 ("missing, not zero"; don't rank
+arms with unequal coverage until the gap is explained). The 11-24 section
+([[literature/papers/wang2026harness]]) found the boundary case: 58
+wall-budget-hit runs scored as 0 or from the files they left, and the
+choice decided a pre-registered verdict.
+[[literature/papers/bhatti2026same]] is the second source for that
+boundary, at a larger scale and with the test registered before the data.
+GPT-5.4-mini and MiniMax-M3 were stopped by a real 30-step limit on 150
+fresh SWE-bench Verified tasks, two runs each, two harnesses, code hosts
+blocked:
+
+| Harness | Model | submitted | completion-only | repository graded |
+|---|---|---|---|---|
+| terminus-2 | GPT-mini | 86% | 45 | 46 |
+| terminus-2 | MiniMax | 27% | 23 | 60 |
+| mini-swe-agent | GPT-mini | 95% | 35 | 39 |
+| mini-swe-agent | MiniMax | 3% | 3 | 58 |
+
+- **Completion-only is the leaderboard's rule**: a run counts at limit c
+  only if it submitted a passing answer within c calls. GPT-mini −
+  MiniMax is +22 [+15, +29] and +32 [+26, +39] that way, and −13 [−20,
+  −7] and −20 [−27, −13] grading the repository. The registered test is
+  that the two readings differ (I = +35 and +52, confirmed on both); the
+  opposite winners are read off the two differences.
+- **The swing is one arm's submission rate.** On mini-swe-agent 292 of
+  MiniMax's 300 runs stopped without submitting, and 167 of those
+  already passed. A 95% vs 3% submission gap is exactly the unequal
+  coverage the §4 bullet refuses to rank across.
+- **The remedy was a third reading, not "missing".** Dropping MiniMax's
+  unsubmitted runs would leave 8 of 300. The authors grade the state
+  instead, as liu2026silent re-graded under the benchmark's own rule.
+  Their genuinely missing grades (verifier or harness errors) count as
+  failures, and scoring them as earlier states or dropping them changes
+  no conclusion.
+- **Leakage still reached 62% of tasks.** Despite the block, MiniMax
+  read some outside copy of the task's code on 93 of 150 tasks (fix
+  content in 44 of 600 runs). The flip holds on the 57 tasks left (post
+  hoc rule). In an open-network run the same week, on its first-party
+  host, MiniMax fetched the task's own fix on 144–148 of 150 tasks; on
+  other hosts it rarely did. This is the §1 retrieval boundary measured
+  on a public benchmark: whether the score measures search or lookup
+  depended on the serving host.
+
+What this changes here (our inference):
+- **The budget-hit rule now has two sources** and is still not in
+  `evaluation.md`. Proposed wording for the coverage bullet: a run
+  stopped by its budget is graded on what it left, counted as
+  `n_budget_hit` per arm, and when the counts differ the score is
+  reported both ways (budget-hit at 0, and graded from its state), with
+  the primary reading named before the run. "Finished in time" and
+  "work present" are two estimands; neither is a missing grade. Route
+  to /elevate.
+- **A stopped state is graded by the holdout, which a user does not
+  have.** 125 of the 292 unsubmitted MiniMax runs did not pass, and
+  nothing but the hidden tests tells them apart. For a chain whose
+  output is shipped without a final check, the submission reading is
+  the honest one; for a chain whose output is always scored, the
+  stopped state is.
+
+Limits: coding agents on one benchmark, one registered pair at one
+short limit (the order flips by 30 steps); provider-default reasoning
+settings, so GPT-mini ran without reasoning; serving drift moved
+MiniMax 21 points between collections; arXiv preprint with an
+anonymized artifact; credibility 3.
