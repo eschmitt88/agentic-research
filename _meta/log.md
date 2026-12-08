@@ -1043,3 +1043,17 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-07 ingest raw/papers/tran2026economics.pdf
 2026-12-07 digest-autoingest n=6 verdict=go/high (items 1-6 of 2026-12-07-digest; 34% → 35% weekly; papers 418 → 424, 23 sections across 14 concepts; concepts held at 37; entries vs full text: 1 above (lyu), 3 at (suppa, fang, surina), 2 below (zhang2026from, tran on its Why); items 7-20 + 12 near misses left for /curate; kg_lint clean except the pre-existing hkuds-openharness dead link)
 2026-12-07 promote-moc declined (concept set unchanged since 9dd647c, 37/37 concepts mapped; the 12-07 autoingest added sections only)
+2026-12-08 fetch-paper 2611.39561 → raw/papers/nguyen2026paperanchor.pdf
+2026-12-08 fetch-paper 2612.02770 → raw/papers/bacon2026evidencetree.pdf
+2026-12-08 fetch-paper 2612.06816 → raw/papers/bhatti2026same.pdf
+2026-12-08 fetch-paper 2612.01085 → raw/papers/ronan2026where.pdf
+2026-12-08 fetch-paper 2611.40028 → raw/papers/chettupalli2026certifying.pdf
+2026-12-08 fetch-paper 2612.04274 → raw/papers/chen2026what.pdf
+2026-12-08 fetch-paper 2611.39420 → raw/papers/yang2026explicit.pdf
+2026-12-08 fetch-paper 2611.39334 → raw/papers/srivastava2026you.pdf
+2026-12-08 fetch-paper 2612.07857 → raw/papers/elyagoubi2026learned.pdf
+2026-12-08 fetch-paper 2611.38579 → raw/papers/jiao2026launderbench.pdf
+2026-12-08 fetch-paper 2612.01133 → raw/papers/elassadi2026autoembed.pdf
+2026-12-08 fetch-paper 2611.39968 → raw/papers/sah2026measure.pdf
+2026-12-08 fetch-paper 2612.00080 → raw/papers/alevcan2026where.pdf
+2026-12-08 fetch-paper 2612.07455 → raw/papers/wang2026verified.pdf
