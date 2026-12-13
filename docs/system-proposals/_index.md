@@ -34,6 +34,70 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-11-14 | [system-review-intent-briefing](2026-11-14-system-review-intent-briefing.md) | hooks, skills, rules, CLAUDE.md, template, coordinator, docs | adopt | **accepted** (user-directed review, applied 2026-11-14, claude-system@1c23fbd..0d4b305; 23 project repos migrated to `paths:` rule scoping; then a trim pass, claude-system@7656ad6..fade13d, 18.6k → 9.8k words, six skills behaviour-tested on Sonnet; smoke tests 32/32) |
 | 2026-11-22 | [hce-score-coverage-count](2026-11-22-hce-score-coverage-count.md) | `rules/evaluation.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; bullet verbatim, all three offsets including the optional citation cut, net +33 words) |
 | 2026-11-29 | [elevate-offsets-quoted-deletions](2026-11-29-elevate-offsets-quoted-deletions.md) | `skills/elevate/SKILL.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; wording verbatim, net −2 words; the bullet's last sentence re-wrapped, text unchanged) |
+| 2026-12-13 | [precompact-drop-duplicate-address](2026-12-13-precompact-drop-duplicate-address.md) | `hooks/pre-compact.sh` | adopt | proposed |
+
+## Considered and held (2026-12-13 run)
+
+This run covers the 12-07 digest and the 12-08 curate: 20 new notes (418 →
+438), with concepts holding at 37. `~/claude-system` has not changed since
+12-04 (25b5cc2). **One proposal of nine considered:**
+`precompact-drop-duplicate-address` (above), a removal. Held:
+
+- **An unconditional "search the record first" rule** (`srivastava2026you`,
+  cred 2, no code; routed here by the 12-08 Next). **Held on Gate 1**: one
+  source, whose author sells the recall backend. For Claude the rule added
+  5–8 points, and Sonnet's interval includes zero. The note's open question
+  is now answered: the hook's text reaches the *summarizer*, and 5 of the
+  17 summaries that carry its path also copied its conditional wording. So
+  the hook is the wrong home for this rule. Its reader is the resumed
+  agent, which sees `CLAUDE.md` or SessionStart output. Re-open on a second
+  source.
+- **Budget-stopped runs in `evaluation.md` §4** (`bhatti2026same`,
+  `wang2026harness`, both cred 3 with code; routed here by the 12-08 Next).
+  Gate 1 passes. **Held on Gate 2: no live target.** Nothing on the box
+  compares arms that stop on a budget. The one time-limited sweep whose log
+  reports timeouts (`arc-agi-2`, 08-01) had none, and no experiment log
+  mentions an `/iterate` chain. The gap is real: §4 lists "timeout" among
+  ungraded items, which lets an arm's own budget stop be read as missing.
+  Wording to use when a comparison like that starts: "a run its budget
+  stopped is graded on what it left; write `n_budget_hit` per arm, and
+  report both readings when the counts differ".
+- **Recompute hook for reported numbers** (`nguyen2026paperanchor`, cred 3,
+  code). The strongest new result: planted errors per paper fell from 3.08
+  to 0 with a hook after each edit, and the same check offered in the
+  prompt did nothing (2.96). **Held on Gate 2.** It is a new hook from one
+  source, and it flags 12% of correct numbers. Re-open on a second source
+  or a wrong number found in an experiment README.
+- **Score a fixed output set twice at chain start** (`ronan2026where`, cred
+  3, code; `fang2026where`, cred 3, no code). **Held on Gate 2.** One
+  scorer bug worth 0.3 points, and no chain to protect.
+- **Append-only ledger of final passes** (`bacon2026evidencetree`, cred 3,
+  code). **Held on Gate 2.** It is a new file and a new reporting step,
+  from one source, for a repeated final pass that §1 already forbids.
+- **Gates on actions and scope** (`yang2026explicit`, `alevcan2026where`,
+  `elyagoubi2026learned`; all cred 3, code). **Held: no target.** The box
+  has no LLM permission gate and no PreToolUse hook. The part that applies
+  is stating scope in the brief, which `CLAUDE.md` already asks for.
+- **Measured lift before a skill change** (`chettupalli2026certifying`,
+  `suppa2026placebo`; both cred 3, code). **Held on Gate 2.** Certifying a
+  10-point lift takes hundreds of paired task variants. Human review is the
+  affordable gate here.
+- **PreCompact's first two bullets address a reader with no tools.** They
+  say "run /wrap … now" and "write them", but the summarizer cannot act,
+  and two summaries say so. **Held on Gate 1**: a box observation with no
+  source behind it. The harm looks small, since the request often survives
+  as a pending task. A reword ("list as the first pending task") would be
+  an ordinary edit, for whoever next opens the file.
+
+**Paired control: `budget-ceiling-reserve` (08-02). Pass.**
+- Gate 1: `ye2026agent` is peer-reviewed with code (cred 3), and
+  `khan2026token` is code-released (cred 3).
+- Gate 2: comment lines only, correcting a false implication, with three
+  heavier forms rejected. The text is still live in the template, in a
+  shorter form.
+- The text budget is exempt (applied 10-11, before 11-14).
+
+Next control: `lint-rule-consistency-pass` (08-02).
 
 ## Considered and held (2026-12-06 run)
 
