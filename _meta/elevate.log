@@ -598,3 +598,23 @@ I made no proposals this week. Nine ideas came out of the 44 papers added since 
 - **Three with nothing to change:** the box has no deny rules, its own code has no unsorted lists shown to a model, and memory is git files a human reads.
 
 Next week's control is `budget-ceiling-reserve`.
+This cycle produced one proposal from nine ideas considered. It is committed and pushed (`5e0a7a5`), and `~/claude-system` is untouched.
+
+## For your review: `precompact-drop-duplicate-address`
+I recommend adopting it. It removes the block in `hooks/pre-compact.sh` that prints the transcript path, and it reverses `precompact-addressable-offload`, which you accepted and applied on 10-11. Net change is −89 words.
+
+- **Claude Code already does this:** it appends its own "read the full transcript at…" line. That line is in all 62 compaction summaries still on this box.
+- **The hook's copy hasn't been used:** since 10-11, 17 summaries repeat the path in their body, and the transcript was read after none of them. Before the change it was read after 4 of 43, all in one long session, so this is weak evidence.
+- **The copy can be wrong:** in one subagent compaction it named the parent session's transcript, while Claude Code's line named the right file.
+- **What you'd lose:** the block also asks for the path to be cited in whatever gets saved, which happened after 3 of 19 compactions. If you want to keep that habit, it belongs in `/wrap`.
+
+## The two ideas routed here on 12-08, both held
+- **Always search the transcript first:** this rests on one low-credibility source with no code. The hook is also the wrong place for it, because its text goes to the model writing the summary, not the agent that resumes.
+- **Scoring runs stopped by their budget:** the evidence passes, but nothing on the box compares runs like that right now. The wording is saved in `_index.md` for when something does.
+
+The strongest new result I held is a hook that recomputes reported numbers after each edit. It cut planted errors from about 3 per paper to 0, but it would be a new hook resting on one source. The other held ideas are in `_index.md`.
+
+The control, `budget-ceiling-reserve`, passed, so the gates haven't drifted stricter. Next up is `lint-rule-consistency-pass`.
+
+## Small fix outside the queue
+The same hook tells its reader to "run /wrap now", but the summarizer has no tools, and two summaries say so. "List /wrap as the first pending task" would work better if you're editing that file anyway.
