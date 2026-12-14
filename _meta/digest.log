@@ -1072,3 +1072,26 @@ I added the weekly rollup to `NOTES.md` as a Did / Findings / Next entry for 12-
 I dropped Next items that are now settled: the two accepted proposals, the old 11-27 start date for the digest, and the 12-01 list of ideas to send to `/elevate`, which it looked at and held on 12-06. The fix for what happens when the agency check fails is still in Next, because `agency_cli.py` still has nothing that catches an error from the verdict call.
 
 **Needs you soon:** `_meta/elevate.log` warns that the command-line sign-in used by the scheduled jobs expires between 12-05 and 12-08. `~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`, so the scheduled jobs will start failing around tomorrow unless you run `claude setup-token` and add the token there.
+The digest is committed and pushed (`raw/_candidates/2026-12-14-digest.md`, 20 candidates). Six readers are now going through items 1–6 in full. As each one reports, I'll check its work, apply the concept sections and commit, then run `/promote-moc` and log the ingest.
+
+Item 1 is in (439 papers). Five readers are still running.
+
+Item 5 is in (440 papers). The permissions claim in its section checks out, and all its wikilinks resolve. Four readers are still running.
+
+Items 3 and 4 are in (443 papers). Only the RSI-Exam reader (item 6) is still running. Once it reports I'll finish that ingest, run `/promote-moc` and log the batch.
+
+This week's digest is done: it lists 20 candidates, and the top six are now in the graph (438 → 444 papers). Everything is committed and pushed. The headroom verdict stayed at go/high, so I stopped at six, the batch limit for that level.
+
+The harvest covered 3,450 arXiv records from 4–11 December. `/promote-moc` found nothing ripe. Items 7–20 and 14 near misses are still in `raw/_candidates/2026-12-14-digest.md` for `/curate`.
+
+**What the six papers showed**
+- **Accepting changes on one run:** a rule that keeps any improvement over the current best kept 45.8% of changes that did nothing (`jalaian2026your`). `/iterate` does much the same with one seed. In our own simulation, its multi-seed noise band only nears a 5% error rate at five seeds.
+- **Broken hooks in Claude Code:** the tool call still ran after six of seven injected hook faults, and only exit code 2 blocked it (`xiao2026when`). The tests used an older version and were mostly on Windows, so re-test here before relying on a hook.
+- **Standing rules:** one open model broke a rule in its AGENTS file in 38% of runs, but in under 2% when the rule was repeated beside the task (`harizam2026i`). That rate doesn't carry over to CLAUDE.md, but repeating costly rules at the risky step looks worthwhile.
+- **Small validation sets:** reusing one inflated scores by about one standard error, even when the list of changes was fixed in advance (`gniewkowski2026illusion`).
+- **Agent swarms:** when every agent saw all the others' work, swarms settled early and stalled (`cao2026full`). The evidence that limiting visibility stops overfitting from spreading is thin.
+- **RSI-Exam benchmark:** all 19 systems scored lower on hidden inputs than on visible ones (`ye2026rsiexam`). Its claim of a stable ranking doesn't hold up against its own per-task data.
+
+**Needs your attention**
+- **The headroom check can still fail open:** if the verdict command crashes, `/digest` can read that as permission to continue. A handler inside `agency_cli.py` won't catch every case, so the skills should also treat anything except a clear `go` or `slow` as `hold`.
+- **Large PDFs:** the RSI-Exam PDF is 14 MB, which adds to your open decision on moving files over 10 MB to DVC.
