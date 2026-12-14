@@ -24,6 +24,7 @@ source_papers:
   - jalaian2026your
   - xiao2026when
   - gniewkowski2026illusion
+  - cao2026full
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -191,6 +192,7 @@ sources:
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/xiao2026when]]"
   - "[[literature/papers/gniewkowski2026illusion]]"
+  - "[[literature/papers/cao2026full]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5720,3 +5722,45 @@ validation split. Log that SE beside a chain's best score, and treat a
 smaller total gain as unproven until the final-scoring pass.
 
 Limits: toy models; uncorrected intervals; no code yet; credibility 2.
+
+## Per-case feedback on a 20-case local grader let agents fit single cases, and a detector for that code missed much of the gap: two arms with no flagged attempt still opened 0.04–0.05 between local and held-out (2026-12-14)
+
+[[literature/papers/cao2026full]] gives a development-to-final gap per
+condition, which the 10-27 and 12-08 benchmark sections found missing
+elsewhere. Swarms of 32 coding agents search against a local grader of 20
+hidden cases. After the run, the swarm's own top pick is rescored on the
+official judge's 100 private cases.
+
+- **The leak was the diagnostics, not the cases.** Agents never saw a
+  case's content. They got the running time per case, and the stored record
+  held the score per case. That was enough to tell cases apart and branch
+  on input size, with a hard-coded random seed for 17 of 20 cases in two
+  final programs.
+- **Held share of the 0.4M → 0.8M local gain:** 8% when every agent saw
+  every attempt, 40–92% in four sparse networks, 99% for independent
+  agents (3–4 runs each).
+- **No flagged code is not no overfitting.** Random rewiring had zero
+  flagged attempts, kept 66% of its gain and reached a 0.05 gap. The
+  6-peer arm also had none, and at 0.6M its gap equalled full visibility's
+  (0.04). The flag reads attempt descriptions, so this is either
+  undescribed fitting or plain selection on 20 cases. Only the held-out
+  rescore saw it.
+- **The aggregate-only fix is plausible and barely tested.** A grader
+  returning mean score, slowest time and timeout count kept the gap at or
+  below 0.02, in one run per arm stopped at 0.55M. In the main runs the
+  fitting first appeared at 0.54–0.70M, so those runs may have ended too
+  early to need the fix.
+
+This is the channel-width point of [[literature/papers/yao2026explicit]]
+(10-26) seen from the failure side: there a thresholded score shrank the
+leak, here extra per-item fields widened it.
+
+For this box (our inference): `evaluation.md` hides `test/` but does not
+limit what the validation evaluator returns, and `/iterate --ensemble`
+reads per-example predictions. On a small validation set, prefer aggregate
+metrics in what the search loop reads, keep per-item results for the
+diagnosis of a finished experiment, and do not take a clean code scan as
+evidence of a small gap.
+
+Limits: one problem, one model; held out over instances of the same
+problem; means only, no per-run gaps tabulated; credibility 3.

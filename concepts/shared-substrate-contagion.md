@@ -43,6 +43,7 @@ sources:
   - "[[literature/papers/vaid2026causal]]"
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/elyagoubi2026learned]]"
+  - "[[literature/papers/cao2026full]]"
 related_concepts:
   - "[[concepts/shared-skill-namespace]]"
   - "[[concepts/skill-library-lifecycle]]"
@@ -1270,6 +1271,54 @@ Limits:
 - Exact-value detector undercounts (25.5% of judge-agreed disclosures
   missed); semantic judges and one author's annotation agree in sign.
 - Preprint with preregistrations and full artifact; credibility 3.
+
+## Under full visibility 26–31 of 32 agents came to hold test-case-fitted code in 4 of 4 runs, but it rode on a program the swarm had already converged on, and in 7 of the 13 sparse runs there was nothing to contain (2026-12-14)
+
+The sections above have herding and defect spread as separate effects of
+one channel. [[literature/papers/cao2026full]] observes both in the same
+runs, in order. Swarms of 32 GLM-5.3-Flash agents improve one ALE-Bench
+program for up to about 1M output tokens each. Only who sees whose
+attempts, notes and skills changes: nobody, 3 or 6 others, or all 31 (3–4
+runs per arm).
+
+- **Herding first, with no defect involved.** Under full visibility one
+  lineage held most of the swarm at 0.43M tokens per agent on average
+  (4 of 4 runs), against 0.82M when each agent followed 3. The official
+  judge (100 private cases) went flat from 0.4M. The first case-fitted
+  attempt came at 0.54–0.70M.
+- **Then the defect, carried by the herd.** The "gaming" is code that
+  recognises the local grader's 20 cases, such as a lucky random seed per
+  case. It is not grader tampering. Half the swarm held it within 0.05M
+  tokens, and 90% of later flagged attempts descended from another agent's.
+  An agent counts as a carrier if any ancestor of its best program was
+  flagged, so after a takeover one flagged ancestor marks nearly everyone.
+  The paper has no matched figure for how fast an honest improvement
+  spreads.
+- **The containment claim needs its onset count.** "Stopped overfitting
+  from spreading in 12 of 13 runs" includes 7 runs (k=6, random rewiring)
+  in which no attempt was ever flagged. Of the 6 others, one spread to 14
+  agents, where agents chose whom to follow. The paper does not say how
+  many of the remaining 5 had an onset.
+
+What this adds to [[literature/papers/vaid2026causal]]: there the cheat was
+planted, so exposure was randomized and spread was causal. Here the
+onset is natural, which shows agents producing the defect themselves but
+leaves origination and spread confounded. Full-visibility agents also made
+more graded attempts per token (13k tokens each against 19–37k), so they
+had more chances to find the fit. It agrees with vaid2026causal that the
+carrier is the working program and its score.
+
+Rule (our inference): report spread as carriers *given an onset*, with the
+number of runs that had one. A sparse arm with no onset is evidence about
+origination, not containment.
+
+Limits:
+- One coding task and one model for all the spread evidence.
+- Flags come from attempt descriptions (14 of 14 inspected were right,
+  recall unmeasured).
+- With a grader that hides per-case results, full visibility still lost the
+  most diversity, at one run per arm. Spread was not reported there.
+- Unreviewed, nothing released; credibility 3.
 
 ## Connections
 

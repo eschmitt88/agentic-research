@@ -8,6 +8,7 @@ source_papers:
   - li2025fm
   - hu2026flashevolve
   - pakhomov2026computewise
+  - cao2026full
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -19,6 +20,7 @@ sources:
   - "[[literature/papers/lange2026agentic]]"
   - "[[literature/papers/shi2026weight]]"
   - "[[literature/papers/pakhomov2026computewise]]"
+  - "[[literature/papers/cao2026full]]"
 used_by: []
 related_concepts:
   - "[[concepts/evolutionary-expansion]]"
@@ -307,3 +309,55 @@ longer needs. Caveats:
 - Status is `experimental` because no current skill implements this
   pool — `/implement` runs one subagent at a time. A downstream
   project that adds an async worker harness moves it to `active`.
+
+## A third source, at 32 workers: some sharing beat none, all-to-all sharing led early and then stalled, and the 3-peer lead at the end was 0.016 from one run of three (2026-12-14)
+
+The two ablations above ([[literature/papers/lange2026agentic]],
+[[literature/papers/shi2026weight]]) found that sharing did not raise the
+final best. [[literature/papers/cao2026full]] varies how much is shared.
+32 identical coding agents improve one ALE-Bench program on CORAL
+([[literature/papers/qu2026coral]]), scored on 100 private cases.
+
+| Sees | Runs | 0.4M tok/agent | 0.8M | gain |
+|---|---|---|---|---|
+| nobody | 3 | 0.615 | 0.642 | 0.027 |
+| 3 fixed peers | 3 | 0.633 | 0.713 | 0.080 |
+| 6 fixed peers | 4 | 0.617 | 0.689 | 0.072 |
+| 3, rewired at random | 3 | 0.623 | 0.696 | 0.073 |
+| up to 3, self-chosen | 3 | 0.681 | 0.707 | 0.026 |
+| all 31 | 4 | 0.691 | 0.697 | 0.005 |
+
+- **Sharing helped here.** Every sharing arm ended above independent
+  workers, by 0.05–0.07. That disagrees with the two sources above. The
+  differences that could explain it are 32 workers rather than 4 or 5, and
+  a channel that carries whole scored programs.
+- **Full sharing buys early speed.** It led at 0.4M and then stopped. This
+  is the wall-clock reading of the 10-20 section with a ceiling attached.
+- **The supported contrast is late gain, not final level.** Every 3-peer
+  run gained more after 0.4M than every all-to-all run. At 0.8M the per-run
+  scores (our reading of Fig. 1b) are .766 / .696 / .676 against
+  .727 / .720 / .679 / .661, so one run makes the lead. 6 peers and random
+  rewiring end no higher than all-to-all. The 3-peer runs were still
+  rising when stopped.
+- **Crowding one lineage added cost and no speed.** A lineage held by more
+  than 8 agents improved as much per window as one held by 2–3 (0.008 vs
+  0.009) on 5.6× the tokens. Under full sharing the swarm settled on a
+  lineage leading by 0.0006 on the local grader.
+- **Not shown: that the sparse lead survives without overfitting.** Runs
+  with a grader that hides per-case results (one per arm) report diversity
+  only and stop at 0.55M, before the 3-peer arm passed full sharing in the
+  main runs. On a geometry task with no test cases to fit, 3 peers beat
+  all-to-all in 4 of 4 run pairs, but the arms' task statements differed.
+
+For this box (our inference): `/iterate` runs its cycles in sequence with
+one implementing subagent, so there is no visibility network to tune today.
+If a downstream project runs a pool of identical workers on one score, the
+evidence favours a few peers each over an open leaderboard or isolation. It
+is too thin to fix a number.
+
+Limits:
+- One coding task, one model, 3–4 runs per arm, no intervals. Two of the
+  four all-to-all runs ended before 0.8M and are carried forward.
+- Budgets match on output tokens, not graded attempts. All-to-all agents
+  used fewer tokens per attempt (13k vs 19–37k).
+- Credibility 3.
