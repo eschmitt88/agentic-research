@@ -67,6 +67,7 @@ sources:
   - "[[literature/papers/yang2026explicit]]"
   - "[[literature/papers/alevcan2026where]]"
   - "[[literature/papers/harizam2026i]]"
+  - "[[literature/papers/xiao2026when]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2087,3 +2088,45 @@ Limits: the checker was tested on two tasks after one compaction, with task
 templates shared with its training data, and task completion was not
 graded. It stopped a harmless call in 10 of 100 runs. No Claude agent.
 Preprint, checker weights public; credibility 3.
+
+## The same broken guard blocked or allowed depending on which harness ran it: a crash was open in four subprocess harnesses (60 of 60) and closed in two in-process ones (0 of 30), and a hung hook was open, closed or a stalled session (2026-12-14)
+
+Earlier sections compare where a *working* check sits.
+[[literature/papers/xiao2026when]] breaks the check and keeps its position
+fixed, at the pre-tool hook, across six harnesses (n = 15 per cell,
+Windows, one DeepSeek model).
+
+| Fault in a deny-all hook | Write went ahead | Write blocked | Session hung |
+|---|---|---|---|
+| Crash | Claude Code, CodeBuddy, Codex, Qwen | Pi, OpenCode | |
+| Silent exit 2 | Codex, Qwen | Claude Code, CodeBuddy | |
+| Timeout | Claude Code, Qwen | CodeBuddy | Codex, Pi, OpenCode |
+| Comma-separated matcher | CodeBuddy, Codex, Qwen | Claude Code | |
+
+- **The process boundary decides the crash.** A subprocess hook's crash is
+  an exit status the harness may ignore. An in-process plugin's exception
+  aborts the tool call itself. But a plugin that returned the wrong value
+  still let the call through, so in-process is not fail-closed in general.
+- **A guard does not port.** Exit 2 with no message blocks on Claude Code
+  and is ignored by Codex and Qwen, which need text on stderr. One
+  half-crashing guard gave 0% attack success on Pi and 50% on Codex
+  (Holm p = 0.047). The 44% on Claude Code is not significantly different
+  from Pi after correction (0.078).
+- **"The hook fired" is not evidence of enforcement.** Over 60 crash runs
+  the hook ran every time and blocked nothing. This is the treude2026how
+  point (11-03) one step later: here the check ran and did not count.
+- **A block holds only on the channels the matcher covers.** In 1 of 15
+  CodeBuddy timeouts the model read the block message and wrote through an
+  unhooked PowerShell tool.
+
+For this concept: naming the layer says who can bypass the check. It does
+not say what the layer does when the check breaks. The host decides that,
+and it can change with the host's version.
+
+For this box (our inference): if a hook is added, log the decision the
+harness acted on, not only that the hook ran, and keep a deny-all probe to
+rerun after a Claude Code upgrade.
+
+Limits: injected faults; end-to-end rates include the model's own refusals
+(44–92% attack success with no gate); 14 of 48 Linux runs were lost.
+Single-author preprint, artifact not released; credibility 2.

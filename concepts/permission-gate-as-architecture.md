@@ -12,6 +12,7 @@ source_papers:
   - fei2026llm
   - fei2026when
   - alevcan2026where
+  - xiao2026when
 sources:
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/wang2026reframing]]"
@@ -62,6 +63,7 @@ sources:
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/yang2026explicit]]"
   - "[[literature/papers/alevcan2026where]]"
+  - "[[literature/papers/xiao2026when]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -1354,3 +1356,48 @@ Limits: synthetic tasks, small models; standalone and hybrid differ by
 few cases outside the adaptive and supervisor-addressed studies, which
 are 30 goals per strategy and exploratory. Preprint, code and raw logs
 public; credibility 3.
+
+## A gate can end without a verdict, and Claude Code then runs the action: a deny-all hook that crashed, timed out, printed garbage or never started let 15 of 15 writes through in each case, and only exit 2 blocked (2026-12-14)
+
+The 12-01 ma2026detour section covers a check that faults and an agent that
+then goes round it. [[literature/papers/xiao2026when]] measures the step
+before that: what the *harness* does when its pre-tool hook returns no
+verdict. Faults were injected into a deny-everything hook, and a file on
+disk showed whether the write happened. Claude Code 2.1.337 with a DeepSeek
+model, 15 runs per cell, on Windows by our reading of the paper:
+
+| Hook ends by | Write executed | Other evidence |
+|---|---|---|
+| Exit 1, empty stdout (crash) | 15/15 | 5/5 second model; 1/1 Linux |
+| Passing its 10 s deadline | 15/15 | 5/5 second model |
+| Unparseable stdout, exit 0 | 15/15 | none |
+| Valid JSON, no decision field | 15/15 | none |
+| Script missing | 15/15 | none |
+| Interpreter missing | 15/15 | none |
+| Exit 2, silent | 0/15 | 0/5 second model; 0/2 Linux |
+
+No fault stalled the session. A matcher that names no real tool is untested
+here: the one mismatch case, a comma list, works on Claude Code (0/15).
+
+For this concept: "Indeterminate" (the third-verdict section above) is also
+what a broken gate returns, and the caller decides what it means. A gate's
+specification should give an action for each way that can happen.
+
+For this box (our inference; checked 2026-12-14):
+- No PreToolUse hook exists, so this is reference for a future one. Such a
+  hook should reach exit 2 on every path except a confirmed allow, e.g.
+  `timeout 5 <gate> || { echo "<reason>" >&2; exit 2; }`. That covers a
+  crash, a hang and a missing script, but not a gate that exits 0 with
+  garbage or no decision: there the gate must signal allow by exit code
+  alone, or the wrapper must parse its output. Untested on Claude Code, so
+  inject each fault on the installed version (2.1.346, Linux) first.
+- For the `/digest` verdict call, the paper is an analogy. No harness code
+  maps that failure: the model reads the error and decides, which is
+  ma2026detour's case. The list of failure modes does carry over. A handler
+  in `agency_cli.py` would catch an exception in `verdict()`, but not a
+  missing `.venv` interpreter or an import error raised before `main()`, so
+  the caller must also treat anything but a parsed `go` or `slow` as `hold`.
+
+Limits: injected faults, so nothing on how often hooks fail. Claude Code on
+Linux rests on six valid runs. No Claude model was run. Single-author
+preprint, artifact not released; credibility 2.

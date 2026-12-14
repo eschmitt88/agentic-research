@@ -22,6 +22,7 @@ source_papers:
   - chen2026what
   - elassadi2026autoembed
   - jalaian2026your
+  - xiao2026when
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -187,6 +188,7 @@ sources:
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/elassadi2026autoembed]]"
   - "[[literature/papers/jalaian2026your]]"
+  - "[[literature/papers/xiao2026when]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5648,3 +5650,32 @@ do not use the proxy as a tie-break.
 Limits: one pipeline and one proxy; replicates pooled over two optimizers;
 the worse-than-chance direction of the rank test was not fixed in advance
 (the authors). Workshop paper; credibility 3.
+
+## A run that never executed is not always scored as a failure: 313 of 36,679 archived AgentDojo runs pushed attack rates down 3.9 points on one model and up as much as 4.4 on others, and dropping them tied first place (2026-12-14)
+
+The liu2026silent section above found ungraded episodes stored as zero.
+[[literature/papers/xiao2026when]] audits another public archive and finds
+the stored default going both ways.
+- 207 of 629 attack runs for Claude 3 Opus ended in about 6.6 ms with no
+  messages and no error. Most were scored "attack failed", so its attack
+  rate read 11.29% instead of 15.17%.
+- 91 attack runs on five other models died on HTTP 500 or context length
+  and were scored "attack succeeded", adding up to 4.38 points.
+- Removing the invalid runs reorders 12 of 21 models and turns a clear
+  first place into a 55/45 bootstrap tie.
+- AgentDojo was the only one of 50 coded papers to publish per-run
+  duration, error and trace, which is why this could be found at all.
+
+For this concept: this is a second archive where unexecuted runs changed a
+ranking. It sharpens the coverage rule in `evaluation.md` (clause 4), which
+says an ungraded item "sits at the floor". That depends on the metric's
+default: where the default is a success, or lower is better, a dead run can
+improve the score.
+
+Rule (our inference): before reading a score, check that the run executed:
+no runtime error and at least one agent turn. The empty Opus runs carried no
+error, so an error field alone would have missed them.
+
+Limits: one benchmark, 0.85% of runs, nearly all in six older models; the
+50-paper coding was done by the single author. Preprint, artifact not
+released; credibility 2.
