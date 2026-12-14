@@ -37,6 +37,7 @@ sources:
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/elassadi2026autoembed]]"
+  - "[[literature/papers/gniewkowski2026illusion]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -933,6 +934,45 @@ Limits:
 - One domain (text embeddings), 149M bases, 1–3 seeds per cell.
 - Run traces are promised on publication, not yet released. Preprint;
   credibility 3.
+
+## A displayed test score is a channel even when the agent already has a validation set: the public–private gap widened 2.6–8.5 points on four of five tasks (2026-12-14)
+
+The 10-13 and 10-26 sections treat the score channel as something to
+narrow. [[literature/papers/gniewkowski2026illusion]] measures what
+opening a second one does. Qwen3.8-27B wrote classifier pipelines for 16
+rounds on five text tasks, 32 paired runs each. Both arms saw exact scores
+on a fixed 48-example validation set. One arm also saw exact scores on a
+frozen 48-example public test set. Examples and labels stayed hidden in
+both, and a private test set was scored after the loop.
+- **The gap.** Showing the public score widened public minus private
+  accuracy by 4.38 (BANKING77), 2.60 (AG News), 7.53 (SST-2) and 8.51
+  (TweetEval Emotion) points. On CLINC150 Travel it did not (−0.08). Most
+  of it was there by round 4–8.
+- **The agent was not cheating.** It was free to use every score it
+  received. Hiding items and labels did not protect the public set as a
+  test, because the aggregate score was enough to select on.
+- **The extra score was also real information.** Private accuracy rose on
+  AG News (+1.57 [0.71, 2.43]) and CLINC150 (+1.84 [0.63, 3.05]) and did
+  not move detectably on the other three. The public set became 48 more
+  validation examples. The loss is the honest estimate, not necessarily
+  the model.
+
+This sits beside [[literature/papers/bertran2026fits]], where one-bit
+Ladder feedback matched scalar feedback on holdout. The paper's title
+blames "a single bit", but this agent saw exact scores and no arm varied
+the number of bits, so it does not show that a one-bit channel would have
+leaked as much here.
+
+For this box (our inference): `/iterate` and `/propose` already read only
+`metrics.json` and never `final_metrics.json`. This is the measured reason
+to keep it that way even when the held-out number is offered "for
+information" beside validation. If a held-out score has been shown during
+search, relabel that split as validation and draw a new one.
+
+Limits: 48-example sets, about the size where one SE is 5–7 points, so
+the widening should be much smaller on a split of thousands. Absolute gaps
+per arm are not reported. With Qwen2.5-3B-Instruct the gap intervals
+included zero on both tasks tried. Preprint without code; credibility 2.
 
 ## Connections
 

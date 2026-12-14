@@ -23,6 +23,7 @@ source_papers:
   - elassadi2026autoembed
   - jalaian2026your
   - xiao2026when
+  - gniewkowski2026illusion
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -189,6 +190,7 @@ sources:
   - "[[literature/papers/elassadi2026autoembed]]"
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/xiao2026when]]"
+  - "[[literature/papers/gniewkowski2026illusion]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5679,3 +5681,42 @@ error, so an error field alone would have missed them.
 Limits: one benchmark, 0.85% of runs, nearly all in six older models; the
 50-paper coding was done by the single author. Preprint, artifact not
 released; credibility 2.
+
+## The selection gap after 64 rounds was about one standard error of the score at every size from 32 to 256, and a candidate list fixed in advance inflated as much as an adaptive search (2026-12-14)
+
+[[literature/papers/hu2026winners]] (10-12) and
+[[literature/papers/yao2026explicit]] (10-26) sized selection bias.
+[[literature/papers/gniewkowski2026illusion]] tracks it round by round,
+with one candidate per round and random edits to small classifiers.
+- **Size.** After 64 rounds the validation–test gap was 8.07, 6.03, 3.90
+  and 2.29 points at n = 32, 64, 128 and 256 (the train set grew with n).
+  With the train set fixed it fell from 10.54 (n = 16) to 2.08 (n = 256).
+  The first series is 0.9–1.1 times √(p(1−p)/n) (our arithmetic). Other
+  settings ranged from 0.6 (BANKING77) to 1.9 (random labels, 256 rounds).
+- **Rounds.** On random labels at n = 32 the reused score went 48.93 →
+  57.13 in 8 rounds and 64.26 in 256, with test at chance. Candidates per
+  round were never varied.
+- **No adaptivity needed.** On BANKING77 (n = 12) reuse added 6.58 points
+  with a list fixed before scoring and 6.44 with edits to the winner
+  (difference −0.14 [−1.49, 1.21]). The adaptive arm tried half as many
+  distinct configurations, so it may still cost more per candidate. A
+  preset sweep needs a held-out pass as much as a chain does.
+- **The one-SE accept rule freezes at tiny n.** At n = 12 it cut the gap by
+  4.37 points, left test unchanged and never left the starting model in
+  106 of 128 runs. yao2026explicit saw no test cost at n ≥ 2,000.
+- **Fresh batches.** hu2026winners saw re-drawing lower held-out gain (one
+  setting, 3 seeds). Here it never detectably lowered real test accuracy.
+  Fresh synthetic batches raised it on 3 of 7 tasks with random proposals
+  and on none of 5 with a code-writing agent.
+
+Nothing was measured above n = 256. Extrapolating (ours; accuracy near 80%,
+tens of random edits) gives 0.6–0.9 points at n = 2,000 and 0.25–0.4 at
+10,000: noise against a 5-point gain, possibly all of a 0.5-point one. An
+agent that uses exact scores may exceed it.
+
+For this box (our inference): `/iterate`'s noise band is a `--seeds` std, or
+`none` for single runs, so it omits the item-sampling error of the reused
+validation split. Log that SE beside a chain's best score, and treat a
+smaller total gain as unproven until the final-scoring pass.
+
+Limits: toy models; uncorrected intervals; no code yet; credibility 2.
