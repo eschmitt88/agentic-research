@@ -13,6 +13,7 @@ source_papers:
   - ronan2026where
   - chettupalli2026certifying
   - jalaian2026your
+  - ye2026rsiexam
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -63,6 +64,7 @@ sources:
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/jalaian2026your]]"
+  - "[[literature/papers/ye2026rsiexam]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1493,3 +1495,45 @@ should not be transplanted. Fine-tuning moved accuracy by at most 0.35
 points here, so training noise may be unusually small. Data synthesis was
 frozen, so the full-pipeline floor is
 probably higher. Credibility 3.
+
+## Three benchmark means agreed to 0.08 while some tasks moved by more than 20 points: the per-task scatter puts the standard error near 0.65, so "smaller than every gap" was a lucky draw (2026-12-14)
+
+The 10-27 FrontierCS section showed a k = 1 benchmark estimating its noise
+from a model. [[literature/papers/ye2026rsiexam]] (RSI-Exam, 19 systems ×
+80 tasks, one run each) reruns one system, GPT-6.2 Sol, twice more. The
+means are 43.35, 43.32 and 43.20. The paper reads their SD of 0.08 as
+"smaller than every gap between two adjacent systems" and calls the
+ranking stable.
+- **The same figure says otherwise.** Against run 1, 13 and 11 of 80 tasks
+  move by more than 10 points, and 3 in each rerun by more than 20. We
+  digitized the figure's vector markers (they reproduce the three means and
+  both within-10 counts). The run-to-run difference has an SD of 7.9 and
+  8.6 points per task, a within-task SD of about 5.8.
+- **Implied standard error.** 5.8/√80 ≈ 0.65 for one mean, ≈ 0.9 for a
+  difference between two systems, so about 1.8 points at 95%. The paper's
+  printed counts (67 and 69 of 80 tasks within 10 points) give about 0.55
+  without the figure, if the differences were normal. Only 4 of the
+  18 adjacent leaderboard gaps exceed that (our count). The top gap is 1.5.
+- **How lucky.** Shuffling runs within tasks gives three means this close
+  about 1.3% of the time, with a median SD of 0.55. An SD from three values
+  has two degrees of freedom and can be far too small by chance.
+- **The same noise sits under the strong-start result.** There a change
+  beyond 1 point counts as an improvement, at one run per task. From the
+  ordinary starter, 57–61 of Sol's 80 tasks moved by more than 1 point on a
+  plain rerun. GPT-6.2 Astra's 11 up and 5 down on 20 tasks is compatible
+  with a coin flip (sign test p = 0.21, our test).
+
+Rule (our inference): with few reruns, estimate a suite mean's noise from
+the per-item differences (SD of the differences/√2/√n items). Don't use
+the SD of two or three suite means. The per-item estimate has about n
+degrees of freedom and the other has k − 1.
+
+For this box (our inference): `/iterate` sets its noise band to the larger
+of two runs' `std` over `--seeds N`. At N = 3 that has the same weakness,
+and a lucky small `std` lets a coin flip reset the no-improvement counter.
+Where a metric is a mean over items or tasks, log the per-item scores so
+the band can be checked this way.
+
+Limits: positions read from a figure, not from released scores; one
+system, whose runs are the shortest (1.1 h), so others may be noisier or
+quieter; run noise only, with no task-sampling term.

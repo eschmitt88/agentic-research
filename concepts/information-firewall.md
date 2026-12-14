@@ -38,6 +38,7 @@ sources:
   - "[[literature/papers/bacon2026evidencetree]]"
   - "[[literature/papers/elassadi2026autoembed]]"
   - "[[literature/papers/gniewkowski2026illusion]]"
+  - "[[literature/papers/ye2026rsiexam]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/programmable-evaluator-oracle]]"
@@ -973,6 +974,47 @@ Limits: 48-example sets, about the size where one SE is 5–7 points, so
 the widening should be much smaller on a split of thousands. Absolute gaps
 per arm are not reported. With Qwen2.5-3B-Instruct the gap intervals
 included zero on both tasks tried. Preprint without code; credibility 2.
+
+## Two firewalls for research-agent benchmarks withhold different things: RSI-Exam closes the network and keeps back the reference solution but states the metric, FantasticML hands over every reference and hides the metric and settings (2026-12-14)
+
+The 12-07 section described FantasticML's isolated verifier
+([[literature/papers/lyu2026fantastic]]) and two weak points: the
+candidate runs beside the scored data, and the agent keeps the network.
+[[literature/papers/ye2026rsiexam]] (RSI-Exam, 80 tasks) uses the same
+crossing, where only the final artifact enters a fresh container and is run
+on inputs the agent never saw, and closes both on paper.
+
+| Boundary | FantasticML | RSI-Exam |
+|---|---|---|
+| Reference solution | given, every method's code | withheld |
+| Metric | hidden | stated in the instruction |
+| Scored inputs | hidden settings, with decoys | hidden instances, data or seeds |
+| Distance from visible inputs | model, data and scale vary | varies by task; same generator on at least one |
+| Network | open | model API only (four tasks add one endpoint) |
+| Submitted code and targets | same container, access unstated | code gets inputs only; targets stay with the scorer |
+| After release | scored settings published | 45 of 80 tasks private |
+
+- **Neither is strictly tighter.** RSI-Exam protects the answer better and
+  FantasticML protects the test conditions better.
+- **What got through.** RSI-Exam's audit read the final submissions and
+  searched every tool call. It reports no rollout that read hidden data.
+  It did find agents searching the file system for reference solutions
+  (none was reachable) and inferring the data generator from released files
+  (task dropped). The second passes any container wall, because the leak is
+  in what was legitimately handed over.
+- **Naming a dataset opens a sealed split.** In its printed review example,
+  a reviewer flagged that naming the two held-out datasets "turns a sealed
+  split into a public lookup". The hidden set was redrawn.
+
+For this box (our inference): before a chain starts, check the released
+files and the task text as well as the paths, asking whether the visible
+data, generator code or dataset names let an agent rebuild the hidden
+split.
+
+Limits: isolation is "implemented and reviewed for each task" by human
+attack, with no success counts; attempts are listed as patterns without
+frequencies; whether the 35 public packages ship their hidden inputs was
+not checked; credibility 3.
 
 ## Connections
 

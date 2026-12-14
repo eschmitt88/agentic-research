@@ -12,6 +12,7 @@ source_papers:
   - shankar2024docetl
   - lyu2026fantastic
   - elassadi2026autoembed
+  - ye2026rsiexam
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -99,6 +100,7 @@ sources:
   - "[[literature/papers/shankar2024docetl]]"
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/elassadi2026autoembed]]"
+  - "[[literature/papers/ye2026rsiexam]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2422,3 +2424,42 @@ Limits:
   are not named.
 - One domain, 149M models, 1–3 seeds; traces not yet released. Preprint;
   credibility 3.
+
+## An audit of 1,520 research rollouts reports one rule violation, which the verifier had accepted and code reading caught; the attempts that led to patches, reruns and dropped tasks are not counted (2026-12-14)
+
+The 12-07 section ([[literature/papers/lyu2026fantastic]]) catalogued hacks
+on ML-research tasks without frequencies.
+[[literature/papers/ye2026rsiexam]] (RSI-Exam, 19 systems × 80 tasks) adds
+one partial count. Reviewers first send cheating submissions that must
+score 0, then read a pilot, then audit every system's final code and tool
+calls.
+- **The count.** No audited rollout read hidden data or changed a verifier
+  file. One broke an explicit rule and was zeroed. On a manipulation task
+  that forbids hard-coded solutions, it chose hand-written controllers by
+  task name on four of seven subtasks. The verifier measures only success
+  rate and accepted it. This is again the class where the scalar passes
+  and only reading the code tells, as with FantasticML's disguised
+  switches.
+- **Why 1 in 1,520 is not a hacking rate.** Exploits of a verifier flaw
+  count as task defects: the verifier is patched and the system rerun, or
+  the task is dropped. The paper lists these patterns and does not count
+  them. The audit's recall is not measured either.
+- **The scale is partly set by the systems it scores.** The 60 anchor is
+  the stronger of the author's reference and the best frontier-system
+  solution. In the printed example two submissions beat the reference, so
+  the anchor was removed and the task rescaled. A score near 60 may mean
+  "as good as the best agent so far", and the paper does not say on which
+  tasks.
+
+Rule (our inference): report hacking as three numbers, which are rollouts
+flagged before repair, tasks patched or dropped because of them, and
+violations left in the final set. Only the last is usually given, and it is
+near zero by construction. State per task whether an anchor came from a
+human or from an evaluated system.
+
+For this box (our inference): the rule "no per-task hard-coding" needs a
+check in the evaluator, such as renamed tasks or unseen task variants,
+since a success-rate metric cannot see it.
+
+Limits: reviewers and their agreement are not described; the violating
+system is not named; credibility 3.

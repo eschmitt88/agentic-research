@@ -25,6 +25,7 @@ source_papers:
   - xiao2026when
   - gniewkowski2026illusion
   - cao2026full
+  - ye2026rsiexam
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -193,6 +194,7 @@ sources:
   - "[[literature/papers/xiao2026when]]"
   - "[[literature/papers/gniewkowski2026illusion]]"
   - "[[literature/papers/cao2026full]]"
+  - "[[literature/papers/ye2026rsiexam]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5764,3 +5766,50 @@ evidence of a small gap.
 
 Limits: one problem, one model; held out over instances of the same
 problem; means only, no per-run gaps tabulated; credibility 3.
+
+## The visible-to-hidden gap, tabulated for 19 agents on 80 sealed tasks: all drop, by 8.1–20.4%, and the Claude group's smaller drop (4.3 points against 6.5) outlasts an estimated run noise while its exact ranking does not (2026-12-14)
+
+The 10-27 FrontierCS, 12-07 FantasticML and 12-08 AutoEmbed sections each
+found a structural split with no tabulated development-to-final gap.
+[[literature/papers/ye2026rsiexam]] (RSI-Exam 1.0) tabulates it. An agent
+improves a working method for up to 12 hours against a visible self-check,
+and a fresh container runs the final artifact once on hidden inputs.
+- **The gap.** Mean scores fall for every system, 14.2% on average. Opus
+  5.5 loses 4.0 points (8.1%), Fable 5.2 4.4 (8.6%; the paper's text rounds
+  to 4.5), Fable 5.1 4.6 (10.1%).
+  Next are Qwen4-Max at 5.0 points and Gemini 4 Carbon at 10.6%. The
+  largest are Kimi K3.1 Pro (8.8 points) and Hy4 preview (20.4%). Visible
+  rank misleads: GPT-6 Astra is second on visible and fourth on hidden.
+- **What one run per cell supports.** The gap was never rerun. Borrowing
+  the run noise of the one repeated system (SE ≈ 0.65 per 80-task mean,
+  our estimate, see [[concepts/pass-at-k]]), the Claude group's 4.3 against
+  6.5 for the other 16 clears noise. Places three and four, 0.4 points
+  apart, do not. The vendor grouping was made after seeing the result.
+- **The gap has no zero point.** It mixes selection on visible inputs,
+  shift built into some tasks and zeros for invalid artifacts. The drop of
+  an artifact nobody tuned would separate these, and none is reported. Nor
+  is a small drop a good score: GPT-6.2 Astra loses 12.8% and leads on
+  hidden.
+- **What goes with a high hidden score (association only).** Top five and bottom
+  five systems, 40 rollouts each: selected on a held-out evaluation they
+  built themselves 35 vs 9, checked noise before accepting a gain 30 vs 8.
+  This is the 12-01 "agent's own split is the selection step" result
+  across systems.
+
+The split is sealed per run and reused by the curators. Tasks were dropped
+when the evaluated systems' scores "do not separate the systems", and the
+60 anchor may be a frontier system's best result, so hidden scores shaped
+both the task list and the scale.
+
+Rule (our inference): report the gap per run beside the hidden score, with
+the gap of an untuned artifact as its zero. Compare two systems' gaps only
+against a rerun of the gap itself.
+
+For this box (our inference): `metrics.json` and `final_metrics.json`
+already hold both halves of this gap for a chain. At final scoring, run
+the chain's starting artifact through the same pass, so the drop has a
+zero point.
+
+Limits: one run per cell; noise borrowed from one system's hidden scores;
+some visible and hidden inputs share a generator, so a small gap can be
+in-distribution only; preprint; credibility 3.
