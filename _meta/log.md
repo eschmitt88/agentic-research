@@ -1088,3 +1088,6 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-14 ingest raw/papers/gniewkowski2026illusion.pdf
 2026-12-14 ingest raw/papers/cao2026full.pdf
 2026-12-14 ingest raw/papers/ye2026rsiexam.pdf
+2026-12-14 digest-autoingest n=6 verdict=go/high (items 1-6 of raw/_candidates/2026-12-14-digest.md; papers 438 → 444, 18 sections across 11 concepts; items 7-20 + 14 near misses left for /curate)
+2026-12-14 promote-moc declined (graph unchanged since 9dd647c, 37/37 concepts mapped; today's ingests added sections only)
+2026-12-14 wrap digest 20 candidates, 6 ingested (papers 438 → 444); promote-moc declined

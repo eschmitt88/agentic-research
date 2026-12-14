@@ -1066,3 +1066,33 @@ Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta
 - Still urgent from 12-07: cron `CLAUDE_CODE_OAUTH_TOKEN`; the fail-closed verdict catch in `agency_cli.py`.
 - Next digest starts at 202612040000. Check whether lyu2026fantastic is the second source for "task-identity
   channel".
+
+## 2026-12-14
+
+### Did
+- /digest wrote `raw/_candidates/2026-12-14-digest.md`: 20 candidates from 3,450 arXiv records (12-04 → 12-11).
+  cs.MA hit 429s four times and needed a separate refetch, or the week would have been missing it.
+- Autoingested items 1–6 at verdict go/high, one reader per paper, sections applied serially: `097bccf`, `62e34a5`,
+  `8cde0d9`, `74bca2c`, `080860d`, `2b47a8a`. Papers 438 → 444. /promote-moc declined (37/37 mapped).
+
+### Findings
+- Against full text, summaries ran 5 at / 1 above; Why lines 4 above / 2 below.
+- `/iterate` with one seed passes about half of neutral candidates. In our simulation the multi-seed band passes 17%,
+  11% and 5% at 2, 3 and 5 seeds, so it only approaches a 5% test at 5. jalaian2026your didn't test a std band.
+- Claude Code ran the tool call after six of seven injected hook faults (xiao2026when, 2.1.337, DeepSeek model);
+  only exit 2 blocked. It must be re-tested on this box's version before any PreToolUse hook is trusted.
+- The fail-closed verdict fix is wider than planned: a handler inside `agency_cli.py` misses a missing `.venv`
+  interpreter or an import error, so the skills must also treat anything but a parsed `go`/`slow` as `hold`.
+- harizam2026i's 38% AGENTS-file violation rate doesn't carry to CLAUDE.md (one open model, seat confounded). The
+  direction does: repeat a costly rule in the prompt at the step it guards.
+- ye2026rsiexam's "repeat noise 0.08" fails on its own per-task data (SE about 0.55–0.65). Estimate a suite mean's
+  noise from per-item differences, not from the SD of two or three means.
+
+### Next
+- /curate items 7–20 and 14 near misses in `raw/_candidates/2026-12-14-digest.md`. Next digest starts at 202612110000.
+- Route to /elevate: `evaluation.md` clause 4 says an ungraded item "sits at the floor", and xiao2026when shows
+  unexecuted runs scored as successes. Also bhatti2026same's budget-hit rule, still open from 12-08.
+- Fail-closed verdict fix: still not done, scope as above.
+- Held for a second source: what an "RSI" benchmark varies, the artifact or the agent (ye2026rsiexam).
+- `raw/papers/ye2026rsiexam.pdf` is 14 MB, one more for the open >10 MB → DVC decision.
+- The arXiv harvest script still lives only in /tmp and transcripts; a tracked copy would save rebuilding it weekly.
