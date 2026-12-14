@@ -1076,3 +1076,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-08 wrap curate closed 2026-12-07 digest (14 ingested, 16 declined, 6 dup; papers 424 → 438); promote-moc declined
 2026-12-13 elevate proposals=1 considered=9 control=budget-ceiling-reserve:pass (20 notes since 12-06. Proposed precompact-drop-duplicate-address, a removal, net -89 words: Claude Code already appends the transcript path to all 62 compaction summaries on the box, the hook's copy was read after 0 of 17 and named the wrong file in one subagent compaction; reverses precompact-addressable-offload. Held: srivastava2026you unconditional search rule (cred 2, no code), bhatti2026same + wang2026harness budget-stopped runs (Gate 1 passes; no live target, wording kept in _index), nguyen2026paperanchor recompute hook (new hook, one source), ronan2026where double scoring, bacon2026evidencetree final-pass ledger, action/scope gates (no gate on box), chettupalli/suppa measured skill lift (cost), PreCompact bullets addressed to a tool-less summarizer (no source). Next control: lint-rule-consistency-pass)
 2026-12-14 digest n=20 window_since=2026-12-07T07:05:25Z
+2026-12-14 fetch-paper 2612.15967 → raw/papers/jalaian2026your.pdf
+2026-12-14 fetch-paper 2612.16477 → raw/papers/xiao2026when.pdf
+2026-12-14 fetch-paper 2612.18423 → raw/papers/gniewkowski2026illusion.pdf
+2026-12-14 fetch-paper 2612.10221 → raw/papers/cao2026full.pdf
+2026-12-14 fetch-paper 2612.09551 → raw/papers/harizam2026i.pdf
+2026-12-14 fetch-paper 2612.12838 → raw/papers/ye2026rsiexam.pdf
