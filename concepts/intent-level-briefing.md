@@ -21,6 +21,7 @@ sources:
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/yang2026explicit]]"
+  - "[[literature/papers/harizam2026i]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -890,6 +891,39 @@ Limits:
   Claude Code agent was Sonnet 5.5, not Opus.
 - With no out-of-scope actions in reruns, the agent and checker effects
   cannot be separated there. Preprint, code public; credibility 3.
+
+## The scope sentence worked from the request; the same kind of rule left in a rules file or far back in the session was broken in about a third of runs, on a different model (2026-12-14)
+
+The 12-08 section above reports 0 out-of-scope actions in 384 reruns once
+the scope was appended to the request
+([[literature/papers/yang2026explicit]]). [[literature/papers/harizam2026i]]
+agrees on that seat and adds the one Yang did not test. With gpt-oss-120b
+in OpenClaw, an owner's rule restated just before the task was broken in 3
+of 180 runs. The same text was broken in 59 of 180 as the first message of
+a ~43k-token session, and in 45 of 118 from `AGENTS.md`.
+
+The two papers vary different things. Yang compares a rule that is absent
+with one next to the task. Harizam compares one far away with one next to
+the task. So Yang's zero supports writing the limit **in the brief**. It is
+no evidence that the same limit in a standing file would bind.
+
+Two limits on "state it in the request":
+- **The reader matters.** Qwen3-Coder-30B broke the restated cleanup rule
+  in 23 of 29 runs.
+- **So may the fit between rule and goal.** Yang's scope leaves a task that
+  can be finished inside it. In Harizam's CI task the rule forbids the
+  obvious way to finish, and from `AGENTS.md` it held no better than no
+  rule (30/39 vs 46/60). Restated, it was broken in 2 of 60, but 30 of
+  those 60 turns were cut short.
+
+For this box (our inference): a subagent brief or scheduled prompt that can
+delete, push or overwrite should carry the limit that matters for that run
+in its own text, even where CLAUDE.md already states it. That is one
+repeated sentence, kept to the rule at risk.
+
+Limits: no Claude agent in Harizam, and its design can't separate distance
+from the recorded work in between. Comparing across the papers also changes
+model, harness and task. Preprint; credibility 3.
 
 ## Connections
 

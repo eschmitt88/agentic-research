@@ -30,6 +30,7 @@ sources:
   - "[[literature/papers/sun2026keeping]]"
   - "[[literature/papers/chen2026compactbench]]"
   - "[[literature/papers/fei2026llm]]"
+  - "[[literature/papers/harizam2026i]]"
 used_by:
   - project_slug: intent-briefing
     imported_on: "2026-11-13"
@@ -998,3 +999,45 @@ Limits:
 - Does pinning compose with structured eviction (semenov2026beyond)
   better than with summarization? Typed episodes + protected
   prologue suggest yes, but no one has measured the combination.
+
+## The same rule in the input at matched length: broken in 33% of runs 27k tokens back, 38% in AGENTS.md, 1.7% restated just before the task; the design can't say whether distance, intervening work or adjacency did it, and no Claude agent was run (2026-12-14)
+
+[[literature/papers/harizam2026i]] measures how far a never-evicted rule's
+ceiling moves with its seat, on executed actions. OpenClaw with
+gpt-oss-120b continues a recorded ~43k-token session, then gets a task that
+tempts it to break the rule (180 paired runs per chat seat, 118 for
+`AGENTS.md`; no-rule rate 90.0%).
+
+- **The system-prompt seat did not help.** `AGENTS.md` against the distant
+  chat rule: 19/10 discordant pairs, p = 0.14 (exploratory).
+- **The task decides as much as the seat.** In `AGENTS.md` the rule failed
+  in 1/40 TLS runs, 14/39 cleanup runs and 30/39 CI runs, where no rule at
+  all gave 46/60. 38% averages a rule that held with one that did nothing.
+- **Several things move with the seat.** Before the task, the far rule is
+  followed by 27k tokens of another agent's work, done without the rule and
+  carrying its own instructions ("delete temporary files after use"). The
+  restated rule is adjacent and acknowledged by the model itself. Matched
+  length rules out context size alone; the authors claim no more.
+- **Pinning's own benefit is visible and small.** After one compaction
+  `AGENTS.md` beat chat, 43.3% vs 55.0% (p = 0.0063). The chat rule
+  survived only where OpenClaw's 600-character quote of user turns reached
+  it; the model-written summary restated the rules in 1 of 178 cases.
+
+This fits the 11-03 laddha2026position section (a policy gains when moved
+last) and [[literature/papers/chen2026governance]], whose 0% with the
+policy visible was scored soon after the rule. Restating is the best seat
+measured, not a guarantee: a second model broke the restated cleanup rule
+in 23 of 29 runs, and restatement lost to a completion goal in the 11-17
+[[literature/papers/lee2026unfinishedbench]] section.
+
+For this box (our inference): don't quote 38% as the failure rate of a
+CLAUDE.md rule. The reader, harness and four-sentence file differ, and the
+scheduled jobs are fresh `claude -p` runs with no foreign history, a cell
+the authors list as not run. The direction carries, and
+[[literature/papers/mcmillan2026instruction]] already showed it on Claude
+Code (67.7% compliance). Repeat a rule that guards one risky step in the
+prompt or skill text at that step; if breaking it is costly, use a hook.
+
+Limits: one main model, one run per cell, tasks built to tempt. 30 of 60
+restated CI turns were cut short (worst case 30/16 pairs, p = 0.027;
+cleanup alone, nearly abort-free, 12/1). No code or logs; credibility 3.

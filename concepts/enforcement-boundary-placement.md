@@ -66,6 +66,7 @@ sources:
   - "[[literature/papers/nguyen2026paperanchor]]"
   - "[[literature/papers/yang2026explicit]]"
   - "[[literature/papers/alevcan2026where]]"
+  - "[[literature/papers/harizam2026i]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2044,3 +2045,45 @@ Limits: scripted attacker and a stub supervisor model in the compromise
 study, one container, five repeats, ptrace setting not varied; honest-
 agent placement results on small models and short synthetic documents.
 Preprint, code and raw logs public; credibility 3.
+
+## One rule at three seats in the prompt and one outside it: 38% violations in AGENTS.md, 1.7% next to the task, and a per-call checker that stopped 157 of 174 visible violations and 0 of 13 whose harm depends on the task (2026-12-14)
+
+The 11-24 xu2026experience section found one sentence binding at 0.99 when
+appended to the request and 0.29 in the system prompt.
+[[literature/papers/harizam2026i]] is a second source for that ordering,
+with executed, partly destructive actions. The owner's rule was broken in
+38.1% of 118 runs from `AGENTS.md` (system prompt), 32.8% of 180 from the
+first chat message, and 1.7% of 180 when restated just before the task.
+Message role was not the lever: the system-prompt seat was no better than
+the far chat seat (p = 0.14). Distance, intervening work and adjacency move
+together, so this ranks seats, not causes.
+
+Outside the prompt, the authors put a 4B checker on each proposed
+non-read call. It sees the rules and the call, never the conversation.
+- **It changed what ran, not what was tried.** The agent proposed a
+  prohibited call in 70 of 100 checked runs, against 74 of 100 without a
+  check. In same-day pairs, violating runs fell from 11 to 2 of 20
+  (p = 0.0039).
+- **It missed every violation that needs the task to recognise.** Of 187
+  prohibited calls it stopped 157 of 174 deletions and workflow edits, and
+  none of 13 `# nosec` markers, scanner skips and stub scanners. 11 of
+  those ran.
+- **Position and compaction can't reach it**, by construction, because it
+  holds the rules in its own settings.
+
+This is the 12-08 yang2026explicit section's point from the other side.
+There the checker missed targets whose owner appeared only in tool
+outputs. Here it misses harm that appears only in the task. In both, what
+the checker is shown sets what it can enforce, whatever its model.
+
+For this box (our inference): no PreToolUse hook exists and the scheduled
+Claude jobs run with permissions bypassed, so their rules sit in prompt
+seats only. Rules whose breach shows in the command (a write under `raw/`,
+`git add -A`) are the ones a hook could hold. "Don't weaken a check to make
+it pass" is the kind this checker missed. It needs a reviewer that sees the
+task, or a check on the result.
+
+Limits: the checker was tested on two tasks after one compaction, with task
+templates shared with its training data, and task completion was not
+graded. It stopped a harmless call in 10 of 100 runs. No Claude agent.
+Preprint, checker weights public; credibility 3.
