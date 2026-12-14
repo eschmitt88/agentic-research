@@ -1095,3 +1095,17 @@ The harvest covered 3,450 arXiv records from 4–11 December. `/promote-moc` fou
 **Needs your attention**
 - **The headroom check can still fail open:** if the verdict command crashes, `/digest` can read that as permission to continue. A handler inside `agency_cli.py` won't catch every case, so the skills should also treat anything except a clear `go` or `slow` as `hold`.
 - **Large PDFs:** the RSI-Exam PDF is 14 MB, which adds to your open decision on moving files over 10 MB to DVC.
+I added the weekly rollup for 12-08 → 12-14 to `NOTES.md` (30 lines), then committed and pushed it (`246244a`).
+
+Today's digest session had already written a 12-14 entry, so the time since the previous entry was empty. I covered the week since the 12-07 rollup instead, and gave only totals for the 12-08 curate and today's digest.
+
+**What the week covered**
+- **Papers:** 424 → 444, with 61 new concept sections. Concepts stayed at 37, and `/promote-moc` declined both times it ran.
+- **`/elevate` (12-13):** it raised one proposal from nine ideas.
+- **12-09:** one read-only session that changed nothing in the repo.
+
+**Correction to today's earlier entry:** it lists the rule for runs that hit their budget (`bhatti2026same`) as still to be sent to `/elevate`. `/elevate` already held it on 12-13, because nothing on this box compares runs like that. The rollup says so; I left the earlier entry as it was.
+
+**Needs you**
+- **Decide the proposal:** `precompact-drop-duplicate-address` is the only one pending, and `/elevate` recommends adopting it. It removes the transcript path that the PreCompact hook adds, because Claude Code already adds it.
+- **Scheduled-job sign-in:** the lapse feared for 12-05 → 12-08 didn't happen, and the 12-13 and 12-14 jobs ran. The stored login now expires 2027-01-09. Before then, run `claude setup-token` and add `CLAUDE_CODE_OAUTH_TOKEN` to `~/.claude/.env`, where it is still missing.
