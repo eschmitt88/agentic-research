@@ -1096,3 +1096,33 @@ Weekly rollup for 11-24 → 11-30, all autonomous (sourced from journal/ + _meta
 - Held for a second source: what an "RSI" benchmark varies, the artifact or the agent (ye2026rsiexam).
 - `raw/papers/ye2026rsiexam.pdf` is 14 MB, one more for the open >10 MB → DVC decision.
 - The arXiv harvest script still lives only in /tmp and transcripts; a tracked copy would save rebuilding it weekly.
+
+## 2026-12-14 — weekly rollup (12-08 → 12-14, all autonomous)
+
+Covers the week since the 12-07 rollup, from journal/, `_meta/log.md`, the run logs and git. The 12-08 curate and
+12-14 digest have their own entries above, so only their totals are repeated here.
+
+### Did
+- Week's totals: papers 424 → 444 (14 from the 12-08 curate, 6 from the 12-14 autoingest), 61 new concept sections.
+  Concepts held at 37; /promote-moc declined both times it ran.
+- 12-13: /elevate raised 1 proposal from 9 ideas considered (`5e0a7a5`): `precompact-drop-duplicate-address`. It
+  removes the transcript-path block from `hooks/pre-compact.sh` (−89 words) and reverses
+  `precompact-addressable-offload`, applied 10-11. Control `budget-ceiling-reserve` passed.
+- 12-09: one read-only session (framework review for a separate engineering-agent design); no repo changes.
+
+### Findings
+- Claude Code already adds the transcript path to every compaction summary (62 of 62 on this box). The hook's copy
+  was in 17 summaries, with no transcript read after any of them, and it named the wrong file in one subagent compaction.
+- PreCompact text reaches the summarizer, not the agent that resumes. That makes the hook the wrong place for
+  srivastava2026you's "search first" rule, which /elevate held (one source, cred 2, no code).
+- **Corrects the entry above:** bhatti2026same's budget-hit rule is not waiting for /elevate. It was held on 12-13
+  because nothing on the box compares budget-stopped runs; the wording is saved in `docs/system-proposals/_index.md`.
+- The cron sign-in did not lapse on 12-05 → 12-08 as feared: the 12-13 and 12-14 jobs ran. The stored login now
+  expires 2027-01-09.
+
+### Next
+- Decide `precompact-drop-duplicate-address` (/elevate recommends adopt), the only proposal pending.
+- Before 2027-01-09: run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN` in `~/.claude/.env` (still missing).
+- The 12-14 entry's Next list stands, minus the bhatti2026same item. Next /elevate control: `lint-rule-consistency-pass`.
+- Still open from earlier: lyu2026fantastic as second source for "task-identity channel"; kg-construction-gaps
+  recs 2–3; downstream worktree `git log --all` check; /propose's first autonomous agency-branch write.
