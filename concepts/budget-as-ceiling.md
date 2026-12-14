@@ -14,6 +14,7 @@ source_papers:
   - bhatti2026same
   - ronan2026where
   - sah2026measure
+  - jalaian2026your
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -102,6 +103,7 @@ sources:
   - "[[literature/papers/bhatti2026same]]"
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/sah2026measure]]"
+  - "[[literature/papers/jalaian2026your]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -2978,3 +2980,63 @@ does not clear the tier at matched cost is a compute purchase.
 Limits: one executor whose accuracy responds to effort (on two others
 uniform effort did nothing); customer service, not research; three seeds
 for most arms. Preprint, code not reachable at ingest; credibility 2.
+
+## A one-run accept rule kept 45.8% of exactly neutral candidates in a replay of 480 real runs, a fixed five-run Welch test held 4.6% at power 0.18 for a 0.5σ gain, and no margin rule like `/iterate`'s band was replayed (2026-12-14)
+
+The 12-08 section ([[literature/papers/bacon2026evidencetree]]) priced
+certified promotion in a live search on a toy task.
+[[literature/papers/jalaian2026your]] prices single decisions on real LLM
+runs: one distillation-and-quantization pipeline, 16 conditions × 30
+re-executions. Accept rules are replayed by resampling the
+pre-quantization runs, with a five-run incumbent, up to 8 candidate runs
+and σ known.
+
+| Rule | false accept | power 0.5σ | power 1σ | candidate runs (null) |
+|---|---|---|---|---|
+| One run vs incumbent mean | 45.8% | 0.67 | 0.83 | 1 |
+| Fixed Welch, k = 5 | 4.6% | 0.18 | 0.42 | 5 |
+| Welch after every run | 11.4% | 0.32 | 0.59 | 3.2 |
+| Valid e-process | 0.2% | 0.02 | 0.11 | 8 |
+
+- **The e-process also needs σ.** With σ̂ from five runs it inflated false
+  accepts in 3 of 16 conditions. Nine calibration runs was the smallest
+  budget with no detectable inflation.
+- **Peeking is the cheap-looking trap.** It saves about two runs per
+  neutral candidate and more than doubles the error. That matches
+  qu2026propose's rule above: don't add seeds until the band clears.
+
+**What carries over.** Not the pipeline's σ or any point threshold, and
+45.8% is not a constant either. The transferable part is symmetry: two
+exchangeable runs each win (1 − P(tie))/2 of the time, whatever σ is.
+
+For this box (our inference): `/iterate` compares with the chain's best,
+so its rates differ from the table. The paper did not test its rule. Our
+Gaussian simulation of neutral cycles (ceiling 3, capped at 20 cycles), same seed count N in both runs,
+band = the larger sample SD, gives:
+
+| N | first-cycle false improvement | false resets in 10 cycles | training runs until 3 misses |
+|---|---|---|---|
+| 1 (`band=none`) | 50% | 2.0 | 5.3 |
+| 2 | 17% | 0.43 | 6.9 |
+| 3 | 11% | 0.22 | 9.8 |
+| 5 | 5% | 0.09 | 15.6 |
+
+- **The band is a real filter from N = 3, and near a 5% test at N = 5.**
+  There its power (0.19 at 0.5σ, 0.43 at 1σ) is about Welch's. At N = 2–3
+  it is looser than 5%. With five seeds on one side and one on the other,
+  it still passes 21% of neutral candidates.
+- **For the stop counter alone, seeds don't pay.** A neutral single-seed
+  chain resets more often but still stops after fewer training runs.
+  Seeds pay when the chain's "new best" is reported as a result.
+- **Affordable at small counts:** N fixed before the run (3–5), used to
+  see effects of about 2σ. Welch needs about 4 runs per arm for 80% power
+  at 2σ, 14 at 1σ and 51 at 0.5σ (our computation). Not affordable: the
+  e-process. When N = 1, treat a "new best" as unconfirmed and repeat it
+  with fresh seeds before claiming it.
+
+Limits: one pipeline whose proposal turned out null; independent
+decisions with a fixed incumbent, not a chain; no final-artifact
+comparison between rules, which is where bacon2026evidencetree found
+strictness cost 3.4 points. The simulation assumes Gaussian runs with
+equal σ and ignores the pivot cycle. Workshop paper, no artifact link;
+credibility 3.

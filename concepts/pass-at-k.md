@@ -12,6 +12,7 @@ source_papers:
   - lyu2026fantastic
   - ronan2026where
   - chettupalli2026certifying
+  - jalaian2026your
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -61,6 +62,7 @@ sources:
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/chettupalli2026certifying]]"
+  - "[[literature/papers/jalaian2026your]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1449,3 +1451,45 @@ a bound or a continued run, not alone.
 Limits: simulation with one drift size, about as large as the 10-pt
 design lift, so the 65–99% figure reflects that choice. No measured
 provider drift. Skill-admission setting. Preprint; credibility 3.
+
+## Repeat the step that makes the scored artifact: 4-bit quantization raised replicate SD from a median 0.12 to 0.55 points, re-quantizing one model varied as much as retraining, and a five-run SD can be low by nearly three times (2026-12-14)
+
+The 11-24 srivastava2026appscibench section made the build the unit of
+repetition.
+[[literature/papers/jalaian2026your]] measures what is missed otherwise,
+on an LLM distillation pipeline re-executed 30 times in each of 16
+conditions.
+- **The last step set the floor.** SD was 0.09–0.32 accuracy points for
+  the trained model and 0.21–0.89 for the 4-bit model that gets
+  reported: 1.5–9.7× larger, in all 16 conditions. Sizing replicates from
+  the trained model would under-budget by about 15× (the authors'
+  figure, the squared median ratio).
+- **Repeating only that step recovers most of the noise.** Quantizing one
+  trained model again gave 1.13× the variance of a full re-execution
+  (interval 0.87–1.48). The authors infer, without testing it, that
+  scoring a candidate as the mean of several quantizations would shrink
+  the floor.
+- **Pinning the random order gave reproducibility, not precision.** With
+  the calibration shuffle off, weights were byte-identical in 16 of 16
+  models. The variance between models stayed at 1.07× (0.75–1.55). Each
+  model keeps one frozen error. This is the training-side counterpart of
+  the 12-01 section's pinned-seed result.
+- **Few runs describe the floor badly.** First-five-run SDs landed at
+  0.48–1.52× the 30-run value. Sampling theory allows 0.35–1.67×.
+- **Mixed run counts manufactured a headline.** The authors' earlier
+  preprint set the maximum of five replicates against one baseline run:
+  8 of 8 tasks up. By the mean of the same runs, 3 of 8. This is the
+  11-24 "tie for best" asymmetry, found by the authors in their own paper.
+
+For this box (our inference): `/implement --seeds N` reruns with
+different seeds and reports mean ± std. If an experiment ends in a
+quantize, merge, prune or export step, each seed must rerun that step and
+score its output, or the std describes a different artifact. A
+byte-identical rerun is not evidence that the comparison is precise. A
+std from 2–5 seeds is an order-of-magnitude reading.
+
+Limits: one pipeline, one 3B student, GPTQ only. The authors say the SDs
+should not be transplanted. Fine-tuning moved accuracy by at most 0.35
+points here, so training noise may be unusually small. Data synthesis was
+frozen, so the full-pipeline floor is
+probably higher. Credibility 3.

@@ -21,6 +21,7 @@ source_papers:
   - chettupalli2026certifying
   - chen2026what
   - elassadi2026autoembed
+  - jalaian2026your
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -185,6 +186,7 @@ sources:
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/elassadi2026autoembed]]"
+  - "[[literature/papers/jalaian2026your]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5612,3 +5614,37 @@ Limits:
   and the run accounting does not close (60 vs 58).
 - Run traces promised on publication, not yet released. Preprint;
   credibility 3.
+
+## The loss a search minimised ranked identical-code replicates the right way on one task and the wrong way on two: check a proxy's direction per task, on the metric that is reported (2026-12-14)
+
+The 11-03 direction preflight ([[literature/papers/ganesan2026infinity]])
+came from a scorer installed backwards. [[literature/papers/jalaian2026your]]
+shows a correctly installed proxy whose direction depends on the task. In
+a distillation pipeline, a 16-trial search minimises validation loss, and
+benchmark accuracy is what gets reported.
+- Over 480 runs the pooled correlation is +0.08 (p = 0.11). A working
+  proxy would be negative.
+- By task (n = 60) it runs from −0.64 on MMLU to +0.62 on HellaSwag.
+  After Holm correction, one task is significantly right and two
+  (HellaSwag, ARC-Easy) significantly wrong. Removing the searched
+  distillation weight's effect leaves the split in place.
+- Keeping the lowest-loss replicate gave a median accuracy rank of 19.5 of
+  30, no better than a random pick.
+
+More seeds do not fix this. They make a wrong-signed proxy more certain.
+
+**Read it narrowly.** The correlations are taken among replicates of one
+configuration, whose accuracy SD is about 0.1 points. They show the loss
+cannot break ties between near-identical runs. They do not show it would
+miss a large change (our reading).
+
+For this box (our inference): when `metrics.json` holds a loss or another
+stand-in and the claim is about a different metric, put both in
+`metrics.json`, on validation, and check across the chain's own
+experiments that they agree in direction before ranking by the stand-in.
+A check passed on one task does not cover the next. Inside the noise band,
+do not use the proxy as a tie-break.
+
+Limits: one pipeline and one proxy; replicates pooled over two optimizers;
+the worse-than-chance direction of the rank test was not fixed in advance
+(the authors). Workshop paper; credibility 3.
