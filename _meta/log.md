@@ -1091,3 +1091,17 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-14 digest-autoingest n=6 verdict=go/high (items 1-6 of raw/_candidates/2026-12-14-digest.md; papers 438 → 444, 18 sections across 11 concepts; items 7-20 + 14 near misses left for /curate)
 2026-12-14 promote-moc declined (graph unchanged since 9dd647c, 37/37 concepts mapped; today's ingests added sections only)
 2026-12-14 wrap digest 20 candidates, 6 ingested (papers 438 → 444); promote-moc declined
+2026-12-15 fetch-paper 2612.17171 → raw/papers/meng2026assay.pdf
+2026-12-15 fetch-paper 2612.16674 → raw/papers/li2026better.pdf
+2026-12-15 fetch-paper 2612.08318 → raw/papers/kasturi2026do.pdf
+2026-12-15 fetch-paper 2612.12725 → raw/papers/pasha2026what.pdf
+2026-12-15 fetch-paper 2612.11030 → raw/papers/wang2026remembering.pdf
+2026-12-15 fetch-paper 2612.15333 → raw/papers/eldridge2026multiplicity.pdf
+2026-12-15 fetch-paper 2612.09903 → raw/papers/li2026herbench.pdf
+2026-12-15 fetch-paper 2612.17333 → raw/papers/zhu2026minifrontierlab.pdf
+2026-12-15 fetch-paper 2612.14007 → raw/papers/he2026deconfounded.pdf
+2026-12-15 fetch-paper 2612.10884 → raw/papers/fan2026dejavubench.pdf
+2026-12-15 fetch-paper 2612.15367 → raw/papers/chen2026catch.pdf
+2026-12-15 fetch-paper 2612.09477 → raw/papers/lv2026rudderbench.pdf
+2026-12-15 fetch-paper 2612.15434 → raw/papers/reischl2026six.pdf
+2026-12-15 fetch-paper 2612.09314 → raw/papers/chen2026do.pdf
