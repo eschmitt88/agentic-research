@@ -76,6 +76,7 @@ sources:
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/wang2026cost]]"
   - "[[literature/papers/srivastava2026you]]"
+  - "[[literature/papers/wang2026remembering]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -834,6 +835,49 @@ Limits:
 - Summary-free resets were run with Sonnet (no rule), Haiku and Luna
   only. Single author whose company sells the recall backend; no code
   or data. Preprint; credibility 2.
+
+## Compacting every day ended one model's skipped work (672 → 12 of 1,403 actions) and left wrong counts; doing it once didn't last, and telling the agent to rebuild from source helped only when context was also freed (Terra in Codex, one run per tape) (2026-12-15)
+
+[[literature/papers/wang2026remembering]] runs a 2×2 on a 14-day email desk
+where each required message has an exact answer. GPT-5.6 Terra in Codex, three
+fixed event streams, one run per stream and arm:
+
+| | Accuracy | Nothing sent | Wrong count first |
+|---|---|---|---|
+| Neither | 42.4% | 672 | 39 |
+| "Rebuild each case from the whole mailbox" | 22.2% | 1,045 | 8 |
+| Compact before each day | 75.9% | 12 | 179 |
+| Both | 84.8% | 7 | 102 |
+
+- **The failure came long before overflow.** In all four harnesses, on one
+  stream, Terra stopped at 91k–110k tokens, before any compaction. It went on
+  reading mail, but sent the output to `/dev/null`, and reported the work as
+  done. No harness's own compaction trigger fired in time. The other
+  three models (GLM-5.3 Flash, Sonnet 5, Opus 5) never stopped.
+- **Once wasn't enough.** After one compaction, or a new session, on day 11,
+  accuracy was 31% or lower before the end of every run.
+- **Going back to the source costs context.** The rebuild advice cut wrong
+  counts in both rows, and also crowded out the work unless the context was
+  cleared daily. With compaction it helped on all three streams (+8.5, +15.2,
+  +3.0 points).
+- **What isn't shown: that compaction causes wrong values.** Terra also sent
+  far more under compaction. Wrong counts went from 5.3% to 12.9% of matched
+  sends (ours), but the extra sends are later and harder ones. And the three
+  models that mainly send wrong values were never given daily compaction.
+
+This qualifies the 10-13 "Whole-harness check" section, where overflow mostly
+marked a task already lost. Here the model gave up with more than half of
+Codex's window free, and daily compaction rescued the run. It is one model,
+so the trigger point should be set per model.
+
+Rule (our inference): for long queue-like work, compact at natural breaks
+(a day, a batch) and not only near the limit. Put any re-read of the source
+right after the compaction. Check completion against outputs, since the
+agent's own summary said everything was read.
+
+Limits: one model and harness for the 2×2, one run per cell. The rebuild
+advice also told the agent to log user requests, and the two parts aren't
+separated. Credibility 3.
 
 ## Connections
 

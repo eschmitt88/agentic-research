@@ -22,6 +22,7 @@ sources:
   - "[[literature/papers/woo2026youra]]"
   - "[[literature/papers/li2026humanize]]"
   - "[[literature/papers/abrahamsson2026unprompted]]"
+  - "[[literature/papers/wang2026remembering]]"
 used_by: []
 related_concepts:
   - "[[concepts/structured-world-model]]"
@@ -350,3 +351,36 @@ Limits: a key-value toy (20 steps, arithmetic), not a long-horizon
 filesystem workspace; the task supplied the key vocabulary; the recheck
 contrast covers three models and is clean for one; joint success measures
 use of a value, not research quality.
+
+## The agent's own record is a copy, not the system of record: asking for one made runs steadier without a reliable accuracy gain, and errors in it or in a rerun script carried on for days (2026-12-15)
+
+Guidance #5 says the workspace is the system of record. That holds for things
+that exist only there. [[literature/papers/wang2026remembering]] covers the
+other kind of file, the agent's running summary of facts whose source is
+elsewhere (here, a mailbox).
+
+- **Asking for a record.** With Sonnet 5 in Codex, a JSON record with fixed
+  fields scored 84.9% (9 runs) against 75.5% with none (12 runs). That misses
+  the authors' preset threshold of two standard errors. The spread between
+  runs fell from 16.3 to 4.5 points. A prose record scored 63.6% (3 runs),
+  below no record on every tape, at two to three times the cost.
+- **A wrong entry stays.** In unedited JSON runs, 61 of 71 wrong-count
+  messages came from a record already wrong that morning. A number changed on
+  purpose reached the next message in 23 of 30 cases
+  ([[concepts/verified-memory-writes]], same date).
+- **A saved script spreads an error wider than a saved note.** One rewritten
+  daily script caused 108 failures across 78 cases. About 192 of the 211
+  counter errors located in agent-written files came from four such scripts
+  (our sum over the paper's Table 23).
+- **The best stack kept no files.** Opus 5 in Claude Code wrote neither
+  records nor scripts and scored 99.2%. In the other three harnesses it
+  usually wrote a record and scored 81–83%. The authors don't separate the
+  files from the harness, so this isn't evidence against keeping records.
+
+Rule (our inference): on the bus, mark which files are original and which are
+derived. Re-derive the second kind from source where an error would matter,
+and never repair one derived file from another. `philippov2026glite`'s
+regenerated overview above is this rule in practice.
+
+Limits: one synthetic office task, and the record test is one model in one
+harness. Credibility 3.

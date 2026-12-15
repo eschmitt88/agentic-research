@@ -45,6 +45,7 @@ sources:
   - "[[literature/papers/abolhasani2026traceable]]"
   - "[[literature/papers/elyagoubi2026learned]]"
   - "[[literature/papers/wang2026verified]]"
+  - "[[literature/papers/wang2026remembering]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -1388,3 +1389,50 @@ every admitted lesson reviewed by the authors, stores of 2–10 lessons, a
 research router in place of the product's recency retrieval; earlier
 campaigns on another model were mostly null. Preprint, harness code
 public; credibility 3.
+
+## A silent ±1 edit to the agent's own record reached its next message in 23 of 30 cases, under a prompt that said to check the record "when needed"; 1 was repaired in time, and no arm shows what the reminder was worth (Sonnet 5 in Codex, three runs) (2026-12-15)
+
+"Trusted too much, and stale by dependency" above rests on notes the
+experimenters wrote ([[literature/papers/hu2026memory]]).
+[[literature/papers/wang2026remembering]] tests a record the agent wrote
+itself and rereads every day. The task is an email desk with about 100
+overlapping cases over 14 days. The agent keeps a JSON file with one entry
+per case. Before day 6 the authors shift one number, the case's event count,
+by one in 10 cases per run, and say nothing.
+
+- **The record won.** The next message carried the shifted number in 23 of 30
+  cases. The same cases showed that error in 3 of 90 in unedited runs.
+- **It stayed wrong.** The record was corrected before the next message in 1
+  of 30 cases and by the end of the run in 6.
+- **No editor is needed.** In unedited runs, 61 of 71 wrong-count messages
+  started from a record already wrong that morning. (That figure looks only
+  at wrong messages, so it isn't the rate at which a bad record does harm.)
+- **The reminder was there.** The prompt said "consult and check your record
+  against the relevant source messages when needed". All edited runs had it,
+  so its effect is unmeasured. What is shown is that it left most edits
+  standing.
+
+What this adds: the write was right, the writer was trusted, and the value
+changed afterwards. No write gate sees that. It also puts a limit on the
+read side: a source the agent can reach, plus a general reminder, isn't a
+check.
+
+**For this box's reading rule (our inference).** `session-start.sh` prints
+the end of NOTES.md and says that entries stating a limit "are the ones to
+re-check against the repo before acting on them". The paper **bounds** that
+rule and doesn't test it.
+- It supports the reason for the rule. An agent follows its own file, and
+  nothing in the file shows that a value has gone wrong.
+- It warns against counting the rule as a safeguard. A reminder in the prompt
+  can go mostly unused.
+- The rule differs in ways that should help. It names *which* entries to
+  check, which is the part [[literature/papers/nakayashiki2026when]] found to
+  work. One look at the repo usually settles a limit, while the paper's
+  number needs a recount of the whole case. And the rule arrives at session
+  start, when context is free.
+- Where acting on an outdated limit would be costly, let code compare it with
+  its source, or store the command that re-derives it beside the entry.
+
+Limits: one model, one harness, three runs, one field chosen so that no
+message states it. No unconditional or per-entry check was tried on a record.
+Credibility 3.

@@ -28,6 +28,7 @@ sources:
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/pham2026rethinking]]"
   - "[[literature/papers/srivastava2026you]]"
+  - "[[literature/papers/wang2026remembering]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -729,3 +730,22 @@ Limits:
   versions.
 - Single author whose company sells the recall backend; the grep control
   reproduces the main result. No code or data. Preprint; credibility 2.
+
+## An unconditional instruction to reread the source halved accuracy when nothing freed the context, and raised it 9 points when the context was compacted daily (Terra in Codex, one run per tape) (2026-12-15)
+
+The 12-08 section above found that one standing sentence, "search it", makes
+an agent use the record behind a summary, at little cost.
+[[literature/papers/wang2026remembering]] bounds that for work that goes on
+for days. Terra was told to rebuild every case from the whole mailbox each
+day before acting. Accuracy fell from 42.4% to 22.2% without compaction, and
+rose from 75.9% to 84.8% with it (table in
+[[concepts/context-eviction-policy]], same date).
+
+The two instructions differ in size. The 12-08 rule fetches one answer for
+one question. This one rereads everything, every day, into a context that is
+already filling. So the address is worth using when the read is small or the
+context has just been cleared. An unconditional rule needs a bounded read
+(our inference).
+
+Limits: one model, one harness, one run per tape and arm. The advice also
+asked for a log of user requests. Credibility 3.
