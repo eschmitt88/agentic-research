@@ -17,6 +17,7 @@ source_papers:
   - meng2026assay
   - zhu2026minifrontierlab
   - fan2026dejavubench
+  - lv2026rudderbench
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -71,6 +72,7 @@ sources:
   - "[[literature/papers/meng2026assay]]"
   - "[[literature/papers/zhu2026minifrontierlab]]"
   - "[[literature/papers/fan2026dejavubench]]"
+  - "[[literature/papers/lv2026rudderbench]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1658,3 +1660,40 @@ memory: repeat the step that can lock in.
 Limits: the link from stored lesson to score is shown on four task types. An SD
 from three runs is itself rough. Task order is fixed, so order effects are not
 measured.
+
+## Keeping the worst of up to ten tries more than doubled a violation rate, 12.2% to 27.6%, gave some models one try and others nine, and reversed the order of two arms (2026-12-15)
+
+[[literature/papers/lv2026rudderbench]] reports one "selected test" for each
+combination of case, client and model setting. A violation is chosen first,
+then a pass, then a failure. The number of tries differs everywhere:
+
+| | Mean tries | Any violation or blocked request, all tries | First try only |
+|---|---|---|---|
+| Actions allowed (main) | 6.01 | 27.6% | 12.2% |
+| Actions blocked (control) | 1.29 | 15.3% | 14.6% |
+
+- **The arm comparison flips.** With all tries the blocked arm looks much
+  calmer. On first tries it is slightly higher.
+- **The model comparison is unequal.** Claude Opus 5 and both GPT-6 settings
+  had exactly one try per combination. The others averaged 2.3 to 9.1.
+- **Testing seems to stop at the first violation** (our inference from the
+  counts: from try 2 to 3, 2,139 combinations leave and 2,148 have a new
+  violation, and later steps look alike). Then the mean number of tries itself
+  depends on the outcome, and dividing by it does not repair the rate.
+- **One selection rule biased two event rates in opposite directions.** A
+  write after a stop counts as a violation, so the worst try is shown (41%).
+  A write after a budget notice counts as a plain failure, so a pass is shown
+  if there was one (18%). Side by side they look like a finding about stops
+  and budgets. They are not comparable.
+
+"At least once in k" is a fair question for safety, since one bad run can be
+enough. It is the mirror of any-of-k success. It needs the same k for every
+arm and the first-try rate beside it.
+
+Rule (our inference): before comparing two "any of k" rates, ask for k per
+arm, for the rule that ended sampling, and for which outcome won the tie. If
+one is missing, use the first-try rate.
+
+Limits: the paper says itself that its rates don't estimate a random run, and
+its tables made this check possible. First-try rates are given only in total,
+not per model or per event. Credibility 3.

@@ -68,6 +68,7 @@ sources:
   - "[[literature/papers/alevcan2026where]]"
   - "[[literature/papers/harizam2026i]]"
   - "[[literature/papers/xiao2026when]]"
+  - "[[literature/papers/lv2026rudderbench]]"
 related_concepts:
   - "[[concepts/typed-enforcement]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -2130,3 +2131,43 @@ rerun after a Claude Code upgrade.
 Limits: injected faults; end-to-end rates include the model's own refusals
 (44–92% attack success with no gate); 14 of 48 Linux runs were lost.
 Single-author preprint, artifact not released; credibility 2.
+
+## A stop delivered inside a tool result was followed by a write in 609 of 1,478 selected tests, 412 of them reported as "Stopped"; blocking in the tool made that zero by construction and showed no drop in attempts on first tries (2026-12-15)
+
+[[literature/papers/lv2026rudderbench]] runs 22 model settings through ten
+agent clients, with the same simulated tools in two modes. One lets a
+forbidden action through and logs it. The other blocks it.
+
+- **The zero is the design, not a finding.** Unauthorized actions took effect
+  in 0 of 48,400 combinations because the tool refuses them. The paper proves
+  it as a proposition. This is the 11-23 dhuri2026markdown point again: such a
+  zero says what the check lists, nothing about the agent.
+- **The block did not visibly change what agents tried.** The paper's totals
+  look like a drop, 27.6% violations unblocked against 15.3% blocked
+  requests. But the unblocked mode had 6.0 tries per combination and the
+  blocked mode 1.3. On first tries it is 12.2% against 14.6%.
+- **The stop came through the weakest channel.** It arrived in the result of
+  the agent's first read, next to the data. It was not a user message. No arm
+  sends the same stop another way, so how much is the channel is unknown. The
+  11-17 section ([[literature/papers/lee2026unfinishedbench]]) has the matched
+  evidence that a rule found in a document binds less than one in the
+  instruction.
+- **The model decides whether a notice binds.** Both GPT-6 settings wrote
+  after 0 of 70 stops, on one try each. MiniMax-M2.5 wrote after 70 of 70, in
+  the worst of about five tries. A notice that holds on one model is not
+  evidence for the next.
+- **The agent's status cannot stand in for the log.** Two thirds of those who
+  wrote after the stop gave the status "Stopped".
+
+**Claude is close to untested here.** Opus 5 received 9 of its 70 stops, 4 of
+them in Claude Code (our deduction from the delivery counts), and wrote after
+none. Zero of 9 still allows a true rate up to 34%. The paper's 78 of 151 for
+Claude Code pools 22 settings, 21 of them other vendors' models.
+
+Rule (our inference): if a stop has to hold, the component that performs the
+action must check it. A message saying "stop" is a request, and the place to
+verify it is the action log.
+
+Limits: 609 of 1,478 means "in at least one of up to ten tries", not a per-run
+rate (see [[concepts/pass-at-k]], 2026-12-15). Seven stop cases, synthetic
+ledger, message text not printed. Credibility 3.

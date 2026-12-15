@@ -69,6 +69,7 @@ sources:
   - "[[literature/papers/zhang2026from]]"
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/bhatti2026same]]"
+  - "[[literature/papers/lv2026rudderbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"

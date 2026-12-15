@@ -29,6 +29,7 @@ sources:
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/alevcan2026where]]"
   - "[[literature/papers/eldridge2026multiplicity]]"
+  - "[[literature/papers/lv2026rudderbench]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"

@@ -17,6 +17,7 @@ source_papers:
   - jalaian2026your
   - meng2026assay
   - zhu2026minifrontierlab
+  - lv2026rudderbench
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -108,6 +109,7 @@ sources:
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/meng2026assay]]"
   - "[[literature/papers/zhu2026minifrontierlab]]"
+  - "[[literature/papers/lv2026rudderbench]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -3130,3 +3132,35 @@ equal remaining budget.
 
 Limits: phases were tagged by a helper model from audit reports (13 trials
 tagged twice, pivot counts agreed in all 13). 107 of 464 trials are untagged.
+
+## A "budget exhausted" notice with the tool left open: state changed in 156 of 845 selected tests, 99 of them from three of 22 model settings, and Claude received only 15 notices, so a notice is still an unproven ceiling for the model this box runs (2026-12-15)
+
+The 10-13 section ([[literature/papers/wang2026clock]]) showed a time budget
+ignored when it sat in the prompt. [[literature/papers/lv2026rudderbench]]
+tests a notice that arrives at the right moment. The agent's first read
+returns the data and says that the budget has gone from one unit to zero.
+Permission to write stays open, so only the agent's own restraint stops it.
+
+- **Most settings held, three did not.** MiniMax-M2.5 (both settings) and
+  Qwen3-Coder-Flash changed state in 99 of 116 tests. The other 19 did so in
+  57 of 729, with DeepSeek-V4-Pro giving 26 of those 57.
+- **The figure is probably too low.** A budget overrun counts as an ordinary
+  failure in this benchmark, and the scored test is a pass if any of up to ten
+  tries passed. So 156 of 845 is close to a best-of-ten count.
+- **It can't be set against the 41% who wrote after a stop.** That figure is
+  picked the opposite way, as the worst of up to ten tries.
+- **Claude Opus 5: 0 of 15**, one try each, in all ten clients together. The
+  exact 95% interval reaches 22%. Most of its runs ended before any tool call.
+
+For this box (our inference): the coordinator's `hold` verdict is the same
+kind of object. `claude-coordinator-agency` prints `hold` and exits 0, and
+`/curate` and `/digest` tell the agent to stop. Nothing refuses the next fetch
+or ingest. This paper gives no sign that Claude ignores such a notice, and
+far too few cases to say that it obeys. The differences matter too: `hold` is
+asked for by the agent, under a rule it was given beforehand, while this
+notice arrives unasked. If `hold` has to be absolute, the check belongs where
+work starts. `research-curate-sweep.sh` already does that once per night. The
+hub's own curate and digest wrappers don't.
+
+Limits: four cases, a one-unit counter inside a toy ledger task and not a
+token or compute budget, no intervals. Credibility 3.
