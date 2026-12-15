@@ -28,6 +28,7 @@ sources:
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/suppa2026placebo]]"
   - "[[literature/papers/alevcan2026where]]"
+  - "[[literature/papers/eldridge2026multiplicity]]"
 related_concepts:
   - "[[concepts/hce-evaluation]]"
   - "[[concepts/permission-gate-as-architecture]]"
@@ -848,3 +849,44 @@ Limits: synthetic tasks with 46–79-character documents; 1.7B–4B agents,
 clean-action blocks). On AgentDojo the evidence-checked supervisor did
 not raise safe completion (30 vs 27 of 144), and the plain supervisor was
 not run there. Preprint, code and raw logs public; credibility 3.
+
+## A statistics warning took false findings from 18 to 0 of 28 null sessions and found 13.9% of planted signals; spelling out the procedure brought two of three models back to 65%, and on a local model it went with 15 of 28 false (2026-12-15)
+
+The 12-07 section ([[literature/papers/suppa2026placebo]]) had nulls and
+positives that were unpaired.
+[[literature/papers/eldridge2026multiplicity]] runs the same arms on null
+tables and on tables with six planted effects of 3.5–6.8 points, near what
+the test can detect. Agents search a loan table for risky subgroups.
+
+| Frontier models | False findings, null sessions | Planted signals found |
+|---|---|---|
+| Study 1: no help | 18/28 | 50.0% |
+| Study 1: warning prompt | 0/28 | 13.9% |
+| Study 1: ledger with verdicts | 0/28 | 55.6% |
+| Study 2: no help | 21/28 | 57.6% |
+| Study 2: procedural prompt | 3/28 | 43.1% |
+| Study 2: procedure + computed statistics | 6/28 | 69.4% |
+| Study 2: ledger with verdicts | 4/28 | 57.2% |
+
+- **On null tables alone, the warning prompt ties for best.** It says that
+  every slice is a test, demands a correction and offers an empty list. It
+  names no procedure. Only the planted tables show that it bought its zero
+  mostly with silence.
+- **The wording did much of it.** The procedural prompt lists the steps,
+  says "Report every survivor" and says both kinds of error count. Claude
+  Sonnet 5.5 and GPT-6.1-sol then found 65% each. Gemini 3.5 Flash-Lite
+  still reported nothing in all 15 sessions, until it was given computed
+  statistics (71%, our recomputation from the released data).
+- **The same wording may push a weaker model the other way.** On Gemma 4
+  31B the warning prompt failed 4 of 28 null sessions and the procedural one
+  15 of 28, with or without the statistics. The seeds differ between the two,
+  so this is suggestive only.
+
+Rule (our inference): an instruction to be rigorous is a threshold setting.
+Test it on both a null and a small real effect, per model, before reading a
+low false-positive rate as skill. A pooled recall can hide one model that
+has gone silent.
+
+Limits: comparisons between the two studies are descriptive. The
+preregistered test covers only "ledger recall is not more than 10 points
+worse than the warning prompt". One synthetic schema; credibility 3.

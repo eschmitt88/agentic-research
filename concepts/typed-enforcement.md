@@ -55,6 +55,7 @@ sources:
   - "[[literature/papers/ma2026detour]]"
   - "[[literature/papers/yu2026ground]]"
   - "[[literature/papers/zhang2026from]]"
+  - "[[literature/papers/eldridge2026multiplicity]]"
 related_concepts:
   - "[[concepts/permission-gate-as-architecture]]"
   - "[[concepts/budget-as-ceiling]]"
@@ -1365,3 +1366,37 @@ the reminder that "in code" also means the code needs its own tests.
 
 Limits: one operator, 20 days, 5 events, keyword-coded failure classes,
 private repositories. The paper was written by the pipeline it studies.
+
+## A ledger that counted in code but only advised was not shown to beat a prompted procedure for frontier models; the number worth computing in code was the statistic itself (2026-12-15)
+
+[[literature/papers/eldridge2026multiplicity]] comes close to the
+comparison the 12-07 section found missing: one rule as prose and as running
+code. The
+rule is "correct for every hypothesis you tested". In one arm a prompt gives
+the procedure and the tool supplies correct statistics. In the other, a
+ledger counts each hypothesis from the executed queries and prints a
+verdict.
+
+- **Result.** False findings on null tables: 6 of 28 with prose, 4 of 28
+  with the ledger, on four frontier models. Not rejected, at about 9% power,
+  so undecided. On Gemma 4 31B it was 15 against 5 (Holm p = 0.017). The
+  arms also differ in prompt, and on Gemma a shorter warning prompt matched
+  the ledger (4 of 28 each), so the ledger's share is unknown.
+- **The ledger is not enforcement in this concept's sense.** Its verdict is
+  text the agent reads. In one session a certification had lapsed and the
+  agent reported the finding anyway. No arm blocked a report that lacked a
+  valid certificate, so the paper says nothing about a gate that refuses.
+- **What code clearly did better was the arithmetic.** Agents deriving the
+  p-value in SQL were within a factor of 2 for 75 of 150 findings. Agents
+  reading it from a table were for 99%.
+- **The code had bugs too.** An audit after two studies found four counting
+  defects. The median count for unassisted agents in the first study rose
+  from 154 to 2,211.
+
+For this concept: split a rule into the quantity it needs and the decision
+it makes. This paper supports computing the quantity in code. It leaves open
+whether the decision must be, for a capable model with a short, fixed
+procedure. The box principle "a rule that must hold goes in code" is not
+undercut, because a prose arm that fails 6 of 28 does not hold either.
+
+Limits: subgroup search in one synthetic table; credibility 3.

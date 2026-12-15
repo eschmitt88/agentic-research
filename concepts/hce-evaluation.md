@@ -28,6 +28,7 @@ source_papers:
   - ye2026rsiexam
   - li2026better
   - kasturi2026do
+  - eldridge2026multiplicity
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -199,6 +200,7 @@ sources:
   - "[[literature/papers/ye2026rsiexam]]"
   - "[[literature/papers/li2026better]]"
   - "[[literature/papers/kasturi2026do]]"
+  - "[[literature/papers/eldridge2026multiplicity]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5907,3 +5909,47 @@ the result each hypothesis would need. If a perfect score doesn't reach it,
 change the tasks.
 
 Limits: one paper, one model, three tasks. Credibility 3.
+
+## Correct statistics without a correction for the search passed noise in 67 of 84 null query streams, and 1 of 84 with a standard one; whether code or the agent kept the count was left undecided for frontier models (2026-12-15)
+
+The 11-24 section on [[literature/papers/gunsilius2026inference]] has an
+agent choosing among analyses on null data.
+[[literature/papers/eldridge2026multiplicity]] has an agent choosing among
+subgroups. It searches a synthetic loan table by SQL, and the truth is
+known. Unassisted frontier agents reported a subgroup that was not there in
+18 of 28 sessions, then 21 of 28 on new seeds.
+
+- **Accounting for the search is needed even when every p-value is right.**
+  The same correct statistics were replayed over 84 null query streams. With
+  no correction, 67 produced a finding. With Bonferroni or
+  Benjamini-Hochberg (a standard false-discovery correction), 1 did. Of the
+  unassisted agents' false findings, 68% were significant even after
+  adjusting for the known confounder. Both results are exploratory.
+- **Who keeps the count is a separate question, and it is open.** Agents
+  given correct statistics and told to count and correct failed 6 of 28 null
+  sessions. Agents with a ledger that counts in code failed 4 of 28. The
+  test had about 9% power at those rates. On one local model the same
+  contrast was 15 against 5 (Holm p = 0.017). The ledger arm also had a
+  different prompt, so neither result isolates the ledger.
+- **This does not contradict gunsilius2026inference's "not a fix".** There
+  the agent's list of tests changed from run to run. Here one scan of every
+  column gives a fixed list of 98, the agent was handed the definition of a
+  test, and its count matched the true one (median ratio 1.00). Self-counting
+  is plausible when the family of tests is fixed in advance.
+- **A correction that updates during the search is lenient early.** The
+  ledger certified all five of its arm's false findings, three of them when
+  it had counted 30 or fewer tests. One lapsed at 39, and the agent reported
+  it anyway.
+
+For this box (our inference): the numbers stay with subgroup search. An
+`/iterate` chain makes at most tens of dependent comparisons of one score,
+and it already logs its experiment count and scores the holdout once. So
+this is no case for adding a hypothesis ledger to it. Two points carry over.
+Let code supply the error bar, because agents computing their own p-value
+were within a factor of 2 only half the time. Judge the chain's best result
+at the end, against the final count, and not when it first clears the bar.
+The rule fits better where a downstream agent slices one results table many
+ways, for example when hunting for error patterns by subgroup.
+
+Limits: one synthetic schema, a binary outcome, a confounder given in
+advance. Four models share 7 null tables per study. Credibility 3.
