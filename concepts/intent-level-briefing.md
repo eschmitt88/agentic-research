@@ -24,6 +24,7 @@ sources:
   - "[[literature/papers/harizam2026i]]"
   - "[[literature/papers/pasha2026what]]"
   - "[[literature/papers/li2026herbench]]"
+  - "[[literature/papers/pan2026harnesstax]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -971,5 +972,13 @@ published, no code. No Opus arm. Preprint; credibility 3.
 - [[concepts/hierarchical-delegation]]: the main place this applies, since
   every delegation is a brief.
 - [[concepts/enforcement-boundary-placement]]: where the code/prose line falls.
+- [[concepts/harness-prescription]]: the same question for a whole harness,
+  with the first frontier-against-lower-tier test of the "Capability" boundary
+  above. Prescriptive harnesses won on three lower-tier models and lost on
+  three frontier ones.
+- A binding rule missing from subagent briefs was broken 26 times in 680, and
+  never in 187 briefs that stated it
+  ([[literature/papers/pan2026harnesstax]]; detail in
+  [[concepts/hierarchical-delegation]], 2026-12-15).
 - Downstream: the `intent-briefing` project (curated literature and an
   evidence-graded writing guide; no in-house experiments, per its ADR 0003).

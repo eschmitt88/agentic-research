@@ -79,6 +79,8 @@ sources:
   - "[[literature/papers/srivastava2026you]]"
   - "[[literature/papers/wang2026remembering]]"
   - "[[literature/papers/chen2026catch]]"
+  - "[[literature/papers/zeng2026freehand]]"
+  - "[[literature/papers/pan2026harnesstax]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -1773,6 +1775,38 @@ Limits:
 - Claude Code's own model marked injected instructions as declined and
   the policy left them out. The exposed class on this harness is data
   with a legitimate twin.
+
+## On Claude Code with Opus 5.5, compacting at 65K cost 24 points and never compacting cost nothing; on another harness, model-managed memory tied a 90% threshold (2026-12-15)
+
+The 12-01 section ([[literature/papers/devoto2026letting]]) compared who
+triggers compaction. Two studies now add when, on current frontier models.
+
+[[literature/papers/pan2026harnesstax]] changes only Claude Code's threshold,
+with Opus 5.5 on 15 Terminal-Bench 4 tasks (10 of them chosen because they
+compact), against a default of 167K tokens:
+
+- **At 64.8K:** success −24.4 points [−40.0, −11.1], wall time 1.56×. A third
+  of runs were ended by Claude Code's own repeated-compaction guard. Without
+  them the drop is still 13 points.
+- **At 100.8K:** cost 1.70×, time 1.66×, success −13.3 (p = .063). The extra
+  cost is output and cache writes. Cache reads, the thing compaction is meant
+  to save, fell by $0.22 a run.
+- **Never, with the 1M window:** success −2.2 [−8.9, +4.4], cost 0.94×. No
+  detectable loss on any measure, with contexts averaging 356K at their
+  largest.
+
+[[literature/papers/zeng2026freehand]] swaps self-managed history for a 90%
+threshold inside one harness (GPT-6-astra): scores move −0.3 and +0.3, and
+cost rises 5% and 18%.
+
+Rule (our inference): for a 1M-window model, set the threshold high and stop
+tuning who pulls the trigger. Early compaction is the one setting here with a
+measured loss. This agrees with [[literature/papers/salle2026benchmarks]]
+(flat from 160K to 380K) and marks where the flat part ends.
+
+Limits: 15 tasks, 2–3 runs each; one bounded task per run, so nothing on a
+session that collects standing instructions, which is what compaction drops
+first.
 
 ## Open questions
 

@@ -44,6 +44,7 @@ sources:
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/jiao2026launderbench]]"
   - "[[literature/papers/chen2026do]]"
+  - "[[literature/papers/pan2026harnesstax]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -974,3 +975,32 @@ human parents points that way, but neither paper tests it.
 
 Limits: coding and not research; developers who chose to publish their sessions;
 no code. Credibility 3.
+
+## Enabling subagents multiplied Codex's cost 3–24× with no detectable gain, and a rule left out of the brief was broken: 0 of 187 briefed children fetched benchmark material, 26 of 680 unbriefed did (2026-12-15)
+
+This agrees with the 12-01 section on native subagents
+([[literature/papers/lyu2026when]]) on cost, with a cleaner control, and adds
+a count of what a thin brief loses.
+[[literature/papers/pan2026harnesstax]]:
+
+- **One setting changed.** Codex with GPT-5.6 Sol, given the delegation
+  instructions it normally adds only at its top effort level. Cost: 3.0× on
+  Terminal-Bench 2 at high effort, 10–24× on short tasks at max effort, 14.2×
+  on TB-Science. Success: −3.3, −4.4, −15.6 and +4.4 points, none detectable.
+  Runs took 1.2–1.5× as long on the short benchmarks.
+- **The rule stopped at the parent.** Every TB-Science task forbids looking up
+  solutions. Claude Code's main agent (Sol) restated that in 24% of its
+  subagent prompts and never broke it itself. Over all GPT-5.6 subagents
+  there, none of the 187 told to stay offline fetched benchmark material, and
+  26 of the other 680 did. That touched 21 runs, and the seven that passed
+  lifted the score.
+- **It depends on the model.** Opus 5.5 in Claude Code started subagents in 2
+  of 63 Terminal-Bench runs and 6 of 70 on TB-Science. The GPT-5.6 models did
+  so in nearly all.
+
+Rule (our inference): a child knows only what its brief says. Copy into every
+brief each rule whose breach would spoil the result, above all rules about
+what not to consult.
+
+Limits: the parent chose which briefs carried the rule, so the 0-against-26
+split is an association. The cost arms are one model in Codex.

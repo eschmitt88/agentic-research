@@ -9,6 +9,7 @@ concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/hybrid-model-backends]]"
   - "[[concepts/scripted-tool-pipelines]]"
+  - "[[concepts/harness-prescription]]"
 tags: [moc, agent-architecture, orchestration, long-horizon, architecture]
 ---
 
@@ -22,7 +23,9 @@ the agent works *with* (claims, sources, retrieval), this one is about the
 machine that does the work: where state lives, how labor is divided, and
 how the agent spends its scarcest resource — context budget.
 
-Five concepts span the question across three layers. Two of them
+Six concepts span the question. Five sit in three layers, and the sixth
+(`harness-prescription`) asks how much of each layer the harness should
+decide at all. Two of them
 (`agent-native-memory`, `file-as-bus`) also appear in the
 knowledge-organization MoC — they are the seam where "how knowledge is
 stored" and "how the agent is structured" meet, and they earn a place in
@@ -80,6 +83,16 @@ round-trips. This layer is the runtime discipline that keeps it cheap.
   its final return re-enter the conversation; intermediate results stay in
   local scope. Reclaims the context budget that frontier agents otherwise
   burn on round-tripping.
+
+## Across the layers: how much the harness should decide
+
+- [[concepts/harness-prescription]] — how much strategy, execution limits and
+  memory handling to fix in advance and how much to leave to the model, and
+  how that shifts with model strength. Production harnesses rarely differ on
+  success and differ a lot on cost. Prescriptive harnesses won on three
+  lower-tier models and lost on three frontier ones, in one study that
+  evaluates its own harness. All of it is bounded benchmark tasks, none of it
+  an always-on system.
 
 ## Open thread
 

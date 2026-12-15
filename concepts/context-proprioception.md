@@ -12,6 +12,7 @@ sources:
   - "[[literature/papers/srinivasan2026continue]]"
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/li2026herbench]]"
+  - "[[literature/papers/zeng2026freehand]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -296,6 +297,16 @@ Limits:
   constant predictor).
 - Coding issues only, early landmarks only. Late-run state does carry
   signal.
+
+## A harness that shows the model its spend won on every frontier setting, but the meter was never tested alone (2026-12-15)
+
+[[literature/papers/zeng2026freehand]] ends each turn with one line: context
+size, tokens, cost, elapsed time. It calls this "a meter instead of rules". The
+only arm without the meter also removes the editable history and adds an image
+tool. That arm scored the same (−0.3 and +0.3 points) and cost 5% and 18% more.
+So this is at most a small cost effect shared between two features, and no
+evidence that visibility alone raises scores. It does not repeat xu2026llm's
+dashboard ablation.
 
 ## Open questions
 

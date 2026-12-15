@@ -1,0 +1,179 @@
+---
+kind: concept
+name: "harness-prescription"
+status: seedling
+added: "2026-12-15"
+source_papers:
+  - zeng2026freehand
+  - pan2026harnesstax
+  - bulut2026model
+  - fan2026empirical
+  - liu2026what
+  - wang2026act
+sources:
+  - "[[literature/papers/zeng2026freehand]]"
+  - "[[literature/papers/pan2026harnesstax]]"
+  - "[[literature/papers/bulut2026model]]"
+  - "[[literature/papers/fan2026empirical]]"
+  - "[[literature/papers/liu2026what]]"
+  - "[[literature/papers/wang2026act]]"
+related_concepts:
+  - "[[concepts/intent-level-briefing]]"
+  - "[[concepts/context-eviction-policy]]"
+  - "[[concepts/context-proprioception]]"
+  - "[[concepts/budget-as-ceiling]]"
+  - "[[concepts/hierarchical-delegation]]"
+  - "[[concepts/scripted-tool-pipelines]]"
+  - "[[concepts/hybrid-model-backends]]"
+  - "[[concepts/enforcement-boundary-placement]]"
+related_experiments: []
+used_by: []
+tags: [harness-design, harness-vs-model, model-strength, minimal-harness, harness-cost, execution-limits, context-management, autonomy]
+---
+
+# harness-prescription
+
+## Definition
+
+How much a harness decides before the model has seen the task, across three
+decisions: **strategy** (prescribed workflows, rules, reminders),
+**execution** (which tools, how long a command may run) and **memory** (when
+history is compacted). The right amount falls as the model gets stronger.
+Permissions, sandboxing and total budgets are a fourth kind, limits on what
+the agent may do, and they do not move with model strength.
+
+## Why it matters here
+
+The hub had the pieces in separate places: briefs
+([[concepts/intent-level-briefing]]), compaction
+([[concepts/context-eviction-policy]]), tools against scripts
+([[concepts/scripted-tool-pipelines]]). None asked the joint question of what
+a strong unattended agent should be left to decide. This page holds that
+question and the model-strength evidence. The component detail stays on those
+pages.
+
+## The December 2026 cluster: three studies, one conclusion they share (2026-12-15)
+
+The three are Freehand ([[literature/papers/zeng2026freehand]]), HarnessTax
+([[literature/papers/pan2026harnesstax]]) and Model or Scaffold?
+([[literature/papers/bulut2026model]]).
+
+| | Freehand | HarnessTax | Model or Scaffold? |
+|---|---|---|---|
+| Design | Own minimal harness against seven others | Claude Code, Codex, Pi as shipped, plus one-component changes | Reanalysis of two public leaderboards |
+| Scale | 11 frontier settings, 2–5 rounds; 3 lower-tier models on one benchmark | 8 models, 4 benchmarks, 7,092 runs | 166 and 143 runs |
+| Success | +5.1 points [3.3, 7.0] over first-party | No gap survives correction | Model 81–91%, scaffold 5–14%, pair 4–5% |
+| Cost | −45% | Median 1.33×, up to 5.1×, at similar success | Not measured |
+| Model strength | **Order reverses** | Not tested | Not tested |
+| Credibility | 3, evaluates its own harness | 4 | 3, observational |
+
+**Where they agree.**
+- The model sets most of what gets solved. Swapping one production harness
+  for another rarely changes success by an amount these studies can detect.
+- The harness sets much of the bill. More scaffolding costs more and has not
+  been shown to solve more for frontier models.
+- A vendor's own harness is not reliably the best one for its model. Both
+  papers that ran Pi against first-party harnesses find it level on success.
+- On long scientific tasks the simple harness is no bargain. With Opus 5.5 on
+  TB-Science, Claude Code scored above Pi in both (54.3 vs 47.1 and 64.3 vs
+  54.3), and level with Freehand (54.3 vs 55.2).
+
+**Where they differ.**
+- *Does going below Pi help?* Freehand says yes, by 3.9 points over Pi. Nobody
+  else has tested it. HarnessTax could not see a gap that size in one
+  comparison, so the two are compatible, and the extra gain rests on its
+  authors' own runs.
+- *Do weaker models need the vendor's harness?* Freehand finds they do, by
+  5–7 points. HarnessTax finds no such edge over Pi for Haiku 4.5 or Sonnet
+  4.6. The models, benchmarks and minimal harness all differ, so this is open.
+- *How large is the harness share?* Bulut's 5–14% comes from models many
+  generations apart. Freehand's swing of 11 points between adjacent tiers
+  shows a harness effect that a pooled share averages away.
+
+## The tier reversal
+
+In Freehand the first-party harness wins on every lower-tier model and loses
+on every frontier one (Terminal-Bench 4):
+
+| Family | Lower tier | Frontier | Swing |
+|---|---|---|---|
+| Claude, in Claude Code | Sonnet 5.5: Freehand −6.7 | Opus 5.5: +7.0 | +13.7 [4.1, 23.5] |
+| GPT-6, in Codex | Sol: −5.7 | Astra: +2.5 | +8.3 [−1.6, 18.1] |
+
+Two older notes found the same shape with other harnesses:
+- [[literature/papers/fan2026empirical]] changes one component at a time.
+  Planning gave the 30B model +11.6 points and the two strongest −2.0 and
+  −0.4. Predefined tools gave the 30B +15.0; the 550B did 3.6 better with
+  bash alone, at 53% less cost.
+- [[literature/papers/wang2026act]], on research-intern tasks: the strongest
+  model scored best in the smallest harness (68.3% against 62.2% in Claude
+  Code), while a weaker one moved only 2 points between harnesses.
+
+So the direction has three sources, and only Freehand tests it with current
+models inside one family. "Lower tier" is relative. Sonnet 5.5 sits on the
+wrong side of the line today, and a later model at that price may not.
+
+## What to hand over, and what to keep
+
+| Decision | Evidence | Reading for a strong model |
+|---|---|---|
+| Workflow rules, general reminders | Codex's prompt and tools put back into Freehand: −3.8 points (ALE), −2.5 (TB4, n.s.), 1.5–1.7× cost | Leave out what it would do anyway |
+| Tool count | 18 of Claude Code's 23 tools never called on short tasks, 31% of cost | A cost question. Smaller sets did not change success |
+| Command time limit | A fixed 30 s cap caused 334 polls. No limit at all hung one run 7.5 h | **Default limit, model may raise it.** Freehand itself keeps a 120 s default |
+| Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no loss | Compact late. Who decides matters less than not doing it early |
+| Subagents | 3–24× cost, no detectable gain | Not by default. Restate binding rules in every brief |
+| Permissions, sandbox, total budget | Not varied by any of the three | Keep in the harness |
+
+The time-limit row is the general lesson. **The model cannot act while it
+waits on a command, so the harness must own the stop, and the model should be
+able to move it.** "Leave it to the model" means handing over the lever with a
+safe default, not removing the mechanism.
+
+## What remains untested
+
+- **An always-on system.** Every result is one bounded task, a fresh
+  container, a verifier and a deadline. Nothing covers scheduled jobs, shared
+  repositories, standing rules across sessions, or damage that outlives the
+  run. The one multi-process case is a warning: jobs started through Claude
+  Code's and Codex's background tools stopped when the agent exited, failing
+  17 of 48 runs.
+- **Governance cost of less harness.** No one measured rule-following, scope
+  or audit under a minimal harness. A history the model may rewrite can lose
+  its constraints ([[concepts/constraint-pinning]]).
+- **An independent Freehand rerun**, above all of its Claude Code baseline,
+  which sits below the public leaderboard figure.
+- **Which preset helps a weaker model**, and where the crossover falls.
+- **Research loops.** TB-Science is the nearest, and there the minimal harness
+  tied. arXiv 2609.40303 asks this about ML engineering. Its abstract reports
+  no advantage for elaborate harnesses over one minimal session. Not yet read
+  in full.
+
+## For this box (our inference)
+
+- The cluster is no reason to leave Claude Code. With Opus 5.5 on long
+  scientific tasks it tied the minimal harness on success, and it keeps the
+  hooks, permissions and scheduled runs that no study here tested.
+- It is a reason to keep what sits on top thin: instruction files, always-on
+  tools, reminders. That is the direction the 2026-07-31 ablation program
+  took.
+- **Thin for Opus is not thin for Sonnet.** Cron jobs here fall back from Opus
+  to Sonnet with the same prompts. The reversal suggests the fallback run is
+  the one that loses from terse skills. Untested.
+- Detach any process that must outlive a session.
+
+## Connections
+
+- [[concepts/intent-level-briefing]]: the same question for a single brief.
+  Its "Capability" boundary is this page's tier reversal.
+- [[concepts/context-eviction-policy]]: the memory decision, with the
+  compaction-threshold experiment.
+- [[concepts/context-proprioception]]: the meter. Freehand bundles it with
+  self-editing, so its own effect is unknown.
+- [[concepts/budget-as-ceiling]]: total budgets stay with the host in all
+  three designs.
+- [[concepts/hierarchical-delegation]]: subagent cost, and rules lost on the
+  way down.
+- [[concepts/hybrid-model-backends]]: mixing tiers means one harness setting
+  cannot suit every role.
+- [[concepts/enforcement-boundary-placement]]: what must bind goes in the
+  harness at any tier.

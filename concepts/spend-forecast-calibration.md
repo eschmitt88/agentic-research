@@ -19,6 +19,7 @@ sources:
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/sah2026measure]]"
   - "[[literature/papers/reischl2026six]]"
+  - "[[literature/papers/pan2026harnesstax]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -491,6 +492,13 @@ outweigh preamble. 96–99% of input is cache hits. The cache price scales
 the bill but does not reorder the harnesses. For a forecaster here, fit
 preamble size and step-count distribution per harness × backend. A preamble
 measured at session start is a known term, not a forecast.
+
+[[literature/papers/pan2026harnesstax]] (2026-12-15) repeats the split with
+frontier models and shows which term dominates when. On short tasks the
+preamble was 94% of Claude Code's extra cost over Pi (Fable 5). On
+Terminal-Bench 4 accumulated context was 51% and output 25%. With Opus 5.5 on
+long tasks the two harnesses cost the same (1.00× and 1.03×), so the preamble
+term fades as runs lengthen.
 
 ## The downward bias holds on ML-agent wall-clock, and a declared timeout is enough to gate (2026-10-13)
 
