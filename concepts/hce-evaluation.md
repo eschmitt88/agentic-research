@@ -26,6 +26,7 @@ source_papers:
   - gniewkowski2026illusion
   - cao2026full
   - ye2026rsiexam
+  - li2026better
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -195,6 +196,7 @@ sources:
   - "[[literature/papers/gniewkowski2026illusion]]"
   - "[[literature/papers/cao2026full]]"
   - "[[literature/papers/ye2026rsiexam]]"
+  - "[[literature/papers/li2026better]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5813,3 +5815,54 @@ zero point.
 Limits: one run per cell; noise borrowed from one system's hidden scores;
 some visible and hidden inputs share a generator, so a small gap can be
 in-distribution only; preprint; credibility 3.
+
+## A pre-registered controller scored 0.3 points below greedy; a rule change to 4 of 10 runs, all 3 losses among them, made it "8 wins, 0 losses, +3.6, p = 0.0039", and rerun noise was subtracted from losses but not from gains (2026-12-15)
+
+[[literature/papers/li2026better]] compares an edit-repair loop with greedy
+selection over 10 paired runs on 156 held-out items. The abstract gives the
+refined version. An appendix table gives both.
+
+| Controller | Mean vs greedy | Wins / ties / losses | One-sided sign-flip p |
+|---|---|---|---|
+| Pre-registered | −0.3 (ours) | 7 / 0 / 3 (ours) | 0.54 (ours) |
+| After a "three-rule refinement" | +3.6 | 8 / 2 / 0 | 0.0039 |
+
+- **The refinement reached exactly the losing runs.** Six endpoints did not
+  move. The four that did were the three losses (−23.7, −4.5, −3.2) and one
+  win. Two became identical to greedy in accuracy and loss, which are the
+  two ties. The others were re-run and scored on the same 156 items.
+- **The items were hidden from the agents, not from the designers.** The
+  paper does not say when or why the rules changed. A later run on another
+  task, with the refined rules, gave +1.7 at p = 0.12.
+- **0.0039 is the floor**, 1/256 for eight non-zero pairs. It measures
+  that no pair lost, which the refinement is what secured.
+
+**The second point is about noise accounting.** The paper splits an
+accuracy change into newly solved items (G) and newly broken ones (L), and
+re-runs the unchanged parent to get the flips expected from chance, ν. It
+reports L − ν. But an unchanged parent also "solves" ν new items, so G needs
+the same correction. On its 157-item replay, ν = 13.0% (our arithmetic):
+
+| Meta agent | G | G − ν | L | L − ν | Net |
+|---|---|---|---|---|---|
+| Initial | 10.5 | **−2.5** | 20.1 | +7.1 | −9.6 |
+| Evolved | 16.3 | +3.3 | 17.8 | +4.8 | −1.5 |
+
+The paper reports no interval for the +4.8. From the 14 patches in its
+Fig. 2 we get [+2.9, +6.6], treating patches as independent though they come
+from five runs. The net −1.5 has [−4.7, +1.7], so this replay does not show
+a net harm.
+
+Rules (our inference):
+- If a method changed after its registered test, quote the registered result
+  first and score the revision on items neither version has touched.
+- Report G − ν beside L − ν. Raw "newly solved" counts are mostly flips
+  when ν is near G. [[literature/papers/fang2026where]] (12-07) subtracts
+  no-edit flips inside self-editing loops and is the same practice.
+
+For this box (our inference): where an experiment writes per-example
+predictions, one rerun of the seed gives a first ν for that split. It needs
+no new tooling.
+
+Limits: we infer the link between the losses and the rule change from the
+table, not from any statement by the authors. Credibility 3.

@@ -12,6 +12,7 @@ source_papers:
   - fang2026where
   - surina2026waiting
   - tran2026economics
+  - li2026better
 sources:
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -59,6 +60,7 @@ sources:
   - "[[literature/papers/fang2026where]]"
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/tran2026economics]]"
+  - "[[literature/papers/li2026better]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1202,3 +1204,43 @@ Limits:
   cheapest run's total (ShinkaEvolve at a median 107–111 of 300).
 - Claude ran with thinking off at low effort. Shallow attempts (about
   15k net tokens, our arithmetic), CPU-scale tasks, no artifacts.
+
+## A second HyperAgents audit: fixing the seed's broken output format cut the evolved-vs-initial gap from 55.8 to 5.6 points, and from a working seed both meta agents ended below where they started (2026-12-15)
+
+The 12-07 section ([[literature/papers/surina2026waiting]]) found that one
+prompt sentence shrank HyperAgents' fixed-editor gap.
+[[literature/papers/li2026better]] audits the same system independently, on
+olympiad proof grading. It gives the evolved and the initial meta agent
+the same starting task agent: 50 generations, 5 runs per cell.
+- **Most of the gap was the broken start.** The original seed scores 0.0%
+  because its output cannot be parsed. From it the evolved meta agent gains
+  55.8 points and the initial one 0.0. From the same seed with the format
+  fixed (62.7%), the difference is **+5.6, CI [+2.4, +8.8]**, one-sided
+  p = 0.016.
+- **Neither improved a working agent.** Held-out change was −3.9 for the
+  evolved meta agent and −9.5 for the initial one, with 0 of 5 runs above
+  the seed for either. The evolved one's *validation* gain was +15.0, about
+  half of which the paper attributes to selection noise.
+- **What evolution added is better gains, not fewer breakages.** Patches
+  were re-run on 157 unseen items. Newly solved items were 16.3% against
+  10.5%. Newly broken ones were 17.8% against 20.1% (p = 0.10). A rerun of
+  the unchanged agent breaks 13.0%.
+
+**Where the two audits agree:** the published gap is mostly a baseline that
+could not get started, as [[literature/papers/he2026does]] found for DGM.
+What remains on shared starts is small. Editors can harm a target that
+already works.
+
+**What stays open:** whether anything real remains. This audit says +5.6.
+Surina's fullest prompt leaves none (~0.73 evolved, ~0.76 fixed). One
+repaired the target, the other the editor's prompt, and neither did both.
+The tasks differ too.
+
+Rule (our inference): before crediting an evolved improver, check that the
+starting target runs and the starting improver knows where its evidence is.
+Report the swap with both repaired. Include the plain "change against the
+seed", since a better improver can still make things worse.
+
+Limits: one task and one model pair; 5 runs per cell; one-sided tests. The
+paper's own tests on HyperAgents' public logs were inconclusive. Scripts
+released, no logs.

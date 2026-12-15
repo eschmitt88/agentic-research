@@ -15,6 +15,7 @@ source_papers:
   - elyagoubi2026learned
   - wang2026verified
   - meng2026assay
+  - li2026better
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -91,6 +92,7 @@ sources:
   - "[[literature/papers/elyagoubi2026learned]]"
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/meng2026assay]]"
+  - "[[literature/papers/li2026better]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2417,3 +2419,50 @@ it.
 Limits: the audit is one benchmark and one model. Admitted edits are never
 tested together or removed. The end-to-end scores are one search run per
 setting. The code repository is an empty placeholder. Credibility 3.
+
+## A regression gate on its own ended below greedy selection, one repair call recovered the loss, and the repair did better without the lists of what to fix and what to keep (2026-12-15)
+
+The 11-30 section ([[literature/papers/yi2026selfregressiontest]]) found
+that rejecting bad edits costs adaptation and repairing them keeps it.
+[[literature/papers/li2026better]] is a second, independent source, for
+edits to a task agent. It also takes the repair prompt apart. Its
+"ErrorBook" loop scores each edit by items newly solved and newly broken.
+A flawed edit gets one LLM repair call. A gate then allows for rerun noise.
+
+Three generations on paper accept/reject prediction, 5 runs per arm:
+
+| Arm | Accuracy | Newly broken |
+|---|---|---|
+| Greedy (keep the higher score) | 74.5 | 13.4 |
+| Gate only, no repair | 73.3 | 10.1 |
+| Repair, no check on the repair | 77.1 | 7.5 |
+| Repair, check and gate | 77.5 | 9.2 |
+
+- **The gate buys safety, not accuracy.** Alone it broke fewer items and
+  stalled in generation 1. The full loop beat it in 5 of 5 runs (+4.2,
+  one-sided p = 0.031). Over all 10 runs against greedy, the full loop broke
+  4.0 points fewer items (p = 0.0039), and its +1.7 accuracy is not
+  resolved (p = 0.12).
+- **The check on the repair mainly cuts spread** (SD 1.3 against 3.7). It
+  blocked 11 of 28 repairs.
+- **The itemised ledger was not needed.** In a pre-registered paired study
+  of 40 edits, repair from summary counts, a per-class table and a confusion
+  matrix gained 4.7 points. Adding up to 6 broken and 3 fixed examples
+  gained only 2.3. On a second split the two tied. The examples made the
+  repair more conservative: it kept 47% of the gain, against 58%.
+
+**Not separated:** no arm gives the repair call plain accuracy feedback,
+or simply a second attempt, and the no-repair arm has one call fewer. So
+"repair helps" is supported and "the two-ledger content is why" is not. No
+arm drops the gate's noise term either. The fault here was one shared bias,
+too many false accepts, which a class table shows at a glance. Mixed faults
+may need the examples.
+
+For this box (our inference): when a skill or rule edit helps some cases
+and breaks others, revise it once with the pattern of breakage in view, then
+re-test. Don't only accept or reject. Summarise the breakage by type before
+pasting in cases.
+
+Limits: one model pair; n = 5 ablations on one task; the 40 edits were
+picked for high gain and high loss, where repair has most to fix.
+Credibility 3.
