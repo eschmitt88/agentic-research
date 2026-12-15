@@ -1177,8 +1177,8 @@ Directed session, run beside the nightly `/curate` in a worktree.
   tests model strength: first-party harnesses win on Sonnet 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, and lose on
   Opus 5.5, GPT-6-astra and Gemini 4 Carbon. Its authors evaluate their own harness, and nobody has rerun it.
 - With Opus 5.5 on TB-Science, Claude Code tied Freehand (54.3 vs 55.2). None of the three tests an always-on system.
-- On Claude Code with Opus 5.5, compacting at 65K cost 24 points and never compacting at 1M cost nothing. This box
-  already sets a 1M auto-compact window.
+- On Claude Code with Opus 5.5, compacting at 65K cost 24 points, and never compacting at 1M showed no detectable
+  loss (15 tasks). This box already sets a 1M auto-compact window.
 - Claude Code stops jobs started as background tasks when the agent exits (HarnessTax, TB2). Detach anything that
   must outlive a session.
 - Freehand was not lost to the keyword filter. The digest fetched its abstract, wrote it up as a name in another

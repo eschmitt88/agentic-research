@@ -38,9 +38,10 @@ tags: [harness-design, harness-vs-model, model-strength, minimal-harness, harnes
 How much a harness decides before the model has seen the task, across three
 decisions: **strategy** (prescribed workflows, rules, reminders),
 **execution** (which tools, how long a command may run) and **memory** (when
-history is compacted). The right amount falls as the model gets stronger.
-Permissions, sandboxing and total budgets are a fourth kind, limits on what
-the agent may do, and they do not move with model strength.
+history is compacted). The working claim is that the right amount falls as
+the model gets stronger. The evidence for it is below, and it is early.
+Permissions, sandboxing and total budgets are a different kind: limits on what
+the agent may do. No study here varies them or hands them to the model.
 
 ## Why it matters here
 
@@ -70,8 +71,10 @@ The three are Freehand ([[literature/papers/zeng2026freehand]]), HarnessTax
 **Where they agree.**
 - The model sets most of what gets solved. Swapping one production harness
   for another rarely changes success by an amount these studies can detect.
-- The harness sets much of the bill. More scaffolding costs more and has not
-  been shown to solve more for frontier models.
+- The harness sets much of the bill. More scaffolding usually costs more, and
+  has not been shown to solve more for frontier models. The exception matters
+  here: with Opus 5.5 on long tasks, Claude Code and Pi cost the same in
+  HarnessTax.
 - A vendor's own harness is not reliably the best one for its model. Both
   papers that ran Pi against first-party harnesses find it level on success.
 - On long scientific tasks the simple harness is no bargain. With Opus 5.5 on
@@ -120,7 +123,7 @@ wrong side of the line today, and a later model at that price may not.
 | Workflow rules, general reminders | Codex's prompt and tools put back into Freehand: −3.8 points (ALE), −2.5 (TB4, n.s.), 1.5–1.7× cost | Leave out what it would do anyway |
 | Tool count | 18 of Claude Code's 23 tools never called on short tasks, 31% of cost | A cost question. Smaller sets did not change success |
 | Command time limit | A fixed 30 s cap caused 334 polls. No limit at all hung one run 7.5 h | **Default limit, model may raise it.** Freehand itself keeps a 120 s default |
-| Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no loss | Compact late. Who decides matters less than not doing it early |
+| Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no detectable loss | Compact late. Who decides matters less than not doing it early |
 | Subagents | 3–24× cost, no detectable gain | Not by default. Restate binding rules in every brief |
 | Permissions, sandbox, total budget | Not varied by any of the three | Keep in the harness |
 

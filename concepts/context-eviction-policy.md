@@ -1776,7 +1776,7 @@ Limits:
   the policy left them out. The exposed class on this harness is data
   with a legitimate twin.
 
-## On Claude Code with Opus 5.5, compacting at 65K cost 24 points and never compacting cost nothing; on another harness, model-managed memory tied a 90% threshold (2026-12-15)
+## On Claude Code with Opus 5.5, compacting at 65K cost 24 points and never compacting showed no detectable loss; on another harness, model-managed memory tied a 90% threshold (2026-12-15)
 
 The 12-01 section ([[literature/papers/devoto2026letting]]) compared who
 triggers compaction. Two studies now add when, on current frontier models.
