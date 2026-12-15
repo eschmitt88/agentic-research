@@ -10,6 +10,7 @@ source_papers:
   - du2026memory
   - chen2026is
   - he2026deconfounded
+  - fan2026dejavubench
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -55,6 +56,7 @@ sources:
   - "[[literature/papers/srivastava2026you]]"
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/he2026deconfounded]]"
+  - "[[literature/papers/fan2026dejavubench]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -915,3 +917,48 @@ is untested here.
 Limits: the paper does not say what fills the list when the slot is removed.
 The prompt told agents not to choose "settled" ideas, which raises the other
 memories' numbers. No significance tests, dead code link. Credibility 2.
+
+## After a policy change, two of three file-note runs followed the old rule on all 63 affected tasks, and recovered only when the old rule came back; the run that stayed right had stored a procedure that tests the rule (2026-12-15)
+
+The 10-13 section shows memory keeping a verdict that had stopped being true.
+[[literature/papers/fan2026dejavubench]] shows how long that can last. In a
+stream of support tickets the rule for EU refunds flips at task 90 and flips
+back at task 600. Nothing announces it, and the API response shows it. Passes
+for Sonnet 5.5, three runs each (our count from the marks in Fig. 4):
+
+| | Before (8) | Flipped (63) | Flipped back (54) |
+|---|---|---|---|
+| No memory | 4, 6, 5 | 51, 50, 44 | 25, 28, 32 |
+| File notes | 8, 8, 6 | **0**, 62, **0** | 54, 54, 54 |
+| Running conversation | 0, 0, 0 | 63, 63, 63 | 0, 0, 0 |
+| Mem0 (append-only facts) | 5, 3, 6 | 31, 63, 42 | 28, 26, 6 |
+
+- **The recovery is not learning.** The two failing file-note runs look as if
+  they held one rule throughout (our reading). So do all three conversation
+  runs, with the opposite rule. Each is right when the policy happens to match.
+  A benchmark that changes a rule and changes it back can hide this in the
+  average: these runs score 48–50% overall.
+- **What worked was a note that tests.** The third file-note run stored "ALWAYS
+  try refund first for EU; fall back to credit note only if it raises". That
+  note does not depend on which rule is in force.
+- **A reminder was in the prompt.** It told agents to re-verify details before
+  building on them and to correct wrong notes. There is no arm without it, so
+  its effect is unknown. It did not prevent this. The 12-15 section in
+  [[concepts/verified-memory-writes]] found the same with another reminder.
+- **It is not only external memory, and not every store.** DeepSeek's file notes
+  fell to about a third in the same stretch, while its Mem0 and no-memory arms
+  stayed near 100% (Fig. 10, read by eye).
+- **Irrelevant notes did no visible harm.** Agents read them often, and the
+  authors found no failure caused by them. The harmful reads were notes about
+  one task, or rules wrongly inferred.
+
+The file notes still had the higher mean on this suite for all seven models, so
+this is a cost inside a net gain, not a case against notes.
+
+For this box (our inference): where a fact can change, write the note as a check
+with a fallback ("run X; if it fails, do Y") and not as a state ("X fails"). An
+entry in NOTES.md that says something is blocked is the second kind. It also
+stops the agent from making the attempt that would show the block is gone.
+
+Limits: one rule, shown per run for one model; no pass rates given around the
+other policy changes; no revalidating reader was tested. Credibility 3.

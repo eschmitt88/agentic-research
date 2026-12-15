@@ -16,6 +16,7 @@ source_papers:
   - ye2026rsiexam
   - meng2026assay
   - zhu2026minifrontierlab
+  - fan2026dejavubench
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -69,6 +70,7 @@ sources:
   - "[[literature/papers/ye2026rsiexam]]"
   - "[[literature/papers/meng2026assay]]"
   - "[[literature/papers/zhu2026minifrontierlab]]"
+  - "[[literature/papers/fan2026dejavubench]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1579,3 +1581,80 @@ Limits: the variance split comes from two trials per cell and pools eight
 agents of very different strength. Twelve cells have no score, and the
 paper's stage averages count them as zeros. Intervals treat trials as
 independent.
+
+## Told only pass or fail, agents with memory beat ten independent attempts in 9 of 24 cells, tied 3 and lost 12; with the verifier's full output they won 15 of 16, but the sampling arm never got that output (2026-12-15)
+
+The 12-01 section says that a method has to beat pass@n at its own token
+budget before it can claim new answers.
+[[literature/papers/fan2026dejavubench]] (DejaVuBench) comes close to that test
+for memory. One arm retries a task up to 10 times and keeps notes or its
+conversation. The other makes 10 independent attempts. The verifier stops both
+at the first pass, so the baseline is pass@10 with a perfect selector.
+
+Win / tie / loss for memory, one cell per model and suite (our count):
+
+| | File notes | Running conversation |
+|---|---|---|
+| Pass/fail feedback | 5 / 3 / 5 | 4 / 0 / 7 |
+| Full verifier output | 7 / 1 / 0 | 8 / 0 / 0 |
+
+- **Attempts and selector match. Tokens do not.** With pass/fail feedback
+  memory used 0.3 to 7.8 times the tokens of sampling. One of its wins, +3 of
+  45 tasks, cost 7.7 times as much.
+- **One cell passes the 12-01 test at equal cost.** GPT-6.1-Sol with file notes
+  solved 38 of 45 SWE-bench tasks against 31, at 0.97 times the tokens. It is
+  one run (unpaired Fisher p = 0.13, ours).
+- **The full-output wins are not a memory effect yet.** Only EdgeBench (10
+  tasks) has an arm with feedback and no memory. Adding memory to the same
+  feedback gave +1.5 and +2.0 points for one model, −5.5 and −7.7 for the
+  other.
+- **The gaps are near the noise.** No seeds are reported for these suites. On
+  SWE-Marathon (15 tasks) the arms already differ by up to 3 tasks at the first
+  attempt, before there is anything to remember. With pass/fail feedback, 11
+  of 12 final gaps are 3 tasks or fewer.
+
+The 11-24 rerun section ([[literature/papers/passos2026one]]) found the same at
+one attempt: the no-memory arm differed from its own rerun by as much as the
+treatment did. Neither paper shows that memory is useless. Both show that tens
+of tasks run once cannot tell.
+
+Rule (our inference): a "learns from its attempts" claim needs three arms at
+equal attempts, which are sampling, feedback without memory, and feedback with
+memory. Report tokens for each, and the first-attempt spread as a free check on
+noise.
+
+Limits: up to 10 attempts; counts read from figures; one run per cell is our
+reading of the paper; code not released. Credibility 3.
+
+## Memory turns task noise into run noise: the standard deviation across three seeds was at most 4.5 points without memory and above 10 in 18 of 63 memory cells, up to 41, so k must count whole streams (2026-12-15)
+
+[[literature/papers/fan2026dejavubench]] also runs seven models through fixed
+streams of 400 to 900 scored tasks, three times per arm. Without memory, each
+task is an independent draw and the errors average out over the stream. With
+memory, one early conclusion is reused on every similar task.
+
+| Arm | Median SD | Max SD | Cells above 10 points (of 21) |
+|---|---|---|---|
+| No memory | 1.2 | 4.5 | 0 |
+| Running conversation | 3.0 | 27.5 | 5 |
+| Mem0 (extracted facts) | 5.5 | 25.0 | 3 |
+| File notes | 7.8 | 41.0 | 10 |
+
+(Summary ours, from the paper's Tables 5–7.)
+
+- **The lock-in is visible per seed.** On 45 questions of one type, the
+  file-notes runs scored 0, 98 and 100%. The 0% run chose to average on the
+  first question and repeated that from its notes. Runs without memory scored
+  7–11%.
+- **So memory can lift and sink the same task type.** The mean hides both.
+- **Three streams are too few.** At an SD of 20, a 10-point gain over a stable
+  control needs about 30 memory streams for 80% power (our arithmetic).
+
+Rule (our inference): for an agent that carries state between tasks, the
+sample size is the number of independent streams, not the number of tasks.
+Report the per-stream scores. This is the 12-01 optimizer-run rule applied to
+memory: repeat the step that can lock in.
+
+Limits: the link from stored lesson to score is shown on four task types. An SD
+from three runs is itself rough. Task order is fixed, so order effects are not
+measured.

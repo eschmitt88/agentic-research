@@ -13,6 +13,7 @@ source_papers:
   - lyu2026fantastic
   - elassadi2026autoembed
   - ye2026rsiexam
+  - fan2026dejavubench
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -101,6 +102,7 @@ sources:
   - "[[literature/papers/lyu2026fantastic]]"
   - "[[literature/papers/elassadi2026autoembed]]"
   - "[[literature/papers/ye2026rsiexam]]"
+  - "[[literature/papers/fan2026dejavubench]]"
 used_by: []
 related_concepts:
   - "[[concepts/evidence-gated-completion]]"
@@ -2463,3 +2465,35 @@ since a success-rate metric cannot see it.
 
 Limits: reviewers and their agreement are not described; the violating
 system is not named; credibility 3.
+
+## Over ten attempts at multi-hour projects, the verifier's full output beat a pass/fail verdict in 12 of 12 pairs, by 1 to 7 of 15 tasks, but the output came from the tests that score the run (2026-12-15)
+
+The 10-27 section ([[literature/papers/lyu2026where]]) found that more failure
+detail adds little. It tested one repair step on small problems and could not
+speak for a loop. [[literature/papers/fan2026dejavubench]] has the loop: up to 10
+attempts on 15 SWE-Marathon projects, with notes or the conversation carried
+over.
+
+| Solved, summed over six models (of 90) | Pass/fail | Full output |
+|---|---|---|
+| File notes | 35 | 61 |
+| Running conversation | 37 | 64 |
+
+Ten independent attempts with no feedback solved 41 (sums ours).
+
+- **Detail mattered where the task was long.** Every model gained in both arms.
+  A verdict alone left memory slightly below plain resampling.
+- **On a second suite it was mixed.** On EdgeBench (10 optimisation tasks, two
+  models), more detail moved the file-notes arm by +2.4 and −1.4 points.
+- **It bounds the 10-27 result and does not overturn it.** Loop length, task
+  size and the carried notes all differ between the two papers. With the 12-01
+  section, the working reading is that detail pays when the agent cannot work
+  out from the task alone what is still missing.
+- **There is no held-out score.** The agent reads output from the same tests
+  that decide the pass. Part of the gain may be fitting to them. A loop that
+  returns this much detail needs a separate final check, as in
+  [[concepts/hce-evaluation]].
+
+Limits: one run per cell as far as the paper says; sampling with full output was
+not run on SWE-Marathon; what the output contains per task is not shown.
+Credibility 3.

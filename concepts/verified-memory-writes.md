@@ -47,6 +47,7 @@ sources:
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/wang2026remembering]]"
   - "[[literature/papers/he2026deconfounded]]"
+  - "[[literature/papers/fan2026dejavubench]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
