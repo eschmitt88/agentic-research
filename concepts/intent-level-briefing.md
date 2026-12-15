@@ -22,6 +22,7 @@ sources:
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/yang2026explicit]]"
   - "[[literature/papers/harizam2026i]]"
+  - "[[literature/papers/pasha2026what]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"
@@ -924,6 +925,45 @@ repeated sentence, kept to the rule at risk.
 Limits: no Claude agent in Harizam, and its design can't separate distance
 from the recorded work in between. Comparing across the papers also changes
 model, harness and task. Preprint; credibility 3.
+
+## Claude Code agents gained most from a skill that held the answer to their task, which supports "state what the reader lacks" only in its easiest form and says nothing for scripting steps (2026-12-15)
+
+[[literature/papers/pasha2026what]] runs Haiku 4.5 and Sonnet 5 in Claude
+Code with task-written skills and concludes that a skill works when it gives
+"information the agent lacks", an ordered plan, and runnable actions. Those
+are this box's harness and two of its subagent model families, so here is
+what carries over.
+
+- **Missing information: carries over in direction only.** The skills name
+  the file and, in 10 of 12 cases, the fix. That a reader does better when
+  told the answer isn't in doubt. The 11-17 and 12-07 sections
+  ([[literature/papers/wang2026beneath]],
+  [[literature/papers/surina2026waiting]]) remain the better evidence, since
+  the facts they add are ones a brief writer really has. For a brief, the
+  lesson is plain: if you already know the file or the cause, say so.
+- **Leaving out the rest: not tested.** No arm removes what the model would
+  do anyway. The generic skill the authors tried first showed no measurable
+  gain, which fits, but they give no numbers for the repository pilot.
+- **Prescribe only what can run: carries over.** In a sandbox with no visible
+  tests and no `python` binary, 58–73% of the test commands issued under the
+  skills were dead ends, against a 15-step budget. Where tests could run,
+  dropping the validation section raised Haiku's stuck runs from 6.9% to
+  18.1%. So a "run X to check" line should be tried once in the reader's own
+  environment.
+- **"Invest most in the procedure, as ordered steps": does not carry over.**
+  The procedure section also holds the diagnosis and the change, so format
+  and content are confounded. Removing it cost about 2 steps of 30 and no
+  detectable pass rate, on a metric picked after the fact. It is not evidence
+  against leaving the method to the reader.
+- **"State the location in every section": does not carry over.** That was
+  done to make the ablation fair. Repetition was never compared with saying
+  it once.
+- **More structure for a cheaper reader: not tested.** Haiku gained more
+  points than Sonnet (58.3 against 19.4) because it had more to gain. The
+  share of the gap closed was 0.84 against 1.00, and both got the same text.
+
+Limits: 12 issues from three libraries and 12 seeded packages, one skill
+published, no code. No Opus arm. Preprint; credibility 3.
 
 ## Connections
 

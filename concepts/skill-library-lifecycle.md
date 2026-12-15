@@ -17,6 +17,7 @@ source_papers:
   - meng2026assay
   - li2026better
   - kasturi2026do
+  - pasha2026what
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -95,6 +96,7 @@ sources:
   - "[[literature/papers/meng2026assay]]"
   - "[[literature/papers/li2026better]]"
   - "[[literature/papers/kasturi2026do]]"
+  - "[[literature/papers/pasha2026what]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2551,3 +2553,77 @@ where GPT-5.5 passed 15 of 20, though it ran with thinking off.
 
 Limits: as above. Skill length was not varied, so this says nothing about
 short against long skills.
+
+## A skill written for one known bug took Haiku 4.5 from 30.6% to 88.9% on 12 SWE-bench Lite tasks, but 10 of the 12 skills state the fix and the general skill piloted first showed no gain: report what a skill discloses beside what it gains (2026-12-15)
+
+The 10-13 section "An optimizer that can write anything will write the answer
+key" is about a loop. [[literature/papers/pasha2026what]] shows the same
+thing with human authors, inside a with-and-without measurement in Claude
+Code. Each skill covers one bug and was written by people who knew the
+defect. All 12 name the file, and 10 state the change.
+
+- **The gain is large and is mostly disclosure.** Haiku 4.5 rose 58.3 points
+  and Sonnet 5 rose 19.4. Passing patches identical to the reference fix went
+  from 14% to 48% (Haiku) and 28% to 66% (Sonnet). The authors call it "a
+  form of solution leakage".
+- **Location alone doesn't explain it for Haiku.** Unaided runs that edited
+  the right file passed about 65% of the time, against about 94% with a skill
+  (our arithmetic from the paper's failure shares). No location-only arm was
+  run, so the split is an estimate.
+- **The reusable version didn't work.** One general skill per domain gave "no
+  measurable improvement" in the repository pilots (no numbers given), and no
+  first-attempt gain in a security pilot (17 tasks, 675 trials). A library
+  stores that kind of skill.
+- **No headroom, no gain.** On 12 tiny packages whose issues name the
+  package, Haiku passed 66 of 72 with and 65 of 72 without, and Sonnet passed
+  everything. This agrees with [[literature/papers/kasturi2026do]] above: a
+  task the model already passes can't show a benefit. It doesn't show that
+  naming the package is what removed the benefit, since the two task sets
+  differ in five other ways.
+
+Headroom is needed but not enough. Kasturi's one task with headroom went from
+0 of 5 unaided to 3 of 25 with a curated skill for the task type. Here, tasks
+with headroom gained because the text held the answer.
+
+Rule (our inference): when a with-and-without gain is used to admit a skill,
+also record whether its author had seen the test tasks and whether the text
+names their files or fixes. If so, the number is a ceiling on what knowing
+the answer is worth. Score admission on tasks the skill was not written from,
+which the 12-08 section already asks for.
+
+Limits: 12 hand-picked tasks from three libraries, one skill published, no
+code. Credibility 3.
+
+## Leave-one-section-out on 12 tasks could detect a drop of about 13 points and the largest was 6.9; with the location repeated in every section, a small drop means overlap, not a useless section (2026-12-15)
+
+The same paper removes one section at a time from each skill (procedure,
+examples, validation, recovery advice). Its advice on which section matters
+most should not be used as a trimming guide.
+
+- **Power.** The paper says 37 tasks are needed to detect the procedure drop
+  (−6.9 points) and 95 for validation or recovery (−5.6). Working back, 12
+  tasks could detect about 13 and 17 points at 80% power, and had about a 32%
+  and 15% chance of detecting what was seen (ours). Sonnet 5 was at 98.6–100%
+  in every arm, so it says nothing about sections.
+- **Overlap by design.** Every section repeats the location and much of the
+  fix. Any three keep 88–98% of Haiku's gain. Leave-one-out can't credit
+  content that the other sections also hold. This is the case the 11-02
+  section makes for safeguards ([[literature/papers/so2026masked]]), seen on
+  the benefit side.
+- **The positive result is about speed.** Without the procedure the first
+  edit to the right file came 6.7% of the step budget later (about 2 steps of
+  30), on 37 of 48 task-model pairs. Pass rate did not move detectably
+  (−3.1, p = 0.15). The metric was chosen after seeing the data, and the 48
+  are 24 tasks counted once per model.
+- **Examples cost least to remove again** (−1.4 points, over a quarter of the
+  text). That is the same direction as the 12-01 section
+  ([[literature/papers/thareja2026evaluating]]), and too imprecise to count as
+  a second confirmation.
+
+Rule (our inference): before ablating a skill by section, work out the
+smallest drop the task count can show. If sections repeat each other, test
+each section alone against no skill as well. Cut a
+section on "removing it cost nothing" only if the test could have seen a
+cost and the section adds nothing alone.
+
+Limits: as above.
