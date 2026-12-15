@@ -19,6 +19,7 @@ source_papers:
   - fan2026dejavubench
   - lv2026rudderbench
   - reischl2026six
+  - chen2026do
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -75,6 +76,7 @@ sources:
   - "[[literature/papers/fan2026dejavubench]]"
   - "[[literature/papers/lv2026rudderbench]]"
   - "[[literature/papers/reischl2026six]]"
+  - "[[literature/papers/chen2026do]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1728,3 +1730,41 @@ treat anything under roughly 12% as unresolved.
 
 Limits: one model and one harness. The ±12% is a floor for that setup, not a
 constant. The sample sizes are the authors' scaling by 1/√n. Credibility 3.
+
+## Asking a solo agent again beat one delegated try, 97.0% to 93.1%, but that is two scored tries against one, the equal cost is estimated, and the second try uses a person's message (2026-12-15)
+
+The 12-01 section bounds a team by pass@n at its own token budget.
+[[literature/papers/chen2026do]] carries that test into 40,227 real Claude Code
+task starts. No answer key exists there, so the developer is the verifier. The
+"retry curve" S(k) is the share of solo-led tasks with a hand-back, within k
+tries, that draws no failure report or rejection.
+
+| | Delegated, 1 try | Solo, 1 try | Solo, up to 2 |
+|---|---|---|---|
+| No failure report or rejection | 93.1% | 91.0% | 97.0% |
+| No pushback at all | 48.2% | 45.8% | 64.4% |
+
+- **The outcomes are observed and the cost match is modelled.** The second tries
+  really happened. The budget is a regression ratio: a delegated try costs 4.4
+  (time), 6.3 (steps) or at least 2.2 (tokens) average solo tries. The paper then
+  assumes that a second try costs the same as a first.
+- **S(2) is not pass@2.** The second try is not independent. It follows a
+  person's message saying what was wrong. So it can exceed any pass@n, and it
+  spends human time that the budget leaves out. The authors say both.
+- **The missing arm is a delegated start that is also asked again.** More tries
+  can only raise the curve. Solo retries rescued two thirds of failures. At that
+  rate, two delegated tries would reach about 97.7% (our arithmetic), so the
+  result does not show that solo agents are better at equal tries.
+- **What it does show is a policy result.** Start solo and escalate on a
+  complaint. Only 9% of solo starts needed the second try, so this averages about
+  1.09 tries (ours), against at least 2.2 for delegating every time.
+
+Rule (our inference): when a verifier's feedback enters between tries, call it a
+retry curve and not pass@k. Give every arm the same number of scored tries, and
+report how many verifier messages each arm used beside its tokens. This is the
+confound the DejaVuBench section above found, where the memory arm got the
+verifier's full output and the sampling arm did not.
+
+Limits: observational, with solo starts reweighted on intent, position and prior
+label only; verdict labels from a 9B model with 0.67 accuracy on 98 prompts.
+Credibility 3.

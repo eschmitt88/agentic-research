@@ -6,6 +6,7 @@ added: "2026-04-24"
 source_papers:
   - zhang2026aibuildai
   - chen2026toward
+  - chen2026do
 sources:
   - "[[literature/papers/calboreanu2026iterative]]"
   - "[[literature/papers/liu2026dive]]"
@@ -42,6 +43,7 @@ sources:
   - "[[literature/papers/he2026recursive]]"
   - "[[literature/papers/chen2026what]]"
   - "[[literature/papers/jiao2026launderbench]]"
+  - "[[literature/papers/chen2026do]]"
 used_by: []
 related_concepts:
   - "[[concepts/hybrid-model-backends]]"
@@ -928,3 +930,47 @@ Limits:
 - The zeros are instruction following under a prompt that tells the
   carrier to use the record.
 - Preprint with full release; credibility 3.
+
+## In 45,471 Claude Code episodes, using subagents went with 1.0–1.8 points fewer failure reports and no detectable fall in corrections, at 2–6 times the cost; the agent chose when to delegate, and the verdicts came from a labeller that was right on 67% of a 98-prompt check (2026-12-15)
+
+The sections above are controlled runs. [[literature/papers/chen2026do]] is
+field data from the harness this box uses. An episode is one developer prompt
+and all the agent's work until the next one. The developer's next message is the
+verdict. 463 developers, 6,040 delegated episodes, no randomization.
+
+- **The gain is small and stays under tighter comparison.** Failure reports, on
+  a mean of 8.8%, fall by 2.9 points with developer effects only, 1.8 with full
+  controls, 1.4 within a session and 1.0 at the moment of choice within a
+  session. A keyword outcome with no model labels falls by 1.1. The share of
+  episodes whose last test run fails does not move.
+- **The cost is not small.** 4.4× the time, 6.3× the steps and at least 2.2× the
+  tokens of a comparable solo episode. It saves one failure report per 54 tasks.
+  That agrees with [[literature/papers/lyu2026when]] (12-01): a few points for
+  several times the cost.
+- **It paid late in a session, not at the start.** There was no gain in the first
+  two episodes (−0.1, s.e. 0.6), where agents delegate most. From the third on
+  the gain was 2.5 points larger. The kind of hand-off, the size of the codebase
+  and how full the context was made no detectable difference.
+- **Steering did not detectably fall.** Corrections changed by +1% (−2.9 to
+  +5.0). Briefs that carried more of the developer's words drew more corrections,
+  if anything (+4.3 points, s.e. 1.9). The authors' reading is that a team can
+  check only against criteria someone has stated.
+
+How far to trust it:
+- **The agent picks what to delegate**, and developers asked for it in 4.5% of
+  cases. Controls cover history, kind of request and model. None directly
+  measures difficulty.
+- **The verdict label is weak.** The dataset's own paper (arXiv 2604.20779)
+  names the labeller, Qwen-3.5-9B, and this paper does not. On 98 prompts, 18 of
+  20 predicted failure reports were right, but only 18 of 36 predicted
+  corrections. So "corrections do not fall" may partly be label noise.
+- A blinded audit of 311 items gives a gap of −4.7 points, with an interval of
+  −12.7 to +3.5. It does not settle the matter.
+
+Rule (our inference): delegate for a reason the solo agent can't meet, such as
+wall-clock or reading that has to be divided. Don't expect it to reduce steering.
+If steering is the cost, try stating the criteria up front. The 11-03 section on
+human parents points that way, but neither paper tests it.
+
+Limits: coding and not research; developers who chose to publish their sessions;
+no code. Credibility 3.

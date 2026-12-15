@@ -11,6 +11,7 @@ source_papers:
   - yang2026graph
   - wu2026gam
   - du2026memory
+  - chen2026do
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/pham2026memorai]]"
@@ -48,6 +49,7 @@ sources:
   - "[[literature/papers/pham2026reliable]]"
   - "[[literature/papers/qin2026autoresearch]]"
   - "[[literature/papers/jayaram2026how]]"
+  - "[[literature/papers/chen2026do]]"
 used_by: []
 related_concepts:
   - "[[concepts/llm-wiki-pattern]]"
@@ -443,3 +445,49 @@ Limits:
 - AppWorld tasks recur and have an authoritative verdict. A store mined
   from a train split has no direct analogue for one-off research tasks.
 - Deployment report from the library's authors; peer review unknown.
+
+## In the field, an agent's first edit to an auto-loaded file was followed by no fewer failure reports (any loaded file +0.8 points, −0.4 to +2.0), and files that are not loaded showed the same +0.8: a large average benefit is ruled out and harm is not shown (2026-12-15)
+
+The sections above note that this box's auto-loaded files have never been
+compared with no memory. [[literature/papers/chen2026do]] is the nearest field
+evidence. It follows Claude Code repositories before and after the first
+recorded agent edit to a file that later sessions load, with the developer's next
+message as the verdict (mean failure rate 8.8%). Intervals are ours, from the
+paper's standard errors.
+
+| First agent edit of | Treated units | Failure reports (points) | 95% CI |
+|---|---|---|---|
+| `CLAUDE.md` | 194 | +1.5 | 0.1 to 2.9 |
+| Memory files | 213 | 0.0 | −1.0 to 1.0 |
+| Skills, subagent definitions | 59 | +0.1 | −1.7 to 1.9 |
+| Any loaded file | 351 | +0.8 | −0.4 to 2.0 |
+| README and `docs/`, not loaded (control) | 325 | +0.8 | −0.8 to 2.4 |
+
+- **A large average benefit is ruled out.** At best, about 1 point of 8.8 for
+  memory files and 0.4 for any loaded file.
+- **Harm is not shown.** The unloaded control rises as much, so the rise is as
+  likely to be projects ageing. Notes with no detected request look worse (+2.3,
+  s.e. 0.9) than requested ones (+1.0, s.e. 0.9), but the two do not differ
+  reliably (1.3, s.e. 1.3).
+- **The notes did not save reading.** After a `CLAUDE.md` edit, a session's first
+  episode sent fewer scouts (−4.9 points, s.e. 2.1) but read no less (+11.8 log
+  points, s.e. 6.1). After a memory edit, episodes ran longer (+14.8 log points,
+  s.e. 6.3). That may be the kind of work that prompts people to keep memory.
+
+Why it can't decide the question for one store:
+- The event is the first edit *by an agent*, not the file's creation. "Before"
+  may already include a human-written file.
+- Nobody checked what a note said, or whether a later session used it.
+- The outcome is complaints about broken work. Continuity, repeated mistakes and
+  lost decisions are not measured.
+
+For this box (our inference): `CLAUDE.md`, skills and auto-memory are in the
+measured set. `NOTES.md` and `journal/` are in neither the treated set nor the
+control. The SessionStart hook does put the last 50 lines of `NOTES.md` into
+context, so it acts like a loaded file, but of a kind the paper did not count. So
+this is not evidence against handoff notes. It is a reason not to assume that they
+help. The direct test is cheap: switch the hook's `NOTES.md` tail on and off at
+random by session, and compare orientation reads and repeated work.
+
+Limits: observational; staggered first edits with repository and month effects;
+several outcomes and no correction; verdict labels from a 9B model. Credibility 3.
