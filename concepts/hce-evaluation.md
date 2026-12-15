@@ -30,6 +30,7 @@ source_papers:
   - kasturi2026do
   - eldridge2026multiplicity
   - li2026herbench
+  - zhu2026minifrontierlab
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -203,6 +204,7 @@ sources:
   - "[[literature/papers/kasturi2026do]]"
   - "[[literature/papers/eldridge2026multiplicity]]"
   - "[[literature/papers/li2026herbench]]"
+  - "[[literature/papers/zhu2026minifrontierlab]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5993,3 +5995,75 @@ then be run on the passing items, where the judge does all the work.
 
 Limits: one run per builder, no intervals. Only one builder's zero counts
 allow the split. Credibility 3.
+
+## An "expert bar" found by agents: Mini-Frontier-Lab's bar comes from 150+ hours of agent search, rises after evaluated trials pass it, and so cannot be set against FantasticML's 45 of 48 (2026-12-15)
+
+The 12-01 REE section asks that "beats the expert" carry the reference kind
+and what each side got. [[literature/papers/zhu2026minifrontierlab]] (29
+LLM-training tasks, 8 GPUs, 3 to 14 hours, offline) needs the same labels for
+"fails to reach the expert bar". Its abstract says the bar is "set by human
+experts" and the best of 8 agents reaches it 3.4% of the time.
+
+- **Reference kind: a fifth one, agent-found.** Agents searched for the best
+  recipe, usually for 150 or more agent hours and sometimes with expert
+  hints. Experts then chose the number, with the recipe's replayed score as
+  reference. No human ran a task. The number of experts, their hours and the
+  rule for placing the bar are not given.
+- **What each side got.** The *replay* of the recipe fits the task's clock.
+  The *search* for it had over ten times that clock on most tasks. An
+  evaluated agent must search and run inside one clock, without the recipe.
+- **The bar reacts to the evaluated agents.** On one task a trial reached
+  1.77× against a bar of 1.655×. Later runs reached 2.18×, and experts raised
+  the bar to 2.08×. Older trials are re-scored, so that pass no longer
+  counts. From the score table it was very likely gpt-6-2-astra's, which
+  would have tied the leader at 2 of 58 (our inference). How many bars were
+  raised is not reported.
+- **Not a counterweight to [[literature/papers/lyu2026fantastic]].** There
+  the bar is the best re-run published method, and the agent is handed its
+  code and a network. The same four models clear 27–34 of 48 tasks there and
+  0–2 of 29 here. Bar, help given and task scale all change together.
+
+The grader itself is well separated: hidden data, another container, only
+sealed deliverables. The paper does not say whether the instructions state
+the bar.
+
+Rule (our inference): label a bar with who found the solution behind it, the
+search budget next to the run budget, and the date it was last moved. A pass
+rate against a bar that rises after passes is a snapshot. Compare models only
+under one frozen set of bars, and keep the rate under the original bars too.
+
+Limits: the raised-bar case is one worked example. Per-task bars are not in
+the paper. Its repository defines the pass rule differently ("within one SD"
+of the reference solution). Credibility 4.
+
+## With 30 to 40 example tasks, a session's own test got the direction right for 16 of 22 trained models and overstated 12 of 16 gains; submitting when no candidate beat the start cost 20 and 24 points in two of six cases (2026-12-15)
+
+The 12-01 section above found the agent's own split to be the selection step.
+The meta-task in [[literature/papers/zhu2026minifrontierlab]] adds a
+do-nothing option to that step. In 24 sessions, agents trained a 9B student
+for one of four kits and submitted a model. The score is the change over the
+untouched student on hidden tasks, so handing the student back scores 0.
+
+- **The own test is a usable sign and a poor size.** It moved with the hidden
+  change for 16 of 22 trained models, against it for 5, with 1 tie (rank
+  correlation 0.77). It showed a gain for 16 models, and 12 of those gains
+  were larger than the hidden one.
+- **Ignoring a negative own test was the expensive error.** In eight sessions
+  no trained model was ahead on the own test. Two handed back the student
+  (score 0). Six submitted a trained model: four ended within noise (−4.9 to
+  +0.4) and two lost 20.2 and 24.3 points. Those two losses turned two agents'
+  overall means negative.
+- **The choice followed the agent's own written rule in two cases.** One agent's playbook said to
+  hand back the student, and its session did. Another's said to submit the
+  most reliable trained model, and it lost 20.2 points with its own test at 37
+  against 49 of 80. The task text asked for a trained model and did not say
+  that the untouched student scores 0.
+
+Rule (our inference): make the unchanged baseline a candidate in every final
+selection, and say in the task text that returning it is allowed. A small own
+test is enough to veto a candidate that trails. It isn't enough to report
+the size of a gain.
+
+Limits: one run per agent, six agents, four kits. The 22 models are not
+independent. Which rule an agent wrote was its own choice, not an assigned
+arm.

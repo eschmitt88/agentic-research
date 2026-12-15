@@ -16,6 +16,7 @@ source_papers:
   - sah2026measure
   - jalaian2026your
   - meng2026assay
+  - zhu2026minifrontierlab
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -106,6 +107,7 @@ sources:
   - "[[literature/papers/sah2026measure]]"
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/meng2026assay]]"
+  - "[[literature/papers/zhu2026minifrontierlab]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -3091,3 +3093,40 @@ paired whole runs too, so its advantage does not apply.
 Limits: pass/fail agent tasks, not training runs. Our simulation assumes
 independent pairs and a uniform prior, and covers the held-out test only.
 No code released; credibility 3.
+
+## In 357 day-long training trials, agents pivoted after 4% of results and the pivoting trial scored higher in 10 of 28 matched pairs: no sign that a self-chosen pivot pays, and no arm that tests a forced one (2026-12-15)
+
+[[literature/papers/zhu2026minifrontierlab]] adds an observational count of
+pivots in real research runs: 29 LLM-training tasks with 3 to 14 hour clocks
+and 8 GPUs.
+
+- **Pivots are rare and similar across agents.** After reading a result,
+  agents tuned the same approach 22% of the time and switched to a new one 4%
+  (2–6% for every agent). 73 of 357 tagged trials pivoted at all.
+- **No gain shows in three comparisons.** Within a task, pivoting does not
+  correlate with score (−0.05). In 28 pairs with the same agent and task where
+  only one trial pivoted, the pivoting one won 10 (interval 18–54%). A fit with
+  task and agent effects gives −0.06 (interval −0.14 to 0.02).
+- **More laps did not help either** once the agent is fixed: +0.005 in score
+  per train-and-evaluate round (interval −0.02 to 0.02).
+- **Unused clock marks the weak agents and not the strong ones.** Two agents
+  used a median 39–42% of the clock and scored 0.12–0.13. The other six used
+  84–99%. Among those, Opus 5.5 at 84% scored 0.40 and gpt-6-2-astra at 99%
+  scored 0.44, within noise. This fits the 12-01 REE result.
+- **The same pattern carries one chain result.** In a five-stage, 54-hour
+  chain the final index tracks hours used at 0.89 over seven agents. Without
+  the two early quitters it is 0.70 over five (p = 0.19, our calculation).
+
+As the authors say, an agent often pivots because its first approach is
+failing, so selection pulls these numbers down. They don't show that pivots
+hurt. They do show that leaving the pivot to the agent gives no visible
+benefit, which fits the 10-19 finding that agents seldom pick the pivot even
+when it is put in front of them ([[literature/papers/sun2026scipivot]]).
+
+For this box (our inference): nothing here argues for or against
+`/iterate`'s one redirect before a halt, because that redirect is forced by a
+counter. The missing arm is still a forced pivot against continuation at
+equal remaining budget.
+
+Limits: phases were tagged by a helper model from audit reports (13 trials
+tagged twice, pivot counts agreed in all 13). 107 of 464 trials are untagged.

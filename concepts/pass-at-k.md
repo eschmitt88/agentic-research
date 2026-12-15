@@ -15,6 +15,7 @@ source_papers:
   - jalaian2026your
   - ye2026rsiexam
   - meng2026assay
+  - zhu2026minifrontierlab
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -67,6 +68,7 @@ sources:
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/ye2026rsiexam]]"
   - "[[literature/papers/meng2026assay]]"
+  - "[[literature/papers/zhu2026minifrontierlab]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1539,3 +1541,41 @@ the band can be checked this way.
 Limits: positions read from a figure, not from released scores; one
 system, whose runs are the shortest (1.1 h), so others may be noisier or
 quieter; run noise only, with no task-sampling term.
+
+## A 3.4% headline is 2 of 58 trials: eight equal agents would produce a "best" that high two times in three, and half the variance of a day-long research run is the run itself (2026-12-15)
+
+[[literature/papers/zhu2026minifrontierlab]] runs 8 agents twice on each of
+29 LLM-training tasks and reports the share of trials that reach a bar
+(pass@1). The abstract says that the best agent reaches it 3.4% of the time.
+
+- **In counts:** 2 of 58 for the leader (95% exact interval 0.4–11.9%), 1 of
+  58 for three agents, 0 of 58 for four (upper limit 6.2%). In total 5 of
+  464, on 4 tasks (our counts and intervals).
+- **The order is what chance gives.** If every agent had the pooled rate of
+  5/464, the best of eight would have 2 or more passes about 67% of the time
+  (our calculation). This is the max-over-models problem of the 11-16 section,
+  at a pass rate near zero.
+- **The threshold discards most of the data.** Twelve more agent-task cells
+  have a best trial at 0.95–0.99 of the bar. On one task six agents sit at
+  0.97–0.99 and none passes. Small changes to the bar or the pass rule would
+  move the rate several-fold.
+- **A pass did not always replicate.** Two replays of one passing recipe
+  scored 0.702 and 0.647 against the trial's 0.717, and the paper says replays
+  can land on both sides of the bar.
+- **Measured variance of one trial's continuous score:** task 38%, agent 12%,
+  interaction 1%, run 49%. The run-to-run SD is 0.25 on a 0–1 scale. Two
+  trials of the same agent on the same task differ by 0.21 on average. The
+  paper concludes that ordering its top six needs more than two trials.
+
+With this split, more tasks and more trials both help (our inference). Two
+trials on 29 tasks leave a run-noise SE of about 0.033 per agent, or 0.046 on
+a difference between two agents. The top three agents span 0.037.
+
+Rule (our inference): when a pass rate is under about 10%, quote passes over
+trials and the number of distinct tasks passed, and rank on the continuous
+score. Treat a single pass as a candidate until the recipe is replayed.
+
+Limits: the variance split comes from two trials per cell and pools eight
+agents of very different strength. Twelve cells have no score, and the
+paper's stage averages count them as zeros. Intervals treat trials as
+independent.
