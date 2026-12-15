@@ -14,6 +14,7 @@ source_papers:
   - chettupalli2026certifying
   - elyagoubi2026learned
   - wang2026verified
+  - meng2026assay
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -89,6 +90,7 @@ sources:
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/elyagoubi2026learned]]"
   - "[[literature/papers/wang2026verified]]"
+  - "[[literature/papers/meng2026assay]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2370,3 +2372,48 @@ variant count. Label a skill admitted on a handful of attested runs
 Limits: three families, three gate tasks per evaluator, two consumers;
 evaluators and consumers were the authors' principals on one model.
 Preprint, harness code public; credibility 3.
+
+## Testing a harness edit only where its trigger fires found 27 of 31 helpful edits against 12 for whole-run scores, but also admitted 6 of 11 with no effect: conditioning on activation buys power, not a stricter gate (2026-12-15)
+
+The 10-19 exposure rule ([[literature/papers/giampieri2026cortex]]) said an
+item that never fired is unmeasured. [[literature/papers/meng2026assay]]
+(ASSAY) goes one step further: it compares the arms **from the step where
+the edit first fires**. Each edit carries a trigger written as code. ASSAY
+replays a logged run to that step, then continues once with the edit and
+once without, on one state per held-out task. Wins and losses are counted,
+ties are ignored, and the count is checked after every five pairs.
+
+- **What conditioning buys.** An edit acts in only some runs, and the rest
+  add noise. The variance of the effect estimate fell to 0.07–0.54 of a
+  whole-run comparison's. In an audit of 42 WebShop edits against their
+  effect on 400 test tasks, the paired test admitted 27 of the 31 with a
+  significant gain. Comparing whole-run scores admitted 12, all worth more
+  than 20 points.
+- **What it does not buy.** It admitted 6 of the 11 edits with no
+  significant effect; the whole-run rule admitted none. The paper does not
+  give the whole-run rule's threshold, so part of the 27 against 12 may be
+  a looser bar. Three wins and no losses pass. The authors say the rule
+  "does not control a frequentist error rate".
+- **A free screen came first.** Replaying triggers over old logs, with no
+  model calls, removed 85–88% of proposals. A trigger had to fire on the
+  failing run and not on the closest passing run of the same task.
+- **The estimate is local.** It is the gain where the edit fires. One edit
+  estimated at 60 points was worth about 11 over all test tasks (read from
+  Fig. 6).
+- **Cost per edit.** Up to 80 continuations in the first test, then 10–33
+  on average in the held-out one (two per state). That is below the 56 or
+  more paired variants of [[literature/papers/chettupalli2026certifying]]
+  (12-08), and the weaker guarantee is the reason.
+
+For this box (our inference): a rule or skill with a checkable trigger can
+be screened on old session logs before anyone runs it. Does it fire on the
+sessions that went wrong, and stay silent on similar ones that went well?
+That check costs no model calls. It shows reach, not benefit. Where a
+session cannot be replayed, log the trigger in both arms without acting on
+it in the control arm, and compare only the tasks where it fired. That
+keeps part of the variance gain without branching; the paper did not test
+it.
+
+Limits: the audit is one benchmark and one model. Admitted edits are never
+tested together or removed. The end-to-end scores are one search run per
+setting. The code repository is an empty placeholder. Credibility 3.

@@ -14,6 +14,7 @@ source_papers:
   - chettupalli2026certifying
   - jalaian2026your
   - ye2026rsiexam
+  - meng2026assay
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -65,6 +66,7 @@ sources:
   - "[[literature/papers/chettupalli2026certifying]]"
   - "[[literature/papers/jalaian2026your]]"
   - "[[literature/papers/ye2026rsiexam]]"
+  - "[[literature/papers/meng2026assay]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24

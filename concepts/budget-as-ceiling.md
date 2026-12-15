@@ -15,6 +15,7 @@ source_papers:
   - ronan2026where
   - sah2026measure
   - jalaian2026your
+  - meng2026assay
 sources:
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
@@ -104,6 +105,7 @@ sources:
   - "[[literature/papers/ronan2026where]]"
   - "[[literature/papers/sah2026measure]]"
   - "[[literature/papers/jalaian2026your]]"
+  - "[[literature/papers/meng2026assay]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -3040,3 +3042,52 @@ comparison between rules, which is where bacon2026evidencetree found
 strictness cost 3.4 points. The simulation assumes Gaussian runs with
 equal σ and ignores the pivot cycle. Workshop paper, no artifact link;
 credibility 3.
+
+## A paired win-loss accept rule that passes at three wins to none admits 9–15% of null edits in our simulation; its power came from branching mid-run, which `/iterate` cannot do, and at five seeds it is weaker than the band (2026-12-15)
+
+The 12-14 section ([[literature/papers/jalaian2026your]]) priced accept
+rules on continuous scores. [[literature/papers/meng2026assay]] (ASSAY)
+uses one on pass/fail pairs. It tests an edit to an agent harness by
+continuing from the same replayed state with and without it. An edit is
+admitted when Pr[Bin(wins + losses + 1, ½) ≤ wins] ≥ 0.9 over at least 4
+held-out states, checked every 5 states against a plan of 20.
+
+- **The bar.** 3–0, 5–1 and 6–2 pass; 2–0 and 4–1 do not. The authors say
+  it is a Bayesian rule that "does not control a frequentist error rate".
+- **Its error, simulated by us.** An edit with no effect is admitted about
+  9–15% of the time when 20–40% of pairs disagree by chance. An edit with
+  20% wins and 10% losses is admitted about 39% of the time. The rule uses
+  about 16 states, or 32 continuations, per decision. The paper reports
+  5.0–16.7 states by benchmark.
+- **Its error, measured by them.** 6 of 11 edits with no significant effect
+  on 400 test tasks were admitted. Those 11 had already passed a first
+  test, so this is not a plain false-accept rate.
+- **The branch carries the result.** With paired whole runs in place of
+  branching, the final score fell from 60.0 to 50.1 on WebShop and from
+  89.2 to 82.3 on ScienceWorld. That is one search per arm, and the
+  caption leaves open whether the arms ran equal rounds.
+
+**What `/iterate` can use** (our inference). Its cycles change a training
+recipe, which usually acts from the first step. ASSAY tests such edits as
+paired whole runs too, so its advantage does not apply.
+
+- *Usable: the activation check.* Before crediting a delta, confirm from
+  the log that the changed code ran and changed something (a loss term is
+  non-zero, a filter dropped rows). A change that never acted cannot have
+  caused the delta. This needs no extra run.
+- *Usable with care: win-loss counts per validation example.* Where
+  predictions are saved, the formula above costs nothing. It compares two
+  trained models on those examples. It says nothing about whether the
+  recipe would win again with another seed.
+- *Not worth it: the same rule over seeds.* At five seed pairs only 5–0
+  passes. With independent Gaussian runs that has 3% false accepts and
+  power 0.25 at 1σ, against about 5% and 0.43 for the band at N = 5
+  (12-14 table). Sharing seeds across arms helps only if it makes their
+  scores move together.
+- *Not usable: prefix replay.* The nearest equivalent is forking both arms
+  from one training checkpoint, for a change that acts only late in
+  training. No source here tests that.
+
+Limits: pass/fail agent tasks, not training runs. Our simulation assumes
+independent pairs and a uniform prior, and covers the held-out test only.
+No code released; credibility 3.
