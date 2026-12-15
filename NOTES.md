@@ -1126,3 +1126,35 @@ Covers the week since the 12-07 rollup, from journal/, `_meta/log.md`, the run l
 - The 12-14 entry's Next list stands, minus the bhatti2026same item. Next /elevate control: `lint-rule-consistency-pass`.
 - Still open from earlier: lyu2026fantastic as second source for "task-identity channel"; kg-construction-gaps
   recs 2–3; downstream worktree `git log --all` check; /propose's first autonomous agency-branch write.
+
+## 2026-12-15 — /curate closed the 12-14 digest
+
+### Did
+- /curate on `2026-12-14-digest.md`: 14 ingested (items 7–20), 19 declined (14 near misses, 5 out-of-window leads),
+  6 already in the graph. Papers 444 → 458; concepts stay at 37. The candidate queue is empty.
+- The verdict was slow/low throughout (other jobs had the CPU), so papers went one at a time, one reader each.
+- /promote-moc declined (concept set unchanged). Dispositions are in the file's `## Curation` section.
+
+### Findings
+- Against full text, summaries ran 6 at / 7 above / 1 below; Why lines 3 at / 11 above. Treat a digest Why as a
+  guess. The usual fault is scope: two experiments joined into one claim, or a pilot called the study.
+- **The box's cost meter misprices new models** (found while ingesting reischl2026six). `coordinator/transcripts.py`
+  matches prices by name prefix, so Fable 5.2 gets Fable 5's cache-read rate ($1.00 against $0.20 per million) and
+  Haiku 5.5 costs $0. One calibration week was over-priced by about 45%. Not fixed.
+- "No skill beats optimized skills" (kasturi2026do) is 29/30 against 28/30, with optimizers started from a planted
+  fault. "Skills raise resolution to 88.9%" (pasha2026what) used skills of which 10 of 12 state the fix.
+- Mini-Frontier-Lab's 3.4% is 2 of 58 trials, and agents found its "expert bar". It doesn't counter lyu2026fantastic.
+- An agent kept following its own silently edited record in 23 of 30 cases, under a prompt that said to check it when
+  needed (wang2026remembering). So the NOTES.md reading rule is sensible but isn't a safeguard.
+
+### Next
+- Fix the price table in claude-system (exact model names, warn on unpriced models), then refit calibration with
+  `--force`.
+- For /elevate, from this batch: a "did the change act?" check in `/iterate` (meng2026assay); `/iterate` and
+  `/propose` losing ideas that failed for non-idea reasons (he2026deconfounded); the unchanged baseline as an
+  allowed final submission (zhu2026minifrontierlab); search wording in `pre-compact.sh` (chen2026catch).
+- Fail-closed verdict fix: still not done. The item 18 reader reports that `research-curate-sweep.sh` also proceeds
+  when the verdict is unreadable.
+- Leads to fetch: Gloaguen et al. 2602.11988 (does AGENTS.md help?), 2610.15710 (memory-retirement gates).
+- Still open from 12-14: the `precompact-drop-duplicate-address` decision, the sign-in token before 2027-01-09, and
+  the >10 MB PDF → DVC decision. Next digest starts at 202612110000.
