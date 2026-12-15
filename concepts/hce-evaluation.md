@@ -27,6 +27,7 @@ source_papers:
   - cao2026full
   - ye2026rsiexam
   - li2026better
+  - kasturi2026do
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -197,6 +198,7 @@ sources:
   - "[[literature/papers/cao2026full]]"
   - "[[literature/papers/ye2026rsiexam]]"
   - "[[literature/papers/li2026better]]"
+  - "[[literature/papers/kasturi2026do]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5866,3 +5868,42 @@ no new tooling.
 
 Limits: we infer the link between the losses and the rule change from the
 table, not from any statement by the authors. Credibility 3.
+
+## A repair test was read as a benefit test: every optimizer started from a planted fault and the control did not, so "no skill beats optimized" needed 24 or fewer of 30 to come out any other way (2026-12-15)
+
+The 10-19 section "A planted candidate tests only the gates it reaches"
+([[literature/papers/giampieri2026cortex]]) asks that a plant be exposed to
+the gate it is meant to test. [[literature/papers/kasturi2026do]] adds two
+checks on the *comparison* built around a plant. It plants one wrong rule in
+a good skill, lets five optimizers repair it, and compares the results with
+an agent that has no skill.
+
+- **Ask whether the comparison can come out both ways.** The no-skill agent
+  scored 29 of 30 held-out tests. Its hypothesis "some optimized skill beats
+  no skill" needs p < 0.05 on Fisher's test. A perfect 30 of 30 gives
+  p = 1.00. The control would have had to score 24 or lower (our
+  arithmetic). The authors' own screen, 20 of 21 unaided, showed this before
+  the runs started. They report the hypothesis as "unsupported"; it was not
+  testable.
+- **Include the unplanted artifact as an arm.** With the intact skill
+  missing, "lost to no skill" mixes two things: damage not repaired, and a
+  skill that was never worth having. The intact skill passed 21 of 21 in the
+  screen, so here it is the first. Readers of the abstract can't tell.
+- **Check that the plant binds inside the loop, not only outside it.** Run
+  directly, the citation rule failed 10 of 10. Inside the optimizer runs the
+  same skill passed 79 of 108 evaluations, and 24 of 25 on the validation
+  item. No arm could then show a gain, and a third of the headline
+  denominator carried no information about repair.
+
+Count runs, not tests. The 30 tests per arm are 15 runs scored on two items
+each, and both items share one final skill. The paper says its p-values are
+optimistic for this reason. By run, on the two tasks where the rule bound,
+one of its two "significant" rewriters no longer separates from the other
+arms (SkillOpt, p = 0.05–0.21, ours).
+
+Rule (our inference): for a planted-fault study, report four arms on the
+same items: no artifact, intact, faulty, repaired. Before running, compute
+the result each hypothesis would need. If a perfect score doesn't reach it,
+change the tasks.
+
+Limits: one paper, one model, three tasks. Credibility 3.

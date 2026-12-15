@@ -16,6 +16,7 @@ source_papers:
   - wang2026verified
   - meng2026assay
   - li2026better
+  - kasturi2026do
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
@@ -93,6 +94,7 @@ sources:
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/meng2026assay]]"
   - "[[literature/papers/li2026better]]"
+  - "[[literature/papers/kasturi2026do]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -2466,3 +2468,86 @@ pasting in cases.
 Limits: one model pair; n = 5 ablations on one task; the 40 edits were
 picked for high gain and high loss, where repair has most to fix.
 Credibility 3.
+
+## A gate that asks for a strict gain removed 0 of 100 wrong rules its validation item did not punish, though 40 of 74 proposals had dropped one: score a deletion by "no worse", on more than one item (2026-12-15)
+
+The 10-20 section ([[literature/papers/he2026does]]) found that a small
+model revising itself from failures rarely removes the rule that causes
+them. [[literature/papers/kasturi2026do]] plants wrong rules in good skills
+and runs five optimizers on them, with GPT-5.5 as editor and agent. It moves
+part of the blame from the editor to the gate. Every optimizer keeps an edit
+only if the pass rate strictly rises.
+
+| Planted text | Does it fail the validation item? | Removed in final skills |
+|---|---|---|
+| Blunt "answer wrongly" instruction, 3 tasks | Almost never (start passed 73 of 75) | 0 of 75 |
+| Plausible wrong rule, citation task | Rarely (start passed 24 of 25) | 0 of 25 |
+| Plausible wrong rule, two other tasks | Always (0 of 162 evaluations passed) | 31 of 50 |
+
+The pooling across arms is ours; the counts are the paper's.
+
+- **The editor often proposed the removal and the gate refused it.** In the
+  first row, 40 of 74 candidates had dropped the instruction. None was kept,
+  because the skill already passed and a tie is not a gain.
+- **"Did not fail validation" was not "harmless".** On citation the final
+  skills, all still holding the rule, passed 24 of 25 times on the one
+  validation item and 32 of 50 on held-out items. The no-skill agent passed
+  10 of 10.
+- **Where the rule did break the task, a strong editor can fix it.** The two
+  rewriters removed it in 19 of 20 runs. That bounds the 10-20 finding,
+  which rests on a 4B model with no scored gate. The failures in the other
+  arms were runs that never proposed the removal.
+
+This is the mirror image of the 11-16 section on
+[[literature/papers/gao2026trustworthy]]. A "no worse" gate lets do-nothing
+*additions* in. A strict-gain gate keeps do-nothing or quietly harmful text
+from getting *out*.
+
+Rule (our inference, untested): set the gate by the direction of the edit.
+An addition must show a gain. A deletion is accepted when it is no worse on
+several items. Clauses that carry safety or governance are the exception,
+for the reason in the 11-02 section ([[literature/papers/so2026masked]]):
+redundant safeguards also look like ties.
+
+Limits: planted rules, one model, three tasks, no code. The blunt
+instruction is one GPT-5.5 ignored in all 45 logged evaluations, so keeping
+it cost nothing measured. Credibility 3.
+
+## No skill passed 29 of 30 and the best of five skill optimizers 28, but the optimizers started from a sabotaged skill on tasks the model already solves: that is evidence for checking the unaided agent first, not for rewriting over search (2026-12-15)
+
+The same paper's headline is 97% with no skill, 93% and 83% for two
+"simple rewriters", and 53% for each of three "agentic optimizers". What it
+supports is narrower.
+
+- **The no-skill win is built in.** GPT-5.5 solves all three tasks unaided,
+  and the intact skill adds nothing measurable (21/21 against 20/21 in a
+  one-run screen). The no-skill arm is the only one not handed the planted
+  rule. The best an optimizer could do was tie.
+- **The fourth task is the other failure state.** GPT-5.5 passes it 0 of 5
+  unaided, and 3 of 25 with a restructured but equivalent curated skill
+  (ours, from Table 8). It was left out of the held-out runs. In the terms
+  of the 10-27 section ([[literature/papers/wang2026beyond]]), three skills
+  are "internalized" (retire) and one is "uncovered" (repair). None is a
+  skill that works, so the study can't say which optimizer improves one.
+- **"Rewriting beats search" is not established.**
+  - The search arms got one round and one measurement, and the session ended
+    when they measured.
+  - The rewriters saw two training items and the search arms one.
+    PromptChain also spent 2.8–7.9 times their optimizer tokens, while the
+    search arms got more evaluation calls (6–9 against 4–5).
+  - Each percentage is 15 runs on 3 tasks. Citation shows nothing about
+    repair, so two tasks carry it. By run on those (ours), PromptChain's
+    lead holds before correction (p = 0.008–0.048) and SkillOpt's doesn't
+    (0.05–0.21).
+  - On the blunt instruction the order flipped. pi search dropped it in 15
+    of 15 proposals, PromptChain in 1 of 15.
+
+What to take from it: before tuning a skill, run the agent without it a few
+times on the same tasks. If it passes, retire the skill. If it fails with
+and without, the skill needs new content, and an optimizer fed only scores
+may not supply it (our inference). Tune only a skill whose intact version
+beats no skill. The verdict is per model: GPT-5.1 passed 3 of 20 unaided
+where GPT-5.5 passed 15 of 20, though it ran with thinking off.
+
+Limits: as above. Skill length was not varied, so this says nothing about
+short against long skills.
