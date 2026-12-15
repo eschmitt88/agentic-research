@@ -9,6 +9,7 @@ source_papers:
   - wu2026gam
   - du2026memory
   - chen2026is
+  - he2026deconfounded
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -53,6 +54,7 @@ sources:
   - "[[literature/papers/chen2026is]]"
   - "[[literature/papers/srivastava2026you]]"
   - "[[literature/papers/wang2026verified]]"
+  - "[[literature/papers/he2026deconfounded]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -863,3 +865,53 @@ between this result and elyagoubi2026learned's is the kind of entry
 Limits: three families, a fixed item, 30 near-miss tasks, one model,
 author-built tasks; the success effect of the statement is unpaired.
 Preprint, harness code public; credibility 3.
+
+## Keeping a failed idea in memory did not bring it back; a reserved retrieval slot did: without the slot 79% of wrongly failed ideas were never retried, against 39% with it and 44% with no memory at all (2026-12-15)
+
+The 10-05 and 10-13 sections say agents rarely reopen their own history, and
+that a stored "too slow" verdict can outlive its evidence.
+[[literature/papers/he2026deconfounded]] tests a fix. Its memory stores each
+failed idea with a likely cause. Half of every retrieval goes to relevant,
+high-confidence items. The other half is reserved for ideas that are uncertain
+and little tested.
+
+Ten seeds on DeepSeek-v4-pro, in a simulated loop with known ground truth. The
+first column is the share of valid ideas that failed for a bug, budget or
+metric reason and were never proposed again:
+
+| | Never retried | Performance |
+|---|---|---|
+| Full system | 0.39 | 0.396 |
+| Same writes, no reserved slot | 0.79 | 0.131 |
+| No memory | 0.44 | 0.201 |
+
+- **The slot is the one component with a clear effect:** 0.40 ± 0.15 on
+  retries and 0.27 ± 0.18 on performance (our intervals).
+- **A careful write was not enough.** Without the slot, the same cause labels
+  did worse than no memory on both means.
+- **Against no memory, retries rose clearly on two of three models** (0.20
+  against 0.38, 0.21 against 0.40). On DeepSeek the difference is 0.04 ± 0.15.
+- **Against the best other memory, performance is within noise** in all five
+  comparisons.
+
+This is the failure-side twin of the 12-01 usage-records result, where a second
+index with reserved slots brought back entries that had no usage history.
+Ranking by past success hides whatever has none, and a fixed share of the list
+is a simple repair.
+
+**A low "never retried" rate is not a goal in itself.** An agent with no memory
+scores well on it by forgetting what it tried. With 12 ideas and three or four
+tries per task, going back also uses up a test of something new. Report it with
+performance.
+
+For this box (our inference): `/iterate` seeds from the latest experiment and
+`/propose` reads the five most recent. A run that failed for a code or budget
+reason is out of view a few cycles later. `/iterate`'s pivot step can reopen a
+candidate that was passed over, but does not mention one that was tried and
+failed for a reason other than the idea. Letting that single step consider
+those, with at most one retry per idea, is the smallest version of the slot. It
+is untested here.
+
+Limits: the paper does not say what fills the list when the slot is removed.
+The prompt told agents not to choose "settled" ideas, which raises the other
+memories' numbers. No significance tests, dead code link. Credibility 2.

@@ -46,6 +46,7 @@ sources:
   - "[[literature/papers/elyagoubi2026learned]]"
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/wang2026remembering]]"
+  - "[[literature/papers/he2026deconfounded]]"
 related_concepts:
   - "[[concepts/multi-granularity-memory]]"
   - "[[concepts/selective-memory-retrieval]]"
@@ -1436,3 +1437,60 @@ rule and doesn't test it.
 Limits: one model, one harness, three runs, one field chosen so that no
 message states it. No unconditional or per-entry check was tried on a record.
 Credibility 3.
+
+## The other error, dropping a good idea: in a simulated research loop the attribution step excused 57.5% of truly bad ideas, and its probes did no better than reading the log (2026-12-15)
+
+Most of this page is about false *positives*, wrong entries that get in. The
+11-03 section came closest to the reverse: a lesson drawn from one chance
+failure steers the agent off the better tool.
+[[literature/papers/he2026deconfounded]] (DEC-MEM) measures the reverse in a
+research loop. A valid hypothesis fails because of a bug, a small compute
+budget or the wrong metric, and memory marks the idea itself as bad.
+
+The write rule is sensible. Name the cause before demoting. A code failure
+leaves the idea's confidence alone. A budget or metric failure counts only
+against the idea *at that budget or metric*. Only a failure blamed on the idea
+lowers its confidence, and dropping it takes two of those in different
+settings.
+
+The test is a lookup table: 12 fixed ideas per task, eight small
+classification tasks, 30% of episodes with an injected bug, 10 seeds. Ground
+truth comes from the table, not from the method.
+
+- **The probes are not shown to pay.** Extra runs to find the cause cost 12.7
+  episode-equivalents per 30 episodes. Reading the log alone gave the same
+  performance (0.408 against 0.396) and a similar share of good ideas never
+  retried (0.44 against 0.39, difference 0.05 ± 0.15, our interval).
+- **Better attribution might pay.** Supplying the true cause gave 0.23 and
+  0.520. The performance gain is within noise.
+- **The label is also an excuse.** 92 of 160 truly bad ideas were blamed on
+  something else. In the other direction, 57 of 589 confounded failures were
+  blamed on the idea. The authors chose that balance by pricing a wrong
+  demotion at about three times a wrong reprieve.
+- **The cheapest probe is the least portable.** It swaps in a known-correct
+  implementation, which a real loop does not have.
+
+The paper does not show how common such failures are. 75% of its failed
+episodes were confounded, but the injected bugs and a half-valid menu set that
+number.
+
+What this adds: the Definition's checks cover whether an entry is supported. A
+failed experiment needs one more field, **what the failure is evidence
+against**, with "unresolved" allowed. [[literature/papers/guo2026epoch]] states
+the same rule for a search loop (an infrastructure incident is neither a pass
+nor evidence against the candidate; see
+[[concepts/evidence-gated-completion]]).
+
+For this box (our inference): `/implement`'s Diagnostics already has
+`delta_from_prior … attributed to <cause>`, in free text and with no check that
+the cause was tested. Choosing from idea / code / budget / metric / unresolved,
+with the check cited, would cost nothing. This paper does not support running
+extra probes by default. The read side matters more; see
+[[concepts/selective-memory-retrieval]].
+
+Concept candidate: *failure-cause attribution before demotion*. guo2026epoch is
+a partial second source. It has the rule and no measurement of it.
+
+Limits: simulated outcomes, one backbone for the ablations, no significance
+tests, dead code link, tables that disagree on models and stream counts.
+Credibility 2.
