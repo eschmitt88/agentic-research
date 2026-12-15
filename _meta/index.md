@@ -41,7 +41,11 @@ and `/new-experiment`.
   2026-07-07→08-17 promote-moc declines named. Max overlap with any existing
   MoC is 2/6.
 - [[mocs/agent-architecture]] — how a long-horizon autonomous agent is
-  built (substrate / orchestration / execution).
+  built (substrate / orchestration / execution); 6 concepts.
+  harness-prescription (new 2026-12-15, `seedling`) cuts across the layers:
+  how much the harness should decide before the model sees the task, and how
+  that falls with model strength. Seeded after harness design was put in scope
+  (`docs/decisions/0003-harness-design-in-scope.md`).
 - [[mocs/evaluation-integrity]] — keeping the evaluation signal honest over
   long search loops; 9 concepts: hce-evaluation, pass-at-k,
   citation-anchoring, typed-claim-partition, programmable-evaluator-oracle,

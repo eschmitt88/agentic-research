@@ -1158,3 +1158,35 @@ Covers the week since the 12-07 rollup, from journal/, `_meta/log.md`, the run l
 - Leads to fetch: Gloaguen et al. 2602.11988 (does AGENTS.md help?), 2610.15710 (memory-retirement gates).
 - Still open from 12-14: the `precompact-drop-duplicate-address` decision, the sign-in token before 2027-01-09, and
   the >10 MB PDF → DVC decision. Next digest starts at 202612110000.
+
+## 2026-12-15 — harness design in scope; the cluster declined on 12-08 is ingested
+
+Directed session, run beside the nightly `/curate` in a worktree.
+
+### Did
+- Scope: harness design is now in scope (`CLAUDE.md`, `README.md`, `docs/decisions/0003-harness-design-in-scope.md`).
+- Read in full and ingested zeng2026freehand (rel 4, cred 3), pan2026harnesstax (4, 4) and bulut2026model (3, 3).
+- Seeded `concepts/harness-prescription.md`, mapped it into `mocs/agent-architecture.md`, and added evidence to
+  context-eviction-policy, hierarchical-delegation, intent-level-briefing, context-proprioception and
+  spend-forecast-calibration.
+- Amended the 12-07 digest's curation record; the original lines are kept.
+- Filed `docs/system-proposals/2026-12-15-curation-mentions-and-clusters.md`, with three parts for Eric to decide.
+
+### Findings
+- The three agree that the model decides most of what gets solved and the harness much of the cost. Only Freehand
+  tests model strength: first-party harnesses win on Sonnet 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, and lose on
+  Opus 5.5, GPT-6-astra and Gemini 4 Carbon. Its authors evaluate their own harness, and nobody has rerun it.
+- With Opus 5.5 on TB-Science, Claude Code tied Freehand (54.3 vs 55.2). None of the three tests an always-on system.
+- On Claude Code with Opus 5.5, compacting at 65K cost 24 points and never compacting at 1M cost nothing. This box
+  already sets a 1M auto-compact window.
+- Claude Code stops jobs started as background tasks when the agent exits (HarnessTax, TB2). Detach anything that
+  must outlive a session.
+- Freehand was not lost to the keyword filter. The digest fetched its abstract, wrote it up as a name in another
+  paper's line, and `/curate` judged the line. The filter did cut one on-theme paper (2612.00693).
+
+### Next
+- **Next digest: harness design is a front.** Keep a paper with "harness" or "scaffold" in its title even if it has
+  fewer than three research-loop terms, and give every paper named in the file its own line with its own finding.
+- Fetch first: arXiv 2609.40303 (*How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?*).
+  Then 2610.00917, 2609.32459, 2609.11987 and 2612.00693. Abstracts read only; none is in the graph.
+- Eric to decide: the three parts of `curation-mentions-and-clusters`, and `precompact-drop-duplicate-address`.

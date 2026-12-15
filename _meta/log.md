@@ -1125,3 +1125,9 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-15 fetch-paper 2612.02442 → raw/papers/zeng2026freehand.pdf
 2026-12-15 fetch-paper 2612.05657 → raw/papers/pan2026harnesstax.pdf
 2026-12-15 fetch-paper 2611.41619 → raw/papers/bulut2026model.pdf
+2026-12-15 ingest raw/papers/zeng2026freehand.pdf
+2026-12-15 ingest raw/papers/pan2026harnesstax.pdf
+2026-12-15 ingest raw/papers/bulut2026model.pdf
+2026-12-15 curate-amendment raw/_candidates/_done/2026-12-07-digest.md ingested=+3 declined=-3 (harness-design cluster re-opened on Eric's scope decision, ADR 0003; seeded harness-prescription)
+2026-12-15 promote-moc declined (new concept harness-prescription mapped into mocs/agent-architecture; its neighbours are already covered)
+2026-12-15 system-proposal curation-mentions-and-clusters filed (user-directed, not /elevate-gated)
