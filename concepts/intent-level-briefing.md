@@ -23,6 +23,7 @@ sources:
   - "[[literature/papers/yang2026explicit]]"
   - "[[literature/papers/harizam2026i]]"
   - "[[literature/papers/pasha2026what]]"
+  - "[[literature/papers/li2026herbench]]"
 related_concepts:
   - "[[concepts/hierarchical-delegation]]"
   - "[[concepts/constraint-pinning]]"

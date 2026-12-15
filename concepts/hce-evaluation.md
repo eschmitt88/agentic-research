@@ -29,6 +29,7 @@ source_papers:
   - li2026better
   - kasturi2026do
   - eldridge2026multiplicity
+  - li2026herbench
 sources:
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
@@ -201,6 +202,7 @@ sources:
   - "[[literature/papers/li2026better]]"
   - "[[literature/papers/kasturi2026do]]"
   - "[[literature/papers/eldridge2026multiplicity]]"
+  - "[[literature/papers/li2026herbench]]"
 used_by:
   - project_slug: _scratch
     imported_on: 2026-04-24
@@ -5953,3 +5955,41 @@ ways, for example when hunting for error patterns by subgroup.
 
 Limits: one synthetic schema, a binary outcome, a confounder given in
 advance. Four models share 7 null tables per study. Credibility 3.
+
+## When a script can zero a task and a judge supplies every other point, report the two apart: in HER-Bench the rise was mostly the script's, while the ranking of the top builders rests on one unvalidated draw from a judge that also competes (2026-12-15)
+
+[[literature/papers/li2026herbench]] scores agent-built research harnesses
+on 66 held-out tasks. Task score = gate × mean judge grade. The gate is 0
+when a required file is missing. The judge is Opus 5.5 with private
+reference material.
+
+- **One average hides two quantities.** The mean rise of 1.54 points is
+  mostly tasks leaving zero. For the one builder whose zero counts are
+  given, they fell from 53 to 4 of 98 development tasks. Its mean on the
+  non-zero tasks moved only from about 2.6 to 2.9, so fewer zeros explain
+  about 86% of its gain (our arithmetic, ignoring per-paper weights).
+- **The two parts deserve different trust.** The gate is a deterministic
+  file check, so a biased judge can't produce that part of the rise. The
+  levels, and the order of the top three builders (2.70, 2.72, 2.77), are
+  all judge. The paper reports no human grades, second judge, repeat grading
+  or agreement figure.
+- **The judge is a contestant again**, as in
+  [[literature/papers/kim2026into]] (10-19 section). Opus 5.5 also wrote and
+  reviewed the tasks. Its builder ties for first on the paper's index.
+- **Equal development and held-out gains show little when the gain is
+  repair.** +1.57 and +1.54 are offered as evidence against fitting. A fix
+  for missing files transfers to any task. After repair ended, one builder's
+  development score rose to 2.96 while held-out stayed at 2.78.
+- **Selection was clean and still cost something.** Every builder chose the
+  version with the top development score, without seeing held-out. In five
+  of seven an earlier version was better on held-out, by 0.09 on average
+  over all seven (our arithmetic). That is about the size of the paper's
+  development-to-held-out noise (0.11).
+
+Rule (our inference): for any score with a validity gate, log the share of
+items that passed and the mean among them, next to the product. The share of
+zeros belongs in the first line of a results table. A judge check should
+then be run on the passing items, where the judge does all the work.
+
+Limits: one run per builder, no intervals. Only one builder's zero counts
+allow the split. Credibility 3.

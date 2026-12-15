@@ -13,6 +13,7 @@ source_papers:
   - surina2026waiting
   - tran2026economics
   - li2026better
+  - li2026herbench
 sources:
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -61,6 +62,7 @@ sources:
   - "[[literature/papers/surina2026waiting]]"
   - "[[literature/papers/tran2026economics]]"
   - "[[literature/papers/li2026better]]"
+  - "[[literature/papers/li2026herbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1244,3 +1246,47 @@ seed", since a better improver can still make things worse.
 Limits: one task and one model pair; 5 runs per cell; one-sided tests. The
 paper's own tests on HyperAgents' public logs were inconclusive. Scripts
 released, no logs.
+
+## Agents that wrote and revised a research harness rose from 0.54 to 2.08 of 4 on held-out papers, and 86% of it came in the first revision, when missing output files got fixed; two builders run to nine rounds gained nothing clear after the second (2026-12-15)
+
+Two audits above ([[literature/papers/surina2026waiting]],
+[[literature/papers/li2026better]]) found that a baseline that could not get
+started made most of a self-improvement gap.
+[[literature/papers/li2026herbench]] shows the same thing inside a single
+lineage, on research tasks. Seven builder agents write a harness for a fixed
+executor model without seeing a task or calling the executor. They then
+revise it for four rounds.
+
+| Held-out mean, 7 builders | H0 | H1 | H2 | H3 | H4 | Chosen |
+|---|---|---|---|---|---|---|
+| Score of 4 | 0.54 | 1.87 | 1.94 | 1.94 | 2.01 | 2.08 |
+
+- **The first versions mostly left nothing to grade.** Six of seven scored
+  zero on 62–100% of held-out tasks, mostly for missing files. Typical
+  causes were tool names listed without arguments, or a budget field the
+  executor misread.
+- **Sizing the repair (our arithmetic).** The first revision brings 1.33 of
+  1.54 points. Cells that scored 0.00 at the start supply 70% of the rise.
+  Adding one builder's late repair to the first revision gives 92%, and
+  leaves 0.12 points per builder.
+- **After repair the curve is flat.** The one builder with a mostly working
+  start gained +0.48 in round one and +0.02 after. To H9, two builders moved
+  by +0.03 and −0.03 from H2 to their best later version, while one's
+  development score rose from 2.77 to 2.96.
+
+**What differs from the two audits.** They compared an evolved improver with
+a fixed one, so the broken start spoiled the comparison. Here the same
+builder breaks and fixes its own work, and the authors name the cause. The
+gain is real, but it measures first contact with a real run more than search
+over designs. It fits [[literature/papers/wang2026rethinking]], where
+evolving an already working harness gained 0.0 on held-out tasks.
+
+Rule (our inference): report a loop's gain from the **first version that
+delivers output on most tasks**, and the repair before it as a separate
+number. Give the builder one real end-to-end call before counting round one.
+A plateau after two rounds is the expected shape, so a longer chain needs a
+reason.
+
+Limits: one run per builder, one judgment per task, no intervals. The first
+revision may include design changes. No human-written harness, no resampled
+H0 and no equal-budget arm. The judge is unvalidated. Credibility 3.

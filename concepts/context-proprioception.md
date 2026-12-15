@@ -11,6 +11,7 @@ sources:
   - "[[literature/papers/wang2026clock]]"
   - "[[literature/papers/srinivasan2026continue]]"
   - "[[literature/papers/devoto2026letting]]"
+  - "[[literature/papers/li2026herbench]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -119,6 +120,29 @@ Limits:
   varied alone.
 - The Fig. 7 episode counts are not given; no significance tests.
 - Four models, unknown training; one harness.
+
+## A remaining-budget field with no label was read as budget already spent: the executor quit after one to three calls, and zero-score tasks fell from 53 to 4 of 98 in the round that fixed it (2026-12-15)
+
+The section above shows a budget gauge changing behaviour by model and
+wording. [[literature/papers/li2026herbench]] gives a plainer failure: the
+gauge was visible and correct, and its meaning was not stated. A harness
+written by GPT-6.1-sol sent the executor (Haiku 5.5) a bare field such as
+`{model_calls: 16, wall_seconds: 2886.2}`. The executor took the numbers as
+amounts used, not amounts left, and submitted a failed result.
+
+- The harness author could not see this in its own tests, because it was not
+  allowed to call the executor and tested against stand-ins. It found the
+  fault in one round by reading the exact requests that had been sent.
+- The overall development score went from 1.19 to 2.79 in that round. The
+  round may hold other changes, so not all of it belongs to this fix.
+
+For this concept (our inference): visibility needs a direction and a unit.
+Write "16 model calls **remaining** of 16", not a number under a resource
+name. Test a new gauge by asking the target model to say what it means
+before relying on it.
+
+Limits: one harness, one executor model, a case study with no isolated arm.
+Credibility 3.
 
 ## Connections
 
