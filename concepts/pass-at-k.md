@@ -18,6 +18,7 @@ source_papers:
   - zhu2026minifrontierlab
   - fan2026dejavubench
   - lv2026rudderbench
+  - reischl2026six
 sources:
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
@@ -73,6 +74,7 @@ sources:
   - "[[literature/papers/zhu2026minifrontierlab]]"
   - "[[literature/papers/fan2026dejavubench]]"
   - "[[literature/papers/lv2026rudderbench]]"
+  - "[[literature/papers/reischl2026six]]"
 used_by:
   - project_slug: mle-bench
     imported_on: 2026-04-24
@@ -1697,3 +1699,32 @@ one is missing, use the first-try rate.
 Limits: the paper says itself that its rates don't estimate a random run, and
 its tables made this check possible. First-try rates are given only in total,
 not per model or per event. Credibility 3.
+
+## Cost needs its own noise floor: byte-identical copies of one arm, interleaved, differed by 5.3% with a ±11.6% interval at 31 tasks × 2 seeds, so a 5% cost difference needs about 170 tasks (2026-12-15)
+
+The sections above size k for scores. [[literature/papers/reischl2026six]]
+does it for dollars, with one arm (DeepSeek V4.1 Flash in one harness) run
+against an exact copy of itself.
+- **Back to back:** −5.75% [−15.6, 3.4].
+- **Interleaved, with the leading copy counterbalanced:** −5.3%
+  [−17.7, 5.6]. The authors had predicted under ±2%.
+- **Cache hits did not explain it.** The copies' hit shares were 95.5% and
+  95.2%.
+- **Sample size.** They estimate about 170 paired tasks to resolve ±5% and
+  about 470 for ±3%. Three of their six order-adjusted effects on the first
+  suite sat inside the floor.
+
+This bounds the 11-24 rule above (compare arms inside one interleaved
+collection). Interleaving removes drift between collections. It did not shrink
+the run-to-run part.
+
+A second suite caught what the interval did not. GLM's −20.8% [−44.3, −2.8]
+became +15.4% [1.0, 32.9] on a re-run of the same tasks, and all four filed
+classifications changed on the new suite.
+
+Rule (our inference): before reading a cost difference between two harness or
+skill versions, run the unchanged version against itself. At about 30 tasks,
+treat anything under roughly 12% as unresolved.
+
+Limits: one model and one harness. The ±12% is a floor for that setup, not a
+constant. The sample sizes are the authors' scaling by 1/√n. Credibility 3.

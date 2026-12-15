@@ -21,6 +21,7 @@ sources:
   - "[[literature/papers/li2026autorecsys]]"
   - "[[literature/papers/hu2026analyzing]]"
   - "[[literature/papers/wang2026cost]]"
+  - "[[literature/papers/reischl2026six]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -205,6 +206,53 @@ Limits:
 - A script that hides failures also hides them from the model's own
   diagnosis. This concept's open "debugging surface" question applies to
   failures most of all.
+
+## Billed cost of code mode on six models: no reliable saving on one suite, 17–22% on another for two models, and Haiku 4.5 paid more and solved fewer tasks (2026-12-15)
+
+"Code mode" is this pattern built into a harness: the model sees one
+`run_code` tool and writes a program that calls the rest.
+[[literature/papers/reischl2026six]] compares it with native calls (24 tool
+schemas) inside one harness, at the provider's billed prices. Change in cost
+per task:
+
+| Model | Suite 1 (31 tasks) | Suite 2 (40 tasks) |
+|---|---|---|
+| DeepSeek V4.1 Flash | +0.1%, re-run +0.9% | **−21.8%**, re-run **−16.8%** |
+| gpt-6-luna | +1.2%, re-run −2.1% | **−16.6%**, re-run **−19.0%** |
+| GLM-5.3-Flash | **−20.8%**, re-run **+15.4%** | −10.1%, re-run −3.8% |
+| Qwen3.8-Flash | **+30.7%**, re-run **+33.1%** | +5.7%, re-run **+12.9%** |
+| Claude Sonnet 5.5 | +9.5%, no re-run | −0.5%, no re-run |
+| Claude Haiku 4.5 | **+53.8%**, re-run **+78.4%** | +6.2% (18 tasks), no re-run |
+
+Bold: the 95% interval excludes zero, before correction for multiple tests.
+
+What it changes here:
+- **"Strictly cheaper" in guidance item 2 is too strong.** A script saves
+  input tokens, and in an agent loop most input is cached and cheap. The extra
+  output is paid in full. Priced without the cache, code mode looked 10–21%
+  cheaper on three models whose billed difference was not distinguishable from
+  zero.
+- **Fewer requests did not mean lower cost.** Native made 2.2 more requests
+  per run on suite 1 and 8.4 more on suite 2. The two models that saved the
+  most requests on suite 1 had null cost effects.
+- **The capability precondition holds for reliability too.** Haiku solved 46
+  of 62 in code mode against 60 native, and 48 against 62 in the re-run. The
+  other five solved about the same number either way.
+- **One tool can fall below the cache minimum.** Haiku caches only prefixes
+  over 4,096 tokens. With the marker on the tool list, the one-tool prefix was
+  never cached.
+
+For this box (our inference): keep composing shell calls, for the context they
+save. Don't quote a dollar saving without measuring it on billed prices. The
+nearest model tested is Sonnet 5.5, which showed no clear difference.
+
+Limits:
+- One harness's code mode with a small tool catalog. It does not test the
+  large-catalog case that vendors report savings on.
+- No Opus-class model. Model, provider and cache behaviour are confounded.
+- [[literature/papers/fan2026empirical]]'s 30–53% savings are for bash-only
+  against a full tool set. That is a different contrast, so the two results
+  don't contradict each other.
 
 ## Connections
 

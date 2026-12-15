@@ -18,6 +18,7 @@ sources:
   - "[[literature/papers/shi2026hard]]"
   - "[[literature/papers/zhao2026reading]]"
   - "[[literature/papers/sah2026measure]]"
+  - "[[literature/papers/reischl2026six]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -642,3 +643,92 @@ Limits: customer-service tasks, one executor, output tokens only (total
 tokens rise 1.21×). One proposer in the matched comparison; the DeepSeek
 revise run (0/36 over) is uncontrolled. The K and margin analyses replay
 recorded drafts. Preprint, code not reachable at ingest; credibility 2.
+
+## Six ways a cost figure goes wrong, checked against this box's own meter: duplicates are handled, but new models inherit an old price card, and one calibration window was over-priced by about 45% (2026-12-15)
+
+[[literature/papers/reischl2026six]] metered a six-model study at a gateway
+and lists six measurement choices that changed or mis-sized its own answer.
+We ran the list against the coordinator
+(`~/claude-system/coordinator/coordinator/`, read 2026-12-15). The box figures
+are ours, from the transcripts on disk that day.
+
+| Pitfall (the paper's number) | Is this box's meter exposed? |
+|---|---|
+| 1. Tokens are not cost (sign flipped for 3 of 6 models) | **Yes, in the token figures.** The weekly % is priced, so it is fine. |
+| 2. Cache setup is part of the treatment (3.4× on a 62-run pilot) | **Partly.** Writes are priced correctly. How the quota weighs cache reads is unknown. |
+| 3. Missing accounting, silent defaults (a tool reported $266.87 against $144.33 charged) | **Yes, in four places.** |
+| 4. Execution order (1.75–3.82× across slots) | **No.** The meter compares no arms. |
+| 5. Cost without quality (+54% per task was +101% per solved task) | **Only if used to compare.** `token_events` has no outcome column (`db.py`). |
+| 6. One sample, no noise floor (A/A half-width 11.6%) | **Yes.** The ceiling is fitted on one or two readings a week and shown with no range. |
+
+**Duplicates: not exposed.** Both readers count a response once, by message and
+request ID (`transcripts.py:162-165`, `210-213`). Over nine days, 18,724
+records held 8,498 responses, and no response's first and last records
+differed. ccusage gave the same token total for the current block
+(131,385,274). The canary the 11-16 section asked for is still missing:
+duplicates are dropped without being counted. The ratio is now 2.20 records
+per response.
+
+**Pitfall 1.**
+- `suggested_session_tokens` counts cache reads at par with other tokens
+  (`transcripts.py:69-71`, `ccusage.py:287-289`, `agency.py:158-159`). Cache
+  reads were 95% of tokens over eight days.
+- `max_tokens` in `budget.yaml` leaves cache reads out
+  (`scripts/chain_budget.py:57-58`). The two "token" budgets differ about
+  20-fold on the same work. Don't compare them.
+- The 5-hour % falls back to raw tokens over a fixed 184M
+  (`ccusage.py:130`, `386`) unless a status-line reading covers the current
+  window. The last 5-hour reading is from October.
+
+**Pitfall 2.**
+- 5-minute and 1-hour cache writes are priced apart (`transcripts.py:109-119`).
+  The ccusage fallback prices all writes at the 5-minute rate
+  (`ccusage.py:47`).
+- Suspected only: the quota may weigh cache reads differently from list price.
+  `calibrate.py:15-18` says so and records the share without using it.
+
+**Pitfall 3.**
+- **A new model silently takes an older model's prices.** Lookup is by name
+  prefix (`transcripts.py:50-54`). Fable 5.2 is priced as Fable 5 (line 36):
+  $1.00 per million cache reads, against $0.20 on Anthropic's price page on
+  2026-12-15. Sonnet 5.5 is priced as Sonnet 5 (line 41): $0.20 against $0.10.
+  Cost was overstated by about 8% over the last eight days, and by about 45%
+  in the quota week that ended 11-16, when Fable 5.2 carried more of the work.
+- **An unknown model costs $0.** Its tokens go to `unpriced_tokens`
+  (`transcripts.py:122-123`), which nothing reads. Today that is Haiku 5.5, at
+  0.1% of tokens.
+- **ccusage 18.0.11 offline returned $0 for every block back to August.** The
+  local patch knows Fable 5 only (`ccusage.py:42-49`). The weekly fallback
+  then changes from dollars to tokens (`ccusage.py:541-548`).
+- **A timeout reads as no usage.** The ccusage call is cut at 30 s
+  (`ccusage.py:29`). It took 44 s on the loaded box. A failed 5-hour call
+  prints "no active block (no usage in current window)" (`status.py:138`).
+
+**Pitfall 6.** The weekly ceiling is the median of the last three fitted weeks:
+$1,745, $1,987 and $1,239, on 1, 2 and 1 readings (`calibrate.py:43-44`,
+`153-160`). The same spend read 5.4% to 8.7% used across those three. The
+$1,987 comes from the over-priced week.
+
+A uniform price error would cancel, since the ceiling is fitted in the same
+units. This one follows the model mix, so it does not. It is the stratum
+argument of the 11-16 section again.
+
+The box already does what the paper recommends most: it checks itself against
+the provider's own figure, the % in the status line. That anchor is thin. There
+were seven weekly readings in seven weeks, and none yet in the current one.
+
+Rules (our inference):
+- Match model names exactly, and print a warning for an unpriced or
+  prefix-matched model.
+- After correcting a price, refit with `--force`. `calibrate.py:87` skips a
+  window whose reading count has not changed.
+- Show the range of recent ceilings beside the weekly %.
+- State the unit wherever a token budget appears.
+
+Limits:
+- Today's price page may not match November's prices. The October week could
+  not be repriced, because most of its transcripts are gone.
+- Matching ccusage shows that two readers share a counting rule, not that the
+  rule is right.
+- The paper measures cost contrasts between arms, not quota forecasts.
+  Credibility 3.
