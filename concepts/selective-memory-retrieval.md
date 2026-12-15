@@ -11,6 +11,7 @@ source_papers:
   - chen2026is
   - he2026deconfounded
   - fan2026dejavubench
+  - chen2026catch
 sources:
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -57,6 +58,7 @@ sources:
   - "[[literature/papers/wang2026verified]]"
   - "[[literature/papers/he2026deconfounded]]"
   - "[[literature/papers/fan2026dejavubench]]"
+  - "[[literature/papers/chen2026catch]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -962,3 +964,37 @@ stops the agent from making the attempt that would show the block is gone.
 
 Limits: one rule, shown per run for one model; no pass rates given around the
 other policy changes; no revalidating reader was tested. Credibility 3.
+
+## When the question shares almost no words with the evidence, one model-written query took the same word-matching search from 24 to 137–158 of 160 pairs; dense search on the raw question solved 34 (synthetic benchmark) (2026-12-15)
+
+This page is mostly about *whether* to read.
+[[literature/papers/chen2026catch]] fixes that (the search always runs) and
+varies the query. Its "Fresh" histories use aliases, indirect statements and
+decoys that reuse the question's words.
+
+- **The matched test.** Same raw history, same word-matching selector, same
+  16K tokens returned. With the question as the query, 24 of 160 pairs
+  (22 in the main table; the paper doesn't explain the difference). With one
+  generated query, 137–158 across three query writers and three answering
+  models. With the right events handed over, 159–160. So the misses were
+  almost all in the search.
+- **Dense search is a different route, and the comparison isn't matched.**
+  BGE-M3 embeds the question as given, with no model call, and solved 34 of 160
+  (21.3%) against 138 (86.3%) for one query. The query and the matching method
+  both differ. Dense search with a generated query was not run.
+- **The query writer had seen some of the history.** According to the
+  repository README, though not the paper, it gets a 4K-token sample found by
+  word matching before it writes. It may be picking up the record's own
+  vocabulary there (our inference). A query written from the question alone is
+  untested.
+- **Four queries did worse (43 of 160) because chains broke.** 149 of 320
+  ended early. Chains that finished were right about as often as the one-query
+  route (our estimate). This doesn't show that more searching hurts.
+
+For this page: a miss from a search that used the question's own words is weak
+evidence that the record lacks the answer. Rule (our inference): look at a
+small sample of the record first, then write the query in the record's words.
+
+Limits: Fresh was built to defeat word matching, so the size of the gain is
+specific to it. Where words were shared, the raw question already solved
+149–158 and one query 155. Credibility 4.

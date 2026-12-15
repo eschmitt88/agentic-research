@@ -10,6 +10,7 @@ source_papers:
   - du2026memory
   - khan2026token
   - fei2026llm
+  - chen2026catch
 sources:
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -77,6 +78,7 @@ sources:
   - "[[literature/papers/wang2026cost]]"
   - "[[literature/papers/srivastava2026you]]"
   - "[[literature/papers/wang2026remembering]]"
+  - "[[literature/papers/chen2026catch]]"
 used_by: []
 related_concepts:
   - "[[concepts/agent-native-memory]]"
@@ -878,6 +880,45 @@ agent's own summary said everything was read.
 Limits: one model and harness for the 2×2, one run per cell. The rebuild
 advice also told the agent to log user requests, and the two parts aren't
 separated. Credibility 3.
+
+## Structured memories kept the state and lost the rule for acting on it (73 right states, 22 right actions, of 160 pairs), and a rolling summary fell from 43% to 2% as the history grew from 32K to 128K tokens (one model, synthetic) (2026-12-15)
+
+[[literature/papers/chen2026catch]] starts each history with a decision table
+from state to a meaningless action label, then scatters the events that set the
+state. It scores state and action separately, on pairs of histories that differ
+in one event.
+
+| Pairs right, of 160 ("Fresh" split) | State | State and action |
+|---|---|---|
+| Structured state ledger | 73 | 22 |
+| Event index, up to four queries | 70 | 22 |
+| Mem0 | 48 | 5 |
+| Rolling summary | 69 | 47 |
+| Raw history, one generated query | 147 | 138 |
+
+- **The likely cause is a lost table, not poor judgement (our inference).** The
+  labels can't be guessed. Routes that search the raw history directly rarely
+  make the error (1 of 320 histories for BM25 and for dense search). The authors
+  say "loss or misapplication" and can't separate the two. A summary that was
+  shown the table again at every update still made the error in 9 of its 18
+  state-correct pairs, and the paper doesn't say whether its note kept the table.
+- **This is a different gap from the one in the section above.** In
+  [[literature/papers/wang2026remembering]] the agent has the rule and holds a
+  wrong value. Here the value is right and the rule is missing. A check of
+  stored values against their source would fix the first and miss the second.
+- **The summary's loss grew with length.** On the split with shared vocabulary
+  the rolling summary solved 43%, 34% and 2% of pairs at 32K, 64K and 128K.
+  Each summary call could write only 1,024 tokens. Searching the raw history
+  with BM25 stayed at 96–100%. On the other split the summary fell less, 40% to
+  20%.
+
+Rule (our inference): when a summary or state file carries a value forward, it
+should also carry the rule that uses the value, or the address of that rule.
+Score a compactor on the next action, not on recalled facts.
+
+Limits: the opaque table makes losing the rule fatal. In real work the model
+can often rebuild a rule from context. One run. The summary prompts and the
+real size of the notes are not given in the paper. Credibility 4.
 
 ## Connections
 

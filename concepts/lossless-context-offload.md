@@ -29,6 +29,7 @@ sources:
   - "[[literature/papers/pham2026rethinking]]"
   - "[[literature/papers/srivastava2026you]]"
   - "[[literature/papers/wang2026remembering]]"
+  - "[[literature/papers/chen2026catch]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -749,3 +750,44 @@ context has just been cleared. An unconditional rule needs a bounded read
 
 Limits: one model, one harness, one run per tape and arm. The advice also
 asked for a log of user requests. Credibility 3.
+
+## A small note written before the question answered 0–26% of pairs, and the raw record searched after it 81–99%; with almost no shared words, plain search of the record fell to 14–21%, no better than a rolling summary (synthetic state questions, one model) (2026-12-15)
+
+[[literature/papers/zhu2026lossy]] argued that a summary written before the
+query must lose something. [[literature/papers/chen2026catch]] measures the
+loss with exact scoring. Histories of 32K–128K tokens hide two to four events
+that decide one action. Each history has a twin that differs in one event, and
+both must be answered correctly. 160 pairs per split, GPT-5.6 Terra, one run:
+
+| | Words shared with the question | Almost none shared |
+|---|---|---|
+| Rolling summary, history discarded | 26.3% | 29.4% |
+| Five other early notes | 0–21.3% | 0–13.8% |
+| Raw history, question used as the query (word match, BM25, dense) | 93.1–98.8% | 13.8–21.3% |
+| Raw history, one query written by the model | 96.9% | **86.3%** |
+
+- **What the first gap means.** It is the price of a contract: choose early,
+  keep a small note, drop the history. The sides also differ in size. Both may
+  show the answering model 16,384 tokens, but a summary call may write only
+  1,024. The authors don't attribute the gap to timing.
+- **What it doesn't mean.** It doesn't show that summaries are bad at what
+  they were told to keep. No summary was checked against its instruction, and
+  none was written after the question or at 16K tokens.
+- **Keeping the record is only half of it.** On the hard items, searching with
+  the question as given did no better than the rolling summary (intervals
+  overlap). The query is covered in [[concepts/selective-memory-retrieval]],
+  same date.
+
+This is a second, independent source for the 12-08 section's direction: a note
+alone loses what a later question needs, and the record has it. It does not
+repeat that section's test. There the summary stayed and the record was added,
+and the agent decided whether to search. Here it is one or the other, and the
+search is forced.
+
+Rule (our inference): keep the record *and* the summary, and have the agent
+write the search query. Don't pass the question through as the only query.
+
+Limits: synthetic updates in real logs, one question per history, one model in
+the main tables. With the full history in context, the same model got 318 of
+320 right on the easier split, so nothing had to be dropped at these lengths.
+AAAI 2027, public code; credibility 4.
