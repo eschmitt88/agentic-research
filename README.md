@@ -10,7 +10,10 @@ an interactive, always-live view of every concept, literature note, and map of c
 A "research-about-research" knowledge base: a distilled, cross-linked graph of the
 ideas, papers, and patterns behind autonomous research agents — primarily
 ML-research agents (MLE-bench, PaperBench, AIRA) with selective coverage of general
-scientific-research automation where the architecture transfers.
+scientific-research automation where the architecture transfers. It also covers
+harness design: how much a harness should prescribe versus leave to the model, and
+how that changes with model strength, including evidence from coding-agent and
+general-agent benchmarks.
 
 It also serves as the **hub** of a personal research framework: downstream projects
 `@import` concept and literature notes from here by path, so these notes are a read

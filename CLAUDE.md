@@ -9,9 +9,13 @@ Research-about-research: curated literature and importable architectural
 concepts for **autonomous research agents** — primarily ML-research
 agents (the dominant focus, e.g. MLE-bench / PaperBench / AIRA) but
 including general scientific-research automation (e.g. Kosmos in
-biology) where the architectural patterns transfer. Pure
-software-engineering agents (ChatDev, etc.) are out of scope unless
-they directly inform research-agent architecture.
+biology) where the architectural patterns transfer. **Harness design is
+in scope**: how much strategy, execution limits and memory handling a
+harness should prescribe versus leave to the model, and how that changes
+with model strength. It counts as it bears on running autonomous agents,
+even when the evidence comes from coding-agent or general-agent
+benchmarks. Other pure software-engineering agents (ChatDev, etc.) are
+out of scope unless they directly inform research-agent architecture.
 
 ## Role
 
