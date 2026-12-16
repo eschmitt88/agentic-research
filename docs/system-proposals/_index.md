@@ -35,7 +35,7 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-11-22 | [hce-score-coverage-count](2026-11-22-hce-score-coverage-count.md) | `rules/evaluation.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; bullet verbatim, all three offsets including the optional citation cut, net +33 words) |
 | 2026-11-29 | [elevate-offsets-quoted-deletions](2026-11-29-elevate-offsets-quoted-deletions.md) | `skills/elevate/SKILL.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; wording verbatim, net −2 words; the bullet's last sentence re-wrapped, text unchanged) |
 | 2026-12-13 | [precompact-drop-duplicate-address](2026-12-13-precompact-drop-duplicate-address.md) | `hooks/pre-compact.sh` | adopt | proposed |
-| 2026-12-15 | [curation-mentions-and-clusters](2026-12-15-curation-mentions-and-clusters.md) | `skills/curate/SKILL.md`, `skills/digest/SKILL.md` | adopt | proposed (user-directed; three parts, each decidable alone) |
+| 2026-12-15 | [curation-mentions-and-clusters](2026-12-15-curation-mentions-and-clusters.md) | `skills/curate/SKILL.md`, `skills/digest/SKILL.md` | adopt | **accepted** (all three parts, applied 2026-12-16, claude-system@198bf07 plus `scripts/digest_filter.py` here; carry-forward keeps the file open instead of using NOTES.md) |
 
 ## Considered and held (2026-12-13 run)
 

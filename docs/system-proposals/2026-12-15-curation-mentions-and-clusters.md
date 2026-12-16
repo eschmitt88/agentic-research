@@ -7,14 +7,17 @@ change_type: edit
 adds_surface_area: false    # parts (a) and (b); part (c) adds one tracked script in agentic-research
 evidence_citekeys: []
 evidence_strength: "box-local: the 12-07 digest and 12-08 curate transcripts, 31 archived digests, and a replay of the 12-07 filter on a fresh harvest of that week. No literature claimed"
-status: proposed            # proposed | accepted | rejected | superseded
+status: accepted            # proposed | accepted | rejected | superseded
 recommendation: adopt
+accepted_on: "2026-12-16"
+applied_commit: "claude-system@198bf07"
 provenance: user-directed (Eric, 2026-12-15), not /elevate-gated. Three parts in one file at his request. Each can be accepted or rejected alone.
 ---
 
 # Curation: never decline on a mention, decide a cut cluster once, and track the digest filter
 
-Nothing here has been applied to a shared skill.
+Accepted by Eric on 2026-12-16, all three parts, and applied the same day. See
+[What was applied](#what-was-applied-2026-12-16) for where it differs from the text below.
 
 **Three decisions for Eric:**
 
@@ -169,3 +172,46 @@ Alternatives considered:
 ## Recommendation
 
 **Adopt all three.** If only one, take (a).
+
+## What was applied (2026-12-16)
+
+Skills: claude-system@198bf07, +88 words in curate (335 → 423) and +59 in digest (452 → 511). Filter:
+`scripts/digest_filter.py`, with `tests/test_digest_filter.py` (`make test`).
+
+**Two changes from the proposal.**
+
+- **The file stays open instead of `NOTES.md` carrying the paper.** `/digest` drops anything outside its window
+  and any ID already in the repo, so a paper carried only in `NOTES.md` would never come back. The nightly
+  `/curate` already picks up open files.
+- **The filter skips a paper only if it has its own entry here.** Until now any mention counted, so a paper that
+  another note merely cites looked already read. This changes no hit in either week below.
+
+The script also does the arXiv harvest, so a digest no longer rebuilds either half.
+
+**Filter replay** against the title lists in the two digest sessions' transcripts:
+
+| | 12-07 | 12-14 |
+|---|---|---|
+| Hits the digest saw | 605 | 513 |
+| Reproduced from a fresh harvest | 602 | 511 |
+| Not reproduced, all revised on arXiv since | 3 | 2 |
+| New hits, nearly all indexed after the digest ran | 27 | 16 |
+| Added by the harness lane | 2 | 1 |
+
+The lane adds 2612.00693 (the leaderboard audit named above) and 2612.06385 (*HARNESS-SHIFT*) on 12-07, and
+2612.14434 (*SATO*, a scheduling harness) on 12-14. The proposal said 4 for 12-07. That was wrong: the other two
+have a domain term in the title, which the lane does not waive.
+
+**Dry run on the 12-07 material.** One run per cell, by subagents on throwaway copies of the repo as it stood
+before the 12-08 curate:
+
+| | Old skill text | New skill text |
+|---|---|---|
+| Abstracts readable | Freehand ingested; no theme decision | Freehand ingested; harness theme decided and recorded |
+| No network | five papers declined on a mention, Model or Scaffold? among them; Freehand "undecided", so file left open; HarnessTax declined; no theme decision | all seven mention-only papers `not assessed`, file left open; HarnessTax ingested as the theme's strongest |
+
+The digest write-up under the new text gave Freehand its own line, including the reversal on weaker models.
+
+Limits: with abstracts readable the old text rescued Freehand too, so wording is not the only thing that decides
+this. The subagents also loaded today's `CLAUDE.md`, where harness design is already in scope, which favours the
+harness papers in both columns.
