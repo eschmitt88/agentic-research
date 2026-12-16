@@ -1899,3 +1899,20 @@ I curated the 12-07 digest and archived the file to `_done/`; no uncurated candi
 - The fail-closed verdict catch in `agency_cli.py` is still unwritten.
 
 `_meta/digest.log` was already modified when the session started and is still uncommitted; I left it alone.
+13 of the 14 papers are in, and the curation record is drafted. I'm waiting on item 20; when it lands I'll archive the digest file and finish.
+
+The 12-14 digest is curated and archived, and the candidate queue is empty. I ingested 14 papers (items 7–20), taking the graph from 444 to 458. I declined 19 entries: 14 near misses and 5 older leads. Items 1–6 were already in the graph. Everything is pushed, and the reason for each decision is in `raw/_candidates/_done/2026-12-14-digest.md`.
+
+The box was busy, so I ingested the papers one at a time. They added sections to existing concepts but no new concept files, and `/promote-moc` had nothing to promote.
+
+**What the papers showed**
+- **Digest entries oversell:** checked against the full papers, 7 of 14 summaries and 11 of 14 "Why" lines claimed more than the text supports. No arXiv IDs were wrong.
+- **Optimized skills (item 9):** "no skill beats every optimizer" comes down to 29/30 against 28/30, and the optimizers started from a skill with a planted fault.
+- **Mini-Frontier-Lab (item 14):** the 3.4% headline is 2 of 58 trials, and agents, not human experts, found the solutions behind its "expert bar".
+- **Agents' own records (item 11):** one agent repeated a silently altered record in 23 of 30 cases, despite a prompt to check it when needed. The re-check rule on `NOTES.md` is worth keeping, but it isn't a safeguard.
+
+**Needs a fix in `claude-system` (I changed nothing there)**
+- **Cost meter:** it prices Fable 5.2 cache reads at Fable 5's rate, $1.00 instead of $0.20 per million tokens, and counts Haiku 5.5 as free. One calibration week came out about 45% too high. Fix the table in `coordinator/coordinator/transcripts.py`, then refit the calibration with `--force`.
+- **Nightly curate sweep:** `research-curate-sweep.sh` (in `~/.claude/schedule/`) skips only on an explicit `hold`, so it still runs if the verdict can't be read. This is the same fail-open gap already on your list.
+
+`NOTES.md` also lists several ideas for `/elevate`. The main one is having `/iterate` confirm that a change actually took effect before crediting it with a gain.
