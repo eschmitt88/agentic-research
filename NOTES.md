@@ -1190,3 +1190,24 @@ Directed session, run beside the nightly `/curate` in a worktree.
 - Fetch first: arXiv 2609.40303 (*How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?*).
   Then 2610.00917, 2609.32459, 2609.11987 and 2612.00693. Abstracts read only; none is in the graph.
 - Eric to decide: the three parts of `curation-mentions-and-clusters`, and `precompact-drop-duplicate-address`.
+
+## 2026-12-16 — curation fixes applied; the digest filter is a tracked script
+
+### Did
+- Applied all three parts of `curation-mentions-and-clusters` on Eric's go-ahead: claude-system@198bf07 for the
+  `/curate` and `/digest` text, and `scripts/digest_filter.py` here (harvest, filter, harness lane), with tests.
+- Queued arXiv 2609.40303 in `raw/_candidates/2026-12-16-harness-lead.md`. It had been only a line in this file,
+  which no job reads as a queue.
+
+### Findings
+- The script reproduces 602 of 605 hits for 12-07 and 511 of 513 for 12-14. The other five were revised on arXiv
+  since. The harness lane adds 2 and 1.
+- The old dedupe counted a paper as known when any note cited it. Three "graph items" in the 12-07 method note
+  have no note: 2606.08106 (PACE, cited by five notes), 2609.36043 (SAGE) and 2608.05810.
+
+### Next
+- **Next digest: use `scripts/digest_filter.py` for both the harvest and the filter.** This replaces the 12-15
+  instruction to keep harness titles by hand. The range still starts at 202612110000.
+- Leads without a note, for a curate or a digest: PACE, SAGE and 2608.05810 above; 2610.00917, 2609.32459,
+  2609.11987 and 2612.00693 from 12-15.
+- Eric to decide: `precompact-drop-duplicate-address`, the only proposal still pending.

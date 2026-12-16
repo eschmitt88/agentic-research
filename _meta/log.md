@@ -1131,3 +1131,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-15 curate-amendment raw/_candidates/_done/2026-12-07-digest.md ingested=+3 declined=-3 (harness-design cluster re-opened on Eric's scope decision, ADR 0003; seeded harness-prescription)
 2026-12-15 promote-moc declined (new concept harness-prescription mapped into mocs/agent-architecture; its neighbours are already covered)
 2026-12-15 system-proposal curation-mentions-and-clusters filed (user-directed, not /elevate-gated)
+2026-12-16 system-proposal curation-mentions-and-clusters accepted and applied (claude-system@198bf07; scripts/digest_filter.py + tests; replay 602/605 and 511/513, harness lane +2/+1)
+2026-12-16 candidates raw/_candidates/2026-12-16-harness-lead.md n=1 (2609.40303, was only in NOTES.md)
