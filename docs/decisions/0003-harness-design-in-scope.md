@@ -31,6 +31,8 @@ ought to be run.
   from `concepts/`, so the topic becomes a front from the next run.
 - Still out: harness products, features and configuration with no finding
   about what to prescribe, and coding-agent work on code quality alone.
-- The curation gaps behind the miss are for shared skills, so they went to
-  the review queue:
+- The digest's filter (`scripts/digest_filter.py`) has a lane for titles that
+  name a harness (added 2026-12-16).
+- The curation gaps behind the miss went to the review queue and were
+  accepted on 2026-12-16:
   `docs/system-proposals/2026-12-15-curation-mentions-and-clusters.md`.
