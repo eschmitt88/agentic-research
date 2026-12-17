@@ -1916,3 +1916,19 @@ The box was busy, so I ingested the papers one at a time. They added sections to
 - **Nightly curate sweep:** `research-curate-sweep.sh` (in `~/.claude/schedule/`) skips only on an explicit `hold`, so it still runs if the verdict can't be read. This is the same fail-open gap already on your list.
 
 `NOTES.md` also lists several ideas for `/elevate`. The main one is having `/iterate` confirm that a change actually took effect before crediting it with a gain.
+The curation queue is empty. Its only file, `2026-12-16-harness-lead.md`, held one paper; I read it in full, ingested it and archived the file. Everything is pushed.
+
+**Paper:** [brilliantov2026how](/mnt/projects/research/agentic-research/literature/papers/brilliantov2026how.md), *How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?* I scored it relevance 5, credibility 3.
+
+- **Main result:** one plain coding-agent session was compared with AiScientist, Arbor, MLEvolve and ScienceFlow on 30 MLE-bench tasks, with equal time and the same model. It matched or beat all the harnesses it faced on Kimi K3 and GLM 5.2. On GLM 5.2 it won medals in 62.5% of runs, against 47.1% for the best of the four.
+- **Missing from the abstract:** on the weakest model, Gemma 4 31B, MLEvolve beat the plain session by 10.5 percentile points. That fits the idea that weaker models need more harness, but Gemma also has a smaller context window, so the cause isn't settled.
+- **Reminders hurt:** scheduled time reminders and "your hardware is idle" reminders both lowered scores. This was tested on GLM 5.2 only.
+- **Limits:** the winning harness is the authors' own, they name no released code, and no Claude, GPT or Gemini model was tested.
+
+**Changes to the graph:**
+- `harness-prescription` now has evidence from ML engineering.
+- `context-proprioception` now separates letting the agent check the time from interrupting it with reminders.
+- `evolutionary-expansion`, `context-eviction-policy` and `file-as-bus` got shorter additions.
+- No new concept or map was needed.
+
+**Still waiting:** nine paper leads are listed only in `NOTES.md`, which no scheduled job reads: seven from earlier sessions and two from this paper. If you want them assessed, I can put them in a candidates file for the next `/curate`.
