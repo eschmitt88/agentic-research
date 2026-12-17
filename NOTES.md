@@ -1211,3 +1211,24 @@ Directed session, run beside the nightly `/curate` in a worktree.
 - Leads without a note, for a curate or a digest: PACE, SAGE and 2608.05810 above; 2610.00917, 2609.32459,
   2609.11987 and 2612.00693 from 12-15.
 - Eric to decide: `precompact-drop-duplicate-address`, the only proposal still pending.
+
+## 2026-12-17 — curate: the ML-engineering harness paper is in the graph
+
+### Did
+- `/curate` closed `2026-12-16-harness-lead.md`: brilliantov2026how ingested (rel 5, cred 3), read in full.
+- New sections in `harness-prescription`, `context-proprioception` and `evolutionary-expansion`; shorter additions in
+  `context-eviction-policy` and `file-as-bus`. `/promote-moc` declined, since no concept was added.
+
+### Findings
+- On 30 MLE-bench tasks at equal time, one plain agent session matched or beat AiScientist, Arbor, MLEvolve and
+  ScienceFlow on Kimi K3 and GLM 5.2. On Gemma 4 31B it lost to MLEvolve by 10.5 percentile points, which the
+  abstract omits. Open-weight models only, the authors' own harness, no code named.
+- Scheduled time reminders and low-utilisation reminders lowered scores (GLM 5.2 only). This qualifies
+  wang2026clock, where pushing the clock improved adherence to a short budget.
+
+### Next
+- The leads listed on 12-16 still have no note and are still only in this file: 2606.08106, 2609.36043, 2608.05810,
+  2610.00917, 2609.32459, 2609.11987, 2612.00693. Add 2608.14354 (ScienceFlow) and 2607.03691.
+- **Next digest: use `scripts/digest_filter.py`**, range from 202612110000.
+- Untested here: one long session against an `/experiment` chain at equal time.
+- Eric to decide: `precompact-drop-duplicate-address`.
