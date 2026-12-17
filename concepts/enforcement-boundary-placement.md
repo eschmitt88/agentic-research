@@ -858,7 +858,8 @@ What the comparison can and cannot show:
 
 The paper cites a converging result it does not reproduce. On
 single-GPU MLE-bench, reminders triggered by low CPU or GPU utilisation
-*lowered* scores (Brilliantov et al. 2026, arXiv 2609.40303), and a
+*lowered* scores (−7.8 percentile points, one model;
+[[literature/papers/brilliantov2026how]]), and a
 parallel-job tool worsened ResearchGym results. A busy-hardware nudge in
 the prompt is not neutral.
 

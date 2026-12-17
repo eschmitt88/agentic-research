@@ -205,7 +205,8 @@ a verifier, not an always-on system with unattended jobs.
 - **Candidates** (cited, abstract read only, not in the graph):
   - Brilliantov, Hernández-Cano & Abbé 2026 (arXiv 2609.40303), *How Much of
     a Harness Does a Strong Agent Need for Autonomous ML Engineering?* The
-    same question on this hub's own setting. **First to fetch next.**
+    same question on this hub's own setting. Ingested 2026-12-17:
+    [[literature/papers/brilliantov2026how]].
   - Hu et al. 2026 (arXiv 2609.32459): complex harnesses help stronger models
     on open-ended repository tasks, which points the other way.
   - Li et al. 2026 (arXiv 2610.00917): model rankings reverse across

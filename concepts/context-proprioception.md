@@ -13,6 +13,7 @@ sources:
   - "[[literature/papers/devoto2026letting]]"
   - "[[literature/papers/li2026herbench]]"
   - "[[literature/papers/zeng2026freehand]]"
+  - "[[literature/papers/brilliantov2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/context-eviction-policy]]"
@@ -307,6 +308,37 @@ tool. That arm scored the same (−0.3 and +0.3 points) and cost 5% and 18% more
 So this is at most a small cost effect shared between two features, and no
 evidence that visibility alone raises scores. It does not repeat xu2026llm's
 dashboard ablation.
+
+## Time left on request went with better scores; the same facts pushed as scheduled reminders lowered them (2026-12-17)
+
+[[literature/papers/brilliantov2026how]] varies both forms on 24-hour
+MLE-bench sessions with GLM 5.2. The base session has a `system` tool it can
+call for time left and hardware use, and is told the time left whenever it
+ends a turn.
+
+| Change | Percentile | Medal rate (points) |
+|---|---|---|
+| Remove the tool (and the job tools) | −4.0 [−8.0, +0.1] | −8.9 [−15.9, −1.7] |
+| Remove only the job tools | +1.2 | +2.6 |
+| Add reminders at 25/50/75/90% of the time | −5.5 [−10.7, −0.7] | −10.6 [−17.9, −3.7] |
+| Add a reminder when CPU or GPU use is under 50% (12 h, on top of the time reminders) | −7.8 [−13.9, −1.7] | −10.0 [−20.4, +0.9] |
+
+The first two rows together point at the tool, but no arm removes it alone.
+The authors suggest the reminders distract.
+
+**This qualifies the wall-clock section above, where pushed perception worked
+and pulled perception mostly did not.** The two measure different things.
+[[literature/papers/wang2026clock]] scored keeping to a 15-minute budget, with
+a 27B model and a line on every tool result. This one scores the work, over a
+day, with a much stronger model and a separate message that interrupts. Its
+base also keeps one push, at the end of each turn.
+
+Rule (our inference): put time left where the agent already looks, such as a
+tool result or a turn boundary, and make it queryable. Do not interrupt a
+working session with status messages, above all not to keep hardware busy.
+
+Limits: one model, 3–4 seeds, no correction for the number of contrasts, the
+authors' own harness. Credibility 3.
 
 ## Open questions
 

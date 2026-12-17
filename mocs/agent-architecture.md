@@ -91,7 +91,9 @@ round-trips. This layer is the runtime discipline that keeps it cheap.
   how that shifts with model strength. Production harnesses rarely differ on
   success and differ a lot on cost. Prescriptive harnesses won on three
   lower-tier models and lost on three frontier ones, in one study that
-  evaluates its own harness. All of it is bounded benchmark tasks, none of it
+  evaluates its own harness. On ML engineering, one plain session matched or
+  beat four research harnesses on strong open-weight models and lost to one on
+  the weakest. All of it is bounded benchmark tasks, none of it
   an always-on system.
 
 ## Open thread

@@ -63,6 +63,7 @@ sources:
   - "[[literature/papers/tran2026economics]]"
   - "[[literature/papers/li2026better]]"
   - "[[literature/papers/li2026herbench]]"
+  - "[[literature/papers/brilliantov2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/budget-as-ceiling]]"
@@ -1290,3 +1291,38 @@ reason.
 Limits: one run per builder, one judgment per task, no intervals. The first
 revision may include design changes. No human-written harness, no resampled
 H0 and no equal-budget arm. The judge is unvalidated. Credibility 3.
+
+## Once each attempt is a coding agent, four search policies were level on MLE-bench, and one self-directed session beat all four on medals; with the weakest model, tree search won (2026-12-17)
+
+The 12-07 section ([[literature/papers/tran2026economics]]) found archive
+machinery bought nothing over a greedy loop at equal tokens.
+[[literature/papers/brilliantov2026how]] tests the same question on ML
+engineering, at equal wall-clock: 29 MLE-bench tasks, 24 hours, GLM 5.2.
+
+- **The policy made no detectable difference.** Best-of-N, Greedy, UCB1 and
+  Chain over six-hour agent attempts: the largest gap is 2.7 percentile points
+  [−1.4, +6.6].
+- **Dropping the outer loop did better.** One 24-hour session that decides for
+  itself when to explore beat all four on medals (+6.6 to +11.9 points), and
+  Best-of-N and Chain on percentile.
+- **Independent attempts lose more at selection.** Best-of-N's chosen
+  submission sits 6.8 percentile points below its best one, against 1.9 for
+  the single session. The authors' untested reading is that separate attempts
+  each design their own validation split, so their scores cannot be ranked
+  against each other.
+- **It depends on the model.** With Gemma 4 31B, Best-of-N beat the single
+  session by 4.0 percentile points, and MLEvolve's tree search beat it by
+  10.5. Gemma also has the smaller context window, so this may be a limit of
+  long sessions.
+
+**Against tran2026economics:** there, building on the best clearly beat
+independent sampling for Claude and Codex. Here Greedy and Best-of-N are
+level (−2.0 [−5.9, +1.9] for Best-of-N). The attempts differ in size: about
+15k net tokens there, up to six hours of agent work here.
+
+Rule (our inference): with a strong model, spend on one long session before
+building a search layer. If attempts must be separate, fix one validation
+split for all of them first.
+
+Limits: one model for the policy ablation, 3–4 seeds, the authors' own
+harness, wall-clock and not token matching. Credibility 3.

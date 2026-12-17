@@ -12,6 +12,7 @@ source_papers:
   - fei2026llm
   - chen2026catch
 sources:
+  - "[[literature/papers/brilliantov2026how]]"
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/li2026complexmcp]]"
   - "[[literature/papers/liu2026dive]]"
@@ -1807,6 +1808,14 @@ measured loss. This agrees with [[literature/papers/salle2026benchmarks]]
 Limits: 15 tasks, 2–3 runs each; one bounded task per run, so nothing on a
 session that collects standing instructions, which is what compaction drops
 first.
+
+**A second harness and model point the same way, without significance
+(2026-12-17).** [[literature/papers/brilliantov2026how]] caps GLM 5.2 at
+64K instead of 1M in 24-hour MLE-bench sessions (10 tasks × 4 seeds,
+OpenCode's built-in summary). Medals fell from 57.5% to 50.0% and percentile
+from 77.1 to 73.5, with overlapping intervals. Runs compacted 9.5 times on
+average, and half still won a medal. The direction matches Claude Code's, the
+size does not, and on its own this arm does not show a loss.
 
 ## Open questions
 

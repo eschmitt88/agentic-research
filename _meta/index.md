@@ -45,7 +45,8 @@ and `/new-experiment`.
   harness-prescription (new 2026-12-15, `seedling`) cuts across the layers:
   how much the harness should decide before the model sees the task, and how
   that falls with model strength. Seeded after harness design was put in scope
-  (`docs/decisions/0003-harness-design-in-scope.md`).
+  (`docs/decisions/0003-harness-design-in-scope.md`). ML-engineering evidence
+  added 2026-12-17 (brilliantov2026how).
 - [[mocs/evaluation-integrity]] — keeping the evaluation signal honest over
   long search loops; 9 concepts: hce-evaluation, pass-at-k,
   citation-anchoring, typed-claim-partition, programmable-evaluator-oracle,

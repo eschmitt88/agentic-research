@@ -10,6 +10,7 @@ source_papers:
   - fan2026empirical
   - liu2026what
   - wang2026act
+  - brilliantov2026how
 sources:
   - "[[literature/papers/zeng2026freehand]]"
   - "[[literature/papers/pan2026harnesstax]]"
@@ -17,6 +18,7 @@ sources:
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/liu2026what]]"
   - "[[literature/papers/wang2026act]]"
+  - "[[literature/papers/brilliantov2026how]]"
 related_concepts:
   - "[[concepts/intent-level-briefing]]"
   - "[[concepts/context-eviction-policy]]"
@@ -112,9 +114,41 @@ Two older notes found the same shape with other harnesses:
   model scored best in the smallest harness (68.3% against 62.2% in Claude
   Code), while a weaker one moved only 2 points between harnesses.
 
-So the direction has three sources, and only Freehand tests it with current
-models inside one family. "Lower tier" is relative. Sonnet 5.5 sits on the
+A fourth source, on ML engineering, is in the next section. So the direction
+has four sources, and only Freehand tests it with current models inside one
+family. "Lower tier" is relative. Sonnet 5.5 sits on the
 wrong side of the line today, and a later model at that price may not.
+
+## On ML engineering: one plain session led four research harnesses on strong models and lost to one on the weakest (2026-12-17)
+
+[[literature/papers/brilliantov2026how]] asks the question on this hub's
+own setting: 30 MLE-bench tasks, one GPU, 24 hours, same model in every
+harness. "Malena" is one long coding-agent session with a submission
+registry, a tool that reports time left and hardware use, and job tools.
+
+| Model | Malena against AiScientist, Arbor, MLEvolve, ScienceFlow |
+|---|---|
+| Kimi K3, GLM 5.2 | Ahead of all on percentile (+4 to +22). Medals level with Arbor on Kimi, +15 to +38 points on GLM |
+| DeepSeek V4 Flash | Level with Arbor and AiScientist, ahead of the other two |
+| Gemma 4 31B | **Behind MLEvolve by 10.5 percentile points [6.4, 14.7]**, level with AiScientist |
+
+- **Same shape as the tier reversal, weaker test.** The models come from
+  different families, and Gemma also has a 256K window against GLM's 1M. A
+  long session may fail there because the window is small, not because the
+  model is weak.
+- **What was added on top did not help** (GLM only): search policies,
+  subagents, three parallel workers, eight strategy skills. Reminders about
+  time or idle hardware made it worse
+  ([[concepts/context-proprioception]]).
+- **Cost runs the other way from the three studies above.** The plain session
+  cost 6.2× AiScientist's tokens ($12.12 vs $1.95, modelled), because it
+  re-reads one growing history. The GPU day costs more than either.
+- **It is not a bare model.** The harness still owns the memory watchdog, the
+  command whitelist, the registry and the re-prompt when a turn ends early.
+
+Limits: the authors' own harness, no code named, no Claude, GPT or Gemini
+model, 3–4 seeds, and MLEvolve possibly handicapped by maximum reasoning
+effort on GLM and Kimi. Credibility 3.
 
 ## What to hand over, and what to keep
 
@@ -124,7 +158,8 @@ wrong side of the line today, and a later model at that price may not.
 | Tool count | 18 of Claude Code's 23 tools never called on short tasks, 31% of cost | A cost question. Smaller sets did not change success |
 | Command time limit | A fixed 30 s cap caused 334 polls. No limit at all hung one run 7.5 h | **Default limit, model may raise it.** Freehand itself keeps a 120 s default |
 | Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no detectable loss | Compact late. Who decides matters less than not doing it early |
-| Subagents | 3–24× cost, no detectable gain | Not by default. Restate binding rules in every brief |
+| Search policy over attempts | Best-of-N, greedy, UCB1 and chain level with each other; one self-directed session beat all four on medals (GLM 5.2, MLE-bench) | Leave to the model |
+| Subagents | 3–24× cost, no detectable gain. On MLE-bench, −10.5 medal points [−22, +1] when encouraged | Not by default. Restate binding rules in every brief |
 | Permissions, sandbox, total budget | Not varied by any of the three | Keep in the harness |
 
 The time-limit row is the general lesson. **The model cannot act while it
@@ -146,10 +181,10 @@ safe default, not removing the mechanism.
 - **An independent Freehand rerun**, above all of its Claude Code baseline,
   which sits below the public leaderboard figure.
 - **Which preset helps a weaker model**, and where the crossover falls.
-- **Research loops.** TB-Science is the nearest, and there the minimal harness
-  tied. arXiv 2609.40303 asks this about ML engineering. Its abstract reports
-  no advantage for elaborate harnesses over one minimal session. Not yet read
-  in full.
+- **Research loops with a closed frontier model.** ML engineering is now
+  covered for open-weight models ([[literature/papers/brilliantov2026how]]).
+  Nobody has run it with Opus or GPT-6. On TB-Science, the nearest case with
+  Opus 5.5, the minimal harness tied.
 
 ## For this box (our inference)
 
@@ -163,6 +198,8 @@ safe default, not removing the mechanism.
   to Sonnet with the same prompts. The reversal suggests the fallback run is
   the one that loses from terse skills. Untested.
 - Detach any process that must outlive a session.
+- One long session that can ask for the time left is the baseline an
+  `/experiment` chain should have to beat. We have not run it.
 
 ## Connections
 

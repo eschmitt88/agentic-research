@@ -364,7 +364,8 @@ Five results matter for this graph:
   - Run the released harness on one held-out task the authors didn't
     tune on.
 - **Candidates** (cited, not yet in the graph):
-  - Brilliantov, Hernández-Cano & Abbé 2026 (arXiv 2609.40303). Harness
+  - Brilliantov, Hernández-Cano & Abbé 2026 (arXiv 2609.40303). Ingested
+    2026-12-17: [[literature/papers/brilliantov2026how]]. Harness
     ablations on single-GPU MLE-bench, including the
     utilisation-reminder result. The closest setting to this box.
   - Au et al. 2026, "Recovering wasted compute in autoresearch agents"

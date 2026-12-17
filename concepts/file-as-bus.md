@@ -23,6 +23,7 @@ sources:
   - "[[literature/papers/li2026humanize]]"
   - "[[literature/papers/abrahamsson2026unprompted]]"
   - "[[literature/papers/wang2026remembering]]"
+  - "[[literature/papers/brilliantov2026how]]"
 used_by: []
 related_concepts:
   - "[[concepts/structured-world-model]]"
@@ -55,6 +56,17 @@ PaperBench score by 6.41 points and MLE-Bench Lite Any Medal% by
 that *durable state continuity* — not just "more interaction" or
 "better prompts" — is what carries an agent through hours- to
 days-long ML research engineering tasks.
+
+**Outside rerun, 2026-12-17.** The ablation above is the authors' own.
+[[literature/papers/brilliantov2026how]] reran AiScientist at equal time
+and model on 30 mostly harder MLE-bench tasks. One plain session that keeps
+its whole history beat it with GLM 5.2 (62.5% vs 47.1% medals) and tied it on
+DeepSeek V4 Flash and Gemma 4 31B. No arm removes the file workspace, so this
+does not overturn the ablation. It does show the pattern is not *needed* for a
+24-hour task when the history fits a 1M window. Starting fresh, short
+threads did keep AiScientist's token bill far smaller ($1.95 vs $12.12 a run,
+modelled). The rerun says nothing about work that spans sessions or agents,
+which is how this box uses the pattern.
 
 The pattern's core trade is: pay a per-call cost (read the workspace
 map, fetch task-relevant artifacts) to dodge the alternative cost
