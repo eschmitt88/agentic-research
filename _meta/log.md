@@ -1135,3 +1135,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-16 candidates raw/_candidates/2026-12-16-harness-lead.md n=1 (2609.40303, was only in NOTES.md)
 2026-12-17 fetch-paper https://arxiv.org/abs/2609.40303 → raw/papers/brilliantov2026how.pdf
 2026-12-17 ingest raw/papers/brilliantov2026how.pdf
+2026-12-17 curate raw/_candidates/2026-12-16-harness-lead.md ingested=1 declined=0 dup=0
