@@ -618,3 +618,20 @@ The control, `budget-ceiling-reserve`, passed, so the gates haven't drifted stri
 
 ## Small fix outside the queue
 The same hook tells its reader to "run /wrap now", but the summarizer has no tools, and two summaries say so. "List /wrap as the first pending task" would work better if you're editing that file anyway.
+This week's `/elevate` cycle produced no proposals. I considered 10 candidates and none cleared both gates, which is the usual outcome. The results are committed and pushed as `8afadd0`, touching only `docs/system-proposals/_index.md` and `_meta/log.md`. Nothing in `~/claude-system` was changed.
+
+**What I looked at:** the 25 notes ingested since 12-13, mostly the new `harness-prescription` cluster (HarnessTax, Freehand, the ML-engineering harness paper). Most of what that cluster recommends the box already does:
+- **Compaction:** it happens late, because `autoCompactWindow` is set to 1M for every model.
+- **Rules:** each skill that lists rules under `respects:` reads them again when it starts, which is the "restate the rule just before the task" fix.
+- **Reminders:** nothing on the box interrupts a session with time or idle-hardware reminders, which one paper found lowered scores.
+
+**Closest calls, held:**
+- **Fewer subagents in `/experiment` chains.** The evidence is strong (HarnessTax, cred 4, with code), but it tests subagents that split up one task. `/experiment` uses one fresh subagent per idea so the tester isn't the one who had the idea. No paper tests that, and you decided it on 12-15.
+- **Single-run margins.** There are now six sources, including a new one where comparing one candidate run against a five-run average accepted 45.8% of changes that made no difference. It is still held because no `/experiment` chain has run anywhere on the box. The current wording, "a gain within seed noise counts as no improvement", doesn't say how that noise is measured.
+
+**Paired control:** `lint-rule-consistency-pass` (08-02) still passes the gates as they read today, so they haven't drifted stricter. Next week's control is `precompact-addressable-offload`.
+
+**For you, outside the queue:**
+- **Two stale "accepted" rows.** Your `/experiment` consolidation (4bb6259) dropped `iterate-redirect-before-halt`. `iterate-no-improvement-noise-band` survives only as that one `/experiment` line. Both rows still say **accepted**. Changing them to `superseded` is your call, so I left them.
+- **Connector overhead.** The claude.ai connectors (Gmail, Calendar, Drive and others) attach to every session here, scheduled runs included. Their tool definitions load only on demand, but their usage instructions are in every session. It's a small cost, and HarnessTax found unused tools cost money without changing results. Detaching them is an account setting, not a `~/claude-system` file.
+- **Still pending:** `precompact-drop-duplicate-address` is waiting for your decision. Its target file hasn't changed, and the CATCH paper (peer-reviewed) is consistent with it.
