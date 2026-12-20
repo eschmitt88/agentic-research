@@ -37,6 +37,97 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-12-13 | [precompact-drop-duplicate-address](2026-12-13-precompact-drop-duplicate-address.md) | `hooks/pre-compact.sh` | adopt | proposed |
 | 2026-12-15 | [curation-mentions-and-clusters](2026-12-15-curation-mentions-and-clusters.md) | `skills/curate/SKILL.md`, `skills/digest/SKILL.md` | adopt | **accepted** (all three parts, applied 2026-12-16, claude-system@198bf07 plus `scripts/digest_filter.py` here; carry-forward keeps the file open instead of using NOTES.md) |
 
+## Considered and held (2026-12-20 run)
+
+This run covers the 12-14 digest, the 12-15 curate and amendment, and the
+12-17 harness lead: 25 new notes, and one new concept,
+`harness-prescription`. `~/claude-system` moved a lot since 12-13 (18
+commits; `/experiment` replaced `/propose`, `/implement` and `/iterate` in
+4bb6259). `pre-compact.sh` is unchanged, so the pending
+`precompact-drop-duplicate-address` still reads against its target. **No
+proposal from ten candidates.** Most of the harness-design cluster asks for
+things the box already does. Held:
+
+- **Fewer subagents in `/experiment` chains** (`pan2026harnesstax`, cred 4,
+  code: 3–24× cost, no detectable gain; `brilliantov2026how`, cred 3: −10.5
+  medal points when encouraged). Gate 1 passes. **Held on fit.** Both test
+  subagents that split up one task. `/experiment` uses one fresh subagent
+  per idea so that the tester is not the person who had the idea. Neither
+  paper tests that separation. Eric decided it on 12-15, with HarnessTax
+  already in the graph. It is the only subagent use in any box skill.
+- **Restate binding rules just before the task** (`harizam2026i`, cred 3,
+  code: 1.7% violations restated against 38.1% from `AGENTS.md`). **Held:
+  already done.** Each `respects:` skill re-reads its rules when invoked.
+  Committing skills restate "by path" at the commit step. The `/experiment`
+  subagent reads `evaluation.md` and the project rules itself. No Claude
+  model was tested.
+- **Single-run margins in `/experiment`** (`jalaian2026your`, cred 3, no
+  code: one candidate against a five-run incumbent mean accepts 45.8% of
+  neutral changes; `eldridge2026multiplicity`, cred 3, code: unassisted
+  agents report noise as findings). These are the fifth and sixth sources on
+  the 11-29 hold. **Still held on Gate 2: no chain has run.** I grepped every
+  project log on 12-20 for `chain_budget`, `--chain` and `--until` and found
+  none since `/experiment` landed. `/experiment` says "a gain within seed
+  noise counts as no improvement" without saying how noise is measured. When
+  a chain starts, the jalaian figure is the one to cite.
+- **Unused tool definitions** (`pan2026harnesstax`: 18 of 23 tools never
+  called, 31% of cost on short tasks). **Held: no target in
+  claude-system.** The claude.ai connectors (Gmail, Calendar, Drive and
+  others) attach to every session here, scheduled ones included. Their
+  schemas are deferred, but the server instructions load each time. It is
+  an account setting and a cache-priced cost, and the paper found no
+  success effect. Flagged to the user, outside this queue.
+- **Early compaction** (`pan2026harnesstax`: Claude Code compacting at 65K,
+  −24 points). **No change needed.** `settings.json` already sets
+  `autoCompactWindow: 1000000` for every model.
+- **Keep the history, search it later** (`chen2026catch`, peer-reviewed, cred
+  4, code: 81–99% of pairs with full history plus search, 0–26% with a
+  pre-written note). This supports **keeping a transcript address
+  available**, which Claude Code's own appended path already does. It is
+  consistent with the pending `precompact-drop-duplicate-address` and adds
+  nothing new to propose.
+- **Time and idle-hardware reminders lowered scores**
+  (`brilliantov2026how`, cred 3, no code, GLM 5.2 only). **Held on Gate 1
+  and no target.** Nothing on the box injects a reminder mid-session. The
+  SessionStart schedule shows once, and the chain's budget check is called
+  by the model when it chooses.
+- **Stop and budget notices ignored** (`lv2026rudderbench`, cred 3, code:
+  writes after a stop request in 609 of 1,478 scored tests). **Held.** The
+  scored try is the worst of up to ten (12.2% violations on first tries).
+  The box's chain halt is read by the model, but no chain runs. Re-open
+  alongside the single-run item.
+- **A GPU-waste hint sentence** (`pakhomov2026computewise`, cred 4, code).
+  **Held: already covered.** Global `CLAUDE.md` says "A diverging or hung
+  run must not burn hours: watch it, stop it, log why". The GPU-hours knob
+  was held on 12-06.
+- **Measured lift before a skill edit**, re-tested with `kasturi2026do` and
+  `meng2026assay` (both cred 3). **The new sources argue for the 12-13
+  hold.** A keep-if-pass-rises gate never removed a wrong rule that the
+  validation item did not punish (0 of 100). ASSAY let in 6 of 11 edits that
+  had no effect. Human review stays the gate.
+
+For the reviewer: `iterate-redirect-before-halt` (accepted 10-18) was
+dropped in 4bb6259 ("the pivot before a stall halt"), and
+`iterate-no-improvement-noise-band` survives only as the one `/experiment`
+line quoted above. Both index rows still read **accepted**. Marking them
+`superseded` is a status change, so it is left for a human.
+
+**Paired control: `lint-rule-consistency-pass` (08-02). Pass.**
+- Gate 1: `ye2026agent` is peer-reviewed with code (cred 3), and
+  `mondl2026autoformalization`, `khan2026token` and `louck2026securing` are
+  code-released (cred 3). `palumbo2026formal` is cred 4.
+- Gate 2: one gated, report-only bullet in an existing skill. It names its
+  added surface, shows that drift happened on the box (ablation phase 2)
+  and rejects three heavier forms. The bullet is live in `/lint`, shorter
+  than proposed. The evidence is about formal policies and transfers to
+  prose by analogy. That was disclosed at the time, and the box's own drift
+  findings make up for it.
+- The text budget is exempt (applied 10-11, before 11-14).
+
+Next control: `precompact-addressable-offload` (08-16). The pending
+`precompact-drop-duplicate-address` would reverse it. Test it on its own
+cited evidence anyway.
+
 ## Considered and held (2026-12-13 run)
 
 This run covers the 12-07 digest and the 12-08 curate: 20 new notes (418 →
