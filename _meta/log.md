@@ -1141,3 +1141,23 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-20 elevate proposals=0 considered=10 control=lint-rule-consistency-pass:pass (25 notes since 12-13, new concept harness-prescription; claude-system moved 18 commits incl. /experiment consolidation 4bb6259. Most of the harness cluster is already done on the box: late compaction (autoCompactWindow 1M), rules re-read at point of use, no mid-session reminders. Held: fewer /experiment subagents (pan2026harnesstax, brilliantov2026how test task-splitting, not tester independence; decided 12-15), single-run margins (jalaian2026your + eldridge2026multiplicity; still no chain run), harizam2026i restating (already done), lv2026rudderbench stop notices, connector tool instructions (account-level, flagged to user). Supersession of iterate-redirect-before-halt and noise-band left for a human)
 2026-12-21 digest n=20 window_since=2026-12-14T07:12:11Z
 2026-12-21 candidates raw/_candidates/2026-12-21-standing-leads.md n=16 (9 leads carried in NOTES.md, 7 out-of-window from the digest's web searches)
+2026-12-21 fetch-paper 2612.21234 → raw/papers/pandit2026premortem.pdf
+2026-12-21 fetch-paper 2612.19445 → raw/papers/tran2026the.pdf
+2026-12-21 fetch-paper 2612.19734 → raw/papers/wang2026the.pdf
+2026-12-21 fetch-paper 2612.22551 → raw/papers/sokolov2026testing.pdf
+2026-12-21 fetch-paper 2612.26833 → raw/papers/thangarajah2026when.pdf
+2026-12-21 fetch-paper 2612.28759 → raw/papers/luyten2026what.pdf
+2026-12-21 fetch-paper 2612.27948 → raw/papers/li2026evaluating.pdf
+2026-12-21 fetch-paper 2612.21771 → raw/papers/liu2026rsidrift.pdf
+2026-12-21 fetch-paper 2612.23811 → raw/papers/bhatti2026certified.pdf
+2026-12-21 fetch-paper 2612.23467 → raw/papers/yuan2026falselead.pdf
+2026-12-21 fetch-paper 2612.29384 → raw/papers/xu2026selfinduced.pdf
+2026-12-21 fetch-paper 2612.30312 → raw/papers/guo2026guiding.pdf
+2026-12-21 fetch-paper 2612.23740 → raw/papers/liu2026controlling.pdf
+2026-12-21 fetch-paper 2612.21511 → raw/papers/yang2026did.pdf
+2026-12-21 fetch-paper 2612.31265 → raw/papers/shi2026decentralized.pdf
+2026-12-21 fetch-paper 2612.21080 → raw/papers/radwan2026onus.pdf
+2026-12-21 fetch-paper 2612.21278 → raw/papers/akhavan2026notes.pdf
+2026-12-21 fetch-paper 2612.24873 → raw/papers/jin2026memory.pdf
+2026-12-21 fetch-paper 2612.22175 → raw/papers/xiao2026who.pdf
+2026-12-21 fetch-paper 2612.30761 → raw/papers/tang2026polyphonic.pdf
