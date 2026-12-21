@@ -1149,3 +1149,22 @@ The digest is done and pushed: 30 papers ingested, bringing the hub from 462 to 
 **Worth testing here:** Claude Code's docs now list a hook setting, `onFailure: "block"`, which should make a crashed or timed-out hook block the action. It could replace the shell workaround the hub recommends, but it's untested on this box.
 
 The digest file stays open for `/curate`, with 16 near misses and one new lead. The next digest should start from 18 December.
+I added the weekly rollup for 12-15 → 12-21 to the end of `NOTES.md` (27 lines), then committed and pushed it as `f4a636e`. The last entry was written minutes earlier today, so I covered the week since the 12-14 rollup, as earlier rollups did.
+
+**The week:**
+- **Papers:** 444 → 492.
+- **Concepts:** 37 → 38; the new one is `harness-prescription`.
+- **MoCs:** `/promote-moc` declined all four times it ran.
+- **Proposals:** `/elevate` raised none on 12-20, and that run had no entry in `NOTES.md` until now. The one proposal filed was `curation-mentions-and-clusters`, which you directed and have already had applied.
+
+**Dropped from Next, after checking `claude-system`:**
+- **Price table:** fixed on 12-15.
+- **Fail-closed verdict fix:** you decided on 12-15 that a broken checker should send an alert and let work carry on.
+- **`/iterate` and `/propose` ideas:** `/experiment` replaced both skills.
+
+**Waiting on you:**
+- **Sign-in token, before 2027-01-09:** the stored login expires that day and `~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`. Run `claude setup-token` to get one.
+- **Pending proposal:** `precompact-drop-duplicate-address` still needs a yes or no.
+- **Two held papers:** decide whether 2612.21278 and 2612.24873 should be read, since a safety classifier stopped the subagent that had them.
+- **Outdated proposal statuses:** `iterate-redirect-before-halt` and `iterate-no-improvement-noise-band` still say "accepted", though the skill they changed is gone.
+- **Large PDFs:** 14 are now over 10 MB; decide whether they move to DVC.
