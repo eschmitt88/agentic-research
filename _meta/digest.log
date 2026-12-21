@@ -1109,3 +1109,43 @@ Today's digest session had already written a 12-14 entry, so the time since the 
 **Needs you**
 - **Decide the proposal:** `precompact-drop-duplicate-address` is the only one pending, and `/elevate` recommends adopting it. It removes the transcript path that the PreCompact hook adds, because Claude Code already adds it.
 - **Scheduled-job sign-in:** the lapse feared for 12-05 → 12-08 didn't happen, and the 12-13 and 12-14 jobs ran. The stored login now expires 2027-01-09. Before then, run `claude setup-token` and add `CLAUDE_CODE_OAUTH_TOKEN` to `~/.claude/.env`, where it is still missing.
+Thirteen agents are now running. As each one reports, I'll spot-check its numbers against the paper, update the concepts and commit. Nothing has been ingested yet.
+
+The numbers match the papers, and the notes are up to the hub's standard. The other agents are writing theirs now, so I'll start on the concept edits when more reports arrive.
+
+Two more notes are in: rules written after incidents, and deviation disclosure. Four of the 18 are done. I'll make the concept edits in one pass so that papers bearing on the same page are weighed together.
+
+Stale skills and drift are done, making six of 18. The agent found points the abstracts leave out: for example, GLM-5's apparent gain in RSI-Drift has nothing to do with drift. I'm waiting on the remaining reports.
+
+The two compaction notes are in, so eight of 18 are done. One caveat for the livelock paper: Claude Code wasn't tested, and this box's 1M-token compaction window is far above the settings that looped. I'm waiting on the rest.
+
+The gate notes are in, so ten of 18 are done. The agent also turned up something useful outside the paper: Claude Code's docs describe an `"onFailure": "block"` hook setting. That would replace the shell workaround this hub recommends now, but nobody has tested it here. I'm waiting on the rest.
+
+The delegation pair is in, so 12 of 18 are done. The swarm paper's headline gains are measured against a one-worker swarm. Against a plain single agent they mostly vanish, and the concept pages will say so. Three first-wave agents are still running, plus the four on older leads.
+
+I have the layout: each concept gets dated sections, with the finding as the heading. I'll write those once the last two first-wave agents report.
+
+The harness-interaction leads are in. The agent also re-ran the statistics on one paper's public data: the model-harness interaction holds up, but its headline rank reversals don't. Three lead agents are still running.
+
+The acceptance-gate leads are in. Two agents are still running (harness components and research-agent leads). When both report, I'll write the remaining concept sections in one pass.
+
+The other concept pages are drafted. What's left is ScienceFlow, DISCERN and ParseGap, whose agent hasn't reported yet, and the four pages those papers bear on.
+
+The digest is done and pushed: 30 papers ingested, bringing the hub from 462 to 492. Two more papers are waiting on a decision from you.
+
+**Your call: two papers on self-written memory.** A safety classifier stopped the subagent reading 2612.21278 and 2612.24873 before it wrote anything, and gave no reason. I didn't retry. Both are marked "held for Eric" in the digest file; do you want them read?
+
+**What ran**
+- **Digest:** 3,493 arXiv records gave 542 filter hits. I read 158 abstracts and listed 20 papers, 18 of which are ingested.
+- **Older leads:** the nine papers that had only been listed in `NOTES.md`, plus seven from web searches, went into their own file. Twelve were ingested and four declined, and that file is closed.
+- **Checking:** subagents wrote the notes from full reads (one paper's appendix tables only in part). I spot-checked key figures against the text of most papers, not every number. 25 concept pages were updated.
+
+**What changed in the hub**
+- **Delegation:** on Sonnet 5 and Gemini 3.8 Flash, the same roles run in one context did as well as separate agents, except on document search. The hub had given separate contexts as the main reason to split work.
+- **Harness design:** there is now a counter-case to "stronger models need less harness". On building repositories from scratch, the fuller harness helped the two strongest open models most.
+- **Accepting skill edits:** at the usual 0.025 threshold, an exact paired test can't pass with fewer than six cases that differ, all in favour. Keeping whichever version scores best accepts pure noise about 30% of the time.
+- **Research claims:** testing on unseen data and correcting for the number of claims are both needed. With only one of them, up to about half of the reported claims were still false.
+
+**Worth testing here:** Claude Code's docs now list a hook setting, `onFailure: "block"`, which should make a crashed or timed-out hook block the action. It could replace the shell workaround the hub recommends, but it's untested on this box.
+
+The digest file stays open for `/curate`, with 16 near misses and one new lead. The next digest should start from 18 December.
