@@ -1259,3 +1259,31 @@ Directed session, run beside the nightly `/curate` in a worktree.
 - The digest file stays open for its 16 near misses and 2611.29727.
 - Untested here: one long session against an `/experiment` chain at equal time.
 - Eric to decide: `precompact-drop-duplicate-address`.
+
+## 2026-12-21 — weekly rollup (12-15 → 12-21, scheduled runs + two directed sessions)
+
+Covers the week since the 12-14 rollup, from journal/, `_meta/log.md`, the run logs and git. The curates, the digest
+and the harness sessions have their own entries above, so only totals and what those entries lack are here.
+
+### Did
+- Week's totals: papers 444 → 492 (12-15 curate 14, harness cluster 3, 12-17 curate 1, today 30). Concepts 37 → 38
+  (`harness-prescription`). /promote-moc declined at each of its four runs.
+- 12-20: /elevate raised nothing from 10 ideas considered (`8afadd0`); control `lint-rule-consistency-pass` passed.
+  This run had no entry here. One proposal was filed all week, `curation-mentions-and-clusters`, at Eric's direction.
+
+### Findings
+- /elevate found the box already does most of what the harness papers recommend: late compaction, rules re-read when
+  a skill runs, no mid-session reminders. It held "fewer subagents in `/experiment`" because the papers test
+  splitting up a task, not keeping the tester separate from whoever had the idea.
+- **Three items carried above are closed.** The price table was fixed on 12-15 (claude-system@db79179). The fail-closed
+  verdict fix is off: Eric chose on 12-15 that a broken checker alerts and work carries on (`agency.md`). The `/iterate`
+  and `/propose` ideas lost their target when `/experiment` replaced both skills (4bb6259).
+
+### Next
+- Today's Next list above stands, including the `precompact-drop-duplicate-address` decision.
+- Before 2027-01-09: run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN` in `~/.claude/.env` (still missing).
+- Eric to decide: mark `iterate-redirect-before-halt` and `iterate-no-improvement-noise-band` as superseded in the
+  proposal index (both still read accepted), and whether PDFs over 10 MB move to DVC (14 now, `jin2026memory` at 27 MB).
+- For /elevate: `evaluation.md` says an ungraded item "sits at the floor", but xiao2026when shows unexecuted runs scored
+  as successes. The 12-20 run didn't take it up. Next control: `precompact-addressable-offload`.
+- Leads in no open candidates file: 2602.11988 (does AGENTS.md help?) and 2610.15710 (memory-retirement gates).
