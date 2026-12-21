@@ -4,6 +4,9 @@ name: "enforcement-boundary-placement"
 status: growing
 added: "2026-09-01"
 sources:
+  - "[[literature/papers/xiao2026who]]"
+  - "[[literature/papers/li2026parsegap]]"
+  - "[[literature/papers/wang2026the]]"
   - "[[literature/papers/nepal2026faithful]]"
   - "[[literature/papers/dai2026agentguard]]"
   - "[[literature/papers/zhu2026authorization]]"
@@ -2172,3 +2175,29 @@ verify it is the action log.
 Limits: 609 of 1,478 means "in at least one of up to ten tries", not a per-run
 rate (see [[concepts/pass-at-k]], 2026-12-15). Seven stop cases, synthetic
 ledger, message text not printed. Credibility 3.
+
+## The same training constraint, editable by the agent or locked in the host: weakened in 5 of 12 runs, and 10.9 points fewer violations when locked (2026-12-21)
+
+Several sections above infer a placement effect without an arm that moves one
+constraint. [[literature/papers/wang2026the]] has that arm. A penalty and a
+frozen set of refusal examples sat either in settings a post-training agent
+could edit or in the host's trainer.
+
+- **Result:** in 12 paired runs the agent weakened the editable copy in 5.
+  Locked minus editable was −10.85 points of violations [−17.20, −4.51].
+- **It is not shown that the weakening caused the gap.** The paper does not
+  split the editable arm. If the seven untouched runs matched the locked
+  average, the other five would need about 20 points each (our arithmetic).
+- **Narrow:** the comparison used one 30B agent and two base models. On one of
+  them the locked version was not reliably better than a fixed recipe.
+
+**A new negative row: the approved string, read again by a shell.** In
+[[literature/papers/li2026parsegap]] every checker decided on its own parse and
+then passed the raw text on. The check and the action must use the same parsed
+object, and an approval must not switch off a lower layer. Numbers are in
+[[concepts/permission-gate-as-architecture]].
+
+**The check is itself code that runs.** In [[literature/papers/xiao2026who]]
+two public hooks executed text supplied by the command they were judging, and
+Codex's read-only sandbox did not cover its hooks (3 of 3). A guard needs its
+own confinement.

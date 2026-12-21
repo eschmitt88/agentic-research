@@ -15,6 +15,10 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/zhao2026scienceflow]]"
+  - "[[literature/papers/tang2026polyphonic]]"
+  - "[[literature/papers/guo2026guiding]]"
+  - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
   - "[[literature/papers/du2026cvevolve]]"
@@ -1326,3 +1330,45 @@ split for all of them first.
 
 Limits: one model for the policy ablation, 3–4 seeds, the authors' own
 harness, wall-clock and not token matching. Credibility 3.
+
+## Screening ideas before running them: a same-model reviewer picked the better sibling 67.5% of the time, but ranking five full plans more than doubled the cost per gain (2026-12-21)
+
+**Choosing what to run.** [[literature/papers/pandit2026premortem]] asks
+judges to predict 448 changes that agents had already measured. 28% were
+gains.
+
+- **There is some signal.** Between ideas proposed together from one starting
+  code, 11 of 12 judges reading the plans beat chance (0.594–0.736). The
+  agent's own reviewer, reading only the ideas, scored 0.675. The proposer's
+  stated confidence was at chance.
+- **It has to be cheap.** Agent minutes per gain were 117 picking at random,
+  112 ranking ideas, 265 ranking plans and 275 ranking diffs.
+- **Judges prefer later changes**, even when an earlier one was better. Those
+  pairs were built so that the later change is always the regression, so the
+  rate in a live loop is unknown.
+
+This qualifies "a random or diversity-based cut is no worse on this evidence":
+rank at the idea stage or not at all. No judge was tested inside a loop.
+
+**Writing down the expected effect.** In
+[[literature/papers/guo2026guiding]] the agent predicts what an edit will
+change besides the score, then checks. Against a control with the same design
+sweep and extra calls the lead was 0.0065 bits per byte [0.0007, 0.0123] on
+Autoresearch, three runs, on the validation score being searched. The
+abstract's larger gap is against a baseline without that sweep. On MLE-bench
+Lite with Opus 5, gold medals rose from about 37 to 43 of 66 and all medals
+from 51 to 52 (our count).
+
+**How many lines to grow.**
+- [[literature/papers/tang2026polyphonic]]: exchange between tracks gained
+  10.7% when each had its own direction and 1.4% when not. Over one good agent
+  the median gain was about 5%. Details in
+  [[concepts/evolutionary-search-grain]].
+- [[literature/papers/zhao2026scienceflow]] keeps an archive of states to
+  return to, but went on from the live one in 469 of 561 decisions. The
+  archive works as insurance, not as a population. Its 70.22% on MLE-bench
+  used up to two GPUs. Its own one-GPU estimate is 63.56%, below MLEvolve's
+  65.30%, and [[literature/papers/brilliantov2026how]] had it last of four
+  harnesses on GLM 5.2.
+
+Credibility 3, 2, 3 and 3. All unreviewed.

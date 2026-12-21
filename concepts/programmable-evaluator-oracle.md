@@ -15,6 +15,8 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/pandit2026premortem]]"
+  - "[[literature/papers/guo2026guiding]]"
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -2497,3 +2499,16 @@ Ten independent attempts with no feedback solved 41 (sums ours).
 Limits: one run per cell as far as the paper says; sampling with full output was
 not run on SWE-Marathon; what the output contains per task is not shown.
 Credibility 3.
+
+## A score-only loop kept an edit that changed no computation, and building and testing caught 4 of 5 broken changes where a prompt-only judge caught none (2026-12-21)
+
+- In [[literature/papers/guo2026guiding]] a loop guided by the score alone kept
+  an edit that altered nothing the model computes, on a gain of 0.00005 bits
+  per byte. The scalar was right and the reason empty.
+- In [[literature/papers/pandit2026premortem]] a plain build-and-test step
+  flagged 4 of 5 broken changes. A judge given only a prompt flagged none, and
+  the same judge with tools 3.
+  Predicting a gain and detecting breakage are different jobs. Leave the
+  second to execution.
+
+Both are small counts from single papers.

@@ -1191,3 +1191,18 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-21 ingest raw/papers/tang2026polyphonic.pdf
 2026-12-21 ingest raw/papers/thangarajah2026when.pdf
 2026-12-21 ingest raw/papers/tran2026the.pdf
+2026-12-21 ingest raw/papers/shawn2026pace.pdf
+2026-12-21 ingest raw/papers/wang2026sage.pdf
+2026-12-21 ingest raw/papers/shang2026when.pdf
+2026-12-21 ingest raw/papers/li2026finding.pdf
+2026-12-21 ingest raw/papers/arjmandi2026harness.pdf
+2026-12-21 ingest raw/papers/tan2026can.pdf
+2026-12-21 ingest raw/papers/hu2026beyond.pdf
+2026-12-21 ingest raw/papers/sghaier2026dont.pdf
+2026-12-21 ingest raw/papers/wang2026mingbird.pdf
+2026-12-21 ingest raw/papers/zhao2026scienceflow.pdf
+2026-12-21 ingest raw/papers/huang2026discern.pdf
+2026-12-21 ingest raw/papers/li2026parsegap.pdf
+2026-12-21 digest-autoingest n=30 verdict=go/high (18 of 20 digest items + 12 standing leads; papers 462 → 492; items 7 and 15 stopped by a safety classifier, held for Eric; 16 near misses left for /curate)
+2026-12-21 curate raw/_candidates/2026-12-21-standing-leads.md ingested=12 declined=4 dup=0
+2026-12-21 promote-moc declined (no concept added; 38/38 concepts mapped, the ingest added sections only)

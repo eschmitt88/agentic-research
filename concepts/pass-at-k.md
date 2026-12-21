@@ -21,6 +21,11 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/guo2026guiding]]"
+  - "[[literature/papers/pandit2026premortem]]"
+  - "[[literature/papers/thangarajah2026when]]"
+  - "[[literature/papers/shang2026when]]"
+  - "[[literature/papers/radwan2026onus]]"
   - "[[literature/papers/edwards2025rexbench]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
   - "[[literature/papers/chan2024mle]]"
@@ -1768,3 +1773,23 @@ verifier's full output and the sampling arm did not.
 Limits: observational, with solo starts reweighted on intent, position and prior
 label only; verdict labels from a 9B model with 0.67 accuracy on 98 prompts.
 Credibility 3.
+
+## Three repeats of one case can never clear an exact paired test: count differing pairs, and treat cases, not repeats, as the unit (2026-12-21)
+
+- **k≥3 is a floor on reporting, not a test.** The smallest possible p on n
+  differing pairs is 1/2^n. Three give 0.125. One-sided 0.025 needs six, all in
+  favour ([[literature/papers/radwan2026onus]]).
+- **Eleven tests at k=3, one left.** [[literature/papers/guo2026guiding]]
+  supports its headline with eleven uncorrected Welch tests on three runs per
+  arm. One survives a Holm correction (our calculation).
+- **Runs inside one optimizer run are not runs of the optimizer.**
+  [[literature/papers/shang2026when]] reports three tries per task inside one
+  evolution run per arm. Its rise and fall, 62% to 50%, is about 1.2 standard
+  errors (ours).
+- **An edit that changes only a comment** measured between −1.17% and +2.21% in
+  five runs, wider than the 1% that counted as a gain
+  ([[literature/papers/pandit2026premortem]]).
+- **A change needs a rerun of the baseline.** A median 20% of tasks changed
+  outcome when a skill library was added, but the baseline was never rerun, so
+  that figure includes plain rerun noise
+  ([[literature/papers/thangarajah2026when]]).

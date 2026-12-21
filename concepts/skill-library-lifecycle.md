@@ -19,6 +19,12 @@ source_papers:
   - kasturi2026do
   - pasha2026what
 sources:
+  - "[[literature/papers/liu2026rsidrift]]"
+  - "[[literature/papers/thangarajah2026when]]"
+  - "[[literature/papers/shang2026when]]"
+  - "[[literature/papers/wang2026sage]]"
+  - "[[literature/papers/shawn2026pace]]"
+  - "[[literature/papers/radwan2026onus]]"
   - "[[literature/papers/lam2026governing]]"
   - "[[literature/papers/liu2026harnessing]]"
   - "[[literature/papers/yang2026skillopt]]"
@@ -163,7 +169,9 @@ work can sharpen it — e.g., a `/lint` extension that surfaces
    for the first ~10 cycles, update-dominant from ~15 onward,
    delete a small but persistent fraction throughout.
 
-2. **Markdown-file substrate keeps operations transparent.** Each
+2. **Markdown-file substrate keeps operations transparent.** (A revert
+   does not reach skills written while the bad one was loaded: see the
+   2026-12-21 section.) Each
    skill is one file. Operations are file I/O (write / overwrite /
    delete). This means: every operation produces a git diff; every
    change is grep-able and auditable; recovery from a bad operation
@@ -2627,3 +2635,59 @@ section on "removing it cost nothing" only if the test could have seen a
 cost and the section adds nothing alone.
 
 Limits: as above.
+
+## Accepting a skill edit: fewer than six differing pairs cannot pass an exact test, keep-the-best accepts noise 30% of the time, and one strict gate kept 1 of 12 gains (2026-12-21)
+
+Five papers, read in full, on when to keep a change. The least evidence each
+gate accepts, computed by us from its stated rule:
+
+| Gate | Passes at least | Controls error |
+|---|---|---|
+| [[literature/papers/radwan2026onus]] (Onus) | 6 differing pairs, all in favour | Per change, one-sided 0.025 |
+| [[literature/papers/shawn2026pace]] (PACE) | 8 wins, 0 losses | Per candidate, any stopping time |
+| [[literature/papers/wang2026sage]] (SAGE) | 5–0 or 8–0, by an unreported setting | Per comparison |
+| [[literature/papers/shang2026when]] (VaG) | A tie, then one extra success | None |
+
+None controls error across rounds.
+
+- **Greedy keeping is mostly noise.** Resampled from recorded runs, keeping
+  the better score accepts a no-effect change in 30% of cases, and 58% as the
+  best of eight (Onus). With no real gain on offer, greedy made 13–21 commits a
+  run, 72–100% of them false; PACE made 0–0.3.
+- **Strictness costs real gains.** Onus accepts 0.07% noise but kept 1 of 12
+  reported gains. A noise band adapted from RRSI accepted less noise (0.01%)
+  and kept 8. The abstract does not say so. PACE only ties a fixed-size
+  McNemar test.
+- **The six-pair floor is arithmetic**, and it binds: 9 of the 12 gains rested
+  on fewer. Repeats of one case count as pairs, but do not support a claim
+  about new cases.
+- **SAGE's effect sizes are not usable.** It never counts accepted edits, and a
+  gate that accepts nothing also shows no regressions.
+
+**Reverting one skill may not undo it.** In shang2026when an ungated library
+rose from 48% to 62% and fell to 50% as it grew to 179 skills. Removing the
+bad skills recovered 1.7 points; removing the skills written while they were
+loaded as well recovered 6.7. That qualifies the "recovery is `git revert`"
+advice above: record which skills were in context when a new one is written.
+One run per arm, on the tasks the skills came from, so the effect's size is
+not established. Its 72% headline is also on those tasks.
+
+**Popular libraries rarely help.** In
+[[literature/papers/thangarajah2026when]], three skill packs gained
+significantly in 9 of 54 settings, all on SWE-bench Verified. One model's gain
+vanished on changing harness. Raising how often skills fired from 22% to 80%
+added 1.8 points (n.s.). A rewritten verification step added 11.3 points over
+the original pack on SWE-bench Pro, with nearly twice the tool calls, so
+coverage and effort are not separated.
+
+**Skills go stale without an error.** In
+[[literature/papers/liu2026rsidrift]] three proprietary models fall from
+91–100% to 41–60% when the platform changes silently. Letting agents rewrite
+their own improvement procedure clearly helped one model of eight (GPT-5.6,
+37.4 to 73.6), at a cost of 14 points on the unchanged platform.
+
+For this box (our inference): `/elevate` accepts by argument and a second
+source, not by a score. If a skill change is ever scored, count differing
+cases first. Under six, call it untested.
+
+Credibility 3 for Onus, thangarajah2026when and RSI-Drift, 2 for the others.

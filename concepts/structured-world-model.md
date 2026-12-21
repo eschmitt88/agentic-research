@@ -7,6 +7,9 @@ source_papers:
   - mitchener2025kosmos
   - chen2026toward
 sources:
+  - "[[literature/papers/pandit2026premortem]]"
+  - "[[literature/papers/zhao2026scienceflow]]"
+  - "[[literature/papers/guo2026guiding]]"
   - "[[literature/papers/mitchener2025kosmos]]"
   - "[[literature/papers/chen2026toward]]"
   - "[[literature/papers/jin2026toward]]"
@@ -316,3 +319,22 @@ Limits:
   submitted one (see [[concepts/pass-at-k]], same date).
 - One benchmark split, one model pair (Gemini 3.1 Pro PI with Gemini 3.5
   Flash implementer), no code, belief-update constants unreported.
+
+## A ledger of predicted against measured effects helped a little; a short history of titles and outcomes helped some choices and hurt others (2026-12-21)
+
+- **Record the prediction, not only the result.** In
+  [[literature/papers/guo2026guiding]] a ledger with predictions beat one
+  without by 0.0068 bits per byte [0.0018, 0.0118], three runs, on the search
+  metric. Discarded edits stay in the ledger. No arm removed only those, so
+  this does not show what failed experiments add.
+- **History can mislead a judge.** In
+  [[literature/papers/pandit2026premortem]] a list of earlier titles and
+  outcomes reduced a bias toward later changes for three judges. It lowered
+  Opus 5.5 from 0.728 to 0.661 on single changes.
+- **A published state with a schema.**
+  [[literature/papers/zhao2026scienceflow]] stores a workspace snapshot,
+  folded memory, validation evidence and resource records. Removing its
+  return-to-an-earlier-state step went from 80.3% to 66.7% on MLE-bench Lite,
+  3 of 22 tasks at three seeds. That tests the use of the state, not its
+  fields. Workers exchange summaries, so shared reading and writing is still
+  untested.

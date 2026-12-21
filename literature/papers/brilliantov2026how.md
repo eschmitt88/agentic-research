@@ -217,4 +217,9 @@ the number of comparisons.
   - Zhao et al. 2026 (ScienceFlow, arXiv 2608.14354), the fourth harness
     here.
   - Sghaier et al. 2026 (arXiv 2607.03691): 35 releases of coding harnesses
-    on a fixed model, no significant SWE-bench gain.
+    on a fixed model, no significant SWE-bench gain. *Read since (2026-12-21):
+    [[literature/papers/sghaier2026dont]]. It is one harness (Qwen Code), one
+    mid-strength model and 50 tasks run twice; a gain of up to about 7 points
+    is not ruled out.*
+  - *ScienceFlow is also in the graph since 2026-12-21:
+    [[literature/papers/zhao2026scienceflow]].*

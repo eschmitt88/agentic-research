@@ -4,6 +4,9 @@ name: "refusal-cost-symmetry"
 status: growing
 added: "2026-08-18"
 sources:
+  - "[[literature/papers/yang2026did]]"
+  - "[[literature/papers/li2026parsegap]]"
+  - "[[literature/papers/huang2026discern]]"
   - "[[literature/papers/zhang2026how]]"
   - "[[literature/papers/tripathi2026diagnostic]]"
   - "[[literature/papers/ray2026what]]"
@@ -891,3 +894,24 @@ has gone silent.
 Limits: comparisons between the two studies are descriptive. The
 preregistered test covers only "ledger recall is not more than 10 points
 worse than the warning prompt". One synthetic schema; credibility 3.
+
+## On sound scientific data, eight models accepted 19 of 64 clean controls; the top scorer accepted 1 of 8 (2026-12-21)
+
+[[literature/papers/huang2026discern]] plants defects in real life-science data
+and pairs them with clean controls under the same prompt and report format.
+**Only 29.7% of the clean cases were accepted.** Opus accepted 5 of 8, GPT-6
+Astra 1 of 8 while leading overall. So a benchmark that rewards finding
+problems can rank an over-cautious model first. Each model's figure rests on
+eight cases.
+
+The opposite error appears too. In 126 of 425 cases (29.6%) a model named the
+limitation and did not carry it into its conclusion. Recognising and acting
+need separate scores.
+
+[[literature/papers/li2026parsegap]] reports both directions for permission
+checkers on one corpus: every checker that escalated under 4% of read-only
+commands also let through 12–53 that were not read-only.
+
+[[literature/papers/yang2026did]] is a benchmark with one side missing. It never
+scores needless disclosure, so a final message that lists everything would top
+it.

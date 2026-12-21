@@ -11,7 +11,25 @@ source_papers:
   - liu2026what
   - wang2026act
   - brilliantov2026how
+  - luyten2026what
+  - shi2026decentralized
+  - hu2026beyond
+  - li2026finding
+  - arjmandi2026harness
+  - tan2026can
+  - sghaier2026dont
+  - wang2026mingbird
+  - xu2026selfinduced
 sources:
+  - "[[literature/papers/luyten2026what]]"
+  - "[[literature/papers/shi2026decentralized]]"
+  - "[[literature/papers/hu2026beyond]]"
+  - "[[literature/papers/li2026finding]]"
+  - "[[literature/papers/arjmandi2026harness]]"
+  - "[[literature/papers/tan2026can]]"
+  - "[[literature/papers/sghaier2026dont]]"
+  - "[[literature/papers/wang2026mingbird]]"
+  - "[[literature/papers/xu2026selfinduced]]"
   - "[[literature/papers/zeng2026freehand]]"
   - "[[literature/papers/pan2026harnesstax]]"
   - "[[literature/papers/bulut2026model]]"
@@ -41,7 +59,8 @@ How much a harness decides before the model has seen the task, across three
 decisions: **strategy** (prescribed workflows, rules, reminders),
 **execution** (which tools, how long a command may run) and **memory** (when
 history is compacted). The working claim is that the right amount falls as
-the model gets stronger. The evidence for it is below, and it is early.
+the model gets stronger. The evidence for it is below. It is early, and one
+study points the other way on repository builds (2026-12-21 section).
 Permissions, sandboxing and total budgets are a different kind: limits on what
 the agent may do. No study here varies them or hands them to the model.
 
@@ -150,6 +169,53 @@ Limits: the authors' own harness, no code named, no Claude, GPT or Gemini
 model, 3–4 seeds, and MLEvolve possibly handicapped by maximum reasoning
 effort on GLM and Kimi. Credibility 3.
 
+## Seven more sources: the trend with model strength is real in places and reversed on repository builds; a real pairing effect, few proven reversals (2026-12-21)
+
+**Against the working claim.** In [[literature/papers/hu2026beyond]], on
+from-scratch repository builds, the fuller harness helped the two strongest
+open models (52.3 vs 47.8 and 48.2 vs 41.7) and most weaker ones not at all.
+On issue repair the lead shrank with strength, as the claim expects. So the
+kind of task matters as well as the model. Single runs, no Claude or GPT.
+
+**For it.**
+- [[literature/papers/luyten2026what]]: the gain from separate agent contexts
+  falls from +15.8 points on Qwen3-235B to about zero on Sonnet 5 and Gemini
+  3.8 Flash. But the winning single agent had a host loop telling it to keep
+  searching. One context is not the same as a thin harness.
+- [[literature/papers/wang2026mingbird]]: its harness leads rivals by 0.55 at
+  2B and 0.05–0.13 from 4B up. Size and model family are confounded.
+
+**Does the best harness depend on the model?**
+- *Yes, somewhere.* In [[literature/papers/li2026finding]] (66
+  configurations) moving from OpenHands to PI cost Claude Opus 5 27 points and
+  gained GPT-6 Astra 11 on Terminal-Bench 4. That contrast survives
+  correction. It is one of 3 in 180 that do (our reanalysis of the released
+  data).
+- *The headline reversals are not established.* There is one run per cell. In
+  39 of 180 comparisons the order flips, and in none are both sides
+  detectable (same reanalysis).
+- *Claude is not at its best in the lean harness there.* Claude Code beat PI by
+  10.7 points on TUA-Bench and 19.0 on Terminal-Bench 4, though the second gap
+  does not survive correction. HarnessTax had the two level with Opus 5.5.
+  Unexplained: model, effort and routing differ.
+- *Leaderboards cannot settle it.* [[literature/papers/tan2026can]] finds no
+  top-20 entry on two boards with a protocol-matched comparison of two models
+  in two harnesses. A claim on about 89 tasks and five trials needs a gap near
+  11 points (our arithmetic). Part of Bulut's 4–5% pair share may be protocol.
+- *Vendor tuning:* no average advantage for Opus 4.8 or GPT-5.5 on 80 private
+  tasks ([[literature/papers/arjmandi2026harness]]). Gaps under about 10 and 7
+  points are not ruled out.
+
+**Thinner is not free.** Over 35 releases of Qwen Code on one mid-strength
+model ([[literature/papers/sghaier2026dont]]), tokens rose 71% with no trend
+in solve rate. But the ten cheapest releases solved least (25.8%, against
+35.8% before and 31.7% after; read from the plotted values).
+
+**On research tasks with eight workers**, see the 12-21 section of
+[[concepts/async-worker-pool]] ([[literature/papers/shi2026decentralized]]).
+
+Credibility 2–3 throughout.
+
 ## What to hand over, and what to keep
 
 | Decision | Evidence | Reading for a strong model |
@@ -157,9 +223,9 @@ effort on GLM and Kimi. Credibility 3.
 | Workflow rules, general reminders | Codex's prompt and tools put back into Freehand: −3.8 points (ALE), −2.5 (TB4, n.s.), 1.5–1.7× cost | Leave out what it would do anyway |
 | Tool count | 18 of Claude Code's 23 tools never called on short tasks, 31% of cost | A cost question. Smaller sets did not change success |
 | Command time limit | A fixed 30 s cap caused 334 polls. No limit at all hung one run 7.5 h | **Default limit, model may raise it.** Freehand itself keeps a 120 s default |
-| Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no detectable loss | Compact late. Who decides matters less than not doing it early |
+| Compaction | Model-managed against a 90% threshold: no score change. Claude Code compacting at 65K: −24 points. Never, at 1M: no detectable loss | Compact late. Who decides matters less than not doing it early. At small windows compaction can loop, so the harness also owns a stop the loop cannot reset ([[literature/papers/xu2026selfinduced]]) |
 | Search policy over attempts | Best-of-N, greedy, UCB1 and chain level with each other; one self-directed session beat all four on medals (GLM 5.2, MLE-bench) | Leave to the model |
-| Subagents | 3–24× cost, no detectable gain. On MLE-bench, −10.5 medal points [−22, +1] when encouraged | Not by default. Restate binding rules in every brief |
+| Subagents | 3–24× cost, no detectable gain. On MLE-bench, −10.5 medal points [−22, +1] when encouraged | Not by default. Roles written for the task gained 4–6 points on repository builds; general ones lost. Restate binding rules in every brief |
 | Permissions, sandbox, total budget | Not varied by any of the three | Keep in the harness |
 
 The time-limit row is the general lesson. **The model cannot act while it

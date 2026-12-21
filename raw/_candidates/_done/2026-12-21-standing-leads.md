@@ -3,6 +3,7 @@ kind: candidates
 source: notes
 date: 2026-12-21
 n_returned: 16
+curated: 2026-12-21
 ---
 
 # Standing leads — 2026-12-21
@@ -53,3 +54,19 @@ entries are written from arXiv abstracts; no full text was read. Unranked within
   demonstration: research agents need a cheap, dense progress signal as well as a protected final check.
 - 2606.23175 *Correct Answer, Wrong Mechanism* (1 author). Position paper on 28 episodes: right-looking
   results from wrong reasoning in 4 of 20 primary and 3 of 8 cross-model episodes.
+
+## Curation
+
+2026-12-21, agency max, verdict go/high.
+
+- 2606.08106: ingested → shawn2026pace. 2609.36043: ingested → wang2026sage. 2608.05810: ingested → shang2026when.
+- 2609.32459: ingested → hu2026beyond. 2610.00917: ingested → li2026finding (headline reversals not established).
+- 2609.11987: ingested → arjmandi2026harness. 2612.00693: ingested → tan2026can.
+- 2608.14354: ingested → zhao2026scienceflow. 2607.03691: ingested → sghaier2026dont.
+- 2609.33357: ingested → huang2026discern. 2611.29546: ingested → li2026parsegap. 2610.02001: ingested → wang2026mingbird.
+- 2611.27104: declined — finds behaviour patterns in generative models, not claims made by research agents;
+  liu2026controlling covers false-discovery control for those. Abstract only.
+- 2609.39678: declined — detects malicious rules files, a security tool rather than a finding on running agents.
+  Abstract only.
+- 2608.09855: declined — position paper whose evidence is one simulated-physics demonstration. Abstract only.
+- 2606.23175: declined — position paper on 28 episodes, 8 of them on other models. Abstract only.

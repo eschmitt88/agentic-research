@@ -12,6 +12,10 @@ source_papers:
   - fei2026llm
   - chen2026catch
 sources:
+  - "[[literature/papers/wang2026mingbird]]"
+  - "[[literature/papers/hu2026beyond]]"
+  - "[[literature/papers/sokolov2026testing]]"
+  - "[[literature/papers/xu2026selfinduced]]"
   - "[[literature/papers/brilliantov2026how]]"
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -1898,3 +1902,39 @@ size does not, and on its own this arm does not show a loss.
   eviction must be a lossless offload with addressable recall — that
   invariant is factored out to
   [[concepts/lossless-context-offload]].
+
+## Compaction can loop forever: six harnesses did at small windows, when the summary, the prompt and the next step's files no longer fit together (2026-12-21)
+
+[[literature/papers/xu2026selfinduced]] replaces the model with a script that
+reads what is missing and acts once everything is in view. If compaction keeps
+dropping a file the next step needs, even this script never finishes.
+
+- **Predictable.** Registered predictions from each harness's code matched 60
+  of 62 outcomes.
+- **Where it happened:** pi at a 40K window, Hermes at 64K, opencode at 8K and
+  30K, Codex CLI at a 4,000-token limit, OpenHands at 16K and 25K, OpenClaw at
+  40K. These are selected settings. At 200K or more (Codex 65K) all finished
+  without compacting.
+- **With a real model:** GPT-5-mini looped in 11 of 40 runs in pi below the
+  predicted size, 2 of 40 in opencode, 0 of 40 in Hermes, and 0 of 120 above.
+- **Claude Code was not tested.** This box compacts at 1M, far from any of
+  these settings.
+- **A session that has already compacted needs more room than a fresh one**,
+  because the summary takes space. Keep the list of finished work in a file.
+- **The stop has to be one the loop cannot reset.** OpenClaw's retry cap was
+  reset by every successful reply. The paper's own monitor also stopped 10 of
+  10 GPT-5-mini runs at a setting where 6 of 10 unguarded runs succeeded.
+
+**What to compare a compactor against.**
+[[literature/papers/sokolov2026testing]] finds the best method depends on the
+material: edge truncation kept none of the evidence in marked logs and 0.88 in
+agent traces, and a model summary kept 1.00 and 0.25. On agent traces, random
+lines kept 0.75. Add random lines to plain truncation as a baseline.
+
+**Two harness ablations.** A compression module cost 4.9 and 3.9 points on two
+models in [[literature/papers/hu2026beyond]]. Its budget was probably rarely
+reached, so the loss may come from moving tool output to files. In
+[[literature/papers/wang2026mingbird]], keeping only the end of long output
+took one probe from 1.00 to 0.35. The 2B model followed the hint on how to
+get the rest inconsistently, and made up the missing lines. "Say how to get
+it back" assumes a model that will.

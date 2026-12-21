@@ -10,6 +10,7 @@ source_papers:
   - novikov2025alphaevolve
   - tran2026economics
 sources:
+  - "[[literature/papers/li2026finding]]"
   - "[[literature/papers/banu2026harness]]"
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhang2026aibuildai]]"
@@ -694,3 +695,16 @@ effort of each side.
 
 Limits: one pair per family, a fixed switch at 30 attempts, Claude at
 list price without cache discounts, CPU-scale tasks, no artifacts.
+
+## Neither is a harness a constant across backends: Kimi's malformed edit calls ended 48 runs in one harness (2026-12-21)
+
+The section above says a prompt is not a constant across backends.
+[[literature/papers/li2026finding]] shows the same for harnesses on 66
+configurations. OpenHands' stuck detector ended 55 runs, 48 of them Kimi K3,
+which often sends malformed tool calls. Kimi did best in a harness that hands
+such failures back in a usable form. Claude Opus 5 scored 57.1 in OpenHands
+and 30.2 in PI on Terminal-Bench 4, while GPT-6 Astra went from 49.2 to 60.3.
+
+A router or fallback that swaps the model should be tested in the harness it
+will run in. One run per task, so single cells are noisy; see
+[[concepts/harness-prescription]]. Credibility 3.

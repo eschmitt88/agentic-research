@@ -308,6 +308,8 @@ Three results matter for this graph:
     2602.07150): reruns spread 2.2–6.0 points on SWE-bench Verified.
   - Ben Sghaier et al. 2026, "Don't blame the large language model" (arXiv
     2607.03691): 35 harness releases, no score gain, nearly 2× tokens.
+    *Corrected 2026-12-21 on a full read ([[literature/papers/sghaier2026dont]]):
+    35 releases of one harness, no detectable trend, tokens up 71%.*
   - Srinivasan 2026, a generalizability-theory framework for sizing agent
     evaluations (arXiv 2608.11323).
   - Starace 2026, "Scaffold effects on GAIA" (arXiv 2606.08529), a

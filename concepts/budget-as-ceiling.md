@@ -19,6 +19,7 @@ source_papers:
   - zhu2026minifrontierlab
   - lv2026rudderbench
 sources:
+  - "[[literature/papers/shawn2026pace]]"
   - "[[literature/papers/tang2026polyphonic]]"
   - "[[literature/papers/tran2026the]]"
   - "[[literature/papers/zhang2026agora]]"
@@ -2246,7 +2247,9 @@ Limits:
   displayed title"), so most of the gain is repair of a planted fault.
 - Ablations cover one setting. SEs are large at 5 seeds (TRUST FER0
   10.00 ± 10.00 on HotpotQA/DeepSeek).
-- ρ_min, ρ_max, α_max, PACE's null and the LLM's score-to-multiplier map
+- (2026-12-21: PACE's own paper, [[literature/papers/shawn2026pace]], tests
+  superiority with no margin, which answers one item below unless TRUST's
+  authors changed it.) ρ_min, ρ_max, α_max, PACE's null and the LLM's score-to-multiplier map
   are not reported. There is no code link.
 - Solver at temperature 0 with cached responses: the only noise is item
   sampling, unlike seed-noisy ML runs.

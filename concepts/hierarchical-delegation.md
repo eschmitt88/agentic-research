@@ -8,6 +8,9 @@ source_papers:
   - chen2026toward
   - chen2026do
 sources:
+  - "[[literature/papers/hu2026beyond]]"
+  - "[[literature/papers/shi2026decentralized]]"
+  - "[[literature/papers/luyten2026what]]"
   - "[[literature/papers/calboreanu2026iterative]]"
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/ning2026code]]"
@@ -74,7 +77,9 @@ split, outperforming both flat AutoML and monolithic LLM agents.
 The split's value is not prompt engineering — it is context isolation:
 each role operates within its own working memory, so the coder is
 not distracted by architectural debates and the designer is not
-distracted by debugger output.
+distracted by debugger output. **Qualified 2026-12-21:** on Sonnet 5 and
+Gemini 3.8 Flash the same roles in one context did as well outside document
+search. See the last section.
 
 Compared to a flat agent trying to do everything in one context
 window, hierarchical delegation trades coordination overhead for
@@ -1004,3 +1009,42 @@ what not to consult.
 
 Limits: the parent chose which briefs carried the rule, so the 0-against-26
 split is an association. The cost arms are one model in Codex.
+
+## Run in one context, the same roles matched the split on Sonnet 5 and Gemini 3.8 Flash outside document search; isolation clearly paid only on older or weaker models (2026-12-21)
+
+[[literature/papers/luyten2026what]] is the most direct test here of the
+rationale above, that a split's value is context isolation. It keeps the
+workflow and changes only whether each role gets its own context.
+
+| Model | Multi-agent minus single agent, BrowseComp-Plus, both at a 4x cap |
+|---|---|
+| Qwen3-235B | +15.8 [7.5, 24.2] |
+| Sonnet 4.6 | +5.4 [1.9, 9.0] |
+| Sonnet 5 | +1.6 [−1.6, 4.9] |
+| Gemini 3.8 Flash | −0.3 [−2.2, 1.6] |
+
+- **For newer models the rationale mostly fails.** Outside BrowseComp-Plus no
+  multi-agent system beat its own workflow run in one context.
+- **On BrowseComp-Plus the picture is less clean than the abstract.** Put into
+  one context, Sonnet 5 lost 7.0 points, because it cut later phases short.
+  With matched caps per phase the split still led by 4.6 [−0.8, 10.0]. The gap
+  closed with a bigger budget and a host loop that audits the answer and tells
+  the agent to go on searching.
+- **"Equal compute" means equal caps**, not equal spend.
+
+[[literature/papers/hu2026beyond]] finds what the roles say matters more than
+their number. On from-scratch repository builds, subagents written for the
+benchmark gained 5.9 and 4.5 points on two capable models. General lifecycle
+roles lost 0.7 and 2.3. No arm gave the same advice to one agent, and these
+are single runs.
+
+[[literature/papers/shi2026decentralized]] supports naming an owner for each
+shared part. Without an ownership rule, runs with a duplicate pull request
+rose from 3 to 12 of 42.
+
+For this box (our inference): the reason to delegate to a strong model is
+parallel time or an independent check, not a fresh context as such. Neither
+paper tests an independent tester.
+
+Limits: the authors' own agents win the first study's headline comparisons,
+and it names no code. Credibility 3, 2 and 3.

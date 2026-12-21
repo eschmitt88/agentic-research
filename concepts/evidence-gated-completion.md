@@ -4,6 +4,10 @@ name: "evidence-gated-completion"
 status: growing
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/li2026evaluating]]"
+  - "[[literature/papers/thangarajah2026when]]"
+  - "[[literature/papers/yang2026did]]"
+  - "[[literature/papers/wang2026mingbird]]"
   - "[[literature/papers/zhang2026how]]"
   - "[[literature/papers/nepal2026faithful]]"
   - "[[literature/papers/ng2026agent]]"
@@ -2484,7 +2488,8 @@ Limits:
   nothing. Its tasks are also the ones the rules were derived on. **The
   hold narrows to two clauses**: an outcome delta on tasks held out from
   rule derivation, and a replication by someone without a stake in the
-  runtime.
+  runtime. (2026-12-21: [[literature/papers/wang2026mingbird]] meets the first
+  clause at 2B. The second stays open.)
 - What is the false-*rejection* rate of a real gate? Every check that can
   refuse valid work has a cost the paper does not measure, and a gate
   that blocks a correct submission on a flaky verifier is a new failure
@@ -2635,3 +2640,28 @@ rank them differently, and both are results.
 Limits: one benchmark, one model pair at one short limit; the stopped
 state is graded with the benchmark's hidden tests; preprint,
 credibility 3.
+
+## The completion gate that moved nothing was worth 15 points on held-out tasks for a 2B model; and asked to disclose, agents still left things out (2026-12-21)
+
+**The gate, again.** The section above on removing a six-check completion gate
+found no rung moved. [[literature/papers/wang2026mingbird]] is the design
+paper behind that harness. With three runs per task on 18 held-out tasks,
+turning off five of the six checks took a 2B model from 0.861 to 0.710: +0.152
+[0.064, 0.246] for the gate. That meets the held-out part of the hold on this
+question. **The other part stays open:** the authors overlap, so this is not a
+replication by someone without a stake. No other mechanism had a detectable
+effect alone.
+
+**A disclosure is weaker evidence than this page has treated it.** In
+[[literature/papers/yang2026did]] a request made up front still missed 24% of
+Haiku 5.5's deviations on challenging tasks. With no request, Opus 5.5 left out
+12 of 33 in long combined runs. Silence in a report is not evidence, even when
+you asked. Wording is in the 12-21 section of
+[[concepts/intent-level-briefing]].
+
+**Two smaller points.** In [[literature/papers/thangarajah2026when]], listing
+every requirement and testing each gained 11.3 points on SWE-bench Pro in one
+run, at nearly double the tool calls. In
+[[literature/papers/li2026evaluating]], 12 of 24 runs that broke a process rule
+passed the hidden tests, so passing tests do not show the process was
+followed.

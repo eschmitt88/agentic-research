@@ -14,6 +14,8 @@ source_papers:
   - alevcan2026where
   - xiao2026when
 sources:
+  - "[[literature/papers/xiao2026who]]"
+  - "[[literature/papers/li2026parsegap]]"
   - "[[literature/papers/liu2026dive]]"
   - "[[literature/papers/wang2026reframing]]"
   - "[[literature/papers/ning2026code]]"
@@ -1401,3 +1403,39 @@ For this box (our inference; checked 2026-12-14):
 Limits: injected faults, so nothing on how often hooks fail. Claude Code on
 Linux rests on six valid runs. No Claude model was run. Single-author
 preprint, artifact not released; credibility 2.
+
+## Eight shipped permission checkers approved one reading of a command while the shell ran another, and in one the approval also switched off the sandbox (2026-12-21)
+
+[[literature/papers/li2026parsegap]] runs each command through a coding
+agent's own unmodified checker and through a real shell, and compares.
+
+- **The side channel is inside the gate's coverage.** All eight checkers
+  allowed programs treated as read-only whose arguments write files or start
+  other programs: 39–47 of 55 cases in six products, 20 and 9 in the others.
+- **Approval removed a second layer.** Codex CLI's read-only sandbox blocked
+  every case by itself. With an allow rule matching, the command ran without
+  it in 39 of 55.
+- **Deny lists did worse than narrow allow lists.** A broad allow list plus
+  deny rules raised the share let through from 43% to 87% in one product and
+  from 46% to 70% in another.
+- **The proposed fix** checks a parsed plan and executes that same plan with no
+  shell. It let through 0 of 4,174, but on smaller models 18 of 40 ordinary
+  tasks finished against 33 of 40 without it. The author tested it himself.
+
+**Claude Code is not among the eight.** For this box (our inference): an allow
+rule for a "read-only" program is a rule about its name, not its effect.
+
+**Hooks: an update to the 2026-12-14 advice.**
+[[literature/papers/xiao2026who]] repeats the fail-open result on Claude Code
+under WSL2: a crash let the action through 5 of 5 times and a silent exit 2
+blocked 2 of 2. In its scan of public hooks, 422 of 2,639 (16%) match
+fail-open patterns, by regular expression and not checked by hand.
+
+Claude Code's hooks documentation (read 2026-12-21) now lists an `onFailure`
+field, `"continue"` or `"block"`, from v2.1.295. As summarized for us, it
+covers a crash, a timeout, a missing script and unparseable output. That would
+replace the `timeout … || exit 2` wrapper above. It would not catch a hook that
+swallows its error and exits 0. **Not tested here.** Inject each fault before
+relying on it.
+
+Credibility 3 and 2, both single-author.
