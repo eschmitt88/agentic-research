@@ -1232,3 +1232,30 @@ Directed session, run beside the nightly `/curate` in a worktree.
 - **Next digest: use `scripts/digest_filter.py`**, range from 202612110000.
 - Untested here: one long session against an `/experiment` chain at equal time.
 - Eric to decide: `precompact-drop-duplicate-address`.
+
+## 2026-12-21 — digest: 30 papers ingested, two stopped by a safety classifier
+
+### Did
+- `/digest` wrote `raw/_candidates/2026-12-21-digest.md` (20 of 542 filter hits). The nine leads carried in this file,
+  plus seven from the web searches, went into a second file, now closed: 12 ingested, 4 declined.
+- Ingested 18 digest items and 12 leads (papers 462 → 492). Subagents read and wrote the notes; key figures were
+  spot-checked against the text, and 25 concept pages were edited in two passes.
+
+### Findings
+- **Separate contexts stop paying on newer models.** On Sonnet 5 and Gemini 3.8 Flash the same roles in one context
+  did as well outside document search (luyten2026what). `hierarchical-delegation` gave isolation as the reason to split.
+- **The harness claim has a counter-case.** On repository builds the fuller harness helped the strongest models
+  (hu2026beyond). `harness-prescription` now says so.
+- **Six differing pairs is the least an exact paired test can pass at one-sided 0.025** (radwan2026onus).
+- **Unseen data and a multiplicity correction are both needed**: each alone left up to about half of claims false
+  (liu2026controlling).
+- Claude Code's docs list a hook setting, `onFailure: "block"` (v2.1.295+). Not tested here.
+
+### Next
+- **Eric to decide:** whether to read 2612.21278 and 2612.24873 (akhavan2026notes, jin2026memory). A safety classifier
+  stopped the subagent that had both, with no reason given. Don't retry them unattended.
+- Next digest: `scripts/digest_filter.py`, range from 202612180000. It dropped yang2026did (under three loop terms),
+  which was worth ingesting; the dropped titles are still worth a skim.
+- The digest file stays open for its 16 near misses and 2611.29727.
+- Untested here: one long session against an `/experiment` chain at equal time.
+- Eric to decide: `precompact-drop-duplicate-address`.

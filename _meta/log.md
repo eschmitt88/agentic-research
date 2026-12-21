@@ -1206,3 +1206,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-21 digest-autoingest n=30 verdict=go/high (18 of 20 digest items + 12 standing leads; papers 462 → 492; items 7 and 15 stopped by a safety classifier, held for Eric; 16 near misses left for /curate)
 2026-12-21 curate raw/_candidates/2026-12-21-standing-leads.md ingested=12 declined=4 dup=0
 2026-12-21 promote-moc declined (no concept added; 38/38 concepts mapped, the ingest added sections only)
+2026-12-21 wrap digest + autoingest (30 ingested, 4 declined, 2 held for Eric; papers 462 → 492)
