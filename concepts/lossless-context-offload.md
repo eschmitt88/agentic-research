@@ -4,6 +4,8 @@ name: "lossless-context-offload"
 status: seedling
 added: "2026-08-10"
 sources:
+  - "[[literature/papers/xu2026selfinduced]]"
+  - "[[literature/papers/sokolov2026testing]]"
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/li2026acm]]"
   - "[[literature/papers/semenov2026beyond]]"
@@ -791,3 +793,25 @@ Limits: synthetic updates in real logs, one question per history, one model in
 the main tables. With the full history in context, the same model got 318 of
 320 right on the easier split, so nothing had to be dropped at these lengths.
 AAAI 2027, public code; credibility 4.
+
+## Claude Code's summary kept 78% of key phrases on short staged material, so the 6% above is not a constant; a list of finished work belongs in a file (2026-12-21)
+
+[[literature/papers/sokolov2026testing]] plants evidence and counts which
+phrases survive compression, by exact string match.
+
+- **Claude Code's own compaction kept 0.78 of them** over 85 runs on 17 cases,
+  against 6% of exact details in the section on real compactions above. The
+  material here is short and the planted phrase is its point. Loss depends on
+  length and on whether the detail looks important when the summary is
+  written.
+- **The model was a poor witness to its own loss.** Its account of what was
+  dropped was right in 35 of 85 runs. This supports telling it to search the
+  record always, not when it notices a gap.
+
+[[literature/papers/xu2026selfinduced]] adds a reason to offload progress as
+well as evidence. With finished steps listed in the summary, the list grows
+until the next step no longer fits: a scripted agent in the pi harness stalled
+after 8 of 20 subgoals. With the list in a file it finished all 20.
+
+Limits: a single-author preprint with released data, and a scripted model;
+credibility 3 for both.

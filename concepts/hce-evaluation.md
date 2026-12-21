@@ -32,6 +32,9 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/wang2026the]]"
+  - "[[literature/papers/yuan2026falselead]]"
+  - "[[literature/papers/liu2026controlling]]"
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/xia2026rrsi]]"
@@ -6067,3 +6070,45 @@ the size of a gain.
 Limits: one run per agent, six agents, four kits. The 22 models are not
 independent. Which rule an agent wrote was its own choice, not an assigned
 arm.
+
+## Unseen data alone left 24–49% of an agent's reported claims false and correction alone 2–51%; both together, at most 1.3% (2026-12-21)
+
+[[literature/papers/liu2026controlling]] has five agent systems mine tables
+whose true relations are known. The agents' own reports are 17.9–66.3% false.
+The study then separates the two halves of this rule:
+
+| What is applied to the agent's claims | False share, five agents |
+|---|---|
+| Nothing (the agent's own report) | 18–66% |
+| Multiplicity correction on the data it explored | 2–51% |
+| Test on unseen data, no correction | 24–49% |
+| Both, over the full registered list | at most 1.3% |
+
+- **So confirming each claim on unread data is not enough when there are many
+  candidates.** Register the full list first, then correct over all of it.
+- **The unit of the test matters as much.** Opus followed the stated
+  procedure but tested rows instead of the clustered unit, and was still 38.9%
+  false (three datasets, one run each).
+- **The price** was 5.5–35% fewer true claims for four agents. The fifth
+  gained 63%, against a report rule its authors had shaped.
+
+**It does not fit a short experiment chain** (our inference). The audit
+refuses groups under 10. With ten registered claims and three seeds against
+three, one real win can never pass. Test items can serve as the unit instead,
+but then the result covers the trained model, not the method.
+
+Two companions from the same week:
+
+- **A held-out split of the same metric cannot see a different failure.** In
+  [[literature/papers/wang2026the]], 123 of 135 post-trained models passed
+  held-out safety gates, and gate scores did not show which were worse against
+  attacks the gates don't test (AUROC 0.47 and 0.51). A side constraint needs
+  a final check of a different kind.
+- **Planted errors do not stand in for natural ones.** In
+  [[literature/papers/yuan2026falselead]], one auditor found 51% of planted
+  errors and 37% of those the team had corrected; another did the reverse (20%
+  and 31%).
+
+Limits: table mining, not ML experiments. The matched comparison between
+methods picks thresholds with the true labels in hand. All three are
+unreviewed, credibility 3.

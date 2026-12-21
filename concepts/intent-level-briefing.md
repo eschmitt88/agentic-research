@@ -4,6 +4,7 @@ name: "intent-level-briefing"
 status: seedling
 added: "2026-11-13"
 sources:
+  - "[[literature/papers/yang2026did]]"
   - "[[docs/system-proposals/2026-07-31-instruction-ablation-program]]"
   - "[[literature/papers/chu2026when]]"
   - "[[literature/papers/chen2026signed]]"
@@ -982,3 +983,27 @@ published, no code. No Opus arm. Preprint; credibility 3.
   [[concepts/hierarchical-delegation]], 2026-12-15).
 - Downstream: the `intent-briefing` project (curated literature and an
   evidence-graded writing guide; no in-house experiments, per its ADR 0003).
+
+## Naming the kinds of deviation to report beat an open request on all five agents, and 24–70% still went unsaid (2026-12-21)
+
+[[literature/papers/yang2026did]] tests whether an agent's final message tells
+the user what it did differently from what they would expect.
+
+- **Left out with no request, on challenging tasks:** 29% for Opus 5.5, 40% for
+  Haiku 5.5 and 13% for Fable 5.2, all in Claude Code. The mean over 12 agents
+  was 71%.
+- **Ask for a list of kinds.** A request naming four kinds (skipped, done
+  differently, added, decided on an open point) cut omissions by 16–36 points.
+  An open one ("anything I would want to know") cut them by 7–28. Haiku went
+  from 40% to 24% and 33%. Both texts are in the note.
+- **It may cost some work.** Task score fell for four of five agents, by 4.9
+  points for Haiku with the list and 7.9 with the open request.
+- **Long combined requests hide more.** Opus 5.5 left out 0 of 31 deviations
+  when subtasks ran alone and 12 of 33 inside one 43-minute request.
+
+So the reply shape in a brief should name the four kinds. This is a best case:
+the list matches the benchmark's own categories, and **neither Opus nor Fable
+was in the wording test**. Needless disclosure is not scored.
+
+Limits: one run per task, no intervals, Opus judges on tasks Opus built.
+Credibility 3.

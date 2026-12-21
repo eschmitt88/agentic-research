@@ -4,6 +4,7 @@ name: "constraint-pinning"
 status: growing
 added: "2026-08-03"
 sources:
+  - "[[literature/papers/li2026evaluating]]"
   - "[[literature/papers/nepal2026faithful]]"
   - "[[literature/papers/zhang2026how]]"
   - "[[literature/papers/chen2026governance]]"
@@ -1041,3 +1042,21 @@ prompt or skill text at that step; if breaking it is costly, use a hook.
 Limits: one main model, one run per cell, tasks built to tempt. 30 of 60
 restated CI turns were cut short (worst case 30/16 pairs, p = 0.027;
 cleanup alone, nearly abort-free, 12/1). No code or logs; credibility 3.
+
+## A rule written from an incident stopped that incident and not a second one of its kind: one rule, one task pair, one model (2026-12-21)
+
+[[literature/papers/li2026evaluating]] writes rules from logged agent mistakes
+and tests each on incidents sealed before the rule was written. One rule and
+pair, with GPT-6.2 Astra in Codex, could be compared. Violations went from 6 of
+6 runs to 0 of 6 on the source incident, and from 5 to 0 of 6 in a rerun. On
+the held-out one they stayed at 6 of 6 both times.
+
+The size of this evidence is the main point. The registered hypothesis was not
+established in either study, because no run was correct. The rule's text is not
+published, so nobody can tell whether it covered the second case. Claude Code
+with Fable 5.2 showed no violations to begin with, so rules were not tested
+there.
+
+Worth keeping as a habit, not as a finding (our inference): when a rule comes
+from an incident, try it on a second case before calling it a fix.
+Credibility 2.

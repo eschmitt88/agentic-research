@@ -13,6 +13,7 @@ source_papers:
   - jiao2026launderbench
   - alevcan2026where
 sources:
+  - "[[literature/papers/yuan2026falselead]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
   - "[[literature/papers/kamelhar2026gsar]]"
@@ -710,3 +711,20 @@ deterministic rules in front for unquotable harm).
 Limits: synthetic office tasks, 1.7B–8B models; on AgentDojo the check
 cancelled 105 of 180 block verdicts and did not raise safe completion.
 Preprint, code and raw logs public; credibility 3.
+
+## Rechecking the arithmetic a record states caught 0 of 834 problems; most disagreed with another row, run or setting (2026-12-21)
+
+[[literature/papers/yuan2026falselead]] audits the experiment log of a real
+training project. A script that recomputes the arithmetic stated in the text
+found none of its 834 reference problems. This limits the 12-08 section on
+anchors that recompute: that check catches a wrong value, not a right value
+read wrongly.
+
+Its clearest example cites the correct source. Row 7090 treats paired data as
+unpaired and so dismisses a 10.5σ effect as 1.7σ. The anchor resolves and the
+number recomputes under the stated method. The method is what is wrong.
+
+For this hub (our inference): `/lint` can check that an anchor exists. Whether
+the cited result supports the sentence needs a reader with the source open.
+The reference problems were set by one model and attacked by another, with no
+human check.

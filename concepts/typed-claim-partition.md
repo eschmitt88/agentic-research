@@ -7,6 +7,8 @@ source_papers:
   - kamelhar2026gsar
   - rameshbabu2026from
 sources:
+  - "[[literature/papers/yuan2026falselead]]"
+  - "[[literature/papers/liu2026controlling]]"
   - "[[literature/papers/calboreanu2026iterative]]"
   - "[[literature/papers/kamelhar2026gsar]]"
   - "[[literature/papers/liu2026automedbench]]"
@@ -622,3 +624,20 @@ Limits: one domain, one scored model, single chat-UI runs, prompt tuned
 on the evaluation papers, ground truth of unstated authorship with no
 agreement figure, and headline figures that do not reconcile with the
 paper's own counts.
+
+## A corrected claim needs two more fields: how many claims were registered, and which unit was tested (2026-12-21)
+
+The 12-01 section on selected claims types a claim by whether its analysis was
+fixed before the data. [[literature/papers/liu2026controlling]] shows two ways
+a claim can carry that type and still be false. Tested one by one on unread
+data without a correction, 24–49% of reported claims were false. Tested on the
+wrong unit (rows instead of clusters), 38.9% were. So "confirmed on unread
+data" should carry the number of claims registered and the unit.
+
+On which types matter, [[literature/papers/yuan2026falselead]] differs from
+the field taxonomy above. In records of a real training project, 51% of the
+natural problems are contradicted by the files and 43% are unsupported
+conclusions (our count from the released keys). Among planted errors only 14%
+are unsupported. Admission needed proof from the files, which may favour
+contradictions. A test set made of planted contradictions would miss much of
+what goes wrong in practice.

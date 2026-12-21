@@ -4,6 +4,9 @@ name: "verified-memory-writes"
 status: growing
 added: "2026-07-07"
 sources:
+  - "[[literature/papers/bhatti2026certified]]"
+  - "[[literature/papers/liu2026rsidrift]]"
+  - "[[literature/papers/yuan2026falselead]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yang2026trustmem]]"
   - "[[literature/posts/theaioperator-io-rebuilt-karpathy-llm-wiki]]"
@@ -1495,3 +1498,33 @@ a partial second source. It has the rule and no measurement of it.
 Limits: simulated outcomes, one backbone for the ablations, no significance
 tests, dead code link, tables that disagree on models and stream counts.
 Credibility 2.
+
+## An audit missed 63% of the errors a team later corrected, and skills that were right when written failed after a silent change (2026-12-21)
+
+**Reading the record back is a weak check.** In
+[[literature/papers/yuan2026falselead]] the best system, Opus 5.5 in Claude
+Code, finds 38.9% of the problems in a real experiment log per run, and 37% of
+those the team later corrected. Three runs together reach 53.7%. All 18 runs
+of six systems reach 84.6%, but that pools about 264 findings per task, and
+nobody scored the merged report. A clean audit does not clear a record.
+Repeated and mixed auditors find more, and someone must sort the output.
+
+**A correct entry can go stale with no error.** In
+[[literature/papers/liu2026rsidrift]] agents keep their own skills while the
+platform changes under them, with no announcement. Three proprietary models
+fall from 91–100% to 41–60%, and 83–100% of the wrong results are reported as
+done. No gate at write time could have refused those skills. One agent's
+rewritten procedure validated skills against data checked before the change,
+which confirms the old world.
+
+**Detecting the change is not repairing the entry.** In a pilot in
+[[literature/papers/bhatti2026certified]], a content digest caught 5 of 5
+changes, two of them harmless, and agents signed the alarm off without a fix.
+See the 12-21 section in [[concepts/typed-enforcement]].
+
+For this hub (our inference): a note's claims age by the source being revised,
+and `/lint`'s staleness flag only says that time has passed. A useful flag
+would name what changed and clear only when the affected line was checked.
+
+Limits: RSI-Drift has one run per setting, branching from 11 learning
+histories. "Not noticing" is the authors' reading. The pilot has nine runs.

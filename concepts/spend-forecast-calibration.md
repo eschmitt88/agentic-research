@@ -4,6 +4,7 @@ name: "spend-forecast-calibration"
 status: seedling
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/tran2026the]]"
   - "[[literature/papers/bai2026how]]"
   - "[[literature/papers/panigrahy2026energy]]"
   - "[[literature/papers/ge2026coverage]]"
@@ -740,3 +741,20 @@ Limits:
   rule is right.
 - The paper measures cost contrasts between arms, not quota forecasts.
   Credibility 3.
+
+## Fixed in advance, a forecast ranked 480 open problems at AUC 0.83 and expected 79.3 successes against 81; on ten new tables it fell to 0.61 (2026-12-21)
+
+The sections above mostly find that forecasts from item features buy little.
+[[literature/papers/tran2026the]] is a case where they work. Boosted trees
+used the agent, the field, the size of the problem, the gap to the proven
+bound and the cost of checking. They were trained on 856 and then 1,254
+earlier runs. The top tenth yielded 0.56 records per session against 0.17 for
+a random entry.
+
+Two things made that possible: each item carries a **proven bound**, so the
+room left is known, and there were **hundreds of earlier runs on the same
+kind of item**. On ten tables the model had not seen, a simpler forecast
+pooled to 0.61. The abstract gives only the first figure.
+
+For this box (our inference): an experiment chain has neither a bound nor a
+history of that size, so this gives no licence to trust a forecast there.

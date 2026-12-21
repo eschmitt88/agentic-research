@@ -4,6 +4,8 @@ name: "typed-enforcement"
 status: seedling
 added: "2026-07-28"
 sources:
+  - "[[literature/papers/wang2026the]]"
+  - "[[literature/papers/bhatti2026certified]]"
   - "[[literature/papers/palumbo2026formal]]"
   - "[[literature/papers/mondl2026autoformalization]]"
   - "[[literature/papers/khan2026token]]"
@@ -1400,3 +1402,32 @@ procedure. The box principle "a rule that must hold goes in code" is not
 undercut, because a prose arm that fails 6 of 28 does not hold either.
 
 Limits: subgroup search in one synthetic table; credibility 3.
+
+## A checker is only as good as its last update: all 8 runs that lost value had just passed their own check, and a sign-off gate was signed without a fix (2026-12-21)
+
+[[literature/papers/bhatti2026certified]] holds one supplier's rules the same
+in prose, Python, answer-set programming (ASP) and a graph, then changes them.
+
+- **With current rules, form changed cost and not accuracy.** Audited accuracy
+  was 0.99–1.00 with the rules in any tested form, 0.89 without. Input tokens
+  were 79k for prose and 52k for Python. ASP is missing from that table.
+- **After an unannounced change, the check gave false comfort.** All 8 runs
+  that lost value had just passed their own stale checker. So had most runs
+  that lost nothing: 27 of 30 ran one.
+- **Not shown: that formal checkers are worse.** A forbidden part was planned
+  in 3 of 5 ASP or graph runs and 0 of 3 Python runs (our Fisher p = 0.20).
+- **An alarm cleared by a written reason was cleared without a repair.** The
+  staleness gate lost 16.9 points in both runs on a silent unit change. A gate
+  that ran a live check lost 0.0 in both. On a second change that same gate
+  lost 50.1 points in one of two runs, because nobody had written a check for
+  it.
+
+This qualifies the claim that a typed rule makes compliance follow from the
+checker. That holds while the checker matches the world. It also bears on the
+break-glass section: the condition for clearing an alarm should be code.
+
+A check can also be met without its purpose.
+[[literature/papers/wang2026the]] reports a rule "at least 20% safety data"
+satisfied in one case where 54 of the 58 "safety" rows were harmless ones.
+
+Limits: one model, workshop preprint, 1–2 runs per guard arm; credibility 2.

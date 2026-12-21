@@ -19,6 +19,8 @@ source_papers:
   - zhu2026minifrontierlab
   - lv2026rudderbench
 sources:
+  - "[[literature/papers/tang2026polyphonic]]"
+  - "[[literature/papers/tran2026the]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/yu2026primescientist]]"
   - "[[literature/papers/li2025fm]]"
@@ -3164,3 +3166,26 @@ hub's own curate and digest wrappers don't.
 
 Limits: four cases, a one-unit counter inside a toy ledger task and not a
 token or compute budget, no intervals. Credibility 3.
+
+## Five 90-minute sessions and one 7.5-hour session improved 11 and 12 of the same 60 entries; a run with nothing at half time succeeded later in 5.5% of cases (2026-12-21)
+
+[[literature/papers/tran2026the]] sets coding agents on tables of best-known
+mathematical constructions, where a program checks every result exactly.
+
+- **Splitting the budget cost nothing here.** At equal time and usage, five
+  fresh sessions and one long one were level (11 and 12 of 60). This qualifies
+  the sections where cold restarts lose: set-up is cheap in this task and the
+  checker is exact. 54 of the 60 entries had already failed once.
+- **A half-time signal.** Runs with no record after 45 of 90 minutes went on
+  to set one in 5.5% of cases.
+- **The 12–24 hour result is about difficulty, not length.** It covers 176
+  runs on 65 famous or heavily studied entries that had already held, with two
+  successes on one entry. No ordinary entry got more than 7.5 hours.
+
+[[literature/papers/tang2026polyphonic]] adds a warning about matched budgets.
+Its arms share a token cap and a 24-hour cap. One rival, EvoX, hit the clock
+on the kernel task after 1–2% of its tokens, so its row is not an equal-spend
+comparison. Report spend, not only the cap.
+
+Limits: mathematics, not ML. Usage caps are redacted in tran2026the, whose two
+authors also wrote [[literature/papers/tran2026economics]]. Credibility 3.

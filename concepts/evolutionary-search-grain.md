@@ -9,6 +9,8 @@ source_papers:
   - tran2026economics
   - sah2026measure
 sources:
+  - "[[literature/papers/tran2026the]]"
+  - "[[literature/papers/tang2026polyphonic]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
   - "[[literature/papers/du2026cvevolve]]"
   - "[[literature/papers/du2026mlevolve]]"
@@ -804,3 +806,28 @@ targets.
 Limits: one executor and domain, three seeds per prose setting, nine
 blind-control prose seeds unreported. Preprint, code not reachable at
 ingest; credibility 2.
+
+## Directions paid only when merged, and merging only with directions: migration gained 10.7% with assigned directions and 1.4% without (2026-12-21)
+
+[[literature/papers/tang2026polyphonic]] gives each agent track its own
+direction and lets tracks exchange candidates at scheduled points, at equal
+total tokens.
+
+- **The two parts need each other.** Migration raised scores by 10.7% on
+  average with assigned directions and by 1.4% without. We estimate from the
+  paper's averages that directions with no exchange may cost about 4%.
+- **Taking migrants by score hurt**, by 2.6–24.1%. A fixed rule to combine
+  them lost only 3.0% against letting the orchestrator judge.
+- **The gain over one good agent is small.** The median lead over the authors'
+  own single agent is 5.1%, and larger than the summed SDs on 1 of 8 tasks
+  (both ours).
+
+This qualifies the advice that a quota over coarse directions is cheap: plan
+the merge with it.
+
+On breadth against depth, [[literature/papers/tran2026the]] had five
+90-minute sessions and one 7.5-hour session at equal usage, and they tied (11
+and 12 of 60 entries). With an exact checker in the loop, neither side won.
+
+Limits: "at least two runs" per cell, and gains that did not repeat across
+settings (one task +32.8% and then +2.2%). Credibility 3.

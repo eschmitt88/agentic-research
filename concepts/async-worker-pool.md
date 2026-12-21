@@ -10,6 +10,8 @@ source_papers:
   - pakhomov2026computewise
   - cao2026full
 sources:
+  - "[[literature/papers/luyten2026what]]"
+  - "[[literature/papers/shi2026decentralized]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/hambardzumyan2026aira]]"
   - "[[literature/papers/li2025fm]]"
@@ -361,3 +363,35 @@ Limits:
 - Budgets match on output tokens, not graded attempts. All-to-all agents
   used fewer tokens per attempt (13k vs 19–37k).
 - Credibility 3.
+
+## Eight workers beat one worker in the same swarm harness in 12 of 12 cells but a plain agent by 6+ points in only 6; a vote to stop cut tokens by a third to a half (2026-12-21)
+
+[[literature/papers/shi2026decentralized]] runs swarms of up to eight coding
+agents on four models and five benchmarks, three runs per cell.
+
+- **The baseline decides the headline.** One worker inside the swarm harness
+  scores below a plain agent in 9 of 12 cells. The 32% and 19% gains quoted
+  for two models are over that worker. Against the plain agent the same cells
+  give +1.2 and −0.4 points.
+- **Stopping was the saving.** With no stopping rule, runs went to the time
+  limit. A vote to stop cut tokens from 23.9M to 13.2M on one benchmark and
+  81.6M to 52.8M on another, with no detectable loss. But 18% of voted stops
+  on Terminal-Bench were on a failing commit. One model, four workers.
+- **Peers rarely check each other** (at most 8.3% of tasks). A rule on who
+  owns what reduced duplicate pull requests, not tokens.
+- **"Shared workspace" means one container with a private worktree per
+  worker.** The result is not evidence against worktrees. Its 2x figure is one
+  model on one benchmark.
+- **Research tasks gained nothing clear.** On CPU research tasks no swarm size
+  differed significantly from one agent, at about 385M input tokens for twelve
+  agents against 28M.
+
+[[literature/papers/luyten2026what]] gives the wall-clock side: parallel
+researchers cut 90th-percentile latency to 0.68–0.88 of the single agent's on
+the newer models.
+
+For this concept: both fit "wall-clock, not a better best". A pool also needs
+a rule for stopping early, checked against a passing test and not only a vote.
+
+Limits: no arm gives one agent eight workers' compute as best-of-n. Eight
+workers made 14–60x its calls. Credibility 3 for both.
