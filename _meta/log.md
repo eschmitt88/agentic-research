@@ -1222,3 +1222,4 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-22 ingest raw/papers/xu2026rsiindex.pdf
 2026-12-22 ingest raw/papers/zheng2026historyaware.pdf
 2026-12-22 curate raw/_candidates/2026-12-21-digest.md ingested=7 declined=10 dup=0 (file stays open: items 7 and 15 held for Eric; papers 492 → 499)
+2026-12-22 promote-moc declined (graph unchanged since 0afe4f7, 38/38 concepts mapped)

@@ -1932,3 +1932,33 @@ The curation queue is empty. Its only file, `2026-12-16-harness-lead.md`, held o
 - No new concept or map was needed.
 
 **Still waiting:** nine paper leads are listed only in `NOTES.md`, which no scheduled job reads: seven from earlier sessions and two from this paper. If you want them assessed, I can put them in a candidates file for the next `/curate`.
+The seven readers are still running in the background. Once all seven have reported, I'll apply their concept edits in one pass. Then I'll record the dispositions and commit.
+
+Note 1 of 7, heander2026admitted, is in. The paper's own nulls make the title read stronger than its results. I checked the sign-test arithmetic: 13 to 3 is right. Six readers are still running.
+
+Note 2 of 7, jia2026mark, is in. The "within 6.8%" headline holds only for the default way of marking results dead. The "within 2 points" comes from a pooled analysis the authors did not plan. Five readers are still running.
+
+Note 3 of 7, morante2026auditing, is in. Its claim that critics carry information holds only for LLM judges, because the reward-model panel fell to chance on replication. Four readers are still running.
+
+Note 4 of 7, fu2026evidencedriven, is in. Its headline gains have no significance tests, and the strongest baseline comes from the authors' own group. Three readers are still running.
+
+Note 5 of 7, xu2026rsiindex, is in. Its leakage claim rests on one benchmark, and its budget findings come from single runs. Two readers are still running.
+
+Note 6 of 7, wu2026rules, is in. The "worse with more workers" claim lets tokens grow about fivefold rather than holding compute fixed. The single-agent baseline nearly closes the gap. One reader is still running.
+
+I curated the only open candidate file, `2026-12-21-digest.md`: 7 papers ingested, 10 declined, none already in the graph. The file stays open because two items are still held for your decision.
+
+**Ingested.** Each paper was read in full, and one key figure per paper was checked against its PDF. Fifteen concept pages got a new dated section, and the work is pushed as `aec4fbb`. Papers 492 → 499. All seven read weaker in full text than in their abstracts:
+- **heander2026admitted** (2611.29727): a pre-registered loop admitted 55 of 89 learned rules on their cited evidence, with no gain on held-out tasks. "Not effective" in the title goes further than 16 differing pairs can show.
+- **jia2026mark**: under prompt caching, removing old tool results once they have cost as much as recomputing them stays within 6.8% of the best possible schedule. Removing them right away cost 1.7–3.1× that best schedule. The live "within 2 points" result comes from a pooled analysis the authors did not plan.
+- **morante2026auditing**: 35–45% of the attempts a scorer kept failed the real tests, and disagreement among critics did not flag them (about coin-flip).
+- **fu2026evidencedriven**: a log of past trials grouped by approach gives small medal gains on MLE-bench Lite. There are no significance tests, and the strongest baseline is the authors' own.
+- **wu2026rules**: changing the rules that coordinate a multi-agent MLE pool helps. But the "worse with more workers" claim lets token use grow about fivefold, and a single agent nearly catches up.
+- **xu2026rsiindex**: grading in a separate container stopped agents reading the reference answers, on one benchmark with unmatched groups. Every result is from a single run.
+- **zheng2026historyaware**: showing the editor a skill's past versions mattered more than limiting skills to one repository. The ICLR 2027 venue is unconfirmed.
+
+**Declined.** The other 9 near misses, plus 2612.28144 on memory revocation. Reasons, mostly thin evidence, narrow scope or overlap with papers already in the graph, are recorded in the file's Curation section.
+
+**Not committed yet:** the `/promote-moc` step declined because no concept was added since the last decline (38/38 still mapped). Its log line in `_meta/log.md` is uncommitted and goes in with `/wrap`.
+
+**Decision for you:** items 7 and 15 (akhavan2026notes, jin2026memory) are still held after a safety classifier stopped the subagent reading them on 12-21. Say whether you want them read, here with you watching or not at all. That is the last thing keeping the file open.
