@@ -15,6 +15,8 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/fu2026evidencedriven]]"
+  - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/zhao2026scienceflow]]"
   - "[[literature/papers/tang2026polyphonic]]"
   - "[[literature/papers/guo2026guiding]]"
@@ -1372,3 +1374,15 @@ from 51 to 52 (our count).
   harnesses on GLM 5.2.
 
 Credibility 3, 2, 3 and 3. All unreviewed.
+
+## An LLM choosing operation and parent together, and rules for the pool evolved between rounds, each gave a faster rise more than a higher ceiling (2026-12-22)
+
+- **Choosing the parent.** Letting the model pick operation and source together
+  beat a numeric router 72.73% to 69.70% medals under the same action limits
+  and doubled the share of attempts that beat the current best
+  ([[literature/papers/fu2026evidencedriven]]). Three runs each, open models, no significance
+  tests.
+- **Evolving the pool's rules.** Updating allocation, reward, disclosure and
+  credit rules between rounds beat the same multi-agent pool by 1.73 AUC points
+  at 72 executions on KuaiRec, but the gap was about 0.3 points by round 24.
+  Equal-quota allocation was the costliest ablation ([[literature/papers/wu2026rules]]).

@@ -4,6 +4,7 @@ name: "lossless-context-offload"
 status: seedling
 added: "2026-08-10"
 sources:
+  - "[[literature/papers/jia2026mark]]"
   - "[[literature/papers/xu2026selfinduced]]"
   - "[[literature/papers/sokolov2026testing]]"
   - "[[literature/papers/fan2026empirical]]"
@@ -815,3 +816,9 @@ after 8 of 20 subgoals. With the list in a file it finished all 20.
 
 Limits: a single-author preprint with released data, and a scripted model;
 credibility 3 for both.
+
+## Agents re-ran the call behind 36–41% of swept results, so a stub naming the command is what makes sweeping a cost question (2026-12-22)
+
+In live SWE-bench runs, agents re-issued the tool call behind 36–41% of the
+results a sweep removed ([[literature/papers/jia2026mark]]). A stub that names the command to
+re-run keeps eviction a matter of cost rather than correctness.

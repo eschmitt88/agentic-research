@@ -21,6 +21,7 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/guo2026guiding]]"
   - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/thangarajah2026when]]"
@@ -1793,3 +1794,9 @@ Credibility 3.
   outcome when a skill library was added, but the baseline was never rerun, so
   that figure includes plain rerun noise
   ([[literature/papers/thangarajah2026when]]).
+
+## Count repositories, not instances: SWE-bench Verified's 500 instances amount to an effective 64–95 (2026-12-22)
+
+With repository clustering, SWE-bench Verified's 500 instances amount to an
+effective sample of 64–95 ([[literature/papers/morante2026auditing]]). Intervals that treat
+instances as independent are about 2.3–2.8x too narrow (our arithmetic, sqrt(500/95) to sqrt(500/64)).

@@ -4,6 +4,7 @@ name: "constraint-pinning"
 status: growing
 added: "2026-08-03"
 sources:
+  - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/li2026evaluating]]"
   - "[[literature/papers/nepal2026faithful]]"
   - "[[literature/papers/zhang2026how]]"
@@ -1060,3 +1061,11 @@ there.
 Worth keeping as a habit, not as a finding (our inference): when a rule comes
 from an incident, try it on a second case before calling it a fix.
 Credibility 2.
+
+## Rules whose compliance shows in the output were followed; a per-function rule was followed in 16% of functions (2026-12-22)
+
+With the same prompts, a once-per-file rule was followed in 65% of files and a
+per-function rule in 16% of functions. Moving the latter to the end of the rule
+list lowered it from 22% to 12% ([[literature/papers/heander2026admitted]]). Prefer rules
+whose compliance leaves a trace in the output; most of the 55 admitted rules
+said "verify", which leaves none.

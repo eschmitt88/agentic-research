@@ -1214,3 +1214,11 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-22 fetch-paper 2612.28492 → raw/papers/wu2026rules.pdf
 2026-12-22 fetch-paper 2612.23623 → raw/papers/xu2026rsiindex.pdf
 2026-12-22 fetch-paper 2612.28888 → raw/papers/zheng2026historyaware.pdf
+2026-12-22 ingest raw/papers/heander2026admitted.pdf
+2026-12-22 ingest raw/papers/jia2026mark.pdf
+2026-12-22 ingest raw/papers/morante2026auditing.pdf
+2026-12-22 ingest raw/papers/fu2026evidencedriven.pdf
+2026-12-22 ingest raw/papers/wu2026rules.pdf
+2026-12-22 ingest raw/papers/xu2026rsiindex.pdf
+2026-12-22 ingest raw/papers/zheng2026historyaware.pdf
+2026-12-22 curate raw/_candidates/2026-12-21-digest.md ingested=7 declined=10 dup=0 (file stays open: items 7 and 15 held for Eric; papers 492 → 499)

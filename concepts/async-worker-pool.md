@@ -10,6 +10,7 @@ source_papers:
   - pakhomov2026computewise
   - cao2026full
 sources:
+  - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/luyten2026what]]"
   - "[[literature/papers/shi2026decentralized]]"
   - "[[literature/papers/zhang2026agora]]"
@@ -395,3 +396,11 @@ a rule for stopping early, checked against a passing test and not only a vote.
 
 Limits: no arm gives one agent eight workers' compute as best-of-n. Eight
 workers made 14–60x its calls. Credibility 3 for both.
+
+## Without a rule layer, going from 2 to 8 workers lowered the score while tokens grew about fivefold (2026-12-22)
+
+On KuaiRec, a pool without coordination rules fell from 0.8632 to 0.8513 AUC
+going from 2 to 8 workers; with an LLM-updated allocation, reward and credit
+layer it rose to 0.8737 ([[literature/papers/wu2026rules]]). No arm holds compute fixed, and
+a single agent over 24 rounds ended about 0.004 AUC below the best pool on
+about a seventh of the tokens (read from the plot).

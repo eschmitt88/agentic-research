@@ -19,6 +19,7 @@ source_papers:
   - zhu2026minifrontierlab
   - lv2026rudderbench
 sources:
+  - "[[literature/papers/xu2026rsiindex]]"
   - "[[literature/papers/shawn2026pace]]"
   - "[[literature/papers/tang2026polyphonic]]"
   - "[[literature/papers/tran2026the]]"
@@ -3192,3 +3193,12 @@ comparison. Report spend, not only the cap.
 
 Limits: mathematics, not ML. Usage caps are redacted in tran2026the, whose two
 authors also wrote [[literature/papers/tran2026economics]]. Credibility 3.
+
+## More time raised the mean by 2.6 points and changed the leader, but single models swung up to 13 points either way (2026-12-22)
+
+On 104 long-horizon tasks with one run per cell, raising the time limit from 30%
+to 100% raised the mean index from 47.35 to 49.94 and changed which model led,
+while single models moved up to 13 points in no consistent direction. Max
+reasoning effort instead of high, under a 60-minute limit, lowered 4 of 7
+models' scores ([[literature/papers/xu2026rsiindex]]). With no rerun noise estimate, the
+leader change is not distinguishable from noise.

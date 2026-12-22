@@ -12,6 +12,7 @@ source_papers:
   - fei2026llm
   - chen2026catch
 sources:
+  - "[[literature/papers/jia2026mark]]"
   - "[[literature/papers/wang2026mingbird]]"
   - "[[literature/papers/hu2026beyond]]"
   - "[[literature/papers/sokolov2026testing]]"
@@ -1938,3 +1939,21 @@ reached, so the loss may come from moving tool output to files. In
 took one probe from 1.00 to 0.35. The 2B model followed the hint on how to
 get the rest inconsistently, and made up the missing lines. "Say how to get
 it back" assumes a model that will.
+
+## Under prefix caching, sweep dead results when the rent they have cost reaches the price of recomputing: within 6.8% of the best schedule in hindsight, while eager masking paid 1.7–3.1x (2026-12-22)
+
+- **Timing is a rent-or-buy problem.** A dead token costs a cache read at every
+  call; a sweep pays to recompute everything after it. LazySweep sweeps once
+  paid rent reaches that price and stayed within 6.8% of the hindsight optimum
+  over 7,215 sessions and seven price ratios. Eager masking cost 1.74–3.05x the
+  optimum at 12.5x prices, and Self-GC's break-even test was up to 49% off,
+  because each sweep breaks the cache again ([[literature/papers/jia2026mark]]).
+- **This qualifies "aggressive eviction is correct by default"**
+  ([[literature/papers/mason2026missing]]): under prefix caching that holds only
+  when cached and uncached tokens cost about the same.
+- **Where it reverses.** Under KV memory pressure on a GPU, eager masking
+  finished first (0.84–0.86x LazySweep's time). Sessions of a few dozen calls
+  are best left unedited. The 6.8% bound holds for the default marking rule
+  (up to 13.6% with size-aware marking), and the "within 2 points" live result
+  comes from a pooled analysis the authors did not plan; the first
+  preregistered run missed its criterion.

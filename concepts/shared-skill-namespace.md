@@ -5,6 +5,7 @@ status: seedling
 added: "2026-05-15"
 source_papers: []
 sources:
+  - "[[literature/papers/zheng2026historyaware]]"
   - "[[literature/papers/banu2026harness]]"
   - "[[literature/papers/yang2026skillopt]]"
   - "[[literature/papers/zhou2026comprehensive]]"
@@ -413,3 +414,11 @@ Limits:
   two sources that *implement* it but no source that *specifies*
   it. The agentskills.io spec, if read closely, is likely the
   canonical reference and would move this to `growing`.
+
+## A repository-scope filter cut contaminated skill calls from 84% to 4% and raised resolution by 1.2–2.6 points (2026-12-22)
+
+Recording each skill's repository and filtering retrieval and edits by it cut
+skill calls that crossed scope from 83.78% to 3.85%, but raised resolution by
+only 1.2 (Verified) and 2.6 (Pro) points. The unscoped library still beat no
+library ([[literature/papers/zheng2026historyaware]]). The model assigns the scope, and 17
+leaks came through skills it had marked general. Qwen only, one run per cell.

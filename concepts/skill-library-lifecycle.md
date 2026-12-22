@@ -19,6 +19,8 @@ source_papers:
   - kasturi2026do
   - pasha2026what
 sources:
+  - "[[literature/papers/heander2026admitted]]"
+  - "[[literature/papers/zheng2026historyaware]]"
   - "[[literature/papers/liu2026rsidrift]]"
   - "[[literature/papers/thangarajah2026when]]"
   - "[[literature/papers/shang2026when]]"
@@ -2691,3 +2693,19 @@ source, not by a score. If a skill change is ever scored, count differing
 cases first. Under six, call it untested.
 
 Credibility 3 for Onus, thangarajah2026when and RSI-Drift, 2 for the others.
+
+## A gate that admits rules on their cited evidence retired none and moved nothing held out; showing the editor a skill's past versions was worth more than scoping it (2026-12-22)
+
+- **Admitted is not effective.** A preregistered retrospective loop admitted 55
+  of 89 proposed rules on cited review comments and rejected 8 that cited
+  comments that did not exist. Hidden-test resolution went from 62 to 56 of 240
+  (exact p = 0.21) over ten retrospectives ([[literature/papers/heander2026admitted]]). The
+  3,000-token ceiling never bound (peak about 820), so no rule was ever
+  deleted. A gate that records why a rule entered and not whether it worked
+  cannot retire anything; each rule should name the signal it is meant to move.
+  One small open-weight model, two repositories, 16 differing pairs.
+- **History beats scope in one ablation.** Removing a skill's revision history
+  from the editor's view cost 3.6 points on SWE-bench Verified and Pro.
+  Updating without history beat a frozen library by under a point. Over-specific
+  updates fell from 19 of 28 to 3 of 35 with history
+  ([[literature/papers/zheng2026historyaware]]). Qwen only, one run per cell.

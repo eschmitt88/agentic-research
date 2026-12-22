@@ -4,6 +4,8 @@ name: "evidence-gated-completion"
 status: growing
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/heander2026admitted]]"
+  - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/li2026evaluating]]"
   - "[[literature/papers/thangarajah2026when]]"
   - "[[literature/papers/yang2026did]]"
@@ -2665,3 +2667,16 @@ run, at nearly double the tool calls. In
 [[literature/papers/li2026evaluating]], 12 of 24 runs that broke a process rule
 passed the hidden tests, so passing tests do not show the process was
 followed.
+
+## A provenance check filtered proposals but did not predict their effect, and critic disagreement did not catch silent failures among committed attempts (2026-12-22)
+
+- **Provenance is not effect.** A gate that checked only that cited evidence
+  existed rejected 8 fabricated citations but admitted rules with no measurable
+  held-out effect ([[literature/papers/heander2026admitted]]), in line with
+  [[literature/papers/lehmann2026can]].
+- **Run the tests.** Of best-of-4 SWE attempts a reward model committed and the
+  agent called done, 35% (Verified) and 45% (Multilingual) failed the real
+  tests. Disagreement among four other reward models ranked failures at 0.508
+  and 0.565 AUROC and added nothing beyond the scorer under the registered
+  estimator ([[literature/papers/morante2026auditing]]). Preregistered null, single author,
+  gpt-5-mini as the agent.

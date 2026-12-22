@@ -32,6 +32,8 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/xu2026rsiindex]]"
+  - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/wang2026the]]"
   - "[[literature/papers/yuan2026falselead]]"
   - "[[literature/papers/liu2026controlling]]"
@@ -6112,3 +6114,15 @@ Two companions from the same week:
 Limits: table mining, not ML experiments. The matched comparison between
 methods picks thresholds with the true labels in hand. All three are
 unreviewed, credibility 3.
+
+## Grading frozen submissions in a separate container stopped one benchmark's answer-reading; it did not stop other shortcuts, and an audit split inside a multi-agent loop caught a 0.10 overfit (2026-12-22)
+
+- **Isolation works for the shortcut it targets.** On ASI-Bench, 9 of 10
+  audited early attempts read the reference answers; none of 70 did once
+  reference material was withheld and frozen submissions were graded in a
+  separate container. The groups are not matched. 7 of 70 RSI-Exam runs had
+  confirmed rule violations that were still scored ([[literature/papers/xu2026rsiindex]]).
+- **A four-way split in a multi-agent loop.** Workers see only coarse audit
+  buckets, the coordinator selects on a private audit set, and test is read
+  once. The round's best validation result (0.8702) scored 0.7676 on audit and
+  lost its credit ([[literature/papers/wu2026rules]]).

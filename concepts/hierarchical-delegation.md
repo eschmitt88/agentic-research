@@ -8,6 +8,7 @@ source_papers:
   - chen2026toward
   - chen2026do
 sources:
+  - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/hu2026beyond]]"
   - "[[literature/papers/shi2026decentralized]]"
   - "[[literature/papers/luyten2026what]]"
@@ -1048,3 +1049,12 @@ paper tests an independent tester.
 
 Limits: the authors' own agents win the first study's headline comparisons,
 and it names no code. Credibility 3, 2 and 3.
+
+## A coordinator that sets rules instead of roles beat the same pool by 1.73 AUC points, and a fixed schedule of the same rules erased the gain (2026-12-22)
+
+A coordinator that rewrote proposal, allocation, reward, disclosure and credit
+rules each round beat the same pool without it by 1.73 AUC points at 72
+executions ([[literature/papers/wu2026rules]]). Keeping all five rule types on a fixed
+schedule scored at the pool's level. The single agent AIDE (85.98) beat every
+multi-agent baseline in the same table, which agrees with
+[[literature/papers/luyten2026what]].

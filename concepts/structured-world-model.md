@@ -7,6 +7,7 @@ source_papers:
   - mitchener2025kosmos
   - chen2026toward
 sources:
+  - "[[literature/papers/fu2026evidencedriven]]"
   - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/zhao2026scienceflow]]"
   - "[[literature/papers/guo2026guiding]]"
@@ -338,3 +339,13 @@ Limits:
   3 of 22 tasks at three seeds. That tests the use of the state, not its
   fields. Workers exchange summaries, so shared reading and writing is still
   untested.
+
+## A trial journal, failures included, indexed as direction cards the agent opens on demand: fewer tokens, a medal gain no test separates from noise (2026-12-22)
+
+EDL keeps every trial and groups them deterministically by algorithmic
+direction into cards the agent opens when it chooses. Overview entries fell
+71.5% and input tokens 14.7%. Reading on demand beat a preloaded bundle 74.24%
+to 69.70% medals on MLE-bench Lite over three runs, p about 0.3 (our test), and
+no arm removes the failed trials, so their value is not isolated
+([[literature/papers/fu2026evidencedriven]]). Open models only; the strongest baseline is the
+authors' own.

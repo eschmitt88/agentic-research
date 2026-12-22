@@ -9,6 +9,7 @@ source_papers:
   - tran2026economics
   - sah2026measure
 sources:
+  - "[[literature/papers/fu2026evidencedriven]]"
   - "[[literature/papers/tran2026the]]"
   - "[[literature/papers/tang2026polyphonic]]"
   - "[[literature/papers/assumpcao2025codeevolve]]"
@@ -831,3 +832,12 @@ and 12 of 60 entries). With an exact checker in the loop, neither side won.
 
 Limits: "at least two runs" per cell, and gains that did not repeat across
 settings (one task +32.8% and then +2.2%). Credibility 3.
+
+## A direction parsed from code works as a unit for grouping and choosing parents; merging across directions produced the final solution 3 times in 1,020 (2026-12-22)
+
+EDL parses a direction (pipeline, model family, ensemble) from each
+implementation's code and groups trials by it. Component transfer and fusion
+between directions produced the final solution only 3 times in 1,020
+experiments ([[literature/papers/fu2026evidencedriven]]), against
+[[literature/papers/tang2026polyphonic]], where migration between directions
+was where the gains came from.

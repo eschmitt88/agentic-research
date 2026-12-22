@@ -15,6 +15,7 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/guo2026guiding]]"
   - "[[literature/papers/chandran2026autoresearch]]"
@@ -2512,3 +2513,12 @@ Credibility 3.
   second to execution.
 
 Both are small counts from single papers.
+
+## Validate an auditor on the outputs the selector kept, with executed tests as truth: every pilot positive fell to chance on replication (2026-12-22)
+
+The scorer ranked failures at 0.81 AUROC among the attempts it rejected and
+0.61 among those it kept, so an auditor tested on all attempts looks better
+than it is where it is used. Every pilot positive, including lines added at
+0.665, fell to chance on a second benchmark. Seven instrument faults each would
+have produced a publishable-looking false number ([[literature/papers/morante2026auditing]]).
+Include a structural baseline such as diff size.
