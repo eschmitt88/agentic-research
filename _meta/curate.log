@@ -1962,3 +1962,17 @@ I curated the only open candidate file, `2026-12-21-digest.md`: 7 papers ingeste
 **Not committed yet:** the `/promote-moc` step declined because no concept was added since the last decline (38/38 still mapped). Its log line in `_meta/log.md` is uncommitted and goes in with `/wrap`.
 
 **Decision for you:** items 7 and 15 (akhavan2026notes, jin2026memory) are still held after a safety classifier stopped the subagent reading them on 12-21. Say whether you want them read, here with you watching or not at all. That is the last thing keeping the file open.
+Nothing was curated this run. The only open candidates file is `raw/_candidates/2026-12-21-digest.md`, and its last two items are held for your decision:
+
+- **Item 7:** *Notes to self: Dissecting self-written memory in language model planning* (2612.21278, `akhavan2026notes`)
+- **Item 15:** *Memory Enables Continual Improvement of Biomedical AI Agents* (2612.24873, `jin2026memory`)
+
+On 12-21 a safety classifier stopped the subagent reading both papers. It didn't say which paper triggered it or why. `NOTES.md` says not to retry them unattended, and this was an unattended run. I found no decision from you in the notes, log or commits since, so I left both unopened.
+
+The digest's other 18 items, its 16 near misses and the one extra lead already have dispositions. I changed no files and made no commits. The file stays open, so it will keep counting as uncurated, and each `/curate` run will end this way until you decide.
+
+**Your decision:** should these two be read or declined?
+- **Read (my pick for both):** run `/ingest raw/papers/akhavan2026notes.pdf` and `/ingest raw/papers/jin2026memory.pdf` in separate sessions while you're there. If the classifier stops one again, you'll know which paper it was. The PDFs are already downloaded.
+    - **Item 7** matters more. It tests whether self-written notes beat a short guide written from the rules alone, which the digest says most memory papers don't check.
+    - **Item 15** reports gains from memory in biomedical agents and is best read against item 7. My guess is that its biomedical content set off the classifier, but I haven't checked.
+- **Decline:** tell me "decline 7 and 15" and I'll record the reason and archive the file.
