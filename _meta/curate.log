@@ -1976,3 +1976,21 @@ The digest's other 18 items, its 16 near misses and the one extra lead already h
     - **Item 7** matters more. It tests whether self-written notes beat a short guide written from the rules alone, which the digest says most memory papers don't check.
     - **Item 15** reports gains from memory in biomedical agents and is best read against item 7. My guess is that its biomedical content set off the classifier, but I haven't checked.
 - **Decline:** tell me "decline 7 and 15" and I'll record the reason and archive the file.
+**Nothing was curated this run.** The only open file is `raw/_candidates/2026-12-21-digest.md`, and its last two items are waiting on you. Every other item in it already has a disposition. I made no commits and left the file open.
+
+On 12-21 a safety classifier stopped the subagent reading both papers. It didn't say which paper triggered it or why. The file says not to retry them unattended, and I found no decision from you since. This session started at 04:00, when the scheduled runs do, so I treated it as unattended and didn't open either PDF.
+
+**Your decision, for each paper: read it or decline it?**
+
+| Item | Paper | Why it might matter |
+|---|---|---|
+| 7 | 2612.21278, *Notes to self* (`akhavan2026notes`) | It tests whether self-written notes beat a concise guide written from the rules alone. That gain shrinks from 23 points to an unresolved 1.9. It covers one puzzle domain and one model. |
+| 15 | 2612.24873, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | It tests a memory of analysis strategies for scientific agents. It reports 85.6% on BioMysteryBench with Opus 5.5, against 83.7% for the best leaderboard entry. |
+
+These summaries come from the abstracts only.
+
+I'd read item 7 first, in its own session: it's the control most memory papers lack, and nothing in its abstract looks sensitive. Item 15's biomedical content is my guess at what triggered the classifier, so I'd try it separately, or decline it if you don't want to risk another stop.
+
+Reply "read 7", "read both" or "decline both" and I'll record it. The file can be archived once both are settled.
+
+The current verdict is `slow`, only because the GPU is busy. Weekly quota is at 22%, so there's room to read both.
