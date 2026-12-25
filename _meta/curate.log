@@ -1994,3 +1994,19 @@ I'd read item 7 first, in its own session: it's the control most memory papers l
 Reply "read 7", "read both" or "decline both" and I'll record it. The file can be archived once both are settled.
 
 The current verdict is `slow`, only because the GPU is busy. Weekly quota is at 22%, so there's room to read both.
+**Nothing was curated this run.** The only open file is still `raw/_candidates/2026-12-21-digest.md`, and its last two items are waiting on your decision. I changed no files and made no commits.
+
+On 12-21 a safety classifier stopped the subagent that was reading both papers. It didn't say which paper triggered it or why. The file says not to retry them unattended. This run started at 04:00, when the scheduled ones do, and I found no answer from you in the notes, log or commits, so I didn't open either PDF.
+
+**Your decision: read or decline each paper?** These summaries come from the abstracts only.
+
+- **Item 7, *Notes to self* (2612.21278, `akhavan2026notes`): I'd read this one.** It tests whether an agent's own notes beat a concise guide written from the rules alone, a comparison the digest says most memory papers lack. The gain shrinks from 23 points to an unresolved 1.9. It covers one puzzle domain and one model.
+- **Item 15, *Memory Enables Continual Improvement of Biomedical AI Agents* (2612.24873, `jin2026memory`): I'd read it second, in its own session.** It reports 85.6% on BioMysteryBench with Opus 5.5, against 83.7% for the best leaderboard entry. I'd guess its biomedical content triggered the classifier, but nobody has checked.
+
+To settle it, do one of these:
+- **Read:** while you're there, run `/ingest raw/papers/akhavan2026notes.pdf`, then `/ingest raw/papers/jin2026memory.pdf` in a separate session. If one is stopped again, you'll know which paper it was.
+- **Decline:** reply "decline 7", "decline 15" or "decline both", and I'll record it.
+
+Once both are settled, the file can be archived. Until then, scheduled `/curate` runs will keep ending like this one, the third in a row, unless a new candidates file arrives.
+
+The headroom verdict is `slow` only because the GPU is busy. Weekly quota is at 31%, so there's room to read both.
