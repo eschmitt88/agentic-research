@@ -2010,3 +2010,17 @@ To settle it, do one of these:
 Once both are settled, the file can be archived. Until then, scheduled `/curate` runs will keep ending like this one, the third in a row, unless a new candidates file arrives.
 
 The headroom verdict is `slow` only because the GPU is busy. Weekly quota is at 31%, so there's room to read both.
+Nothing to curate: this run made no changes. The only open file, `raw/_candidates/2026-12-21-digest.md`, is down to two papers held for you, and there's no decision from you on either in the repo.
+
+This looks like the scheduled 04:00 run, so I followed the standing note not to retry them unattended. A safety classifier stopped the subagent that was reading both on 12-21. It didn't say which paper caused it or why.
+
+**Your call on each paper:**
+
+| Paper | Finding (abstract only) | My recommendation |
+|---|---|---|
+| **2612.21278** (`akhavan2026notes`), *Notes to self* | Self-written notes beat a concise guide written from the rules alone by only an unresolved 1.9 points. This is one puzzle domain with one model. | Ingest. It has a control most memory papers lack. |
+| **2612.24873** (`jin2026memory`), *Memory Enables Continual Improvement of Biomedical AI Agents* | Memory of past analysis strategies raises Opus 5.5 to 85.6% on BioMysteryBench. | Ingest, but read it second. The biomedical content is my guess at what tripped the classifier. |
+
+If you want them, tell me in a session you're watching and I'll read them one at a time, so a second stop would show which paper is responsible. If you'd rather drop them, say "decline both" and I'll record that and archive the file.
+
+Until you decide, the file stays open and the daily run will keep finding nothing to do unless a new candidates file arrives. The usage check returned `slow` only because the GPU is busy; weekly quota is at 36%, so there's room to read both.
