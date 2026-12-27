@@ -2024,3 +2024,19 @@ This looks like the scheduled 04:00 run, so I followed the standing note not to 
 If you want them, tell me in a session you're watching and I'll read them one at a time, so a second stop would show which paper is responsible. If you'd rather drop them, say "decline both" and I'll record that and archive the file.
 
 Until you decide, the file stays open and the daily run will keep finding nothing to do unless a new candidates file arrives. The usage check returned `slow` only because the GPU is busy; weekly quota is at 36%, so there's room to read both.
+I curated nothing this run. The only open file, `raw/_candidates/2026-12-21-digest.md`, is finished except for two papers held for your decision. This session is unattended, and the hold says not to retry them unattended, so I didn't open either paper. I made no edits or commits, and the repo is clean and level with `origin/main`.
+
+**Your decision:** should these two be read? On 12-21 a safety classifier stopped the subagent that was reading both. It didn't say which paper caused it or why. I found no decision from you in the repo since then.
+
+| Item | Paper | Why it's a candidate |
+|---|---|---|
+| 7 | 2612.21278, *Notes to self* (`akhavan2026notes`) | Tests whether an agent's own notes beat a short guide written from the rules alone. On the hardest puzzles, updated notes still did better. |
+| 15 | 2612.24873, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | Reports that memory lifts Opus 5.5 to 85.6% on BioMysteryBench. |
+
+I recommend handling them separately, since the stop may have come from only one of them:
+- **Item 7:** ingest it in a session you're watching. It's about Sokoban puzzles, so it's the less likely cause, and it has the control most memory papers lack.
+- **Item 15:** try it the same way, and decline it if it's stopped again. My guess is that its biomedical content was the trigger, but nothing confirms that.
+
+To start, run `/ingest raw/papers/akhavan2026notes.pdf` in an interactive session; both PDFs are already downloaded. If you'd rather drop them, tell me to decline both.
+
+Until you decide, the file stays open and each scheduled `/curate` will end the same way. The quota verdict was `go` (43% of the week used), so budget isn't what's holding this up.
