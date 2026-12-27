@@ -1287,3 +1287,23 @@ and the harness sessions have their own entries above, so only totals and what t
 - For /elevate: `evaluation.md` says an ungraded item "sits at the floor", but xiao2026when shows unexecuted runs scored
   as successes. The 12-20 run didn't take it up. Next control: `precompact-addressable-offload`.
 - Leads in no open candidates file: 2602.11988 (does AGENTS.md help?) and 2610.15710 (memory-retirement gates).
+
+## 2026-12-27 — /elevate (scheduled)
+
+### Did
+- /elevate raised 1 proposal from 11 ideas considered: `hce-ungraded-default-direction`. It corrects one sentence of
+  `evaluation.md` §4 (+6 words). Control `precompact-addressable-offload` passed.
+- Added a dated update to the pending `precompact-drop-duplicate-address`. Its read count went from 0 of 17 to 2 of 21.
+  It still recommends adopt, on redundancy alone.
+
+### Findings
+- §4 says an ungraded item "sits at the floor". Under a loss, a stored zero is the best score, and `chemrage-research`
+  reports log loss. It leaves unscored matches out, so no number there is wrong.
+- The gates check evidence and simplicity, not whether the claimed gap exists. The control passed on a premise that
+  turned out to be false.
+
+### Next
+- **Eric to decide:** `hce-ungraded-default-direction` and `precompact-drop-duplicate-address`.
+- Still open from 12-21: marking the two dropped `/iterate` proposals as superseded.
+- For intent-briefing: `yang2026did`'s wording that names four kinds of deviation to report.
+- Next /elevate control: `elevate-paired-control`.

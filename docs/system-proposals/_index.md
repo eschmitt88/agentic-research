@@ -36,6 +36,78 @@ one-line reason). `/elevate` will not re-propose a decided idea.
 | 2026-11-29 | [elevate-offsets-quoted-deletions](2026-11-29-elevate-offsets-quoted-deletions.md) | `skills/elevate/SKILL.md` | adopt | **accepted** (applied 2026-12-04, claude-system@25b5cc2; wording verbatim, net −2 words; the bullet's last sentence re-wrapped, text unchanged) |
 | 2026-12-13 | [precompact-drop-duplicate-address](2026-12-13-precompact-drop-duplicate-address.md) | `hooks/pre-compact.sh` | adopt | proposed |
 | 2026-12-15 | [curation-mentions-and-clusters](2026-12-15-curation-mentions-and-clusters.md) | `skills/curate/SKILL.md`, `skills/digest/SKILL.md` | adopt | **accepted** (all three parts, applied 2026-12-16, claude-system@198bf07 plus `scripts/digest_filter.py` here; carry-forward keeps the file open instead of using NOTES.md) |
+| 2026-12-27 | [hce-ungraded-default-direction](2026-12-27-hce-ungraded-default-direction.md) | `rules/evaluation.md` | adopt | proposed |
+
+## Considered and held (2026-12-27 run)
+
+This run covers the 12-21 digest, the 12 standing leads and the 12-22
+curate: 37 new notes, with concepts holding at 38. `~/claude-system` moved 7
+commits (quota prices, hard-stop reporting, uncommitted-work reports), none
+touching a pending target. **One proposal of eleven considered:**
+`hce-ungraded-default-direction` (above), a one-sentence correction that
+NOTES had routed here twice. Held:
+
+- **Require a proposal to show its gap on the box** (`heander2026admitted`,
+  `lehmann2026can`; both cred 3). The strongest discard. The box case is good:
+  `precompact-addressable-offload` claimed a gap that Claude Code already
+  filled, and `iterate-redirect-before-halt` said it had "no observed stall
+  halt" and was dropped a month after it was applied. **Held on Gate 1: the
+  sources don't support the fix.** In heander every admitted rule had to cite
+  real instances, and held-out results still did not move. In lehmann all 54
+  revisions targeted an evidenced issue, and results went both ways. Runs
+  since 12-06 check the box anyway.
+- **Name the sign that would retire a change, then check it later**
+  (`heander2026admitted`, cred 3, code; `treude2026how`, held 11-08).
+  **Held on Gate 1.** Heander proposes this and does not test it. One box
+  precedent favours it: the 08-16 proposal said what to watch, and the 12-13
+  run checked it and proposed removal. Re-open on a source that tests it.
+- **Show the editor a skill's git history** (`zheng2026historyaware`, cred 3,
+  code: over-specific updates 3 of 35 with history, 19 of 28 without). Gate 1
+  passes. **Held on Gate 2.** The ablation is one Qwen model with one run per
+  cell, on libraries of 200+ generated skills. No box edit is known to have
+  undone an earlier one. Re-open if one does; the form would be a few words
+  in /elevate step 3.
+- **Ask for the four kinds of deviation in a report** (`yang2026did`, cred 3,
+  data). Gate 1 passes. **Held on fit.** The wording was tested on final
+  messages, not on a `NOTES.md` entry, and not on Opus or Fable, which run
+  almost everything here. Haiku's task score fell 4.9 points. Better suited
+  to intent-briefing's writing guide, which covers briefs.
+- **Search the transcript unconditionally after compaction**
+  (`srivastava2026you`, with `sokolov2026testing` as the second source the
+  12-13 hold asked for). **Still held on Gate 1.** Sokolov shows a model
+  misjudging what it lost (right in 35 of 85 runs), but ran without tools and
+  tested no search instruction. Two of the box's last four compactions were
+  followed by a transcript read without such a rule.
+- **Correct over the full list of registered claims** (`liu2026controlling`,
+  cred 3, no code). **Held on both gates.** One source, and the concept note
+  says it cannot work at a short chain's size.
+- **A final check of a different kind for side constraints**
+  (`wang2026the`, cred 3, no code). **Held on Gate 1**: one source.
+- **Predict an observable besides the metric** (`guo2026guiding`, cred 2, no
+  code). **Held on Gate 1.** The experiment template already asks
+  `intended_effect_confirmed`.
+- **Fewer subagents in `/experiment`**, re-tested with `luyten2026what` and
+  `hu2026beyond`. **The 12-20 hold stands.** Neither tests a tester who is
+  independent of whoever had the idea.
+- **`onFailure: "block"` for hooks** (`xiao2026who`, cred 2). **Held: no
+  target.** The box has no hook that blocks anything.
+
+For the next run: "no live target" no longer holds for `evaluation.md` as a
+whole. `chemrage-research` now applies §4 (`n_scored`, do-nothing scores) in
+several December experiments. No unattended chain has run, so holds that
+depend on a chain still stand.
+
+**Paired control: `precompact-addressable-offload` (08-16). Pass.**
+- Gate 1: `li2026acm` and `xu2026llm` are code-released at cred 4, and the
+  five sources average 3.2.
+- Gate 2: nine lines in an existing hook, with a smaller and a larger form
+  both rejected.
+- The text budget is exempt (applied 10-11, before 11-14).
+- It passes on its cited evidence although its premise was wrong. The gates
+  weigh evidence and simplicity, not whether the gap exists. That is a
+  permissive miss, which this control is not built to catch.
+
+Next control: `elevate-paired-control` (08-23).
 
 ## Considered and held (2026-12-20 run)
 

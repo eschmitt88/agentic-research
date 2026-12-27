@@ -157,3 +157,16 @@ Alternatives considered:
 gets shorter, and one source of wrong paths goes away. If the citation
 habit matters to you, the place for it is `/wrap`, whose reader can act on
 it.
+
+## Update 2026-12-27: the read count has changed
+
+Four more compactions carried the path in the summary body, and two of them
+were followed by a read of that transcript: 12-21 (`chemrage-research`,
+eight seconds later) and 12-26. So "path also in the body" is now 2 reads in
+21, not 0 in 17. "The second copy has not been used" can no longer be
+claimed. The two copies give the same path, so nobody can tell which one
+prompted the read.
+
+The main argument is unaffected. Claude Code's own line was in all four
+summaries too (v2.1.346 and v2.1.355). **Still adopt**, on redundancy and the
+wrong subagent path, not on lack of use.
