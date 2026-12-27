@@ -635,3 +635,21 @@ This week's `/elevate` cycle produced no proposals. I considered 10 candidates a
 - **Two stale "accepted" rows.** Your `/experiment` consolidation (4bb6259) dropped `iterate-redirect-before-halt`. `iterate-no-improvement-noise-band` survives only as that one `/experiment` line. Both rows still say **accepted**. Changing them to `superseded` is your call, so I left them.
 - **Connector overhead.** The claude.ai connectors (Gmail, Calendar, Drive and others) attach to every session here, scheduled runs included. Their tool definitions load only on demand, but their usage instructions are in every session. It's a small cost, and HarnessTax found unused tools cost money without changing results. Detaching them is an account setting, not a `~/claude-system` file.
 - **Still pending:** `precompact-drop-duplicate-address` is waiting for your decision. Its target file hasn't changed, and the CATCH paper (peer-reviewed) is consistent with it.
+This `/elevate` run raised one new proposal from 11 ideas, and the paired control passed. Everything is committed and pushed here (`c5c743f`); I didn't touch `~/claude-system`.
+
+**New proposal: `hce-ungraded-default-direction` (I recommend adopting it).** `evaluation.md` §4 says an item that was never graded "sits at the floor". That's wrong in two cases:
+- **Loss metrics:** a stored zero is the best possible score.
+- **Crashing graders:** some store a pass when they crash.
+
+A reader could therefore wave through missing items that actually helped the winning arm. `chemrage-research` relies on this rule and reports log loss. It leaves unscored matches out, so I found no wrong numbers there.
+
+The fix replaces one sentence and adds 6 words. The evidence passes only narrowly: the three sources showing missing items can raise a score have no released code.
+
+**Pending proposal: `precompact-drop-duplicate-address` (still adopt, but its case is weaker).** It said the hook's copy of the transcript path had never led to a read (0 of 17). Two of the four compactions since then were followed by one, so it's now 2 of 21. The path is still a duplicate of what Claude Code adds itself, so I added a dated note to the proposal.
+
+**Strongest idea I held:** requiring each proposal to show its gap actually exists on this box. This run's control, `precompact-addressable-offload`, passed both gates even though the gap it claimed wasn't real. But in the study closest to this idea, rules had to cite real instances and results still didn't improve. The other held ideas are in `docs/system-proposals/_index.md`.
+
+**For you to decide:**
+1. Accept or reject `hce-ungraded-default-direction`.
+2. Accept or reject `precompact-drop-duplicate-address`.
+3. Whether to mark `iterate-redirect-before-halt` and `iterate-no-improvement-noise-band` as superseded. `/experiment` replaced the skill they changed, but both still read "accepted".
