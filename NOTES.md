@@ -1342,3 +1342,35 @@ and the harness sessions have their own entries above, so only totals and what t
 - Next digest: range from 202612240000. The filter dropped three listed papers for having under three loop terms, so
   the dropped titles are still worth reading.
 - Re-check when `enforcement-boundary-placement` is revised: 2612.39844 and 2612.38902.
+
+## 2026-12-28 — weekly rollup (12-22 → 12-28, all scheduled runs)
+
+Covers the week since the 12-21 rollup, from journal/, `_meta/log.md`, the run logs and git. The 12-27 /elevate and
+today's digest have their own entries above, so only totals and what those entries lack are here.
+
+### Did
+- Week's totals: papers 492 → 531 (12-22 curate 7, today 32). Concepts stay at 38, with 29 of them edited.
+  /promote-moc declined both times it ran. One proposal was raised, `hce-ungraded-default-direction`.
+- 12-22: /curate worked through the 12-21 digest's near misses, 7 ingested and 10 declined (`aec4fbb`). It had no
+  entry here.
+- 12-23 → 12-28: all six nightly /curate runs did nothing. The only open file holds just the two papers waiting on Eric.
+
+### Findings (from the 12-22 papers)
+- **Citing evidence for a learned rule doesn't show that it works.** A gate admitted 55 of 89 proposed rules, and
+  held-out results did not move. The null is weak: only 16 pairs differed (heander2026admitted).
+- **Disagreement among scorers doesn't flag bad winners.** 35–45% of the picked attempts that the agent called done
+  failed the real tests. The spread of four reward models was near chance (AUROC 0.51–0.57), while one strong LLM
+  judge reading the patch reached 0.78–0.83 (morante2026auditing).
+- **Clearing old tool results at every step wastes the prompt cache**: 1.7–3.1 times the best schedule's cost at a
+  12.5× price ratio (jia2026mark).
+- All seven papers read weaker in full than in their abstracts, the same pattern as today's 32.
+- Concept pages took 1,134 new lines this week and lost 2, which bears on the split-or-condense decision above.
+
+### Next
+- Today's Next list above stands. So do the two proposal decisions and the `yang2026did` item from 12-27.
+- **Eric, before 2027-01-09:** run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN` in `~/.claude/.env`. It is
+  still missing, and the stored login expires that day.
+- **Eric to decide:** read or decline the two held papers. Until then the nightly /curate has nothing to do between digests.
+- Eric to decide: the two superseded `/iterate` proposals (index still says accepted), and whether the 14 PDFs over
+  10 MB move to DVC.
+- Untested here: one long session against an `/experiment` chain at equal time.
