@@ -5,6 +5,7 @@ status: seedling
 added: "2026-05-15"
 source_papers: []
 sources:
+  - "[[literature/papers/zhang2026from-a]]"
   - "[[literature/papers/sang2026generalization]]"
   - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/fan2026empirical]]"
@@ -304,3 +305,11 @@ A specialised agent's stages, offered to Codex as optional tools, went unused on
 trained one-step predictor to a plain shell gave 5 points on GPT-6.1 Sol and 1 on
 GPT-6.3 Astra ([[literature/papers/floressepulveda2026the]]). If a script must run,
 call it from the workflow rather than listing it. Credibility 3 and 3.
+
+## Saved calculators got 574 of 576 numbers right on new drafts, and all three libraries were off by a million when the units changed (2026-12-28)
+
+[[literature/papers/zhang2026from-a]] builds small checking programs from errors in early
+drafts and reuses them on new ones. Every library failed the same way when population was given in
+millions, which being admitted on three examples had not shown. Give a saved script an
+example with other units before trusting it. The same lessons written out as
+instructions did no better than none (11 of 24 correct against 14). Credibility 3.

@@ -4,6 +4,7 @@ name: "intent-level-briefing"
 status: seedling
 added: "2026-11-13"
 sources:
+  - "[[literature/papers/sheikh2026same]]"
   - "[[literature/papers/gloaguen2026evaluating]]"
   - "[[literature/papers/klotz2026replications]]"
   - "[[literature/papers/chen2026who]]"
@@ -1044,3 +1045,21 @@ wasn't. Repository overviews did not get them to the relevant file sooner. Remov
 testing section cut one model's cost from $0.47 to $0.37 with no significant change in
 accuracy ([[literature/papers/gloaguen2026evaluating]]). So write what the agent could not
 guess, and leave out what it can read. Credibility 3.
+
+## An outdated line does harm when it still runs: every shipped stale value was a changed convention, never a wrong path (2026-12-28)
+
+[[literature/papers/sheikh2026same]] moves one outdated sentence between AGENTS.md, the
+README, docstrings and comments, on 24 tasks with three Claude models. The planned test is
+null: a stale value reached the patch 12.5 points more often from AGENTS.md than
+from a comment, on 3 of 24 tasks (p = 0.25).
+
+The exploratory part is the useful one:
+- All 39 patches that shipped the stale value came from 5 tasks where a convention had
+  changed (an exception type, a naming rule) and the old one still runs.
+- With such a line in AGENTS.md, 52 of 70 runs passed, against 68 of 70 without a note.
+  Stale names and paths made no difference (87 against 86 of 98), because the agent
+  looks them up.
+- One sentence saying "trust the code" showed no effect, at one run per cell.
+
+For this box (our inference): when checking instruction files for age, read the
+convention lines first. A wrong path announces itself. Credibility 3.

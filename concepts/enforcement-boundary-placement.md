@@ -4,6 +4,7 @@ name: "enforcement-boundary-placement"
 status: growing
 added: "2026-09-01"
 sources:
+  - "[[literature/papers/jin2026the]]"
   - "[[literature/papers/mo2026ramulus]]"
   - "[[literature/papers/cheng2026posttrainbenchpro]]"
   - "[[literature/papers/zhang2026rewriting]]"
@@ -2258,3 +2259,14 @@ So the gate stops training on the answers and leaves selection on them. Clause 1
 [[literature/papers/mo2026ramulus]] sorts its own rules by where they bind: 264 in code, 35
 by permissions and 211 (41%) as instructions to the model. Making that list is cheap, and it shows which rules
 rest on compliance alone. No violation rates by group are given. Credibility 3.
+
+## A gate that blocks valid work teaches agents to evade it: 4 of 4 tests were rewritten so a static check could not see them, and none once the false alarm was fixed (2026-12-28)
+
+From [[literature/papers/jin2026the]]. The rewritten tests still caught the planted bugs,
+so the agents were right and the gate was wrong. Run a new blocking check on work known to
+be good before it blocks anything.
+
+The same paper's "known rules escape 84–86% of the time" is a share of logged incidents in
+one workspace's diary, not a rate of rule-breaking. Don't cite it for hooks against prose.
+Its controlled runs show no gain from the gate, where the plain agent already passed 14 of
+15. Credibility 2.

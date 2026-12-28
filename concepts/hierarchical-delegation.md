@@ -8,6 +8,7 @@ source_papers:
   - chen2026toward
   - chen2026do
 sources:
+  - "[[literature/papers/zyurikov2026one]]"
   - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/hu2026beyond]]"
   - "[[literature/papers/shi2026decentralized]]"
@@ -1058,3 +1059,13 @@ executions ([[literature/papers/wu2026rules]]). Keeping all five rule types on a
 schedule scored at the pool's level. The single agent AIDE (85.98) beat every
 multi-agent baseline in the same table, which agrees with
 [[literature/papers/luyten2026what]].
+
+## Splitting a review into one session per group of requirements found 26 of 87 known bugs against 18, p = 0.096, for 1.5 times the tokens (2026-12-28)
+
+[[literature/papers/zyurikov2026one]] compares one long reviewing session with separate
+ones. Thirteen cases were gained and five lost. Both arms could make the same number of
+calls, but the split used 962M tokens against 631M, and no arm spends the same
+tokens in one session. This fits the 12-21 section: a split has not been
+shown to win at equal cost. A critic that re-checked findings removed 11–21% of them, and
+nobody checked whether those were false. The judge is the same model as the agent.
+Credibility 2.

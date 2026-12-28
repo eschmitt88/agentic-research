@@ -15,6 +15,7 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/zhang2026from-a]]"
   - "[[literature/papers/beirami2026the]]"
   - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/yang2026do]]"
@@ -2582,3 +2583,11 @@ human review.
   reference errors, the true rate stays under about 36%.
 
 To audit a grader, sample the agreements as well as the disagreements. Credibility 2.
+
+## Telling a weak writer which numbers were wrong fixed 0 of 35; giving it the right ones fixed 33 (2026-12-28)
+
+In [[literature/papers/zhang2026from-a]] the supplied values are the scored answers, so the
+fix is copying. The writer is an 80B open model without a calculator. In the pilot, Sonnet
+4.6 fixed all 10 of its errors after a bare "reconsider". So for a weak writer a verifier
+that can compute the value should pass it on. For a strong one the flag may be enough.
+Credibility 3.
