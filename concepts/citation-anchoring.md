@@ -13,6 +13,7 @@ source_papers:
   - jiao2026launderbench
   - alevcan2026where
 sources:
+  - "[[literature/papers/yang2026veriloop]]"
   - "[[literature/papers/yuan2026falselead]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/mitchener2025kosmos]]"
@@ -728,3 +729,17 @@ For this hub (our inference): `/lint` can check that an anchor exists. Whether
 the cited result supports the sentence needs a reader with the source open.
 The reference problems were set by one model and attacked by another, with no
 human check.
+
+## Looking numbers up in the logs raised 2 false flags in 289 on unseen runs, and 32 on seven published papers, 25 of them upheld (2026-12-28)
+
+[[literature/papers/yang2026veriloop]] checks each number in a report against the run
+logs. On 18 unseen clean reports it flagged 2 of 289 numbers, both harmless. On seven
+papers written by another research agent it flagged 32, and the authors found no
+supporting log for 25. It only sees numbers with three or more decimals, and by the
+12-08 section above a lookup misses errors that a recomputation finds.
+
+It is cheap, so it fits before a reviewer and not in place of one. In the same paper the
+script gates found nothing that the Codex reviewer missed (7 of 7 alone), and wrongly
+blocked 2 of 9 clean workspaces. The authors advise passing flags to the reviewer
+instead of blocking. They built the workspaces, the labels and most of the defects.
+Credibility 2.

@@ -21,6 +21,8 @@ source_papers:
   - wang2026mingbird
   - xu2026selfinduced
 sources:
+  - "[[literature/papers/gloaguen2026evaluating]]"
+  - "[[literature/papers/ali2026the]]"
   - "[[literature/papers/wen2026recursive]]"
   - "[[literature/papers/sang2026generalization]]"
   - "[[literature/papers/floressepulveda2026the]]"
@@ -384,3 +386,23 @@ evaluation runs each.
 This is the clearest gain from self-revision on this page, and it is on weaker
 models, as the working claim expects. The lab is replayed or simulated.
 Credibility 4.
+
+## Repository instruction files raised cost by about 20% and did not change success detectably, whoever wrote them (2026-12-28)
+
+[[literature/papers/gloaguen2026evaluating]] tests context files such as AGENTS.md on
+138 tasks with four agents, one run each. Intervals are ours, rebuilt from its counts.
+
+| Contrast | Points |
+|---|---|
+| File written by a model, against none | −1.8 [−5.8, +2.1] |
+| File written by developers, against none | +2.4 [−1.3, +6.0] |
+
+Instructions in the file are followed. Overviews of the repository did not get agents
+to the right file sooner. This is the best evidence here for keeping instruction files
+to what the agent can't work out.
+
+**A stronger-models-gain-more claim that doesn't test it.**
+[[literature/papers/ali2026the]] reports that a vendor's harness helps strong models most
+(r = 0.99, six models). Both of its arms are heavy harnesses, "strength" is the score in
+the vendor's own older one, and the baseline ran once. It is no evidence against this
+page. Credibility 3 and 2.

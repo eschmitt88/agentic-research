@@ -246,8 +246,11 @@ Three results matter for this graph:
 - **Candidates** (cited, not in the graph):
   - Gloaguen et al. 2026, "Evaluating AGENTS.md: Are repository-level
     context files helpful for coding agents?" (arXiv 2602.11988). An ETH
-    Zurich study: context files reduce task success and inflate cost
-    >20%.
+    Zurich study: context files raise cost by over 20% and do not
+    generally improve success. **Corrected 2026-12-28:** this line said
+    "reduce task success", the wording of v1. No drop is significant, and
+    v2 and v3 dropped it. Now read:
+    [[literature/papers/gloaguen2026evaluating]].
   - Chatlatanagulchai et al. 2025, "Agent READMEs: An empirical study of
     context files for agentic coding" (arXiv 2511.12884), a survey of 2,303
     files.

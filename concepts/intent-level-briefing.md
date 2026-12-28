@@ -4,6 +4,7 @@ name: "intent-level-briefing"
 status: seedling
 added: "2026-11-13"
 sources:
+  - "[[literature/papers/gloaguen2026evaluating]]"
   - "[[literature/papers/klotz2026replications]]"
   - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/yang2026did]]"
@@ -1035,3 +1036,11 @@ supporting and an opposing brief and report the range.
 
 One model for the main result; two newer Claude models found wider ranges. Not
 preregistered. Credibility 4.
+
+## Agents do what a context file says, and an overview does not help them find their way (2026-12-28)
+
+With `uv` named in the file, agents used it 1.6 times per task, against under 0.01 when it
+wasn't. Repository overviews did not get them to the relevant file sooner. Removing the
+testing section cut one model's cost from $0.47 to $0.37 with no significant change in
+accuracy ([[literature/papers/gloaguen2026evaluating]]). So write what the agent could not
+guess, and leave out what it can read. Credibility 3.

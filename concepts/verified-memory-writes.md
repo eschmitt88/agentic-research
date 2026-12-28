@@ -4,6 +4,7 @@ name: "verified-memory-writes"
 status: growing
 added: "2026-07-07"
 sources:
+  - "[[literature/papers/chen2026suggested]]"
   - "[[literature/papers/lu2026when]]"
   - "[[literature/papers/sun2026state]]"
   - "[[literature/papers/bhatti2026certified]]"
@@ -1547,3 +1548,19 @@ it taught the violation on both builds (47% against 1%, 32% against 0%).
 **Checking a handoff against its source.** In [[literature/papers/sun2026state]] it
 cut detected changes in claim status by 9.2 points and gave no clear gain in
 decisions. Credibility 3 and 2.
+
+## A hint that something changed is not a change: a yes-or-no gate retired 39% of claims on a hint, a gate written from a contract 15.5% (2026-12-28)
+
+[[literature/papers/chen2026suggested]] tests when a memory system should delete a stored
+fact, with no adversary.
+
+- **Two types, one label.** "Changed" covers established and suggested changes. The
+  test: if you must write "assuming" to justify the deletion, it is only suggested.
+- **The contract helps and costs.** Retiring on hints fell from 39.2% to 15.5%, and
+  15.3 points of real changes were missed. On a held-out set it still retired 24.4%
+  [13.8, 39.3], over the authors' own 20% limit.
+- **Few human labels.** 25 of the 97 hints have one. On those the contract gate still
+  retires 48%.
+
+This fits the 11-24 rule against marking a claim superseded on a score alone. Mark a
+hinted change as pending, and keep both. Credibility 3.
