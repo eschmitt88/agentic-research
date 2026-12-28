@@ -4,7 +4,7 @@ title: "One Session or Many? Comparing How LLM Agents Search Code for Specificat
 authors: ["Lev Zyurikov", "Maria Khodorchenko"]
 institutions: ["ITMO University"]
 year: 2026
-venue: "arXiv 2612.37939 (cs.SE), v1 2026-12-22, preprint, 10 pages"
+venue: "arXiv 2612.37939 (cs.SE), v1 2026-12-22, preprint, 9 pages"
 peer_reviewed: false
 url: "https://arxiv.org/abs/2612.37939"
 code_url: null    # no code or data link in the PDF
