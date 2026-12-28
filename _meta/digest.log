@@ -1168,3 +1168,36 @@ I added the weekly rollup for 12-15 → 12-21 to the end of `NOTES.md` (27 lines
 - **Two held papers:** decide whether 2612.21278 and 2612.24873 should be read, since a safety classifier stopped the subagent that had them.
 - **Outdated proposal statuses:** `iterate-redirect-before-halt` and `iterate-no-improvement-noise-band` still say "accepted", though the skill they changed is gone.
 - **Large PDFs:** 14 are now over 10 MB; decide whether they move to DVC.
+The digest is written and pushed: 20 candidates, 28 near misses and 4 older leads. The first four papers are being ingested in series, with a verdict check before each. The next batch starts when they land, followed by the concept pass.
+
+The first concept pass is committed. The second batch (items 5–8) is still running, and I'll pick up from its results.
+
+Batch 2's concept pass is pushed. Items 9–12 are being ingested now.
+
+Batch 3's concept pass is pushed. Items 13–16 are in progress, and quota is still at 52%.
+
+The figures hold and batch 4's concept pass is pushed. The last digest items (17–20) are being read; after that come the four older leads.
+
+Concept pass 5 is pushed. The older leads are in progress.
+
+The leads file is closed. Waiting on the first near-miss batch.
+
+The imports step has nothing to do inside the hub repo. Waiting on the last four papers, then I'll close the file and wrap.
+
+The weekly digest is finished: 32 papers were added to the graph (499 → 531), and both of today's candidate files are closed. It drew on 511 filter hits from arXiv submissions of 18–24 December. The 32 are 20 ranked papers, eight near misses and four older leads. The other 20 near misses were declined, each with a reason.
+
+The verdict was `slow` all run, but only because the GPU was busy, so papers were read one at a time. Everything is pushed, and 25 concept pages were updated.
+
+**What matters most for this box**
+- **Wiki pages:** a controlled test found that a compiled wiki gave no better recall than an agent searching the raw files. It did halve the tokens on multi-document questions, which its authors credit to pages of about 2,100 tokens. Our concept pages average about 17,000, and `hce-evaluation.md` is near 89,000.
+- **Opus or Sonnet running the loop:** the same research loop won all five tasks when an Opus 4.6 session ran it, but only one with Sonnet 4.5. Jobs here that fall back to Sonnet are exposed to that.
+- **Chains of experiments:** even a five-run significance test accepts something false in 53% of 100-decision chains where nothing really improves. Report a chain's gain from fresh runs of the final state.
+- **Time-boxed training:** on a shared machine, other jobs change the score. Fix the number of steps, not the minutes.
+
+**Corrections**
+- 18 of the 32 abstracts clearly overstated their own full text. Two of my digest entries had misread or repeated such claims; the file's Curation section corrects them.
+- An older note, `mcmillan2026instruction`, misquoted a study on AGENTS.md files and is fixed.
+
+**For you to decide**
+- Should the largest concept pages be split or condensed? I'd start with `hce-evaluation.md`. The evidence is a single study on business documents.
+- Should 2612.21278 and 2612.24873 be read? A safety classifier stopped the subagent reading them last week. I did not retry them, so the 12-21 digest file stays open.
