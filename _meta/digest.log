@@ -1201,3 +1201,21 @@ The verdict was `slow` all run, but only because the GPU was busy, so papers wer
 **For you to decide**
 - Should the largest concept pages be split or condensed? I'd start with `hce-evaluation.md`. The evidence is a single study on business documents.
 - Should 2612.21278 and 2612.24873 be read? A safety classifier stopped the subagent reading them last week. I did not retry them, so the 12-21 digest file stays open.
+I added the weekly rollup for 12-22 → 12-28 to the end of `NOTES.md` (31 lines, so right around your limit), then committed and pushed it as `d2de9c5`. The last entry was written minutes earlier today, so I covered the week since the 12-21 rollup, as earlier rollups did.
+
+**The week**
+- **Papers:** 492 → 531, with 7 from the 12-22 curate and 32 today.
+- **Concepts:** still 38, with 29 of them edited. The extra file in `concepts/` is its `_README`.
+- **MoCs:** `/promote-moc` declined both times it ran.
+- **Proposals:** `/elevate` raised one, `hce-ungraded-default-direction`.
+- **12-22 curate:** this run had no entry in `NOTES.md`, so most of the Findings come from its papers.
+- **Nightly `/curate`:** the last six runs did nothing, because the only open file holds two papers waiting on you.
+- **Concept page growth:** the pages gained 1,134 lines this week and lost 2, which bears on whether to split or condense the largest ones.
+
+**Waiting on you**
+- **Sign-in token, before 2027-01-09:** the stored login expires that day, and `~/.claude/.env` still has no `CLAUDE_CODE_OAUTH_TOKEN`. Run `claude setup-token` to get one.
+- **Two held papers:** read or decline 2612.21278 and 2612.24873. A safety classifier stopped the subagent reading them on 12-21.
+- **Two pending proposals:** accept or reject `hce-ungraded-default-direction` and `precompact-drop-duplicate-address`.
+- **Largest concept pages:** decide whether to split or condense them, starting with `hce-evaluation.md`.
+- **Outdated proposal statuses:** decide whether to mark the two `/iterate` proposals as superseded. The index still says "accepted".
+- **Large PDFs:** decide whether the 14 over 10 MB move to DVC.
