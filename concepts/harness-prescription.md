@@ -21,6 +21,8 @@ source_papers:
   - wang2026mingbird
   - xu2026selfinduced
 sources:
+  - "[[literature/papers/sang2026generalization]]"
+  - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/luyten2026what]]"
@@ -323,3 +325,36 @@ a time, 8 searches improved, 1 tied and 10 declined.
 So a starting harness has some slack, and a self-revision step finds a little of
 it on average. No arm keeps the proposer fixed, so recursion itself isn't tested.
 Credibility 3.
+
+## Coding agents against specialised agents on 20 non-coding benchmarks, and a minimal shell in chemistry: level on most, ahead only where the special pipeline throws information away (2026-12-28)
+
+**[[literature/papers/sang2026generalization]]** runs Codex against published
+specialised agents with one model. It reports 5 wins, 12 without a significant
+difference and 3 losses.
+
+- **Under a correction for 20 tests, only three Codex wins survive** (our
+  calculation). About six of the 12 nulls could have shown a gap of 5 points or so;
+  four could not.
+- **A distinction this page lacked.** Some steps *filter what the model sees*, and
+  some do work *the model would skip*. The first kind loses: discarded
+  information explains 44% [25, 62] of the questions only Codex got right. The
+  second can pay. Given a specialised agent's own steps, Codex recovered 32 of 43
+  questions it had lost, against 10 in a plain rerun.
+- **Offered is not used.** The same steps offered as optional tools went unused on 9
+  of 16 questions, and worked once required.
+- The re-run specialised agents moved −10.6 to +19.1 points from their published
+  scores, so porting costs are part of the result.
+
+**[[literature/papers/floressepulveda2026the]]** runs the unmodified Freehand shell on
+retrosynthesis. The authors are chemists with no link to Freehand's.
+
+- Against the weaker harness it wins by 24 points (GPT-6.1 Sol) and 16 (GPT-6.3
+  Astra). **Against the better one, Astra is level: 24% against 23%.** That harness
+  is also cheaper.
+- The weak-model half of the tier reversal holds. On Luna the shells finish 21–26%
+  of routes in stock materials, the harnesses 73–96%.
+- A free local planner without an LLM matches both, at 26.0%.
+
+Reading: with a strong model, keep a step that makes it check or fetch something
+it would skip, and require it. Drop steps that shorten its input. Routes were judged
+by software, never in a lab. Credibility 3 and 3.

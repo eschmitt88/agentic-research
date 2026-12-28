@@ -10,6 +10,7 @@ source_papers:
   - novikov2025alphaevolve
   - tran2026economics
 sources:
+  - "[[literature/papers/yang2026do]]"
   - "[[literature/papers/li2026finding]]"
   - "[[literature/papers/banu2026harness]]"
   - "[[literature/papers/chandran2026autoresearch]]"
@@ -708,3 +709,11 @@ and 30.2 in PI on Terminal-Bench 4, while GPT-6 Astra went from 49.2 to 60.3.
 A router or fallback that swaps the model should be tested in the harness it
 will run in. One run per task, so single cells are noisy; see
 [[concepts/harness-prescription]]. Credibility 3.
+
+## Judges underrate one model's work and overrate another's with the names hidden (2026-12-28)
+
+All sixteen judges in [[literature/papers/yang2026do]] picked Opus 5's attempts less
+often than they deserved, by 4.5–29.8 points, and Sonnet 5's more often, by
+7.0–18.6. Names were hidden, so style is the likely carrier (our reading). When one
+model's proposals are ranked by another, compare the picks with executed results
+before trusting the ranking across models. Credibility 3.

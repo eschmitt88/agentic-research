@@ -5,6 +5,8 @@ status: seedling
 added: "2026-05-15"
 source_papers: []
 sources:
+  - "[[literature/papers/sang2026generalization]]"
+  - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/fan2026empirical]]"
   - "[[literature/papers/banu2026harness]]"
   - "[[literature/papers/li2026complexmcp]]"
@@ -293,3 +295,12 @@ Limits:
   downstream project that actually wraps `/lint` or `/digest` as a
   scripted pipeline and measures the token saving would move it to
   `growing`.
+
+## Optional tools went unused until a step required them, and a domain tool was worth less to the stronger model (2026-12-28)
+
+A specialised agent's stages, offered to Codex as optional tools, went unused on 9 of
+16 target questions and helped once they were required
+([[literature/papers/sang2026generalization]]). In retrosynthesis, adding a
+trained one-step predictor to a plain shell gave 5 points on GPT-6.1 Sol and 1 on
+GPT-6.3 Astra ([[literature/papers/floressepulveda2026the]]). If a script must run,
+call it from the workflow rather than listing it. Credibility 3 and 3.

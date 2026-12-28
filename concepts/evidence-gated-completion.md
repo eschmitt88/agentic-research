@@ -4,6 +4,8 @@ name: "evidence-gated-completion"
 status: growing
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/sang2026generalization]]"
+  - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/mehta2026benchmarking]]"
   - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/morante2026auditing]]"
@@ -2690,3 +2692,16 @@ that shipped on small positive estimates there scored −0.7 and −0.4. "Nothin
 beat the start" is a valid completion, and a contract should have a place for it.
 Fixing the evaluation size before looking would have prevented the first case (our
 inference). Single runs. Credibility 3.
+
+## A required re-check fixed 40 wrong answers and broke 2; left to itself, Codex recomputed an answer in 5% of runs (2026-12-28)
+
+In [[literature/papers/sang2026generalization]] one specialised agent's fixed
+re-check turned 40 wrong answers right and 2 right ones wrong over 403 questions.
+Codex on its own read back or format-checked its answer in 44% of runs, recomputed one
+in 5.2% and changed one in 1.7%. On 21 of 315 questions that say two or three
+options are correct, it submitted fewer than two.
+
+So a check named in the completion contract is worth more than one the agent may
+choose. This is one benchmark and one model. With no local check at all,
+[[literature/papers/floressepulveda2026the]] shows the other end: the shell found a
+passing route for 54 of 100 targets and put one first for 32. Credibility 3 and 3.

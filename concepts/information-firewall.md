@@ -4,6 +4,7 @@ name: "information-firewall"
 status: growing
 added: "2026-07-20"
 sources:
+  - "[[literature/papers/cheng2026posttrainbenchpro]]"
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/shao2026language]]"
   - "[[literature/papers/wang2026naturebench]]"
@@ -1044,3 +1045,11 @@ not checked; credibility 3.
   general-web multi-hop QA, but whether **ML-research tasks** leak
   comparably is still untested, and that is the case this project
   actually depends on.
+
+## Blocking evaluation items from training while leaving them readable for checkpoint selection is half a firewall (2026-12-28)
+
+[[literature/papers/cheng2026posttrainbenchpro]] rejects training data that overlaps
+the evaluation sets, but the agent can still read those sets and choose
+checkpoints on them, 30 times in one run. With the filter off in two runs, one
+agent trained on 183 distinct evaluation items. Intent isn't shown either way. The
+details are in the 12-28 section of [[concepts/enforcement-boundary-placement]].

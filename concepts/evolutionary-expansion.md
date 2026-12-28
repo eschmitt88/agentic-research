@@ -15,6 +15,7 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/yang2026do]]"
   - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/darzi2026winners]]"
   - "[[literature/papers/fu2026evidencedriven]]"
@@ -1409,3 +1410,23 @@ session-against-code comparison separates completely.
 took greedy's held-out gain from +4.0 to −1.7 points, and rules that score each
 winner on the other half from about +4 to +8 (our average of four settings;
 [[literature/papers/darzi2026winners]], credibility 2).
+
+## Judging ideas before they run: 70.3% on pairs and 36% for the best of ten; "pick the bolder" beats the judges only where the two differ clearly in boldness (2026-12-28)
+
+[[literature/papers/yang2026do]] asks sixteen models which of two finished attempts
+at an ML task scored higher, from descriptions without results.
+
+- **A modest, real signal.** The best judge gets 70.3% on agent attempts, and names
+  the best of ten 36.0% [25.5, 47.0] of the time against 10% by chance. This is in
+  line with 0.736 on sibling pairs in [[literature/papers/pandit2026premortem]].
+- **The bold rule is a subset result.** It covers 1,127 of 1,842 pairs in one of
+  four corpora, those that two raters placed at least half a point apart. Over all
+  of them it scores 67.1%, behind four judges.
+- **Interim evidence helps most and misleads most.** It added 12.4 points for one
+  judge. Where it pointed the wrong way, 14 of 15 judges fell to 23–45%.
+- **Whether it pays is a separate question.** Candidates here already exist, so
+  choosing looks free. Where writing full plans was charged for, ranking five more
+  than doubled the cost per gain (12-21 section).
+
+Whether the bold rule was fixed before the results were seen isn't stated.
+Credibility 3.

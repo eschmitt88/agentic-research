@@ -15,6 +15,8 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/yang2026do]]"
+  - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/guo2026guiding]]"
@@ -2522,3 +2524,20 @@ than it is where it is used. Every pilot positive, including lines added at
 0.665, fell to chance on a second benchmark. Seven instrument faults each would
 have produced a publishable-looking false number ([[literature/papers/morante2026auditing]]).
 Include a structural baseline such as diff size.
+
+## Two checks that failed quietly: a route verifier accepted 355 of 401 failing routes, and agreement across eight judges did not separate shared difficulty from shared bias (2026-12-28)
+
+- **A verifier that ends its own loop early.** Applied to another planner's routes, a
+  template-based verifier passed all 165 good routes and 355 of 401 bad ones (89%).
+  A repair loop that trusts it stops at the first plausible route. The
+  other harness failed the other way: it returned a failing route while holding a
+  passing one on 10 of 100 targets with one model
+  ([[literature/papers/floressepulveda2026the]]).
+- **Test a verifier on failures it did not help to produce.** That is how the 89%
+  was found. Accepting every good case says nothing about the bad ones.
+- **Agreement is weak support.** Eight judges from four families miss the same 4.5%
+  of pairs, about 40 times a null that allows for difficulty. The authors' own
+  model of hidden difficulty gives nearly the same count, and they say the two
+  explanations can't be told apart ([[literature/papers/yang2026do]]).
+
+Credibility 3 and 3.

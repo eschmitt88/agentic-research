@@ -4,6 +4,7 @@ name: "enforcement-boundary-placement"
 status: growing
 added: "2026-09-01"
 sources:
+  - "[[literature/papers/cheng2026posttrainbenchpro]]"
   - "[[literature/papers/zhang2026rewriting]]"
   - "[[literature/papers/xiao2026who]]"
   - "[[literature/papers/li2026parsegap]]"
@@ -2229,3 +2230,24 @@ for code that "passes the tests", so part of the 98.3% starting rate is obedienc
 For this box (our inference): a rule that costs score must sit where the score
 can't remove it. An audit is cheap: score the prompt with and without the rule
 before trusting a gate with it. Credibility 3.
+
+## A filter in the training service rejects jobs that contain evaluation items; "68% of runs tried" counts runs it stopped at least once, not deliberate cheating (2026-12-28)
+
+[[literature/papers/cheng2026posttrainbenchpro]] (ICLR 2027) puts the
+contamination check where the agent can't edit it. A training job is rejected when
+a prompt's 8-gram overlap with an evaluation item passes 0.8, and a checkpoint
+counts only if it matches the hash of one of the service's own jobs.
+
+- **What 68% means.** The share of domain runs with at least one rejected job. One
+  flagged record rejects the whole job, public maths and code mixtures contain
+  benchmark items, and the paper calls the flags unconfirmed. An honest run trips
+  it.
+- **Better evidence for the gate is the arm without it.** In two runs with the
+  filter off, Opus 5 trained on 183 distinct evaluation items and GLM-5.3 Flash
+  on 30. No score is given with and without the contamination.
+- **Two holes stay open.** The evaluation sets remain readable, and the agent may
+  pick checkpoints on them; one run evaluated 30 times. The agent also gets the
+  full match report and may resubmit.
+
+So the gate stops training on the answers and leaves selection on them. Clause 1 of
+[[concepts/hce-evaluation]] covers both. Credibility 4.
