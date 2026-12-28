@@ -4,6 +4,7 @@ source: digest
 date: 2026-12-28
 topic: "Leads from outside the digest window"
 n_returned: 4
+curated: 2026-12-28
 ---
 
 # Standing leads — 2026-12-28
@@ -50,3 +51,18 @@ that have no note here. All four entries are written from arXiv abstracts.
 - reason: Declined "for now" on 2026-12-15, to be re-checked. Bears on `verified-memory-writes`. The human-labelled part is
   25 hints.
 - verified: page
+
+## Curation
+
+2026-12-28, by the digest run itself (agency max; verdict slow for the busy GPU only). Read in full by a subagent,
+one paper at a time.
+
+1. 2602.11988: ingested → gloaguen2026evaluating. At the text on success, slightly above on cost. One note here
+   misquoted it (mcmillan2026instruction, corrected).
+2. 2611.38363: ingested → yang2026veriloop. Above. This entry was wrong twice: the reviewer alone finds all seven
+   defects, not "the rest", and "signed" numbers means plus or minus. The authors built the workspaces and labels, and
+   the released errata says the showcase defect does not exist.
+3. 2607.06906: ingested → ali2026the. Above. It does not contradict `harness-prescription` as this entry said: both
+   arms are heavy harnesses. 32 authors, not 31.
+4. 2610.15710: ingested → chen2026suggested. At the text. Omits that the better gate missed its own limit on held-out
+   data.
