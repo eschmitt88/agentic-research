@@ -6,6 +6,7 @@ added: "2026-04-26"
 source_papers:
   - chen2026toward
 sources:
+  - "[[literature/papers/sun2026state]]"
   - "[[literature/papers/zhang2026agora]]"
   - "[[literature/papers/chandran2026autoresearch]]"
   - "[[literature/papers/chen2026toward]]"
@@ -396,3 +397,20 @@ regenerated overview above is this rule in practice.
 
 Limits: one synthetic office task, and the record test is one model in one
 harness. Credibility 3.
+
+## A handoff note pushed readers towards waiting, and the full record beat every note format (2026-12-28)
+
+[[literature/papers/sun2026state]] gives a second agent either the full record or a
+note written from it, on 360 tasks.
+
+- **Link the record.** With it, 67.5% of joint decisions were right. The best note
+  format reached 50.4%.
+- **Notes make the reader cautious.** Accuracy rose 9.8 points where waiting was
+  right and fell 21.9 where going ahead was right.
+- **"Agents reverse 32.7% of their decisions" has no rerun baseline.** Changing only
+  a job title beside the same text moved 10.4% of choices. In that subset 60
+  reversals fixed an error and 43 made one.
+
+For this hub (our inference): a "Next" item in NOTES.md should link what it rests on
+and say whether it blocks anything. The session hook already warns that such limits
+need checking before they are obeyed. No Claude model was tested. Credibility 2.

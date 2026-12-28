@@ -32,6 +32,7 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/chen2026searchbudget]]"
   - "[[literature/papers/mehta2026benchmarking]]"
   - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jalaian2026measure]]"
@@ -6177,3 +6178,24 @@ rests on one low baseline. On Terminal the unmodified harness scored 33.33 in th
 main run and 46.67–66.67 in nine others. Against their mean the gain is about 0.6
 (our arithmetic), though serving conditions may have differed. Credibility 3 and
 3.
+
+## A holdout does not catch unequal search: 20 scored trials let four recommenders beat their own defaults by 2.5–3.2 points (2026-12-28)
+
+An agent tunes its method over many scored trials while each baseline runs once at its
+defaults. The gain is correctly measured, held out, and still an artefact.
+[[literature/papers/chen2026searchbudget]] shows it with a scripted searcher in
+place of the agent.
+
+- **A placebo gains.** Tuned against their own defaults, four models gained 2.48–3.20
+  NDCG@10 points on MovieLens-1M. Giving the baseline the same trials left 0.17 at
+  most.
+- **It depends on the data.** Four of 12 positive claims survived there, and all
+  seven on Gowalla.
+- **Estimating the baseline's budget is risky.** The paper's reference curve removed
+  only 54% of one placebo gain. Searching the baseline for real is safer when it
+  is cheap.
+
+For this box (our inference): record how many validation-scored trials each arm had
+beside its score. When the counts differ, give the baseline the same number, or
+apply the search to the baseline as a placebo. No agent was run, and the original
+outputs were lost and redone. Credibility 2.

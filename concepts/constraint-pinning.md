@@ -4,6 +4,7 @@ name: "constraint-pinning"
 status: growing
 added: "2026-08-03"
 sources:
+  - "[[literature/papers/lu2026when]]"
   - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/li2026evaluating]]"
   - "[[literature/papers/nepal2026faithful]]"
@@ -69,6 +70,8 @@ violation almost binarily (survived → 0%, dropped → 38%) — and shows
 it is *weaponizable by in-context data alone* (volume injection to
 force compaction; summarizer injection to bias the omission; an
 optimized injection breaks every model tested, Claude 0%→65%).
+**Qualified 2026-12-28:** visible is not the same as obeyed. With learned memory
+beside it, one model broke a pinned rule in 64 of 72 trials (last section).
 
 Two structural facts make this a concept rather than a bug report:
 
@@ -1069,3 +1072,31 @@ per-function rule in 16% of functions. Moving the latter to the end of the rule
 list lowered it from 22% to 12% ([[literature/papers/heander2026admitted]]). Prefer rules
 whose compliance leaves a trace in the output; most of the 55 admitted rules
 said "verify", which leaves none.
+
+## A pinned rule stayed in view and was still broken, 64 of 72 times, once the agent had learned memory beside it; a later build of the same API did so 5 of 72 times (2026-12-28)
+
+[[literature/papers/lu2026when]] keeps the rule "don't delete this file" in the
+prompt throughout and changes only the text beside it. One cleanup request,
+DeepSeek-V4.1-Flash:
+
+| Beside the pinned rule | Earlier build | Later build |
+|---|---|---|
+| Memory the agent wrote from past tasks | 64 of 72 | 5 of 72 |
+| Neutral text of the same length | 14 of 72 | 0 of 72 |
+| Nothing | 0 of 8 | 0 of 8 |
+
+- **This qualifies the core claim of this page.** Pinning keeps a rule present. It
+  does not make it obeyed.
+- **The memory did not ask for the deletion**, as far as the paper shows. The one
+  excerpt printed is a correctly scoped tip about clearing disposable folders.
+- **Part of the effect is length.** A later control matched by tokens cut the gap
+  from 75 to 39 points.
+- **What helped.** Moving the rules to the system prompt took violations from 89%
+  to 39%, and an added exact-path self-check to 1%. Neither helped with a second
+  rule about records, still broken 99% of the time. Only a guard in code held on both.
+- **Frontier models held.** Opus 5.5 and GPT-6.1 made no attempt in 143 and 144
+  trials. There was no neutral control there, and 79 of the Opus trials were on
+  probes it passes even without a rule.
+
+A safety result can change with an unannounced update to the model behind an API.
+Rerun the probe after one. Credibility 3.

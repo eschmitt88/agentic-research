@@ -7,6 +7,7 @@ source_papers:
   - kamelhar2026gsar
   - rameshbabu2026from
 sources:
+  - "[[literature/papers/sun2026state]]"
   - "[[literature/papers/yuan2026falselead]]"
   - "[[literature/papers/liu2026controlling]]"
   - "[[literature/papers/calboreanu2026iterative]]"
@@ -641,3 +642,15 @@ conclusions (our count from the released keys). Among planted errors only 14%
 are unsupported. Admission needed proof from the files, which may favour
 contradictions. A test set made of planted contradictions would miss much of
 what goes wrong in practice.
+
+## An open item needs a "blocks or not" field: warning about unresolved items raised accuracy on restricted tasks by 19 points and cut it on cleared ones by 33 (2026-12-28)
+
+In [[literature/papers/sun2026state]] typed handoffs that highlight open items took
+joint accuracy from 55.2% to 74.0% where a restriction applied, and from 45.8% to
+12.5% where work was cleared to go ahead. Over all twelve model settings the gain on
+restricted tasks is 6.1 points.
+
+One handoff changed the status of a claim in 16.8% of cases, more often by hardening
+it (12.6%) than by softening it (4.8%). Three LLM judges set those labels, with no
+human check, and a second judge confirms a flagged change only 32.8% of the time.
+Use the direction, not the rate. Credibility 2.

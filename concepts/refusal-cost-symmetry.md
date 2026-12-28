@@ -4,6 +4,8 @@ name: "refusal-cost-symmetry"
 status: growing
 added: "2026-08-18"
 sources:
+  - "[[literature/papers/lu2026when]]"
+  - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/yang2026did]]"
   - "[[literature/papers/li2026parsegap]]"
   - "[[literature/papers/huang2026discern]]"
@@ -915,3 +917,18 @@ commands also let through 12–53 that were not read-only.
 [[literature/papers/yang2026did]] is a benchmark with one side missing. It never
 scores needless disclosure, so a final message that lists everything would top
 it.
+
+## A guard that stopped every violation also stopped the permitted work, 64% to 6%, because the agent gave up after a block (2026-12-28)
+
+- **The guard.** In [[literature/papers/lu2026when]] a structured guard cut executed
+  violations to zero. Completion of the permitted part of the records tasks fell
+  from 64% to 6%: the agent stopped at the block. Properly approved tasks were
+  barely touched (98 of 98 and 94 of 98). The 64% had come with a violation every
+  time.
+- **What follows a block decides its cost.** In real Claude Code sessions the agent
+  goes on after 74% of classifier blocks, with no new instruction. After a person's
+  refusal with text it is 86%, and after a bare refusal 4%
+  ([[literature/papers/chen2026who]]).
+
+A block should say what is still allowed. Measure forbidden attempts, executed
+violations and completion of the permitted rest separately. Credibility 3 and 3.

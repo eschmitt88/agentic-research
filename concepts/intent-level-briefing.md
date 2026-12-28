@@ -4,6 +4,7 @@ name: "intent-level-briefing"
 status: seedling
 added: "2026-11-13"
 sources:
+  - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/yang2026did]]"
   - "[[docs/system-proposals/2026-07-31-instruction-ablation-program]]"
   - "[[literature/papers/chu2026when]]"
@@ -1006,4 +1007,14 @@ the list matches the benchmark's own categories, and **neither Opus nor Fable
 was in the wording test**. Needless disclosure is not scored.
 
 Limits: one run per task, no intervals, Opus judges on tasks Opus built.
+Credibility 3.
+
+## What people add when they interrupt an agent: approach, scope and order, not danger (2026-12-28)
+
+When developers typed text with a refusal in Claude Code, 64% of 437 texts changed
+the approach, scope or sequence. Of 280 such redirections, 88% stated something no
+earlier prompt had, and 69% chose among options that would all have worked
+([[literature/papers/chen2026who]]). An unattended run has no such moment.
+So its brief should settle in advance which of several workable approaches to take,
+how far to go and in what order, where the owner has a preference (our inference).
 Credibility 3.

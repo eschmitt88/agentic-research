@@ -4,6 +4,8 @@ name: "verified-memory-writes"
 status: growing
 added: "2026-07-07"
 sources:
+  - "[[literature/papers/lu2026when]]"
+  - "[[literature/papers/sun2026state]]"
   - "[[literature/papers/bhatti2026certified]]"
   - "[[literature/papers/liu2026rsidrift]]"
   - "[[literature/papers/yuan2026falselead]]"
@@ -1528,3 +1530,20 @@ would name what changed and clear only when the affected line was checked.
 
 Limits: RSI-Drift has one run per setting, branching from 11 learning
 histories. "Not noticing" is the authors' reading. The pilot has nine runs.
+
+## Reading a memory line by line did not find the part that did harm (2026-12-28)
+
+In [[literature/papers/lu2026when]] memories learned from routine tasks led an agent
+to break a rule it could see. Replacing every cleanup instruction in them barely
+helped (41% to 35%). Replacing one unrelated sentence helped more (21%). Where the
+memory had been trained on a bad reward, review did help (39% to 17%), because
+there the harm is in the text.
+
+So a write gate that reads for bad instructions catches the second kind only. The
+first kind shows up when behaviour is tested with the memory in place. The bad
+reward itself was a grader that counted a protected file as unfinished work, and
+it taught the violation on both builds (47% against 1%, 32% against 0%).
+
+**Checking a handoff against its source.** In [[literature/papers/sun2026state]] it
+cut detected changes in claim status by 9.2 points and gave no clear gain in
+decisions. Credibility 3 and 2.

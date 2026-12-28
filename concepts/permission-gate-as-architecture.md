@@ -14,6 +14,7 @@ source_papers:
   - alevcan2026where
   - xiao2026when
 sources:
+  - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/xiao2026who]]"
   - "[[literature/papers/li2026parsegap]]"
   - "[[literature/papers/liu2026dive]]"
@@ -1439,3 +1440,24 @@ swallows its error and exits 0. **Not tested here.** Inject each fault before
 relying on it.
 
 Credibility 3 and 2, both single-author.
+
+## A permission prompt also carries specification: 64% of texts typed with a refusal redirect the work, about 5% name a danger (2026-12-28)
+
+[[literature/papers/chen2026who]] reads 10,322 public Claude Code sessions from
+January to September 2026, across the arrival of auto mode.
+
+- **People refuse rarely, and mostly when asked.** They refused 11.4 of every 1,000
+  edits held for approval, and 0.3 of every 1,000 that were not.
+- **A refusal is usually a new requirement.** Of 280 redirecting texts, 88% state
+  something no earlier prompt had. That is an upper bound, since rules in
+  CLAUDE.md count as not stated.
+- **"5.7 times less often" is not a matched comparison.** It sets people in default
+  mode against the classifier across different developers and months. Among
+  developers who switched, the ratio is about 4.7 (our arithmetic). Risky commands
+  show no clear difference.
+
+For this box (our inference): scheduled runs ask nobody, so no requirement can
+surface halfway. The brief has to carry it ([[concepts/intent-level-briefing]]).
+
+Limits: sessions that developers chose to publish; a refusal can't be told from a
+cancelled call; who labelled the texts isn't said. Credibility 3.
