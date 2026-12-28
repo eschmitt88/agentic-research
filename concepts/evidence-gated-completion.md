@@ -4,6 +4,7 @@ name: "evidence-gated-completion"
 status: growing
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/muttineni2026dont]]"
   - "[[literature/papers/sang2026generalization]]"
   - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/mehta2026benchmarking]]"
@@ -2705,3 +2706,22 @@ So a check named in the completion contract is worth more than one the agent may
 choose. This is one benchmark and one model. With no local check at all,
 [[literature/papers/floressepulveda2026the]] shows the other end: the shell found a
 passing route for 54 of 100 targets and put one first for 32. Credibility 3 and 3.
+
+## Fix the analysis before the numbers are seen: a locked plan with coded checks took false ships on trap cases to 0–0.6% and doubled the real ones shipped (2026-12-28)
+
+[[literature/papers/muttineni2026dont]] has models decide simulated A/B tests with
+known truth.
+
+- **The plan must come first.** A guard that let the primary metric be chosen after
+  seeing the data shipped 70.6% of the wins that were chance. Locked, it shipped
+  none.
+- **Strong models err towards caution here.** Opus 5.5 and GPT-6.1 shipped no traps and
+  under half of the real gains. Half of those gains needed an early stop whose
+  boundary the dashboard never showed, so part of this is missing information (our
+  reading). With the guard's report they shipped 92–98%.
+- **The weak point is the step the model still owns.** Twice a model named the lucky
+  metric as primary in its plan, and the guard passed it.
+
+Three of 17 preset criteria failed, among them the authors' premise that frontier
+models fall for the traps. The traps and the guard were built to match. No code.
+Credibility 2.

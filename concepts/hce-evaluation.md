@@ -32,6 +32,7 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/wen2026recursive]]"
   - "[[literature/papers/chen2026searchbudget]]"
   - "[[literature/papers/mehta2026benchmarking]]"
   - "[[literature/papers/zhang2026rsibench]]"
@@ -6199,3 +6200,13 @@ For this box (our inference): record how many validation-scored trials each arm 
 beside its score. When the counts differ, give the baseline the same number, or
 apply the search to the baseline as a placebo. No agent was run, and the original
 outputs were lost and redone. Credibility 2.
+
+## Fresh runs are not a fresh set: a self-improving science agent is scored on the evaluation set it was tuned on, and says so (2026-12-28)
+
+[[literature/papers/wen2026recursive]] raises resolution from 19% to 86% on six
+campaigns. The evaluation runs are new, but they are scored on the verifier's fixed
+set, which the authors call "the signal that RAS optimizes". By clause 2 that is a
+validation score. Its brakes are a check that rejects memorised answers and a rule
+that a kept edit must win by one standard error. The only test outside the set is one
+new campaign: 0 to 2 of 6 for both models. When a paper says "fresh evaluation
+runs", ask which cases they ran on. Credibility 4.

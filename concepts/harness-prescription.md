@@ -21,6 +21,7 @@ source_papers:
   - wang2026mingbird
   - xu2026selfinduced
 sources:
+  - "[[literature/papers/wen2026recursive]]"
   - "[[literature/papers/sang2026generalization]]"
   - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/zhang2026rsibench]]"
@@ -358,3 +359,28 @@ retrosynthesis. The authors are chemists with no link to Freehand's.
 Reading: with a strong model, keep a step that makes it check or fetch something
 it would skip, and require it. Drop steps that shorten its input. Routes were judged
 by software, never in a lab. Credibility 3 and 3.
+
+## Mid-tier models that evolved their harness over four rounds passed frontier agents on experimental campaigns; the fee recurs for each campaign (2026-12-28)
+
+[[literature/papers/wen2026recursive]] lets agents edit the prompts, skills and code
+that plan their experiments and model the results. Six campaigns, six fresh
+evaluation runs each.
+
+| Executor | Base harness | Flat control, same number of steps | Evolved |
+|---|---|---|---|
+| GPT-5.6 Luna in Codex | 19% | 33% | 67% |
+| Sonnet 5.5 in Claude Code | 19% | 64% | 86% |
+
+- **Not bought with budget.** The control cost 1.6–1.8 times as much. It also
+  restarted from the base each time and saw less history, so depth and
+  information changed together.
+- **Code, not advice.** 18 of the 19 edits kept change a script or a skill.
+- **"One-thirtieth of the cost" is the price of a run**, not of the harness. Evolving
+  it costs $5–8 a campaign, again for each one. It is still cheap: about $1.87 per
+  solved run against $14.41 for Opus (our arithmetic).
+- **The evaluation set is the one it was tuned on**, with fresh runs. On the one
+  unseen campaign both executors went from 0 to 2 of 6.
+
+This is the clearest gain from self-revision on this page, and it is on weaker
+models, as the working claim expects. The lab is replayed or simulated.
+Credibility 4.

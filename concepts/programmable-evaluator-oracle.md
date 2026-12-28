@@ -15,6 +15,7 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/yang2026do]]"
   - "[[literature/papers/floressepulveda2026the]]"
   - "[[literature/papers/morante2026auditing]]"
@@ -2541,3 +2542,23 @@ Include a structural baseline such as diff size.
   explanations can't be told apart ([[literature/papers/yang2026do]]).
 
 Credibility 3 and 3.
+
+## Truthful diagnostics beside the score help on some search tasks and hurt on others; showing them every few submissions, or dropping them later, did better than every time (2026-12-28)
+
+[[literature/papers/zhang2026feedback]] matches agents with and without behavioural
+diagnostics on 15 algorithm-search tasks.
+
+- **No net direction.** By best run, diagnostics scored higher on 5 tasks and lower on
+  8. By mean, higher on 8 and lower on 5 (our count from its tables). There are 3–8
+  runs per arm, and two of the losses pass an uncorrected test.
+- **Timing matters more.** In a data-centre control task, the same diagnostics every
+  3–5 submissions raised the mean from 31.72 to about 32.6. From a shared history,
+  dropping them beat keeping them on 7 of 8 tasks.
+- **The proposed cause is narrower search.** For all five models the best run with
+  diagnostics tried fewer new ideas than the best run without. The correlation
+  within a model has an interval that includes zero.
+- **Unexplained.** Random panels scored above truthful ones on all five tasks tested,
+  so reading load may be part of it.
+
+This doesn't undo the case for full verifier output on tasks with a right answer
+(12-15 section). It applies to open-ended search. Credibility 3.

@@ -21,6 +21,7 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jalaian2026measure]]"
   - "[[literature/papers/jia2026when]]"
@@ -1835,3 +1836,10 @@ that run's luck. Rerun the baseline beside the candidate.
 
 **A cached incumbent score blocks later edits.** Two 30-round searches in the same
 paper accepted nothing after round 4, and the incumbent is never scored again.
+
+## Best run and mean run told opposite stories on 3 of 15 tasks (2026-12-28)
+
+[[literature/papers/zhang2026feedback]] reports the best of 3–8 runs per arm. Its own
+tables give the opposite sign by mean on three tasks, and the overall count turns
+from 5 against 8 to 8 against 5 (our recount). A maximum over a few runs rewards
+spread as well as level. Report both, with the spread. Credibility 3.

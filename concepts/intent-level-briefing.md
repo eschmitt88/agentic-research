@@ -4,6 +4,7 @@ name: "intent-level-briefing"
 status: seedling
 added: "2026-11-13"
 sources:
+  - "[[literature/papers/klotz2026replications]]"
   - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/yang2026did]]"
   - "[[docs/system-proposals/2026-07-31-instruction-ablation-program]]"
@@ -1018,3 +1019,19 @@ earlier prompt had, and 69% chose among options that would all have worked
 So its brief should settle in advance which of several workable approaches to take,
 how far to go and in what order, where the owner has a preference (our inference).
 Credibility 3.
+
+## The brief set the finding: the same agent on the same data called 68% of hypotheses significant when neutral, 96% told to support and 7% told to oppose (2026-12-28)
+
+[[literature/papers/klotz2026replications]] gives Claude Opus 4.8 one dataset and one
+hypothesis per study, 166 studies, and changes only the aim. Told to look against the
+hypothesis, it removed significance from 93% of the significant published results
+and found a significant effect the other way in 19%.
+
+So a brief that says which answer is hoped for gets it, by choices that each look
+defensible. For this box (our inference): state the question, not the hoped-for
+result, and let a subagent that doesn't know which is preferred run the test.
+`/experiment` already does the second half. When the stakes justify it, run a
+supporting and an opposing brief and report the range.
+
+One model for the main result; two newer Claude models found wider ranges. Not
+preregistered. Credibility 4.

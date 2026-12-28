@@ -15,6 +15,8 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/wen2026recursive]]"
+  - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/yang2026do]]"
   - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/darzi2026winners]]"
@@ -1430,3 +1432,14 @@ at an ML task scored higher, from descriptions without results.
 
 Whether the bold rule was fixed before the results were seen isn't stated.
 Credibility 3.
+
+## In a noisy experimental loop, 19 of 84 harness edits were kept, and screening by replay cost no new runs (2026-12-28)
+
+[[literature/papers/wen2026recursive]] evolves a harness for experimental campaigns.
+Replay scored 43 of 45 modelling edits without a new run. Of 30 edits that reached
+confirmation runs, 11 were rejected. Edits to planning raised the stage they aimed
+at in 13 of 15 cases and edits to modelling in 25 of 45.
+
+**Rich feedback can narrow a search.** See the 12-28 section of
+[[concepts/programmable-evaluator-oracle]] on diagnostics
+([[literature/papers/zhang2026feedback]]). Credibility 4 and 3.

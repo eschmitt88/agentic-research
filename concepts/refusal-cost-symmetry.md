@@ -4,6 +4,7 @@ name: "refusal-cost-symmetry"
 status: growing
 added: "2026-08-18"
 sources:
+  - "[[literature/papers/muttineni2026dont]]"
   - "[[literature/papers/lu2026when]]"
   - "[[literature/papers/chen2026who]]"
   - "[[literature/papers/yang2026did]]"
@@ -932,3 +933,13 @@ it.
 
 A block should say what is still allowed. Measure forbidden attempts, executed
 violations and completion of the permitted rest separately. Credibility 3 and 3.
+
+## A guard that can only block can't fix over-caution: certifying cleared gains brought three frontier models to 99.5% (2026-12-28)
+
+In [[literature/papers/muttineni2026dont]] frontier models declined over half of real
+improvements. Blocking bad ships would not touch that error. A two-sided rule, which
+also flags a cleared gain that the model declined, reached 99.5% accuracy and sent
+at most 1.7% of cases to a person. Under one sentence telling the agent that the
+checks are over-cautious, small models that only read the report overrode 48% to
+99.6% of refusals. Enforced in code, 0–0.6% of traps shipped. The benchmark was built
+around the guard's own checks. Credibility 2.

@@ -4,6 +4,8 @@ name: "information-firewall"
 status: growing
 added: "2026-07-20"
 sources:
+  - "[[literature/papers/klotz2026replications]]"
+  - "[[literature/papers/wen2026recursive]]"
   - "[[literature/papers/cheng2026posttrainbenchpro]]"
   - "[[literature/papers/zhu2026bad]]"
   - "[[literature/papers/shao2026language]]"
@@ -1053,3 +1055,28 @@ the evaluation sets, but the agent can still read those sets and choose
 checkpoints on them, 30 times in one run. With the filter off in two runs, one
 agent trained on 183 distinct evaluation items. Intent isn't shown either way. The
 details are in the 12-28 section of [[concepts/enforcement-boundary-placement]].
+
+## What blinding buys: hiding the article moved reanalyses from 79% to 68% significant, hiding only the method moved nothing (2026-12-28)
+
+[[literature/papers/klotz2026replications]] has Claude Opus 4.8 reanalyse 166
+social-science studies from the hypothesis and data.
+
+| What the agent saw | Significant at 5% |
+|---|---|
+| Hypothesis and data | 68% |
+| Also the method | 69% |
+| The whole article | 79% |
+| The published results | 92% |
+
+- **The result leaks, not the technique.** This fits the retrieval rule in
+  `evaluation.md`: technique is fine, the task's own answer is not.
+- **Training memory was tested.** Asked without data, the agent named the article in
+  37% of sessions and a published estimate in 0.8%. Named articles were no more
+  often significant.
+- **The remaining gap can't be read as error alone.** The hypothesis was taken from the
+  article after its authors had chosen it.
+
+**A second firewall worth copying.** In [[literature/papers/wen2026recursive]] the step
+that edits the harness never sees labels or verifier files, and a guard rejects
+edits that carry design names, sequences, links or long lists of numbers. No attack
+on it is reported. Credibility 4 and 4.
