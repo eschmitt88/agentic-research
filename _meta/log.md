@@ -1290,3 +1290,7 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-28 ingest raw/papers/jin2026the.pdf
 2026-12-28 fetch-paper 2612.40515 → raw/papers/zhang2026from-a.pdf
 2026-12-28 ingest raw/papers/zhang2026from-a.pdf
+2026-12-28 digest-autoingest n=32 verdict=slow/low (GPU busy only, weekly 51–53%; 20 digest items + 4 older leads + 8 near misses; papers 499 → 531)
+2026-12-28 curate raw/_candidates/2026-12-28-digest.md ingested=28 declined=20 dup=0
+2026-12-28 promote-moc declined (no concept added; 38/38 concepts mapped, the ingest added sections only)
+2026-12-28 wrap digest + autoingest (32 ingested, 20 declined; papers 499 → 531; 25 concept pages)

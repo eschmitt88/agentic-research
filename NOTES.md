@@ -1307,3 +1307,38 @@ and the harness sessions have their own entries above, so only totals and what t
 - Still open from 12-21: marking the two dropped `/iterate` proposals as superseded.
 - For intent-briefing: `yang2026did`'s wording that names four kinds of deviation to report.
 - Next /elevate control: `elevate-paired-control`.
+
+## 2026-12-28 — digest: 32 papers ingested, both of the day's files closed
+
+### Did
+- `/digest` read 210 abstracts out of 511 filter hits and listed 20. All 20 were ingested, plus four older leads and
+  the eight strongest near misses (papers 499 → 531). The other 20 near misses were declined with reasons.
+- Subagents read each paper in full, one at a time. Key figures were checked against the PDFs, and 25 concept pages
+  got dated sections. `/promote-moc` declined: no new concept.
+- Corrected `mcmillan2026instruction`, which said context files "reduce task success". That was v1's wording, and
+  no drop is significant (gloaguen2026evaluating).
+
+### Findings
+- **A compiled wiki did not beat an agent searching the raw files on recall.** It halved the tokens for
+  multi-document questions, and its authors credit pages of about 2,100 tokens (switzer2026rag). Our concept pages
+  average about 17,000, and `hce-evaluation.md` is near 89,000, because each ingest adds a section and none is folded back.
+- **Who runs the research loop depends on the model.** The same greedy loop won all five tasks when an Opus 4.6
+  session ran it, and one of five with Sonnet 4.5 (jia2026when). Jobs here that fall back to Sonnet are exposed.
+- **Five-run tests don't protect a chain.** Over 100 null decisions, a Welch test accepts something false in 53% of
+  loops. Report a chain's gain from fresh runs of the final state (jalaian2026measure).
+- **A time-boxed training run measures its neighbours too.** On a shared node, unchanged code moved by 3.7 times the gain
+  the loop was told to look for (jalaian2026measure). Fix steps, not minutes, on this GPU.
+- **A visible rule can lose to learned memory**: broken in 64 of 72 trials on one model build, 5 of 72 on a later one
+  (lu2026when).
+- Abstracts overstate: 18 of the 32 stood clearly above their own full text. Two entries in this digest repeated
+  such a claim and are corrected in its Curation section.
+
+### Next
+- **Eric to decide:** whether to split or condense the largest concept pages. `hce-evaluation.md` is the obvious
+  first one. The evidence is one study on business documents, and the page sizes are measured.
+- Still held for Eric: 2612.21278 and 2612.24873 in the 12-21 digest file. Not retried.
+- For /elevate: "report a chain's gain from fresh runs of the final state" and "fix steps, not minutes, on a shared
+  GPU" are not in `evaluation.md` or `/experiment`.
+- Next digest: range from 202612240000. The filter dropped three listed papers for having under three loop terms, so
+  the dropped titles are still worth reading.
+- Re-check when `enforcement-boundary-placement` is revised: 2612.39844 and 2612.38902.
