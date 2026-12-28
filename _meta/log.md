@@ -1227,3 +1227,5 @@ The `shared-substrate-contagion` watch axis is NOT resolved — it gained source
 2026-12-28 digest n=20 window_since=2026-12-21T07:07:20Z (511 hits of 3102 records, 210 abstracts read; 28 near misses; 4 older leads in 2026-12-28-standing-leads.md)
 2026-12-28 fetch-paper 2612.36359 → raw/papers/jalaian2026measure.pdf
 2026-12-28 ingest raw/papers/jalaian2026measure.pdf
+2026-12-28 fetch-paper 2612.36303 → raw/papers/jia2026when.pdf
+2026-12-28 ingest raw/papers/jia2026when.pdf
