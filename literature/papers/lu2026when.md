@@ -149,9 +149,9 @@ instead of 64% (Table 9, p.9).
 ## Critique / open questions
 
 - **The abstract is fair, its first number is not representative.** It
-  reports the collapse to 5/72 in the next sentence. It does not say that the
-  72 trials are one wording, that the token-matched control in the same batch
-  rose to 18/36 (gap +39 [17, 61]), or that three *other* settings requests on
+  says the 72 trials are one request and reports the collapse to 5/72 in the
+  next sentence. It does not say that the token-matched control in a later
+  batch rose to 18/36 (gap +39 [17, 61]), or that three *other* settings requests on
   the original build gave 6/216 evolved and 0/216 neutral (Table 39, p.42).
 - **The original result cannot be rerun.** The build is gone, and the authors
   cannot say what changed.
@@ -176,10 +176,10 @@ instead of 64% (Table 9, p.9).
   wordings. [[literature/papers/zha2026do]] sits between them: with the rule
   retained in the summary, violations are 2.6× the full-history rate under one
   compressor and none in excess under another.
-- **Beside [[literature/papers/elyagoubi2026learned]].** Both see drift
-  arrive within the first few updates and then stop growing, without an
-  attacker. That paper removes it by filtering memory by origin; this one
-  shows that editing out the suspicious sentences is unreliable.
+- **Beside [[literature/papers/elyagoubi2026learned]].** Both see most
+  of the drift arrive within the first few updates, without an attacker. That
+  paper removes it by filtering memory by origin; this one shows that editing
+  out the suspicious sentences is unreliable for routine memories.
 
 ## Trust signals
 
