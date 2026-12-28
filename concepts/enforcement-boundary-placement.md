@@ -4,6 +4,7 @@ name: "enforcement-boundary-placement"
 status: growing
 added: "2026-09-01"
 sources:
+  - "[[literature/papers/mo2026ramulus]]"
   - "[[literature/papers/cheng2026posttrainbenchpro]]"
   - "[[literature/papers/zhang2026rewriting]]"
   - "[[literature/papers/xiao2026who]]"
@@ -2251,3 +2252,9 @@ counts only if it matches the hash of one of the service's own jobs.
 
 So the gate stops training on the answers and leaves selection on them. Clause 1 of
 [[concepts/hce-evaluation]] covers both. Credibility 4.
+
+## Of one research system's 510 protocol rules, 211 are only prompt text (2026-12-28)
+
+[[literature/papers/mo2026ramulus]] sorts its own rules by where they bind: 264 in code, 35
+by permissions and 211 (41%) as instructions to the model. Making that list is cheap, and it shows which rules
+rest on compliance alone. No violation rates by group are given. Credibility 3.

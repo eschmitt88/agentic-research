@@ -21,6 +21,8 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/ning2026lucky]]"
+  - "[[literature/papers/zhou2026clsrsi]]"
   - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jalaian2026measure]]"
@@ -1843,3 +1845,16 @@ paper accepted nothing after round 4, and the incumbent is never scored again.
 tables give the opposite sign by mean on three tasks, and the overall count turns
 from 5 against 8 to 8 against 5 (our recount). A maximum over a few runs rewards
 spread as well as level. Report both, with the spread. Credibility 3.
+
+## A change that passes a gate once scores lower when rerun, by 2.6 points on average over 34 candidates (2026-12-28)
+
+- One agent scored 66.6, 63.9 and 58.9 on the same 100 questions in three runs. The 34
+  candidates that had passed a gate once averaged 2.6 points lower on a rerun
+  ([[literature/papers/ning2026lucky]]).
+- The same paper's claim that deciding on a single evaluation lowers test accuracy rests
+  on three searches per arm. Its 4.2-point drop comes where the second evaluation
+  rejected none of seven candidates, so something else moved.
+- Changing only the batch size moved single Terminal-Bench runs between 63% and 83% on 30
+  tasks ([[literature/papers/zhou2026clsrsi]]).
+
+Credibility 3 and 2.

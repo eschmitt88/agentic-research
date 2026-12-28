@@ -15,6 +15,7 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/ning2026lucky]]"
   - "[[literature/papers/wen2026recursive]]"
   - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/yang2026do]]"
@@ -1443,3 +1444,11 @@ at in 13 of 15 cases and edits to modelling in 25 of 45.
 **Rich feedback can narrow a search.** See the 12-28 section of
 [[concepts/programmable-evaluator-oracle]] on diagnostics
 ([[literature/papers/zhang2026feedback]]). Credibility 4 and 3.
+
+## Whether a second evaluation helps a whole search is still open: it did in one small study and not in two larger ones (2026-12-28)
+
+[[literature/papers/ning2026lucky]] finds that evaluating each change again raised test
+accuracy, by 4.2 and 3.3 points, with three searches per arm on one model.
+[[literature/papers/fang2026where]] (five runs) and [[literature/papers/hu2026winners]]
+(32 pairs) found no gain over a whole search. The larger studies count for more. All
+three agree that a second evaluation makes the *reported* number honest. Credibility 3.

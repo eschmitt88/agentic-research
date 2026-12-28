@@ -15,6 +15,7 @@ source_papers:
   - ye2026rsiexam
   - fan2026dejavubench
 sources:
+  - "[[literature/papers/beirami2026the]]"
   - "[[literature/papers/zhang2026feedback]]"
   - "[[literature/papers/yang2026do]]"
   - "[[literature/papers/floressepulveda2026the]]"
@@ -2562,3 +2563,22 @@ diagnostics on 15 algorithm-search tasks.
 
 This doesn't undo the case for full verifier output on tasks with a right answer
 (12-15 section). It applies to open-ended search. Credibility 3.
+
+## A re-grading of 20 agent benchmarks finds a third of valid work rejected, but its reference is built by a vendor of verifiers and leaves most runs unchecked (2026-12-28)
+
+[[literature/papers/beirami2026the]] re-grades about 50,000 runs with AI verifiers and some
+human review.
+
+- **Reported:** official graders reject 31% of valid work, and 20% of what they pass is
+  wrong. These are averages over benchmarks. Pooled over runs it is 15% and 32% (our
+  arithmetic).
+- **The reference is weaker than "94% accurate".** Checked accuracy is about 90% on the
+  confident disagreements (23% of runs) and 74% on the others (6%). Nothing is
+  reported for the 71% where the two graders agree. The judge models aren't named.
+- **Conflict of interest.** The authors' company sells a verifier, which the paper does not
+  say.
+- **What survives.** Choosing the best of 32 by the official grader raised one pass rate
+  from 68% to 97% and the true rate from 12% to 15%. Allowing generously for
+  reference errors, the true rate stays under about 36%.
+
+To audit a grader, sample the agreements as well as the disagreements. Credibility 2.

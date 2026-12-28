@@ -19,6 +19,7 @@ source_papers:
   - kasturi2026do
   - pasha2026what
 sources:
+  - "[[literature/papers/zhou2026clsrsi]]"
   - "[[literature/papers/zhang2026skill]]"
   - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/zheng2026historyaware]]"
@@ -2735,3 +2736,20 @@ For this box (our inference): few skills here are used 48 times on tasks with a
 clear grade, so a per-skill verdict is out of reach. What carries over is the
 comparison. Never retire on a raw success rate, and check first whether the
 skill is used at all. Credibility 3.
+
+## Admitting a skill on one net fix would pass a do-nothing edit 21–55% of the time (2026-12-28)
+
+[[literature/papers/zhou2026clsrsi]] keeps a skill if it fixes at least one more task than it
+breaks, and drops it later unless removal costs a task in at most eight replays. At
+the paper's own noise rate an edit with no effect passes the first gate in 21–55% of
+cases (our calculation).
+
+| | Admit | Remove | False-accept rate reported |
+|---|---|---|---|
+| [[literature/papers/radwan2026onus]] | six or more differing pairs, all supported | not covered | 0.07% |
+| [[literature/papers/zhang2026skill]] | a lower bound of −0.15 or better after 60 uses | an upper bound below zero, about 48 uses | on planted harm only |
+| CLS-RSI | one net fix | eight replays at most | none |
+
+Its table of twelve beaten rivals copies their scores from another paper, on two test
+sets that differ from its own. Its gains over its own starting harness are sound: on one
+question set 134 fixed and 25 broken of 1,400. Credibility 2.

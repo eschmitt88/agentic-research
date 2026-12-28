@@ -7,6 +7,7 @@ source_papers:
   - mitchener2025kosmos
   - chen2026toward
 sources:
+  - "[[literature/papers/mo2026ramulus]]"
   - "[[literature/papers/fu2026evidencedriven]]"
   - "[[literature/papers/pandit2026premortem]]"
   - "[[literature/papers/zhao2026scienceflow]]"
@@ -349,3 +350,23 @@ to 69.70% medals on MLE-bench Lite over three runs, p about 0.3 (our test), and
 no arm removes the failed trials, so their value is not isolated
 ([[literature/papers/fu2026evidencedriven]]). Open models only; the strongest baseline is the
 authors' own.
+
+## A claim tree that only a program may write carried one open problem to a proof across campaigns; nothing isolates the tree's part in it (2026-12-28)
+
+[[literature/papers/mo2026ramulus]] keeps each line of research as a tree of claims. A
+program without a model is its only writer: it checks each report against rules, undoes
+failed writes and never edits an established claim. Agents come and go; the tree stays.
+It settled a geometry constant open for nearly four decades, in runs of 73 and 137
+agent tasks.
+
+- **What crossed between campaigns was small and chosen by hand:** three checked claims
+  into the first proof, one into the second.
+- **The people did more than set the topic.** The problem statement for the closing
+  campaign gave the suspected answer and a suggested approach for each bound. One was
+  followed.
+- **No ablation.** The single-agent baseline was one attempt per problem. The paper's
+  premise, that an agent's judgement degrades over a long session, is cited and not
+  tested.
+
+It fits this page's design, a shared state with a checked writer, better than any
+earlier source. It doesn't show the design is what worked. Credibility 3.
