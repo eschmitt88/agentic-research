@@ -2040,3 +2040,19 @@ I recommend handling them separately, since the stop may have come from only one
 To start, run `/ingest raw/papers/akhavan2026notes.pdf` in an interactive session; both PDFs are already downloaded. If you'd rather drop them, tell me to decline both.
 
 Until you decide, the file stays open and each scheduled `/curate` will end the same way. The quota verdict was `go` (43% of the week used), so budget isn't what's holding this up.
+Nothing was curated tonight. The only open file is `raw/_candidates/2026-12-21-digest.md`, and its two remaining items are waiting on you. I changed and committed nothing.
+
+Every other item in that file already has a disposition. The two left are marked "Held for Eric: do not retry unattended", and this looks like the nightly 04:00 run, so I left them alone:
+
+| Item | Paper | What it covers |
+|---|---|---|
+| 7 | 2612.21278, *Notes to self* (`akhavan2026notes`) | Whether self-written memory beats a short guide written from the rules alone. |
+| 15 | 2612.24873, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | Memory of analysis strategy for biomedical agents. |
+
+On 12-21 one subagent was reading both papers when a safety classifier stopped it. It didn't say which paper caused it or why. Both PDFs are already in `raw/papers/`, but neither has a literature note.
+
+**Your decision:** what to do with each paper.
+- **Item 7:** I recommend reading it with you present, on its own. It is a Sokoban planning study, so it seems the less likely trigger, and it has the control most memory papers lack.
+- **Item 15:** I'd guess its biomedical content set off the classifier, but that's unconfirmed. You could read it separately, or decline it with the reason "not read, stopped by a safety classifier".
+
+To go ahead, say "ingest 7, decline 15", or whichever mix you want. I'll then record the dispositions and archive the file. Until then, the nightly `/curate` will keep finding this same file and stopping here.
