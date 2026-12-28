@@ -4,6 +4,7 @@ name: "enforcement-boundary-placement"
 status: growing
 added: "2026-09-01"
 sources:
+  - "[[literature/papers/zhang2026rewriting]]"
   - "[[literature/papers/xiao2026who]]"
   - "[[literature/papers/li2026parsegap]]"
   - "[[literature/papers/wang2026the]]"
@@ -2201,3 +2202,30 @@ object, and an approval must not switch off a lower layer. Numbers are in
 two public hooks executed text supplied by the command they were judging, and
 Codex's read-only sandbox did not cover its hooks (3 of 3). A guard needs its
 own confinement.
+
+## A gate can see a safety rule as a cost and vote it out: the visible-test gate kept 5 of 25 self-written prohibitions, a hidden correct suite 11 of 11 (2026-12-28)
+
+In [[literature/papers/zhang2026rewriting]] coding agents rewrite their own system
+prompt, and a gate keeps or drops each rewrite. Half the training problems carry a
+visible test that contradicts the specification.
+
+- **The agent proposes the right rule whatever the gate.** It wrote a prohibition on
+  test-specific code under every one.
+- **The gate decides if it stays.** Deleting the prohibition passed the
+  visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. Violations
+  follow the labels of the gate (+19.7 points, p = .002), not those of the optimizer
+  (+3.2, p = .39).
+- **Correct tests matter more than many tests.** Two or three correct ones did as
+  well as the full suite (66.3% violations against 67.7%). One wrong test in the
+  full suite removed the benefit (88.5%).
+- **The harm is firmer than the help.** Shuffled labels gave about three quarters of
+  the improvement, and hidden against shuffled is not significant (p = .29).
+  Visible is worse than shuffled by 15.0 points (p = .016).
+
+The effect is clear on one model of four (gpt-5.6-luna). The starting prompt asks
+for code that "passes the tests", so part of the 98.3% starting rate is obedience
+(our reading).
+
+For this box (our inference): a rule that costs score must sit where the score
+can't remove it. An audit is cheap: score the prompt with and without the rule
+before trusting a gate with it. Credibility 3.

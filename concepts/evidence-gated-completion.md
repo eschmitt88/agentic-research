@@ -4,6 +4,7 @@ name: "evidence-gated-completion"
 status: growing
 added: "2026-08-17"
 sources:
+  - "[[literature/papers/mehta2026benchmarking]]"
   - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/li2026evaluating]]"
@@ -2680,3 +2681,12 @@ followed.
   and 0.565 AUROC and added nothing beyond the scorer under the registered
   estimator ([[literature/papers/morante2026auditing]]). Preregistered null, single author,
   gpt-5-mini as the agent.
+
+## Watching an unfinished evaluation, Opus 5.5 submitted, withdrew and resubmitted as a gain went from +7.2 to 0.0; on another task it handed back the untrained model, which was the better call (2026-12-28)
+
+From [[literature/papers/mehta2026benchmarking]]. On one benchmark the agent spent
+$7,825 and returned the untrained model because no candidate beat it. Two agents
+that shipped on small positive estimates there scored −0.7 and −0.4. "Nothing
+beat the start" is a valid completion, and a contract should have a place for it.
+Fixing the evaluation size before looking would have prevented the first case (our
+inference). Single runs. Credibility 3.

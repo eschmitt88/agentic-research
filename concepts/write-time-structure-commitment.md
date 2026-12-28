@@ -25,6 +25,7 @@ source_papers:
   - rameshbabu2026from
   - zhang2024extract
 sources:
+  - "[[literature/papers/switzer2026rag]]"
   - "[[literature/papers/wang2024match]]"
   - "[[literature/papers/zheng2025less]]"
   - "[[literature/papers/bai2025autoschemakg]]"
@@ -800,3 +801,11 @@ does not answer the first open question above.
 The first open question now reads: three induced systems (AutoSchemaKG,
 TRACE-KG, EDC), still no matched designed arm. EDC's repo is the
 cheapest place to build one.
+
+## Merging documents into topic pages did not raise recall on multi-document questions, and neither did putting each question's documents in one file (2026-12-28)
+
+On 62 multi-hop questions, recall was 0.827 on raw documents, 0.833 with each
+question's documents stapled together and 0.798 on an LLM-compiled wiki
+([[literature/papers/switzer2026rag]]). So for an agent that can search,
+co-location was not what limited recall. The wiki used about half the tokens.
+Links were not isolated, and there was one build per corpus. Credibility 3.

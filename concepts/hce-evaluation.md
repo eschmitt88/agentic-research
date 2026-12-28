@@ -32,6 +32,8 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/mehta2026benchmarking]]"
+  - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jalaian2026measure]]"
   - "[[literature/papers/darzi2026winners]]"
   - "[[literature/papers/xu2026rsiindex]]"
@@ -6148,3 +6150,30 @@ unreviewed, credibility 3.
 
 Neither changes clause 1. A split the loop has read many times is a search
 signal, however it is halved. Credibility 3 and 2.
+
+## An agent's own estimate of a large gain ran at 13.0 points against 5.4 scored; small estimates were not biased (2026-12-28)
+
+[[literature/papers/mehta2026benchmarking]] gives agents 12 hours and $10,000 to
+post-train a 594B-parameter model, then scores the last checkpoint on tasks they
+never had.
+
+- **Large estimates shrink.** Seven runs estimated five points or more. They
+  averaged 13.0 and scored 5.4. All seven were too high, and four of the scored
+  intervals include zero.
+- **Small estimates did not.** Of twelve, seven scored higher than estimated, four
+  lower and one the same.
+- **The cause fits selection.** The three clear gains on one benchmark were
+  estimated at 20–22 points after choosing among 18–72 candidates on the same 150
+  practice tasks, and scored 10–13.
+
+The sign of an in-loop gain is usable and its size is not, as the 12-15 section
+on small example sets also found. Eight of the 19 estimates were computed from run
+records, not stated by the agent.
+
+**Harness self-improvement shows the same gap.** In
+[[literature/papers/zhang2026rsibench]], GPT-5.5 gained two training passes on
+Science and lost three held out. Its headline, +8.33 held-out points for Opus 5,
+rests on one low baseline. On Terminal the unmodified harness scored 33.33 in the
+main run and 46.67–66.67 in nine others. Against their mean the gain is about 0.6
+(our arithmetic), though serving conditions may have differed. Credibility 3 and
+3.

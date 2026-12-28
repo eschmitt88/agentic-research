@@ -21,6 +21,7 @@ source_papers:
   - wang2026mingbird
   - xu2026selfinduced
 sources:
+  - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/luyten2026what]]"
   - "[[literature/papers/shi2026decentralized]]"
@@ -309,3 +310,16 @@ keep-if-better search was run twice: as fixed code, and by a Claude Code session
 For this box (our inference): it supports letting an Opus session run
 `/experiment` as it sees fit. A run that falls back to Sonnet is the case where
 that lost. Both models are old, so the line may have moved.
+
+## Agents revising their own harness: 16 of 28 searches ended higher on held-out tasks, 4 lower and 8 level, with no single model shown to gain (2026-12-28)
+
+[[literature/papers/zhang2026rsibench]] lets seven models rewrite their own
+open-source harness for five rounds in four domains. Averaged over the models, the
+held-out gain is between +1.93 and +5.80 points. No model has an interval of its
+own, and the largest gain rests on one low baseline
+([[concepts/hce-evaluation]], 12-28 section). Restricted to one group of modules at
+a time, 8 searches improved, 1 tied and 10 declined.
+
+So a starting harness has some slack, and a self-revision step finds a little of
+it on average. No arm keeps the proposer fixed, so recursion itself isn't tested.
+Credibility 3.

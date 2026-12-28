@@ -4,6 +4,7 @@ name: "llm-wiki-pattern"
 status: seedling
 added: "2026-07-14"
 sources:
+  - "[[literature/papers/switzer2026rag]]"
   - "[[literature/posts/gist-github-com-karpathy-llm-wiki]]"
   - "[[literature/papers/xu2025amem]]"
   - "[[literature/posts/theaioperator-io-rebuilt-karpathy-llm-wiki]]"
@@ -367,3 +368,38 @@ Limits: one document per index, and corpus-level indexing is future
 work. One model, an LLM judge (98% agreement on 112 checked verdicts),
 input tokens only, and no latency reported. Navigation is a fixed
 per-level routing harness, not a tool-using agent.
+
+## Against an agent that searches the raw files, a compiled wiki did not raise recall; it halved the tokens of multi-document questions, after a build that grew tenfold for four times the documents (2026-12-28)
+
+[[literature/papers/switzer2026rag]] is the first controlled test here of this
+pattern at a document count near the hub's own: 150–600 documents, one build
+each, read by a file-browsing agent.
+
+| Claim on this page | What it found |
+|---|---|
+| Organizing once amortizes | Partly. Multi-document questions cost 65,945 tokens against 139,474 on raw files |
+| Compiled pages beat assembly per query | Not on recall: 0.798 wiki, 0.827 raw (p = 0.59). With Sonnet 4.6, all four single-hop differences favour raw, by 0.1–3.0 points |
+| Compilation drops detail | Yes, 3–4% of facts on single-hop corpora and 7.6% on the multi-hop one |
+| Flat indexes stop scaling | Same direction. Ingest re-reads the whole index, and is projected to overflow near 2,120 documents |
+| Drift, lint, reconciliation | Untested. Nothing was revised after the build |
+
+- **Break-even is far later than the 6–8 questions per document above.** That
+  baseline re-read everything each time. Against a searching agent it takes
+  about 1,700 questions at 150 documents and 15,700 at 600 (our arithmetic,
+  without prompt caching; only the 600-document saving is significant).
+- **The median single-hop question cost more on the wiki** up to 400 documents.
+  The savings come from a tail of expensive questions.
+- **Short pages earned the saving**, by the authors' account: about 2,100 tokens
+  each.
+
+For this hub (our inference):
+- Don't justify it by recall. Cheaper questions across papers are the measured
+  benefit. Judgement and critique, its other purpose, weren't tested.
+- **Our concept pages have lost the property that paid.** They average about
+  17,000 tokens, and `hce-evaluation.md` is near 89,000. A dated section is added
+  at each ingest and none is folded back.
+- Keep `raw/` one link from every note.
+
+Limits: business documents, one build per size, an LLM judge behind part of the
+600-document gap, and a reader never told that the wiki has an index.
+Credibility 3.

@@ -21,6 +21,7 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/zhang2026rsibench]]"
   - "[[literature/papers/jalaian2026measure]]"
   - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/morante2026auditing]]"
@@ -1823,3 +1824,14 @@ instances as independent are about 2.3–2.8x too narrow (our arithmetic, sqrt(5
 
 Limits: the H100 contrast is one node, shared runs first and quiet ones after.
 Credibility 3 and 3.
+
+## Ten scores of one unchanged harness spanned 33 points on 15 tasks with three tries each (2026-12-28)
+
+Opus 5's unmodified harness scored 33.33 on Terminal in RSIBench's main run and
+46.67–66.67 in nine other runs ([[literature/papers/zhang2026rsibench]]). The
+improved harness, at 42.22, is below all nine. Three tries per task do not
+stabilise a 15-task score, and a gain measured against one baseline run inherits
+that run's luck. Rerun the baseline beside the candidate.
+
+**A cached incumbent score blocks later edits.** Two 30-round searches in the same
+paper accepted nothing after round 4, and the incumbent is never scored again.
