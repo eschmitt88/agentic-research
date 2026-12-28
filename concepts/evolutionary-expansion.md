@@ -15,6 +15,8 @@ source_papers:
   - li2026better
   - li2026herbench
 sources:
+  - "[[literature/papers/jia2026when]]"
+  - "[[literature/papers/darzi2026winners]]"
   - "[[literature/papers/fu2026evidencedriven]]"
   - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/zhao2026scienceflow]]"
@@ -1386,3 +1388,24 @@ Credibility 3, 2, 3 and 3. All unreviewed.
   credit rules between rounds beat the same multi-agent pool by 1.73 AUC points
   at 72 executions on KuaiRec, but the gap was about 0.3 points by round 24.
   Equal-quota allocation was the costliest ablation ([[literature/papers/wu2026rules]]).
+
+## Who runs the loop mattered more than the loop: a greedy search run by an Opus session won all five tasks against the same search in fixed code, and one with Sonnet (2026-12-28)
+
+[[literature/papers/jia2026when]] compares eleven harnesses on five tasks (maths
+constructions, GPU kernels, nanoGPT) at $60 a run.
+
+- **Opus 4.6.** The greedy session beat four archive systems (OpenEvolve,
+  ShinkaEvolve, AdaEvolve, GEPA) on mean score in 18 of 20 comparisons (our
+  count).
+- **Sonnet 4.5.** The same session won 6 of 20, and fell from first of eleven to
+  tenth in our ranking by mean.
+
+This agrees with the 12-07 and 12-17 sections above for a strong model only.
+Greedy is the baseline to beat when the model runs the loop well. Limits: two
+older Claude models, at most three runs per cell, and only one replicated
+session-against-code comparison separates completely.
+
+**More candidates per step hurt a naive accept rule.** Raising K from 2 to 16
+took greedy's held-out gain from +4.0 to −1.7 points, and rules that score each
+winner on the other half from about +4 to +8 (our average of four settings;
+[[literature/papers/darzi2026winners]], credibility 2).

@@ -19,6 +19,7 @@ source_papers:
   - kasturi2026do
   - pasha2026what
 sources:
+  - "[[literature/papers/zhang2026skill]]"
   - "[[literature/papers/heander2026admitted]]"
   - "[[literature/papers/zheng2026historyaware]]"
   - "[[literature/papers/liu2026rsidrift]]"
@@ -2709,3 +2710,28 @@ Credibility 3 for Onus, thangarajah2026when and RSI-Drift, 2 for the others.
   Updating without history beat a frozen library by under a point. Over-specific
   updates fell from 19 of 28 to 3 of 35 with history
   ([[literature/papers/zheng2026historyaware]]). Qwen only, one run per cell.
+
+## Retiring a skill: compare with the same tasks done without it and use zero as the line; that costs 48 uses with clean labels and hundreds with a lenient judge (2026-12-28)
+
+[[literature/papers/zhang2026skill]] withholds a skill at random on 15% of its
+routed tasks and retires it when an upper bound on its effect falls below zero.
+
+- **A success count cannot do this.** Averaged over all tasks, it can never
+  retire a rarely used skill. Divided by use, it caught 0 of 31 harmful cases
+  when 70% of failures were passed as successes, against 14 for the paired rule.
+- **The price.** A median of 48 uses with clean labels, 138 when 45% of failures
+  pass, 332 when 70% do.
+- **Routing can stop the evidence.** A skill that newer ones displace never gets
+  judged. "No evidence" and "harmful" need separate states.
+- **It over-retires.** Over 1,000 rounds it retired 12 of 18 near-neutral skills.
+  Of 29 self-written skills it retired, 4 have an executed effect clearly below
+  zero.
+
+**Read "16 of 18 against two" as a planted test:** three hand-written harmful
+instructions over six seeds, under simulated feedback. Held-out accuracy did not
+improve; all four intervals span zero. Nothing comes from a library in use.
+
+For this box (our inference): few skills here are used 48 times on tasks with a
+clear grade, so a per-skill verdict is out of reach. What carries over is the
+comparison. Never retire on a raw success rate, and check first whether the
+skill is used at all. Credibility 3.

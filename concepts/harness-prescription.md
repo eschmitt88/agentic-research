@@ -21,6 +21,7 @@ source_papers:
   - wang2026mingbird
   - xu2026selfinduced
 sources:
+  - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/luyten2026what]]"
   - "[[literature/papers/shi2026decentralized]]"
   - "[[literature/papers/hu2026beyond]]"
@@ -249,8 +250,9 @@ safe default, not removing the mechanism.
 - **Which preset helps a weaker model**, and where the crossover falls.
 - **Research loops with a closed frontier model.** ML engineering is now
   covered for open-weight models ([[literature/papers/brilliantov2026how]]).
-  Nobody has run it with Opus or GPT-6. On TB-Science, the nearest case with
-  Opus 5.5, the minimal harness tied.
+  With Claude, one study on program search: a session won with Opus 4.6 and
+  not with Sonnet 4.5 (last section). No current model has been run. On
+  TB-Science, the nearest case with Opus 5.5, the minimal harness tied.
 
 ## For this box (our inference)
 
@@ -283,3 +285,27 @@ safe default, not removing the mechanism.
   cannot suit every role.
 - [[concepts/enforcement-boundary-placement]]: what must bind goes in the
   harness at any tier.
+
+## Handing the research loop to the model paid with Opus and not with Sonnet (2026-12-28)
+
+[[literature/papers/jia2026when]] is the first test here of a Claude model running
+a research loop, which the list above gave as untested. One greedy
+keep-if-better search was run twice: as fixed code, and by a Claude Code session.
+
+| Model | Tasks the session won, of 5 | Session's rank among eleven harnesses, by mean (ours) |
+|---|---|---|
+| Opus 4.6 | 5 | 1st |
+| Sonnet 4.5 | 1 by best of three, 0 by mean | 10th |
+
+- **Same shape as the tier reversal**, now inside one family on open-ended
+  search. Of the paper's 8 well-separated reversals, 7 involve a harness the
+  model runs itself.
+- **Thin evidence per task.** Only one of eight replicated
+  session-against-code comparisons separates completely.
+- **The abstract's 41% has no baseline.** That is the share of harness pairs whose
+  order changes with the model. Two seeds of one model already change 30% (our
+  count).
+
+For this box (our inference): it supports letting an Opus session run
+`/experiment` as it sees fit. A run that falls back to Sonnet is the case where
+that lost. Both models are old, so the line may have moved.

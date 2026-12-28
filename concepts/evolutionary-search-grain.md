@@ -9,6 +9,7 @@ source_papers:
   - tran2026economics
   - sah2026measure
 sources:
+  - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/fu2026evidencedriven]]"
   - "[[literature/papers/tran2026the]]"
   - "[[literature/papers/tang2026polyphonic]]"
@@ -841,3 +842,12 @@ between directions produced the final solution only 3 times in 1,020
 experiments ([[literature/papers/fu2026evidencedriven]]), against
 [[literature/papers/tang2026polyphonic]], where migration between directions
 was where the gains came from.
+
+## An older parent produced 22 of 72 large improvements in OpenEvolve and none of 61 in a fixed greedy loop; on nanoGPT, hyperparameter edits carried 92% of the gain (2026-12-28)
+
+[[literature/papers/jia2026when]] traces where large improvements came from. An
+archive does get used: OpenEvolve built 22 of 72 on an older parent. That did
+not make it better overall. With Opus, a greedy session beat the four archive
+systems on mean score in 18 of 20 comparisons (our count). On nanoGPT most of
+the gain came from hyperparameter edits, so a comparison of search grain there
+is mostly a comparison of tuning. At most three runs per cell, one on nanoGPT.

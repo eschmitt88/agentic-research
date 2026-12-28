@@ -19,6 +19,8 @@ source_papers:
   - zhu2026minifrontierlab
   - lv2026rudderbench
 sources:
+  - "[[literature/papers/jalaian2026measure]]"
+  - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/xu2026rsiindex]]"
   - "[[literature/papers/shawn2026pace]]"
   - "[[literature/papers/tang2026polyphonic]]"
@@ -3202,3 +3204,32 @@ while single models moved up to 13 points in no consistent direction. Max
 reasoning effort instead of high, under a 60-minute limit, lowered 4 of 7
 models' scores ([[literature/papers/xu2026rsiindex]]). With no rerun noise estimate, the
 leader change is not distinguishable from noise.
+
+## Over a chain the accept rule fails more often than per decision: five-run Welch reported 0.64σ from nothing in a 100-decision null replay; a fixed-dollar budget bought one harness 769 candidates and another 39 (2026-12-28)
+
+[[literature/papers/jalaian2026measure]] extends the 12-14 section (same Llama
+runs, so count the two papers once) and answers its two gaps.
+
+- **A margin rule was replayed.** "Beat the incumbent by more than 1σ" with
+  five runs a side accepts 5.6% of neutral candidates with σ known and 10.7%
+  with σ estimated from three runs. Power at 0.5σ is 0.21, about Welch's.
+- **A chain was replayed.** Over 100 null decisions, five-run Welch accepts at
+  least once in 53% of loops and reports a 0.64σ gain. Measuring the accepted
+  state again cuts that to 0.27σ.
+- **Which rule ends best depends on how often proposals do harm.** Best-of-one
+  ends with more true gain than Welch in both streams that contain real gains.
+  Our simulation traces much of that to resampling a 30-run pool.
+
+**The unit of the ceiling.** In [[literature/papers/jia2026when]], $60 of API cost
+buys 769 candidates for best-of-N and 39 for AutoScientists. On the GPU tasks
+the harness leading at $20 never leads at $60. On the mathematical ones it always
+does. The abstract's "switching the unit changes the leader in half the
+settings" compares unequal amounts of search. With candidate counts matched
+per pair, 10% of pairs flip.
+
+For this box (our inference): `/experiment` already counts a gain within seed
+noise as no improvement. The missing half is the end of the chain. Report its
+gain from fresh runs of the final state, not from the runs that won.
+
+Limits: replays, not live loops; at most three runs per cell in the second
+paper. Credibility 3 and 3.

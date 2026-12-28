@@ -21,6 +21,8 @@ source_papers:
   - reischl2026six
   - chen2026do
 sources:
+  - "[[literature/papers/jalaian2026measure]]"
+  - "[[literature/papers/jia2026when]]"
   - "[[literature/papers/morante2026auditing]]"
   - "[[literature/papers/guo2026guiding]]"
   - "[[literature/papers/pandit2026premortem]]"
@@ -1800,3 +1802,24 @@ Credibility 3.
 With repository clustering, SWE-bench Verified's 500 instances amount to an
 effective sample of 64–95 ([[literature/papers/morante2026auditing]]). Intervals that treat
 instances as independent are about 2.3–2.8x too narrow (our arithmetic, sqrt(500/95) to sqrt(500/64)).
+
+## A wall-clock training budget puts the neighbours in the metric: unchanged autoresearch code moved 0.0037 bpb on a shared node, 23 times its spread on one steady card (2026-12-28)
+
+- **The floor depends on the machine.** Thirty runs of autoresearch's unchanged
+  code on one A40 have a standard deviation of 0.00016 bpb. On an H100 node, busy
+  neighbours cut the steps done in five minutes from about 949 to 888–901, and
+  the score moved by 0.0037 bpb. Its instructions call 0.001 worth weighing. Step
+  count and score correlate at r = −0.999
+  ([[literature/papers/jalaian2026measure]]).
+- **Repeats under the same conditions would not show it.** Fix the number of
+  steps, or log it and compare only runs that match. On this box the GPU is
+  shared, so any time-boxed training run is exposed (our inference).
+- **Exact repeats can still disagree.** Two GPU models that each return one
+  count every time differ by 20 questions (0.199 points) on the same weights.
+- **Give a ranking flip its null.** [[literature/papers/jia2026when]] reports that
+  switching the model reverses 41% of harness pairs. From its per-run tables, two
+  seeds of the *same* model already reverse 30%, against 44% for single runs
+  across models (our count).
+
+Limits: the H100 contrast is one node, shared runs first and quiet ones after.
+Credibility 3 and 3.

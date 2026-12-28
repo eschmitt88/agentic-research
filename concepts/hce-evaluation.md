@@ -32,6 +32,8 @@ source_papers:
   - li2026herbench
   - zhu2026minifrontierlab
 sources:
+  - "[[literature/papers/jalaian2026measure]]"
+  - "[[literature/papers/darzi2026winners]]"
   - "[[literature/papers/xu2026rsiindex]]"
   - "[[literature/papers/wu2026rules]]"
   - "[[literature/papers/wang2026the]]"
@@ -6126,3 +6128,23 @@ unreviewed, credibility 3.
   buckets, the coordinator selects on a private audit set, and test is read
   once. The round's best validation result (0.8702) scored 0.7676 on audit and
   lost its credit ([[literature/papers/wu2026rules]]).
+
+## 16 of 18 deployed research loops keep a change after one run; scoring each half's winner on the other half gives an unbiased estimate for one step on fresh tasks, not for a reused split (2026-12-28)
+
+- **Practice.** Of 18 deployed loops, 16 keep a change after one run and none
+  enforces a noise estimate in code. Three state a noise-aware rule that
+  nothing enforces ([[literature/papers/jalaian2026measure]]; 16 of the 18 were
+  read from source).
+- **A cheaper estimate of the winner.** [[literature/papers/darzi2026winners]]
+  picks the best of K edits on each half of the validation tasks and scores it
+  on the other half. The average is unbiased before the gate, at no extra runs.
+  The paper's experiment reuses the same 64 tasks for 15 steps, which its theory
+  does not cover.
+- **Its headline is unconfirmed.** The +6.6 to +8.8 held-out points are against
+  the weaker of two greedy arms. Against the better one the gain is +2.5 to
+  +7.4, untested. [[literature/papers/hu2026winners]], preregistered and better
+  documented, found that select-then-confirm did not beat greedy over whole runs
+  on a reused set.
+
+Neither changes clause 1. A split the loop has read many times is a search
+signal, however it is halved. Credibility 3 and 2.
