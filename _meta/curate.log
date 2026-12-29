@@ -2056,3 +2056,17 @@ On 12-21 one subagent was reading both papers when a safety classifier stopped i
 - **Item 15:** I'd guess its biomedical content set off the classifier, but that's unconfirmed. You could read it separately, or decline it with the reason "not read, stopped by a safety classifier".
 
 To go ahead, say "ingest 7, decline 15", or whichever mix you want. I'll then record the dispositions and archive the file. Until then, the nightly `/curate` will keep finding this same file and stopping here.
+Nothing was curated tonight. The only open file is `raw/_candidates/2026-12-21-digest.md`, and the only two papers left in it are on hold for you. I made no changes and no commits.
+
+A safety classifier stopped the subagent that was reading both papers on 12-21, without saying which one triggered it or why. The note from that run says not to retry them unattended. This was the scheduled run (`claude -p`), so I left them alone. Quota wasn't the limit: 2% of the weekly budget is used.
+
+**Your decision on each paper** (my view comes from the digest entries only, not the papers):
+
+| Paper | What it offers | Suggestion |
+|---|---|---|
+| 2612.21278, *Notes to self* (`akhavan2026notes`) | Tests self-written notes against a concise guide written from the rules alone. The gain from experience shrinks from 23 points to an unresolved 1.9. It covers one puzzle domain and one model. | Read it: most memory papers lack this control. |
+| 2612.24873, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | Reports 85.6% on BioMysteryBench using a memory of analysis principles. | Read it second, against the first paper's control. The biomedical content may be what triggered the classifier, but that is a guess. |
+
+To read them, run `/ingest raw/papers/akhavan2026notes.pdf` in an interactive session, then `/ingest raw/papers/jin2026memory.pdf` separately. That way, if one is stopped again, you'll know which. Both PDFs are already downloaded.
+
+To decline one, tell me the reason and I'll record it. Once both are settled the file can be archived. Until then, the nightly `/curate` has nothing to do unless a new digest leaves something open.
