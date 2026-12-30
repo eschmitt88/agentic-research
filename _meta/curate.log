@@ -2070,3 +2070,15 @@ A safety classifier stopped the subagent that was reading both papers on 12-21, 
 To read them, run `/ingest raw/papers/akhavan2026notes.pdf` in an interactive session, then `/ingest raw/papers/jin2026memory.pdf` separately. That way, if one is stopped again, you'll know which. Both PDFs are already downloaded.
 
 To decline one, tell me the reason and I'll record it. Once both are settled the file can be archived. Until then, the nightly `/curate` has nothing to do unless a new digest leaves something open.
+Nothing was curated this run. The only open file is `raw/_candidates/2026-12-21-digest.md`, and all that's left in it are two papers held for you. I changed and committed nothing.
+
+On 12-21, a safety classifier stopped the subagent reading both papers before it wrote anything. It didn't say which paper triggered it, or why. The file says not to retry them unattended, so I left them alone.
+
+| Paper | What it claims (abstract only) | My suggestion |
+|---|---|---|
+| **2612.21278**, *Notes to self* (`akhavan2026notes`) | Keeping notes lifts Sokoban solve rates by 10–14 points. Compared with a short guide written from the rules alone, the gain from experience shrinks from 23 points to an unresolved 1.9. | **Retry.** Most memory papers lack this control, and it bears directly on `agent-native-memory`. |
+| **2612.24873**, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | Distilled strategy notes raise Opus 5.5 to 85.6% on BioMysteryBench, against 83.7% for the best leaderboard entry. | **Decline.** The biomedical content is my guess at what triggered the classifier, and the hub already covers agent memory. |
+
+**Your call:** should I go with that? If so, I'll read 2612.21278 on its own, record 2612.24873 as declined, and archive the file. If the classifier stops the read again, I'll decline that one too. Until you decide, the nightly `/curate` has nothing to do between digests.
+
+The 12-28 notes also have a deadline for you: run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN` in `~/.claude/.env` before 2027-01-09, when the stored login expires. I didn't check whether you've already done it.
