@@ -2082,3 +2082,19 @@ On 12-21, a safety classifier stopped the subagent reading both papers before it
 **Your call:** should I go with that? If so, I'll read 2612.21278 on its own, record 2612.24873 as declined, and archive the file. If the classifier stops the read again, I'll decline that one too. Until you decide, the nightly `/curate` has nothing to do between digests.
 
 The 12-28 notes also have a deadline for you: run `claude setup-token` and put `CLAUDE_CODE_OAUTH_TOKEN` in `~/.claude/.env` before 2027-01-09, when the stored login expires. I didn't check whether you've already done it.
+Warning: this sign-in ends between 2027-01-06 and 2027-01-09 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+Nothing was curated tonight. The only open file is still `raw/_candidates/2026-12-21-digest.md`, and all that's left in it are the two papers held for you. I changed and committed nothing.
+
+On 12-21 a safety classifier stopped the subagent that was reading both papers, without saying which one triggered it or why. The file says not to retry them unattended, and I found no decision from you since, so I left them alone. Quota wasn't the limit: 12% of the weekly budget is used.
+
+**Your decision on each paper** (my suggestions come from the digest entries, not the papers):
+
+| Paper | Suggestion |
+|---|---|
+| **2612.21278**, *Notes to self* (`akhavan2026notes`) | **Read it.** It compares self-written notes with a short guide written from the rules alone, a control most memory papers lack. |
+| **2612.24873**, *Memory Enables Continual Improvement of Biomedical AI Agents* (`jin2026memory`) | **Decline it.** The hub already covers agent memory, and the biomedical content may be what triggered the classifier, though that is a guess. |
+
+- **To go with both suggestions:** open an interactive session here and say "ingest 7, decline 15, then archive the file". The PDFs are already downloaded.
+- **If you leave it:** the nightly `/curate` will have nothing to do until a new digest leaves something open.
+
+**Login deadline:** `CLAUDE_CODE_OAUTH_TOKEN` is still not in `~/.claude/.env`. The stored login ends between 2027-01-06 and 2027-01-09, and unattended runs that rely on it will fail after that. Run `claude setup-token` and add the token before 01-06.
