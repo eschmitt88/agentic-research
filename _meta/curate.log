@@ -2098,3 +2098,21 @@ On 12-21 a safety classifier stopped the subagent that was reading both papers, 
 - **If you leave it:** the nightly `/curate` will have nothing to do until a new digest leaves something open.
 
 **Login deadline:** `CLAUDE_CODE_OAUTH_TOKEN` is still not in `~/.claude/.env`. The stored login ends between 2027-01-06 and 2027-01-09, and unattended runs that rely on it will fail after that. Run `claude setup-token` and add the token before 01-06.
+Warning: this sign-in ends between 2027-01-06 and 2027-01-09 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+`/curate` closed nothing tonight. The one open file, `raw/_candidates/2026-12-21-digest.md`, is waiting on your decision about two papers. Its other items all have a recorded disposition.
+
+On 12-21 a safety classifier stopped the subagent reading both papers, without saying which one caused it or why. The file says not to retry them unattended. This was an unattended run and I found no decision from you in the repo, so I left them alone. Quota wasn't the limit: 18% of the weekly budget is used.
+
+**Your decision on each paper** (I haven't opened either one, so these suggestions rest on earlier notes):
+
+| Paper | Suggestion |
+|---|---|
+| **2612.21278** (`akhavan2026notes`), on self-written notes | **Read it.** It fits the hub's work on whether self-written memory helps. |
+| **2612.24873** (`jin2026memory`), on memory in biomedical agents | **Decline it.** The hub already covers agent memory, and the biomedical content may be what triggered the classifier, though that is a guess. |
+
+- **To go with both suggestions:** open an interactive session here and say "ingest 7, decline 15, then archive the file". Both PDFs are already downloaded.
+- **If you leave it:** the nightly `/curate` will have nothing to do until a new digest leaves something open.
+
+**Login deadline:** `CLAUDE_CODE_OAUTH_TOKEN` is still missing from `~/.claude/.env`. The last run's log says the stored login ends between 2027-01-06 and 2027-01-09, and unattended runs that rely on it will fail after that. Before 01-06, run `claude setup-token` and add the token to that file.
+
+I changed no files, so there was nothing to commit. `_meta/curate.log` was already modified when the run started.
