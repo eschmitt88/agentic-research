@@ -2116,3 +2116,22 @@ On 12-21 a safety classifier stopped the subagent reading both papers, without s
 **Login deadline:** `CLAUDE_CODE_OAUTH_TOKEN` is still missing from `~/.claude/.env`. The last run's log says the stored login ends between 2027-01-06 and 2027-01-09, and unattended runs that rely on it will fail after that. Before 01-06, run `claude setup-token` and add the token to that file.
 
 I changed no files, so there was nothing to commit. `_meta/curate.log` was already modified when the run started.
+Warning: this sign-in ends between 2027-01-06 and 2027-01-09 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+`/curate` closed nothing tonight. The one open file, `raw/_candidates/2026-12-21-digest.md`, is still waiting for your decision on two papers, and everything else in it has a recorded disposition.
+
+A safety classifier stopped the subagent that was reading both papers on 12-21, without saying which one caused it or why. The file says not to retry them unattended. This run was unattended and I found no decision from you in the repo, so I left both alone. Quota wasn't the limit: 29% of the weekly budget is used.
+
+**Your decision on each paper** (my suggestions rest on the digest's abstract summaries, as I haven't opened either PDF):
+
+| Paper | Suggestion |
+|---|---|
+| **2612.21278** (`akhavan2026notes`): do an agent's own notes beat a short guide written from the rules alone? | **Read it.** The digest says it has a control most memory papers lack. It covers only one puzzle domain and one model. |
+| **2612.24873** (`jin2026memory`): reusable analysis principles for biomedical agents | **Your call, leaning read.** The digest rates it as relevant as the other (4), and its claims are worth checking against that control. If the classifier stops it again, decline it for that reason. |
+
+- **To read both:** open an interactive session here and say "ingest 7 and 15 from the 12-21 digest, one at a time, then archive the file". Reading them separately also shows which one trips the classifier. Both PDFs are already in `raw/papers/`.
+- **To drop either:** say "decline 7" or "decline 15" with a short reason.
+- **If you leave it:** the nightly `/curate` has nothing to do until a new digest leaves something open.
+
+**Login deadline:** `CLAUDE_CODE_OAUTH_TOKEN` is still missing from `~/.claude/.env`. The curate log says the stored login ends between 2027-01-06 and 2027-01-09, and unattended runs that rely on it will fail after that. Before 01-06, run `claude setup-token` and add the token to that file.
+
+I changed no files, so there was nothing to commit. `_meta/curate.log` was already modified when the run started.
